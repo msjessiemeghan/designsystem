@@ -159,5 +159,3 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
 .s-logo-stage.small { height: 70px; }
 .s-logo-stage img { height: 96px; width: auto; max-width: 80%; min-height: 0; object-fit: contain; }
 .s-logo-stage.small img { height: 44px; }
-.s-ov { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.s-was { color: var(--ds-text-subtle) !important; text-decoration: line-through; }

@@ -7,9 +7,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 14.68,
-      "lightFigma": 14.68,
-      "dark": 16.74,
-      "darkFigma": 16.74
+      "dark": 16.74
     },
     {
       "label": "Body text on raised surface",
@@ -18,9 +16,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 10.31,
-      "lightFigma": 10.31,
-      "dark": 8.75,
-      "darkFigma": 8.75
+      "dark": 8.75
     },
     {
       "label": "Subtle text on raised surface",
@@ -29,53 +25,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 5.21,
-      "lightFigma": 4.83,
-      "dark": 5.92,
-      "darkFigma": 5.92
-    },
-    {
-      "label": "Muted text (disabled only) on raised surface",
-      "fg": "--ds-text-muted",
-      "bg": "--ds-surface-raised",
-      "kind": "disabled",
-      "need": 0,
-      "light": 2.54,
-      "lightFigma": 2.54,
-      "dark": 3.78,
-      "darkFigma": 3.78
-    },
-    {
-      "label": "Input placeholder",
-      "fg": "--c-input-placeholder",
-      "bg": "--c-input-bg",
-      "kind": "text",
-      "need": 4.5,
-      "light": 4.98,
-      "lightFigma": 2.43,
-      "dark": 5.92,
-      "darkFigma": 3.78
-    },
-    {
-      "label": "Upcoming step label",
-      "fg": "--c-stepper-label-upcoming",
-      "bg": "--ds-surface-raised",
-      "kind": "text",
-      "need": 4.5,
-      "light": 5.21,
-      "lightFigma": 2.54,
-      "dark": 5.92,
-      "darkFigma": 3.78
-    },
-    {
-      "label": "Upload file details",
-      "fg": "--c-upload-file-meta",
-      "bg": "--ds-surface-raised",
-      "kind": "text",
-      "need": 4.5,
-      "light": 5.21,
-      "lightFigma": 2.54,
-      "dark": 5.92,
-      "darkFigma": 3.78
+      "dark": 5.92
     },
     {
       "label": "Subtle text on page",
@@ -84,9 +34,43 @@
       "kind": "text",
       "need": 4.5,
       "light": 4.76,
-      "lightFigma": 4.42,
-      "dark": 6.19,
-      "darkFigma": 6.19
+      "dark": 6.19
+    },
+    {
+      "label": "Muted text (disabled only) on raised surface",
+      "fg": "--ds-text-muted",
+      "bg": "--ds-surface-raised",
+      "kind": "disabled",
+      "need": 0,
+      "light": 2.54,
+      "dark": 3.78
+    },
+    {
+      "label": "Input placeholder",
+      "fg": "--c-input-placeholder",
+      "bg": "--c-input-bg",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.98,
+      "dark": 5.92
+    },
+    {
+      "label": "Upcoming step label",
+      "fg": "--c-stepper-label-upcoming",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.21,
+      "dark": 5.92
+    },
+    {
+      "label": "Upload file details",
+      "fg": "--c-upload-file-meta",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.21,
+      "dark": 5.92
     },
     {
       "label": "Heading on raised surface",
@@ -95,9 +79,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 9.25,
-      "lightFigma": 9.25,
-      "dark": 4.93,
-      "darkFigma": 4.93
+      "dark": 4.93
     },
     {
       "label": "Link on raised surface",
@@ -106,9 +88,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 9.25,
-      "lightFigma": 9.25,
-      "dark": 4.93,
-      "darkFigma": 4.07
+      "dark": 4.93
     },
     {
       "label": "Text on chrome (header, nav)",
@@ -117,9 +97,16 @@
       "kind": "text",
       "need": 4.5,
       "light": 9.25,
-      "lightFigma": 9.25,
-      "dark": 18.31,
-      "darkFigma": 18.31
+      "dark": 18.31
+    },
+    {
+      "label": "Text on primary button",
+      "fg": "--ds-action-on-primary",
+      "bg": "--ds-action-primary",
+      "kind": "text",
+      "need": 4.5,
+      "light": 9.25,
+      "dark": 9.25
     },
     {
       "label": "Text on CTA button",
@@ -128,9 +115,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 7.05,
-      "lightFigma": 7.05,
-      "dark": 7.05,
-      "darkFigma": 7.05
+      "dark": 7.05
     },
     {
       "label": "Success text on success surface",
@@ -139,9 +124,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.81,
-      "lightFigma": 6.93,
-      "dark": 6.3,
-      "darkFigma": 6.3
+      "dark": 6.3
     },
     {
       "label": "Warning text on warning surface",
@@ -150,9 +133,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.85,
-      "lightFigma": 6.86,
-      "dark": 7.45,
-      "darkFigma": 7.45
+      "dark": 7.45
     },
     {
       "label": "Error text on error surface",
@@ -161,9 +142,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 7.6,
-      "lightFigma": 7.83,
-      "dark": 6.27,
-      "darkFigma": 6.27
+      "dark": 6.27
     },
     {
       "label": "Info text on info surface",
@@ -172,9 +151,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 8.01,
-      "lightFigma": 8.23,
-      "dark": 6.32,
-      "darkFigma": 6.32
+      "dark": 6.32
     },
     {
       "label": "Review chip",
@@ -183,9 +160,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.88,
-      "lightFigma": 6.88,
-      "dark": 9.28,
-      "darkFigma": 9.28
+      "dark": 9.28
     },
     {
       "label": "Hold chip",
@@ -194,9 +169,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.62,
-      "lightFigma": 6.62,
-      "dark": 10.11,
-      "darkFigma": 10.11
+      "dark": 10.11
     },
     {
       "label": "Pending chip",
@@ -205,9 +178,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.6,
-      "lightFigma": 6.6,
-      "dark": 10.11,
-      "darkFigma": 10.11
+      "dark": 10.11
     },
     {
       "label": "Incomplete chip",
@@ -216,9 +187,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 9.37,
-      "lightFigma": 6.92,
-      "dark": 5.76,
-      "darkFigma": 5.71
+      "dark": 5.76
     },
     {
       "label": "Gen ed tag",
@@ -227,9 +196,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 4.69,
-      "lightFigma": 2.87,
-      "dark": 4.55,
-      "darkFigma": 4.55
+      "dark": 4.55
     },
     {
       "label": "Program core tag",
@@ -238,9 +205,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 4.65,
-      "lightFigma": 1.91,
-      "dark": 6.87,
-      "darkFigma": 6.87
+      "dark": 6.87
     },
     {
       "label": "Electives tag",
@@ -249,9 +214,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 5.46,
-      "lightFigma": 5.46,
-      "dark": 4.66,
-      "darkFigma": 2.42
+      "dark": 4.66
     },
     {
       "label": "Environmental tag",
@@ -260,9 +223,7 @@
       "kind": "text",
       "need": 4.5,
       "light": 4.63,
-      "lightFigma": 2.92,
-      "dark": 4.66,
-      "darkFigma": 4.15
+      "dark": 4.66
     },
     {
       "label": "Focus ring on raised surface",
@@ -271,9 +232,7 @@
       "kind": "ui",
       "need": 3,
       "light": 9.25,
-      "lightFigma": 9.25,
-      "dark": 4.93,
-      "darkFigma": 4.93
+      "dark": 4.93
     },
     {
       "label": "Input border on input background",
@@ -282,9 +241,7 @@
       "kind": "ui",
       "need": 3,
       "light": 3.11,
-      "lightFigma": 1.18,
-      "dark": 3.78,
-      "darkFigma": 1.35
+      "dark": 3.78
     },
     {
       "label": "Search and accordion icons",
@@ -293,9 +250,7 @@
       "kind": "ui",
       "need": 3,
       "light": 5.21,
-      "lightFigma": 2.54,
-      "dark": 5.92,
-      "darkFigma": 3.78
+      "dark": 5.92
     },
     {
       "label": "Error icon on raised surface",
@@ -304,1202 +259,15 @@
       "kind": "ui",
       "need": 3,
       "light": 3.76,
-      "lightFigma": 3.76,
-      "dark": 4.45,
-      "darkFigma": 4.45
+      "dark": 4.45
     }
   ],
   "issues": [
     {
       "severity": "info",
-      "area": "Overrides",
-      "title": "83 proposed Figma updates are applied in this build",
-      "detail": "See Proposed Figma updates. Once they're made in Figma and re-exported, the matching overrides become no-ops and can be deleted."
-    },
-    {
-      "severity": "info",
       "area": "Structure",
-      "title": "Audience modes differ in 1 token",
-      "detail": "applicant, prospect, student only differ in: --aud-radius-container. A decision for you rather than a fix: keep three modes if the audiences will diverge further (for example different heading styles or accent colors); otherwise one mode is easier to keep in sync."
-    },
-    {
-      "severity": "info",
-      "area": "Structure",
-      "title": "Component Light and Dark modes are now identical",
-      "detail": "Every Component variable points at a Theme variable, and Theme handles dark mode. In Figma, the Component collection can be reduced to a single mode."
-    },
-    {
-      "severity": "info",
-      "area": "Units",
-      "title": "Letter spacing is read as percent",
-      "detail": "letter-spacing/wide = 2.5 -> 0.025em, letter-spacing/wider = 5 -> 0.05em, letter-spacing/widest = 10 -> 0.1em. As pixels these would be far too wide, so they're treated as a percent of font size. Suggest adding \"% of font size\" to each variable's description in Figma so developers read them the same way."
-    }
-  ],
-  "overrides": [
-    {
-      "group": "Contrast",
-      "collection": "Primitives",
-      "token": "color/cool/500",
-      "mode": "light",
-      "figma": "#6B7280",
-      "proposed": "#666D7A",
-      "why": "text/subtle (cool/500) was 4.42:1 on the page background. Slightly darker passes on page, muted and raised surfaces.",
-      "isNew": false
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/cool/450",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#868FA2",
-      "why": "For border/input (3:1 against inputs).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/error/50",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#FEF2F2",
-      "why": "Opaque light error surface.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/info/50",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#EFF6FF",
-      "why": "Opaque light info surface.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/warning/200",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#FED7AA",
-      "why": "Was hard-coded in border/warning.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/gen-ed-100",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#D9F2FC",
-      "why": "Gen ed tag surface (light).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/gen-ed-700",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#0070A3",
-      "why": "Gen ed tag text (light), 4.69:1.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/gen-ed-900",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#082938",
-      "why": "Gen ed tag surface (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/program-core-100",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#FFF0D1",
-      "why": "Program core tag surface (light).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/program-core-700",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#966106",
-      "why": "Program core tag text (light), 4.65:1.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/program-core-900",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#382408",
-      "why": "Program core tag surface (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/electives-100",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#F5DEE8",
-      "why": "Electives tag surface (light).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/electives-300",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#CB6498",
-      "why": "Electives tag text (dark), 4.66:1.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/electives-900",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#331221",
-      "why": "Electives tag surface (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/environmental-100",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#E5F2D9",
-      "why": "Environmental tag surface (light).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/environmental-400",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#6CA336",
-      "why": "Environmental tag text (dark), 4.66:1.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/environmental-700",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#4E7527",
-      "why": "Environmental tag text (light), 4.63:1.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/category/environmental-900",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#1F300F",
-      "why": "Environmental tag surface (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/success-subtle",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#052E16",
-      "why": "Was hard-coded in Theme (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/success-text",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#22C55E",
-      "why": "Was hard-coded in Theme (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/warning-emphasis",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#FACC15",
-      "why": "Was hard-coded in Theme (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/error-text",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#F57373",
-      "why": "Was hard-coded in Theme (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/info-text",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#63A2F6",
-      "why": "Was hard-coded in Theme (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/review-surface",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#431407",
-      "why": "Was hard-coded in Theme (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/review-text",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#FDBA74",
-      "why": "Was hard-coded in Theme (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/review-surface-hover",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#5C2510",
-      "why": "Was hard-coded in Theme (dark).",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/hold-surface",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#422006",
-      "why": "Was hard-coded in Theme (dark); shared by hold and pending.",
-      "isNew": true
-    },
-    {
-      "group": "New primitives",
-      "collection": "Primitives",
-      "token": "color/status-dark/hold-text",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "#FCD34D",
-      "why": "Was hard-coded in Theme (dark); shared by hold and pending.",
-      "isNew": true
-    },
-    {
-      "group": "Structure",
-      "collection": "Semantic",
-      "token": "surface/*",
-      "mode": "all",
-      "figma": "4 variables",
-      "proposed": "(removed)",
-      "why": "Semantic surface/muted and surface/input have different values from the Theme variables with the same names, so which one a component gets depends on how it was linked. Semantic variables also don't switch for dark mode. Keep these in Theme only.",
-      "removed": [
-        "surface/input",
-        "surface/muted",
-        "surface/chrome-hover",
-        "surface/doc-status"
-      ]
-    },
-    {
-      "group": "Structure",
-      "collection": "Semantic",
-      "token": "status/*",
-      "mode": "all",
-      "figma": "11 variables",
-      "proposed": "(removed)",
-      "why": "11 variables that repeat Theme status colors under different names (status/review-surface vs status/review/surface) and don't follow dark mode.",
-      "removed": [
-        "status/success-subtle",
-        "status/success-emphasis",
-        "status/review-surface",
-        "status/review-text",
-        "status/hold-surface",
-        "status/hold-text",
-        "status/pending-surface",
-        "status/pending-text",
-        "status/incomplete-surface",
-        "status/incomplete-text",
-        "status/warning-emphasis"
-      ]
-    },
-    {
-      "group": "Structure",
-      "collection": "Semantic",
-      "token": "border/*",
-      "mode": "all",
-      "figma": "1 variable",
-      "proposed": "(removed)",
-      "why": "border/brand-subtle repeats the Theme variable. With these removed, Semantic holds only what really changes by audience: container radius and heading type.",
-      "removed": [
-        "border/brand-subtle"
-      ]
-    },
-    {
-      "group": "Contrast",
-      "collection": "Theme",
-      "token": "category/gen-ed/text",
-      "mode": "light",
-      "figma": "{color/category/gen-ed}",
-      "proposed": "{color/category/gen-ed-700}",
-      "why": "2.87:1 on its tag background. Same blue, darker (new primitive). Dark mode already passes.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Theme",
-      "token": "category/program-core/text",
-      "mode": "light",
-      "figma": "{color/category/program-core}",
-      "proposed": "{color/category/program-core-700}",
-      "why": "1.91:1 on its tag background. Same amber, darker (new primitive). Dark mode already passes.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Theme",
-      "token": "category/environmental/text",
-      "mode": "light",
-      "figma": "{color/category/environmental}",
-      "proposed": "{color/category/environmental-700}",
-      "why": "2.92:1 (light) and 4.15:1 (dark) on its tag background. Same green, darker in light and lighter in dark (new primitives).",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Theme",
-      "token": "category/environmental/text",
-      "mode": "dark",
-      "figma": "{color/category/environmental}",
-      "proposed": "{color/category/environmental-400}",
-      "why": "2.92:1 (light) and 4.15:1 (dark) on its tag background. Same green, darker in light and lighter in dark (new primitives).",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Theme",
-      "token": "category/electives/text",
-      "mode": "dark",
-      "figma": "{color/category/electives}",
-      "proposed": "{color/category/electives-300}",
-      "why": "2.42:1 on its dark tag background. Same berry, lighter (new primitive). Light mode already passes.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Theme",
-      "token": "text/link",
-      "mode": "dark",
-      "figma": "{color/brand/400}",
-      "proposed": "{color/brand/350}",
-      "why": "brand/400 was 4.07:1 on dark raised surfaces. brand/350 (already the dark heading color) is 4.93:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Theme",
-      "token": "border/input",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "{color/cool/450}",
-      "why": "New. border/default is 1.18:1 (light) and 1.35:1 (dark) against inputs; field edges need 3:1. Light uses a new cool/450, dark reuses white-40.",
-      "isNew": true
-    },
-    {
-      "group": "Contrast",
-      "collection": "Theme",
-      "token": "border/input",
-      "mode": "dark",
-      "figma": "(new)",
-      "proposed": "{color/alpha/white-40}",
-      "why": "New. border/default is 1.18:1 (light) and 1.35:1 (dark) against inputs; field edges need 3:1. Light uses a new cool/450, dark reuses white-40.",
-      "isNew": true
-    },
-    {
-      "group": "New tokens",
-      "collection": "Theme",
-      "token": "action/primary",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "{color/brand/600}",
-      "why": "Primary buttons used surface/chrome, which is near-black in dark mode. Same green as chrome in light mode.",
-      "isNew": true
-    },
-    {
-      "group": "New tokens",
-      "collection": "Theme",
-      "token": "action/primary",
-      "mode": "dark",
-      "figma": "(new)",
-      "proposed": "{color/brand/600}",
-      "why": "Primary buttons used surface/chrome, which is near-black in dark mode. Same green as chrome in light mode.",
-      "isNew": true
-    },
-    {
-      "group": "New tokens",
-      "collection": "Theme",
-      "token": "action/primary-hover",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "{color/brand/900}",
-      "why": "Hover state for action/primary.",
-      "isNew": true
-    },
-    {
-      "group": "New tokens",
-      "collection": "Theme",
-      "token": "action/primary-hover",
-      "mode": "dark",
-      "figma": "(new)",
-      "proposed": "{color/brand/500}",
-      "why": "Hover state for action/primary.",
-      "isNew": true
-    },
-    {
-      "group": "New tokens",
-      "collection": "Theme",
-      "token": "action/on-primary",
-      "mode": "light",
-      "figma": "(new)",
-      "proposed": "{color/alpha/white-100}",
-      "why": "Text on action/primary (9.25:1).",
-      "isNew": true
-    },
-    {
-      "group": "New tokens",
-      "collection": "Theme",
-      "token": "action/on-primary",
-      "mode": "dark",
-      "figma": "(new)",
-      "proposed": "{color/alpha/white-100}",
-      "why": "Text on action/primary (9.25:1).",
-      "isNew": true
-    },
-    {
-      "group": "Structure",
-      "collection": "Theme",
-      "token": "stepper/*",
-      "mode": "all",
-      "figma": "15 variables",
-      "proposed": "(removed)",
-      "why": "The Theme collection repeats all 15 stepper variables from the Component collection. Keep them in Component only.",
-      "removed": [
-        "stepper/node/upcoming/bg",
-        "stepper/node/upcoming/fg",
-        "stepper/node/active/bg",
-        "stepper/node/active/fg",
-        "stepper/node/exception/bg",
-        "stepper/node/exception/fg",
-        "stepper/node/complete/bg",
-        "stepper/node/complete/fg",
-        "stepper/node/locked/bg",
-        "stepper/node/locked/fg",
-        "stepper/label/upcoming",
-        "stepper/label/active",
-        "stepper/label/complete",
-        "stepper/connector/done",
-        "stepper/connector/ahead"
-      ]
-    },
-    {
-      "group": "Structure",
-      "collection": "Theme",
-      "token": "surface/chrome-hover",
-      "mode": "light",
-      "figma": "#F1F5F9",
-      "proposed": "{surface/nav-active}",
-      "why": "Light value was a pale gray (#F1F5F9) while dark was a dark green, so the two modes disagreed about what it is. Hover on chrome matches nav-active in both modes, which is what the nav already uses.",
-      "isNew": false
-    },
-    {
-      "group": "Structure",
-      "collection": "Theme",
-      "token": "surface/chrome-hover",
-      "mode": "dark",
-      "figma": "{color/forest-dark/750}",
-      "proposed": "{surface/nav-active}",
-      "why": "Light value was a pale gray (#F1F5F9) while dark was a dark green, so the two modes disagreed about what it is. Hover on chrome matches nav-active in both modes, which is what the nav already uses.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "border/brand-subtle",
-      "mode": "light",
-      "figma": "#C7D2FE",
-      "proposed": "{color/brand/200}",
-      "why": "Was indigo (#C7D2FE / #4338CA) in a green system. Pale brand green in light, deep brand green in dark.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "border/brand-subtle",
-      "mode": "dark",
-      "figma": "#4338CA",
-      "proposed": "{color/brand/700}",
-      "why": "Was indigo (#C7D2FE / #4338CA) in a green system. Pale brand green in light, deep brand green in dark.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "surface/doc-status",
-      "mode": "light",
-      "figma": "#F8FAFC",
-      "proposed": "{color/cool/50}",
-      "why": "Dark value was violet (#1E1E32). Linked to the existing neutrals; the light value moves from #F8FAFC to #F9FAFB.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "surface/doc-status",
-      "mode": "dark",
-      "figma": "#1E1E32",
-      "proposed": "{color/forest-dark/700}",
-      "why": "Dark value was violet (#1E1E32). Linked to the existing neutrals; the light value moves from #F8FAFC to #F9FAFB.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/incomplete/surface",
-      "mode": "light",
-      "figma": "#F1F5F9",
-      "proposed": "{color/cool/100}",
-      "why": "Used a third gray scale (Tailwind slate) next to cool and warm. Folded into cool; dark uses the forest neutrals like every other dark surface.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/incomplete/surface",
-      "mode": "dark",
-      "figma": "#1E293B",
-      "proposed": "{color/forest-dark/700}",
-      "why": "Used a third gray scale (Tailwind slate) next to cool and warm. Folded into cool; dark uses the forest neutrals like every other dark surface.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/incomplete/text",
-      "mode": "light",
-      "figma": "#475569",
-      "proposed": "{color/cool/700}",
-      "why": "Slate folded into cool. Light gets darker (more contrast); dark moves from #94A3B8 to #9CA3AF.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/incomplete/text",
-      "mode": "dark",
-      "figma": "#94A3B8",
-      "proposed": "{color/cool/400}",
-      "why": "Slate folded into cool. Light gets darker (more contrast); dark moves from #94A3B8 to #9CA3AF.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/success/surface",
-      "mode": "light",
-      "figma": "rgba(220, 252, 231, 0.3)",
-      "proposed": "{color/success/50}",
-      "why": "Was success/100 at 30% opacity, which looks different on white and on the warm page background and can't be linked in Figma. success/50 is the opaque equivalent.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/warning/surface",
-      "mode": "light",
-      "figma": "rgba(254, 243, 199, 0.3)",
-      "proposed": "{color/gold/50}",
-      "why": "Was warning/100 at 30% opacity. gold/50 is the opaque equivalent.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/error/surface",
-      "mode": "light",
-      "figma": "rgba(254, 226, 226, 0.3)",
-      "proposed": "{color/error/50}",
-      "why": "Was error/100 at 30% opacity. New opaque primitive error/50.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/info/surface",
-      "mode": "light",
-      "figma": "rgba(219, 234, 254, 0.3)",
-      "proposed": "{color/info/50}",
-      "why": "Was info/100 at 30% opacity. New opaque primitive info/50.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "border/warning",
-      "mode": "light",
-      "figma": "#FED7AA",
-      "proposed": "{color/warning/200}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/pending/text",
-      "mode": "light",
-      "figma": "#854D0E",
-      "proposed": "{chip-hold-text}",
-      "why": "Same value as hold text; now linked to it.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "action/cta",
-      "mode": "light",
-      "figma": "#F7A700",
-      "proposed": "{color/gold/500}",
-      "why": "Same value, now linked.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "action/cta",
-      "mode": "dark",
-      "figma": "#F7A700",
-      "proposed": "{color/gold/500}",
-      "why": "Same value, now linked.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "action/cta-hover",
-      "mode": "light",
-      "figma": "#FFCD66",
-      "proposed": "{color/gold/400}",
-      "why": "Same value, now linked.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "action/cta-hover",
-      "mode": "dark",
-      "figma": "#FFCD66",
-      "proposed": "{color/gold/400}",
-      "why": "Same value, now linked.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "action/on-cta",
-      "mode": "light",
-      "figma": "#143200",
-      "proposed": "{color/brand/900}",
-      "why": "Same value, now linked.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "action/on-cta",
-      "mode": "dark",
-      "figma": "#143200",
-      "proposed": "{color/brand/900}",
-      "why": "Same value, now linked.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "category/gen-ed/surface",
-      "mode": "light",
-      "figma": "#D9F2FC",
-      "proposed": "{color/category/gen-ed-100}",
-      "why": "Same values, now primitives.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "category/gen-ed/surface",
-      "mode": "dark",
-      "figma": "#082938",
-      "proposed": "{color/category/gen-ed-900}",
-      "why": "Same values, now primitives.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "category/program-core/surface",
-      "mode": "light",
-      "figma": "#FFF0D1",
-      "proposed": "{color/category/program-core-100}",
-      "why": "Same values, now primitives.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "category/program-core/surface",
-      "mode": "dark",
-      "figma": "#382408",
-      "proposed": "{color/category/program-core-900}",
-      "why": "Same values, now primitives.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "category/electives/surface",
-      "mode": "light",
-      "figma": "#F5DEE8",
-      "proposed": "{color/category/electives-100}",
-      "why": "Same values, now primitives.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "category/electives/surface",
-      "mode": "dark",
-      "figma": "#331221",
-      "proposed": "{color/category/electives-900}",
-      "why": "Same values, now primitives.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "category/environmental/surface",
-      "mode": "light",
-      "figma": "#E5F2D9",
-      "proposed": "{color/category/environmental-100}",
-      "why": "Same values, now primitives.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "category/environmental/surface",
-      "mode": "dark",
-      "figma": "#1F300F",
-      "proposed": "{color/category/environmental-900}",
-      "why": "Same values, now primitives.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/success/subtle",
-      "mode": "dark",
-      "figma": "#052E16",
-      "proposed": "{color/status-dark/success-subtle}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/success/emphasis",
-      "mode": "dark",
-      "figma": "#22C55E",
-      "proposed": "{color/status-dark/success-text}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/success/text",
-      "mode": "dark",
-      "figma": "#22C55E",
-      "proposed": "{color/status-dark/success-text}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/warning/emphasis",
-      "mode": "dark",
-      "figma": "#FACC15",
-      "proposed": "{color/status-dark/warning-emphasis}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/error/text",
-      "mode": "dark",
-      "figma": "#F57373",
-      "proposed": "{color/status-dark/error-text}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/info/text",
-      "mode": "dark",
-      "figma": "#63A2F6",
-      "proposed": "{color/status-dark/info-text}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/review/surface",
-      "mode": "dark",
-      "figma": "#431407",
-      "proposed": "{color/status-dark/review-surface}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/review/text",
-      "mode": "dark",
-      "figma": "#FDBA74",
-      "proposed": "{color/status-dark/review-text}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/review/surface-hover",
-      "mode": "dark",
-      "figma": "#5C2510",
-      "proposed": "{color/status-dark/review-surface-hover}",
-      "why": "Same value, now a primitive.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/hold/surface",
-      "mode": "dark",
-      "figma": "#422006",
-      "proposed": "{color/status-dark/hold-surface}",
-      "why": "Same value, now a primitive (shared with pending).",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/hold/text",
-      "mode": "dark",
-      "figma": "#FCD34D",
-      "proposed": "{color/status-dark/hold-text}",
-      "why": "Same value, now a primitive (shared with pending).",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/pending/surface",
-      "mode": "dark",
-      "figma": "#422006",
-      "proposed": "{color/status-dark/hold-surface}",
-      "why": "Same value as hold, now linked.",
-      "isNew": false
-    },
-    {
-      "group": "Palette",
-      "collection": "Theme",
-      "token": "status/pending/text",
-      "mode": "dark",
-      "figma": "#FCD34D",
-      "proposed": "{color/status-dark/hold-text}",
-      "why": "Same value as hold, now linked.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "input/border",
-      "mode": "light",
-      "figma": "{border/default}",
-      "proposed": "{border/input}",
-      "why": "Uses the new border/input, which switches by theme, so this component token no longer needs separate light and dark values.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "input/border",
-      "mode": "dark",
-      "figma": "{border/default}",
-      "proposed": "{border/input}",
-      "why": "Uses the new border/input, which switches by theme, so this component token no longer needs separate light and dark values.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "input/placeholder",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "text/muted is 2.54:1. Muted can't pass without becoming subtle, so keep muted for disabled text and use subtle anywhere text or icons need to be read.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "input/placeholder",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "text/muted is 2.54:1. Muted can't pass without becoming subtle, so keep muted for disabled text and use subtle anywhere text or icons need to be read.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "stepper/node/upcoming/fg",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted (2.54:1). Step numbers are meaningful.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "stepper/node/upcoming/fg",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted (2.54:1). Step numbers are meaningful.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "stepper/label/upcoming",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted (2.54:1). Step names are meaningful.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "stepper/label/upcoming",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted (2.54:1). Step names are meaningful.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "upload/file-meta",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted (2.54:1). File size and type are readable text.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "upload/file-meta",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted (2.54:1). File size and type are readable text.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "upload/icon-default",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. Icons need 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "upload/icon-default",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. Icons need 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "upload/remove-default",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. The remove button needs 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "upload/remove-default",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. The remove button needs 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "stat/sub",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted (2.54:1).",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "stat/sub",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted (2.54:1).",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "accordion/chevron",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. Icons need 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "accordion/chevron",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. Icons need 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "search/icon",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. Icons need 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "search/icon",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. Icons need 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "search/clear",
-      "mode": "light",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. The clear button needs 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Contrast",
-      "collection": "Component",
-      "token": "search/clear",
-      "mode": "dark",
-      "figma": "{text/muted}",
-      "proposed": "{text/subtle}",
-      "why": "Was text/muted. The clear button needs 3:1.",
-      "isNew": false
-    },
-    {
-      "group": "Structure",
-      "collection": "Component",
-      "token": "stepper/connector/done",
-      "mode": "light",
-      "figma": "{surface/chrome}",
-      "proposed": "{border/focus}",
-      "why": "Was surface/chrome in light and brand/350 in dark, the only Component variable that needed two modes. border/focus has exactly those values, so the Component collection can drop to one mode.",
-      "isNew": false
-    },
-    {
-      "group": "Structure",
-      "collection": "Component",
-      "token": "stepper/connector/done",
-      "mode": "dark",
-      "figma": "{color/brand/350}",
-      "proposed": "{border/focus}",
-      "why": "Was surface/chrome in light and brand/350 in dark, the only Component variable that needed two modes. border/focus has exactly those values, so the Component collection can drop to one mode.",
-      "isNew": false
+      "title": "Audiences differ in 1 token",
+      "detail": "applicant, prospect, student differ in: --aud-radius-container. Fine if they'll diverge further; otherwise fewer audiences are easier to keep in sync."
     }
   ]
 }

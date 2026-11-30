@@ -38,17 +38,6 @@
       if (hdr.logo) document.documentElement.setAttribute("data-has-logo", "");
       if (hdr.mark) { var ic = document.querySelector("link[rel=icon]") || document.head.appendChild(document.createElement("link")); ic.rel = "icon"; ic.href = hdr.mark; }
     }
-    var groupedOv = (function () {
-      var g = {}, out = [];
-      (audit.overrides || []).forEach(function (o) {
-        var k = o.collection + "|" + o.token;
-        if (!g[k]) { g[k] = { group: o.group || "Other", collection: o.collection, token: o.token, why: o.why, isNew: o.isNew, removed: o.removed, modes: {} }; out.push(g[k]); }
-        else if (o.why && g[k].why.indexOf(o.why) < 0) g[k].why += " " + o.why;
-        g[k].modes[o.mode] = { figma: o.figma, proposed: o.proposed };
-      });
-      return out;
-    })();
-    var ovGroups = []; groupedOv.forEach(function (o) { if (ovGroups.indexOf(o.group) < 0) ovGroups.push(o.group); });
 
     // ---------- shell ----------
     var nav = [
@@ -56,7 +45,7 @@
       ["Foundations", [["brand", "Logos"], ["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]]],
       ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
       ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
-      ["Reference", [["tokens", "All tokens"]].concat(groupedOv.length ? [["figma-updates", "Proposed Figma updates"]] : []).concat([["audit", "Token audit"], ["changelog", "Changelog"]])]
+      ["Reference", [["tokens", "All tokens"], ["audit", "Token audit"], ["changelog", "Changelog"]]]
     ];
     var h = [];
     h.push('<header class="s-top"><button class="s-ctl s-menu" aria-label="Sections" aria-expanded="false" style="all:unset;cursor:pointer;padding:6px;color:inherit">&#9776;</button>' +
@@ -74,9 +63,8 @@
       '<div class="s-cards">' +
       '<a class="s-card" href="#screens"><b>Designed screens</b><span>' + org.screens.map(function (s) { return esc(s.title) + " (" + s.count + " screens)"; }).join(", ") + '</span><span class="s-go">Open screens &rarr;</span></a>' +
       '<a class="s-card" href="#components"><b>Components</b><span>Live examples with copy-ready HTML, tokens used and accessibility notes.</span><span class="s-go">Browse &rarr;</span></a>' +
-      '<a class="s-card" href="#downloads"><b>Downloads</b><span>CSS variables, JSON, Tailwind preset, Figma source files, everything in one zip.</span><span class="s-go">Get files &rarr;</span></a>' +
-      (groupedOv.length ? '<a class="s-card" href="#figma-updates"><b>Proposed Figma updates</b><span>' + groupedOv.length + " token changes: contrast fixes, duplicates removed, colors linked to the palette. Already applied here; still to be made in Figma.</span><span class=\"s-go\">Review &rarr;</span></a>"
-        : '<a class="s-card" href="#audit"><b>Token audit</b><span>' + audit.issues.length + ' findings.</span><span class="s-go">Review &rarr;</span></a>') +
+      '<a class="s-card" href="#downloads"><b>Downloads</b><span>CSS variables, JSON, Tailwind preset, token source files and logos, in one zip.</span><span class="s-go">Get files &rarr;</span></a>' +
+      '<a class="s-card" href="#audit"><b>Accessibility checks</b><span>' + (function () { var f = audit.issues.filter(function (i) { return i.area === "Contrast"; }).length, n = audit.contrast.filter(function (r) { return r.need; }).length; return f ? f + " contrast checks failing." : "All " + n + " contrast checks pass in light and dark."; })() + '</span><span class="s-go">Review &rarr;</span></a>' +
       "</div></section>");
 
     // ---------- getting started ----------
@@ -85,20 +73,20 @@
       "Use only the kit's class names for components (btn, btn--pri, btn--link, field, callout info|good|warn|stop, chip you|us|done|no, panel / panel-h / panel-b, ccard, sbox, kv, stat, steps / step, hsteps / hs, details.more, opt, ackl, drop, file, dbox, pop, p-head / p-nav, icob, switcher, avatar, bar-track / bar-fill).\n" +
       "Keep layout-only CSS in your own <style> block, and use the kit's variables (--ink, --paper, --line, ...) for any color.\n" +
       "Keep the screen list in a left rail with data-screen sections.";
-    h.push('<section class="s-sec" id="start"><h2>Getting started</h2><p class="s-lede">Everything is generated from the Figma variables, so Figma and code use the same names. Dark mode follows the device setting unless <code>data-theme</code> is set.</p>' +
+    h.push('<section class="s-sec" id="start"><h2>Getting started</h2><p class="s-lede">The token files in the repository are the source of truth. Everything here, including the downloads, is generated from them. Dark mode follows the device setting unless <code>data-theme</code> is set.</p>' +
       "<h3>For developers</h3><ol class=\"s-steps\">" +
       "<li><div><b>Add the fonts, tokens and components</b>" + code(link) + "<span style=\"font-size:13px;color:var(--ds-text-subtle)\">For production, download the zip and host the files yourself; these links can change between versions.</span></div></li>" +
       "<li><div><b>Copy component markup</b><span>Every component below has its HTML. Classes are plain CSS; no framework required.</span></div></li>" +
       "<li><div><b>Use tokens for anything custom</b>" + code(".my-banner {\n  background: var(--ds-surface-brand-subtle);\n  color: var(--ds-text-heading);\n  border-radius: var(--ds-radius-container);\n  padding: var(--p-space-300);\n}") + "</div></li>" +
       "<li><div><b>Theme and audience</b>" + code('<html data-theme="dark">                 <!-- force dark; omit to follow the OS -->\n<html data-audience="' + (audiences[1] || audiences[0] || "") + '">            <!-- ' + audiences.join(" | ") + " -->") + "</div></li></ol>" +
-      "<h3>Token layers</h3><div class=\"s-table-wrap\"><table class=\"s-table\"><thead><tr><th>Prefix</th><th>Figma collection</th><th>Use it for</th></tr></thead><tbody>" +
-      "<tr><td><code>--p-*</code></td><td>Primitives</td><td>Raw palette and scales (space, radius, type). Prefer the layers below for color.</td></tr>" +
-      "<tr><td><code>--ds-*</code></td><td>Theme (Light, Dark)</td><td>Colors in product code: surfaces, text, borders, status, categories, actions.</td></tr>" +
-      "<tr><td><code>--aud-*</code></td><td>Semantic (" + audiences.join(", ") + ")</td><td>Values that change by audience, such as container radius and heading type.</td></tr>" +
-      "<tr><td><code>--c-*</code></td><td>Component (Light, Dark)</td><td>Per-component decisions. Used by components.css; override to restyle one component.</td></tr></tbody></table></div>" +
-      "<h3>For designers</h3><ol class=\"s-steps\">" +
-      "<li><div><b>Figma variables</b><span>The original exports are in the zip under <code>figma-source/</code>. Update variables in Figma, export each mode as <code>.tokens.json</code>, and send them over to publish a new version.</span></div></li>" +
-      "<li><div><b>Make wireframes that convert</b><span>Wireframes built with the shared kit turn into designed screens by swapping one stylesheet. Paste this into Claude when you start a wireframe:</span>" + code(kitPrompt) + "</div></li></ol></section>");
+      "<h3>Token layers</h3><div class=\"s-table-wrap\"><table class=\"s-table\"><thead><tr><th>Prefix</th><th>Source file</th><th>Use it for</th></tr></thead><tbody>" +
+      "<tr><td><code>--p-*</code></td><td><code>primitives</code></td><td>Raw palette and scales (space, radius, type). Prefer the layers below for color.</td></tr>" +
+      "<tr><td><code>--ds-*</code></td><td><code>theme.light</code>, <code>theme.dark</code></td><td>Colors in product code: surfaces, text, borders, status, categories, actions.</td></tr>" +
+      "<tr><td><code>--aud-*</code></td><td><code>audience.*</code> (" + audiences.join(", ") + ")</td><td>Values that change by audience, such as container radius and heading type.</td></tr>" +
+      "<tr><td><code>--c-*</code></td><td><code>components</code></td><td>Per-component decisions. Used by components.css; override to restyle one component.</td></tr></tbody></table></div>" +
+      "<h3>Working with Claude Code</h3><p>Designers and developers make changes by asking Claude Code in this repository. It follows the repo\'s CLAUDE.md: edit the token or component, rebuild, check contrast, update the changelog. Some examples:</p>" +
+      code('Make the ' + org.name + ' brand green slightly warmer and check contrast still passes.\nAdd a "Waitlisted" status chip to the ' + org.name + ' design system.\nAdd a date picker component, styled with the existing input tokens.\nTurn screens/advising-wireframe.html into designed screens for ' + org.name + ', audience student.') +
+      "<h3>Wireframes that convert</h3><p>Wireframes built with the shared kit become designed screens by swapping one stylesheet. Paste this into Claude when you start a wireframe:</p>" + code(kitPrompt) + "</section>");
 
     // ---------- screens ----------
     h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens, prototype controls and design notes; only the stylesheet changes.</p><div class="s-cards">' +
@@ -108,7 +96,7 @@
 
     // ---------- downloads ----------
     var dls = [
-      ["dist/" + man.zip, "Everything (zip)", "Tokens in all formats, components.css, Figma source files and a README."],
+      ["dist/" + man.zip, "Everything (zip)", "Tokens in all formats, components.css, token source files, logos and a README."],
       ["dist/tokens.css", "tokens.css", "CSS custom properties, light/dark and audiences."],
       [BASE + "core/components.css", "components.css", "Component styles (shared by all orgs, styled by tokens)."],
       ["dist/tokens.json", "tokens.json", "Resolved values for light, dark and each audience, plus references."],
@@ -217,40 +205,20 @@
     h.push('<section class="s-sec" id="tokens"><h2>All tokens</h2><p class="s-lede">' + all.length + ' tokens. Click a row to copy its variable.</p><div class="s-filter"><input type="search" id="tq" placeholder="Filter tokens, e.g. surface or #2D5016" aria-label="Filter tokens"></div><div class="s-table-wrap s-scroll"><table class="s-table" id="ttab"><thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>References</th></tr></thead><tbody>' +
       all.map(function (k) {
         var v = light[k], d = dark[k] && dark[k] !== v ? dark[k] : "", col = /^#|^rgba/.test(v);
-        return '<tr data-copy="var(' + k + ')" style="cursor:pointer"><td><code>' + esc(k) + "</code></td><td>" + (col ? '<span class="s-chipc"><i style="--c:' + esc(v) + '"></i>' + esc(v) + "</span>" : esc(v)) + "</td><td>" +
+        return '<tr data-copy="var(' + k + ')" style="cursor:pointer"><td><code>' + esc(k) + "</code>" + (T.descriptions && T.descriptions[k] ? '<br><span style="font-size:12px;color:var(--ds-text-subtle)">' + esc(T.descriptions[k]) + "</span>" : "") + "</td><td>" + (col ? '<span class="s-chipc"><i style="--c:' + esc(v) + '"></i>' + esc(v) + "</span>" : esc(v)) + "</td><td>" +
           (d ? '<span class="s-chipc"><i style="--c:' + esc(d) + '"></i>' + esc(d) + "</span>" : '<span style="color:var(--ds-text-subtle)">same</span>') + "</td><td><code>" + esc((refs[k] || "").replace(/var\((--[^)]+)\)/, "$1")) + "</code></td></tr>";
       }).join("") + "</tbody></table></div></section>");
 
-    // ---------- proposed figma updates ----------
-    if (groupedOv.length) {
-      var ovVal = function (v) { return /^#/.test(v) ? '<span class="s-chipc"><i style="--c:' + esc(v) + '"></i><code>' + esc(v) + "</code></span>" : "<code>" + esc(v) + "</code>"; };
-      var cell = function (m) { return m ? '<span class="s-ov">' + (m.figma === "(new)" ? "" : '<code class="s-was">' + esc(m.figma) + "</code><span>&rarr;</span>") + ovVal(m.proposed) + "</span>" : '<span style="color:var(--ds-text-subtle)">no change</span>'; };
-      var row = function (o) {
-        var name = "<td><code>" + esc(o.token) + "</code>" + (o.isNew ? ' <span class="s-tag wf">New</span>' : "") + "</td>";
-        if (o.removed) return "<tr><td>" + esc(o.collection) + "</td>" + name + '<td colspan="2"><span class="s-tag" style="background:var(--ds-status-error-surface);color:var(--ds-status-error-text)">Remove</span> ' + o.removed.length + " variable" + (o.removed.length === 1 ? "" : "s") + '<details style="margin-top:4px;font-size:12px"><summary style="cursor:pointer;color:var(--ds-text-link)">Show</summary><code>' + o.removed.map(esc).join("<br>") + '</code></details></td><td style="min-width:240px">' + esc(o.why) + "</td></tr>";
-        var single = o.collection === "Primitives";
-        var p = single ? { light: o.modes.light || o.modes.all } : o.modes;
-        return "<tr><td>" + esc(o.collection) + "</td>" + name + "<td" + (single ? ' colspan="2"' : "") + ">" + cell(p.light) + "</td>" + (single ? "" : "<td>" + cell(p.dark) + "</td>") + '<td style="min-width:240px">' + esc(o.why) + "</td></tr>";
-      };
-      var gIntro = { "Contrast": "Fixes for every failing contrast pair.", "New tokens": "Variables the system needs but doesn't have.", "Structure": "Duplicates and conflicting names removed, so each value lives in one place.", "Palette": "Off-palette colors replaced, and hard-coded values linked to primitives.", "New primitives": "Palette entries the changes above link to.", "Units": "Values that look like the wrong unit." };
-      h.push('<section class="s-sec" id="figma-updates"><h2>Proposed Figma updates</h2><p class="s-lede">' + groupedOv.length + ' changes, already applied on this site and in the downloads on top of the Figma exports (<code>tokens/overrides.json</code>). To make them permanent, change them in Figma and re-export; each entry can then be deleted. Values in braces are aliases to other variables. Primitives have a single mode.</p>' +
-        ovGroups.map(function (gname) {
-          var items = groupedOv.filter(function (o) { return o.group === gname; });
-          return '<h3>' + esc(gname) + ' <span style="font-weight:400;color:var(--ds-text-subtle);font-size:14px">' + items.length + "</span></h3>" + (gIntro[gname] ? '<p style="margin:-6px 0 12px;color:var(--ds-text-body)">' + gIntro[gname] + "</p>" : "") +
-            '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Collection</th><th>Variable</th><th>Light</th><th>Dark</th><th>Why</th></tr></thead><tbody>' + items.map(row).join("") + "</tbody></table></div>";
-        }).join("") + "</section>");
-    }
-
     // ---------- audit ----------
-    h.push('<section class="s-sec" id="audit"><h2>Token audit</h2><p class="s-lede">Generated on every build. Contrast uses WCAG 2.2 AA: 4.5:1 for text, 3:1 for UI parts such as borders and focus rings. Semi-transparent colors are blended onto the raised surface first. Contrast fixes are listed under Proposed Figma updates; where a value changed, the Figma value is shown in brackets. Disabled text is exempt from contrast rules, so text/muted is reserved for it.</p>' +
+    h.push('<section class="s-sec" id="audit"><h2>Token audit</h2><p class="s-lede">Generated on every build. Contrast uses WCAG 2.2 AA: 4.5:1 for text, 3:1 for UI parts such as borders and focus rings. Semi-transparent colors are blended onto the raised surface first. Disabled text is exempt from contrast rules, so text/muted is reserved for it. The build reports these checks every time it runs, and <code>--strict</code> fails it when one doesn\'t pass.</p>' +
       '<div class="s-table-wrap" style="margin-bottom:24px">' + audit.issues.map(function (i) {
         return '<div class="s-issue"><span class="s-sev ' + i.severity + '">' + i.severity + "</span><b>" + esc(i.title) + "</b><p>" + esc(i.detail) + "</p></div>";
       }).join("") + "</div><h3>Contrast checks</h3>" +
       '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Pair</th><th>Need</th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
       audit.contrast.map(function (r) {
         var one = function (v) { return v == null ? "-" : !r.need ? v + ":1" : '<span class="' + (v >= r.need ? "s-pass" : "s-fail") + '">' + v + ":1</span>"; };
-        var cell = function (now, fig) { return one(now) + (fig != null && fig !== now ? ' <span style="color:var(--ds-text-subtle);font-size:12px">(Figma ' + one(fig) + ")</span>" : ""); };
-        return "<tr><td>" + esc(r.label) + '<br><code style="font-size:11px;color:var(--ds-text-subtle)">' + esc(r.fg) + " on " + esc(r.bg) + "</code></td><td>" + (r.need ? r.need + ":1" : "n/a") + "</td><td>" + cell(r.light, r.lightFigma) + "</td><td>" + cell(r.dark, r.darkFigma) + "</td></tr>";
+        var cell = function (now) { return one(now); };
+        return "<tr><td>" + esc(r.label) + '<br><code style="font-size:11px;color:var(--ds-text-subtle)">' + esc(r.fg) + " on " + esc(r.bg) + "</code></td><td>" + (r.need ? r.need + ":1" : "n/a") + "</td><td>" + cell(r.light) + "</td><td>" + cell(r.dark) + "</td></tr>";
       }).join("") + "</tbody></table></div></section>");
 
     // ---------- changelog ----------
