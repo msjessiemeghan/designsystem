@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "updated": "2026-11-30",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -41,6 +41,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.0",
+      "date": "2026-11-30",
+      "notes": [
+        "Proposed fixes for the remaining audit findings: Semantic duplicates removed (only container radius and heading type stay audience-specific), Theme stepper duplicates removed, conflicting surface/muted and surface/input resolved to Theme.",
+        "Indigo and violet colors replaced with brand and forest neutrals; the slate gray folded into cool; semi-transparent status surfaces made opaque.",
+        "Every Theme color now links to a primitive (27 new primitives). Component Light and Dark modes are now identical.",
+        "line-height/normal 30 -> 1.5. Letter spacing confirmed as percent of font size."
+      ]
+    },
     {
       "version": "0.2.0",
       "date": "2026-11-30",

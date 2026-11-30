@@ -107,7 +107,7 @@ function buildOrg(slugDir) {
 
   const primNames = new Set(prim.map((t) => t.path.join("/")));
   const themeNames = new Set(theme.light.map((t) => t.path.join("/")));
-  const before = structuredClone({ prim, theme, comp });
+  const before = structuredClone({ prim, theme, comp, aud });
 
   // ---------- overrides ----------
   // tokens/overrides.json: proposed fixes applied on top of the Figma exports until they're made in Figma.
@@ -124,6 +124,13 @@ function buildOrg(slugDir) {
   }
   function applyOne(list, ch, mode, spec) {
     let t = list.find((x) => x.path.join("/") === ch.token);
+    if (typeof spec === "number") {
+      const was = show(t);
+      if (!t) { t = { path: ch.token.split("/"), type: "number", value: 0, alias: null, scopes: [] }; list.push(t); }
+      t.alias = null; t.value = spec; t.type = "number";
+      if (was !== show(t)) applied.push({ group: ch.group, collection: ch.collection, token: ch.token, mode, figma: was, proposed: show(t), why: ch.why, isNew: was === "(new)" });
+      return;
+    }
     const was = show(t);
     if (!t) { t = { path: ch.token.split("/"), type: "color", value: null, alias: null, scopes: [] }; list.push(t); }
     if (/^\{.+\}$/.test(spec)) {
@@ -134,10 +141,25 @@ function buildOrg(slugDir) {
     } else {
       t.alias = null; t.value = { colorSpace: "srgb", hex: spec.toUpperCase(), alpha: 1 }; t.type = "color";
     }
-    if (was !== show(t)) applied.push({ collection: ch.collection, token: ch.token, mode, figma: was, proposed: show(t), why: ch.why, isNew: was === "(new)" });
+    if (was !== show(t)) applied.push({ group: ch.group, collection: ch.collection, token: ch.token, mode, figma: was, proposed: show(t), why: ch.why, isNew: was === "(new)" });
   }
-  const collOrder = { Primitives: 0, Theme: 1, Component: 2 };
+  // Remove variables; "group/*" matches a whole group.
+  function removeFrom(list, ch) {
+    const pre = ch.token.endsWith("/*") ? ch.token.slice(0, -1) : null;
+    const hit = (t) => (pre ? t.path.join("/").startsWith(pre) : t.path.join("/") === ch.token);
+    const gone = list.filter(hit);
+    for (const t of gone) list.splice(list.indexOf(t), 1);
+    return gone;
+  }
+  const collOrder = { Primitives: 0, Semantic: 1, Theme: 2, Component: 3 };
   for (const ch of [...overrides].sort((a, b) => collOrder[a.collection] - collOrder[b.collection])) {
+    if (ch.action === "remove") {
+      const lists = ch.collection === "Semantic" ? Object.values(aud) : ch.collection === "Theme" ? [theme.light, theme.dark] : ch.collection === "Component" ? [comp.light, comp.dark] : [prim];
+      const names = new Set();
+      for (const l of lists) for (const t of removeFrom(l, ch)) names.add(t.path.join("/"));
+      if (names.size) applied.push({ group: ch.group, collection: ch.collection, token: ch.token, mode: "all", figma: `${names.size} variable${names.size === 1 ? "" : "s"}`, proposed: "(removed)", why: ch.why, removed: [...names] });
+      continue;
+    }
     for (const [m, spec] of Object.entries(ch.modes)) {
       const modes = m === "all" ? ["light", "dark"] : [m];
       if (ch.collection === "Primitives") { applyOne(prim, ch, "light", spec); continue; }
@@ -182,8 +204,9 @@ function buildOrg(slugDir) {
     }
     return out;
   }
-  const resolved = resolveModes(prim, theme, comp);
   const resolvedBefore = resolveModes(before.prim, before.theme, before.comp);
+  NOTES.length = 0; // unit notes should describe the values actually shipped
+  const resolved = resolveModes(prim, theme, comp);
   const audResolved = {};
   for (const [a, list] of Object.entries(aud)) {
     audResolved[a] = {};
@@ -334,31 +357,37 @@ function buildOrg(slugDir) {
     const diffs = new Set();
     for (const k of Object.keys(audResolved[audKeys[0]])) for (const a of audKeys) if (audResolved[a][k] !== audResolved[audKeys[0]][k]) diffs.add(k);
     issues.push({ severity: "info", area: "Structure", title: `Audience modes differ in ${diffs.size} token${diffs.size === 1 ? "" : "s"}`,
-      detail: `${audKeys.join(", ")} only differ in: ${[...diffs].join(", ") || "nothing"}. Fine if more differences are planned; otherwise fewer modes are easier to keep in sync.` });
+      detail: `${audKeys.join(", ")} only differ in: ${[...diffs].join(", ") || "nothing"}. A decision for you rather than a fix: keep three modes if the audiences will diverge further (for example different heading styles or accent colors); otherwise one mode is easier to keep in sync.` });
     const dup = aud[audKeys[0]].filter((t) => /^status\//.test(t.path.join("/"))).length;
     if (dup) issues.push({ severity: "low", area: "Structure", title: `${dup} Semantic status tokens repeat Theme status tokens`,
       detail: `e.g. Semantic "status/review-surface" vs Theme "status/review/surface": same values, different names. Semantic tokens only switch by audience, so they won't follow dark mode. Consider removing them and using the Theme ones.` });
   }
   // hard-coded theme values
-  const hard = theme.light.filter((t) => t.type === "color" && !t.alias && !/^\{/.test(t.value));
-  if (hard.length) issues.push({ severity: "low", area: "Structure", title: `${hard.length} Theme colors aren't linked to a primitive`,
-    detail: hard.map((t) => `${t.path.join("/")} ${literal(t)}`).join(", ") + ". They'll drift if the palette changes." });
+  const hard = ["light", "dark"].flatMap((m) => theme[m].filter((t) => t.type === "color" && !t.alias && !/^\{/.test(t.value)).map((t) => `${t.path.join("/")} (${m}) ${literal(t)}`));
+  if (hard.length) issues.push({ severity: "low", area: "Structure", title: `${hard.length} Theme color values aren't linked to a primitive`,
+    detail: hard.join(", ") + ". They'll drift if the palette changes." });
   const offPalette = [["border/brand-subtle", "indigo in both modes"], ["surface/doc-status", "violet-tinted in dark mode"]];
   for (const [name, why] of offPalette) {
     const l = theme.light.find((t) => t.path.join("/") === name), d = theme.dark.find((t) => t.path.join("/") === name);
-    if (l) issues.push({ severity: "low", area: "Palette", title: `${name} is off-palette`, detail: `Light ${literal(l)}, Dark ${d ? literal(d) : "-"}: ${why}, in an otherwise green and neutral system. Possibly left over from a starter kit.` });
+    if (l && [l, d].some((t) => t && !t.alias)) issues.push({ severity: "low", area: "Palette", title: `${name} is off-palette`, detail: `Light ${literal(l)}, Dark ${d ? literal(d) : "-"}: ${why}, in an otherwise green and neutral system. Possibly left over from a starter kit.` });
   }
   const cd = comp.light.filter((t) => cssValue(t) !== cssValue(comp.dark.find((x) => x.path.join("/") === t.path.join("/"))));
-  issues.push({ severity: "info", area: "Structure", title: `Component Light and Dark modes differ in ${cd.length} token${cd.length === 1 ? "" : "s"}`,
-    detail: `${cd.map((t) => t.path.join("/")).join(", ")}. Component tokens already point at Theme tokens, which switch for dark mode, so the Component collection may only need one mode.` });
+  issues.push(cd.length
+    ? { severity: "info", area: "Structure", title: `Component Light and Dark modes differ in ${cd.length} token${cd.length === 1 ? "" : "s"}`,
+        detail: `${cd.map((t) => t.path.join("/")).join(", ")}. Component tokens already point at Theme tokens, which switch for dark mode, so the Component collection may only need one mode.` }
+    : { severity: "info", area: "Structure", title: "Component Light and Dark modes are now identical",
+        detail: "Every Component variable points at a Theme variable, and Theme handles dark mode. In Figma, the Component collection can be reduced to a single mode." });
   if (!theme.light.some((t) => /^action\/primary/.test(t.path.join("/")))) issues.push({ severity: "low", area: "Structure", title: "No primary button token",
     detail: "Primary buttons use surface/chrome, which is near-black in dark mode. components.css adds --ds-action-primary (brand/600 in dark) until an action/primary token exists in Figma." });
-  for (const n of NOTES) issues.push({ severity: "low", area: "Units", title: `${n.token} = ${n.figma}`, detail: `${n.why} CSS: ${n.css}.` });
+  const ls = NOTES.filter((n) => /letter-spacing/.test(n.token));
+  if (ls.length) issues.push({ severity: "info", area: "Units", title: "Letter spacing is read as percent",
+    detail: `${ls.map((n) => `${n.token} = ${n.figma} -> ${n.css}`).join(", ")}. As pixels these would be far too wide, so they're treated as a percent of font size. Suggest adding "% of font size" to each variable's description in Figma so developers read them the same way.` });
+  for (const n of NOTES.filter((n) => !/letter-spacing/.test(n.token))) issues.push({ severity: "low", area: "Units", title: `${n.token} = ${n.figma}`, detail: `${n.why} CSS: ${n.css}.` });
   const seen = new Set();
   const finalIssues = issues.filter((i) => !i.once || (!seen.has(i.once) && seen.add(i.once)));
   const order = { high: 0, medium: 1, low: 2, info: 3 };
   finalIssues.sort((a, b) => order[a.severity] - order[b.severity]);
-  if (applied.length) finalIssues.unshift({ severity: "info", area: "Overrides", title: `${applied.length} proposed Figma updates are applied in this build`,
+  if (applied.length) finalIssues.unshift({ severity: "info", area: "Overrides", title: `${new Set(applied.map((x) => x.collection + x.token)).size} proposed Figma updates are applied in this build`,
     detail: "See Proposed Figma updates. Once they're made in Figma and re-exported, the matching overrides become no-ops and can be deleted." });
   fs.writeFileSync(path.join(out, "audit.json"), JSON.stringify({ contrast: contrastRows, issues: finalIssues, overrides: applied }, null, 2));
 

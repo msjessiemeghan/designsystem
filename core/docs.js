@@ -42,11 +42,13 @@
       var g = {}, out = [];
       (audit.overrides || []).forEach(function (o) {
         var k = o.collection + "|" + o.token;
-        if (!g[k]) { g[k] = { collection: o.collection, token: o.token, why: o.why, isNew: o.isNew, modes: {} }; out.push(g[k]); }
+        if (!g[k]) { g[k] = { group: o.group || "Other", collection: o.collection, token: o.token, why: o.why, isNew: o.isNew, removed: o.removed, modes: {} }; out.push(g[k]); }
+        else if (o.why && g[k].why.indexOf(o.why) < 0) g[k].why += " " + o.why;
         g[k].modes[o.mode] = { figma: o.figma, proposed: o.proposed };
       });
       return out;
     })();
+    var ovGroups = []; groupedOv.forEach(function (o) { if (ovGroups.indexOf(o.group) < 0) ovGroups.push(o.group); });
 
     // ---------- shell ----------
     var nav = [
@@ -73,7 +75,7 @@
       '<a class="s-card" href="#screens"><b>Designed screens</b><span>' + org.screens.map(function (s) { return esc(s.title) + " (" + s.count + " screens)"; }).join(", ") + '</span><span class="s-go">Open screens &rarr;</span></a>' +
       '<a class="s-card" href="#components"><b>Components</b><span>Live examples with copy-ready HTML, tokens used and accessibility notes.</span><span class="s-go">Browse &rarr;</span></a>' +
       '<a class="s-card" href="#downloads"><b>Downloads</b><span>CSS variables, JSON, Tailwind preset, Figma source files, everything in one zip.</span><span class="s-go">Get files &rarr;</span></a>' +
-      (groupedOv.length ? '<a class="s-card" href="#figma-updates"><b>Proposed Figma updates</b><span>' + groupedOv.length + " token changes that fix contrast and add a primary-action color. Already applied here; still to be made in Figma.</span><span class=\"s-go\">Review &rarr;</span></a>"
+      (groupedOv.length ? '<a class="s-card" href="#figma-updates"><b>Proposed Figma updates</b><span>' + groupedOv.length + " token changes: contrast fixes, duplicates removed, colors linked to the palette. Already applied here; still to be made in Figma.</span><span class=\"s-go\">Review &rarr;</span></a>"
         : '<a class="s-card" href="#audit"><b>Token audit</b><span>' + audit.issues.length + ' findings.</span><span class="s-go">Review &rarr;</span></a>') +
       "</div></section>");
 
@@ -144,14 +146,23 @@
     // ---------- palette ----------
     var ramps = {};
     Object.keys(light).forEach(function (k) {
-      var m = k.match(/^--p-color-([a-z-]+?)-(\d+|tint-[a-z]+|gradient-dark-\d|white-\d+|backdrop|scrim|success|warning|error|info|gen-ed|program-core|electives|environmental)$/);
-      if (m) (ramps[m[1]] = ramps[m[1]] || []).push(k);
+      var m = k.match(/^--p-color-([a-z]+(?:-dark)?)-(.+)$/);
+      if (!m) return;
+      var r = m[1];
+      if (r === "category") r = "category " + m[2].replace(/-\d+$/, "");
+      (ramps[r] = ramps[r] || []).push(k);
     });
+    var shadeNum = function (k) { var n = k.match(/-(\d+)$/); return n ? +n[1] : 1e6; };
+    Object.keys(ramps).forEach(function (r) { ramps[r].sort(function (a, b) { return shadeNum(a) - shadeNum(b); }); });
+    var shadeLabel = function (r, k) {
+      if (r.indexOf("category ") === 0) { var fam = r.slice(9), rest = k.replace("--p-color-category-" + fam, "").replace(/^-/, ""); return rest || "base"; }
+      return k.replace("--p-color-" + r + "-", "");
+    };
     function ink(hex) { if (!/^#/.test(hex)) return "#000"; var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? "#111" : "#fff"; }
     h.push('<section class="s-sec" id="palette"><h2>Palette</h2><p class="s-lede">Primitives. Product code should normally use the theme tokens above; these are here for reference and for building new theme tokens.</p>' +
       Object.keys(ramps).map(function (r) {
         return '<div class="s-ramp"><b>' + esc(r) + "</b>" + ramps[r].map(function (k) {
-          return '<button data-copy="var(' + k + ')" title="var(' + k + ')" style="background:' + light[k] + ";color:" + ink(light[k]) + '"><span>' + esc(k.replace("--p-color-" + r + "-", "")) + "</span><span>" + esc(light[k]) + "</span></button>";
+          return '<button data-copy="var(' + k + ')" title="var(' + k + ')" style="background:' + light[k] + ";color:" + ink(light[k]) + '"><span>' + esc(shadeLabel(r, k)) + "</span><span>" + esc(light[k]) + "</span></button>";
         }).join("") + "</div>";
       }).join("") + "</section>");
 
@@ -212,14 +223,22 @@
 
     // ---------- proposed figma updates ----------
     if (groupedOv.length) {
-      var cell = function (m) { return m ? '<span class="s-ov">' + (m.figma === "(new)" ? "" : '<code class="s-was">' + esc(m.figma) + "</code><span>&rarr;</span>") + ovVal(m.proposed) + "</span>" : '<span style="color:var(--ds-text-subtle)">no change</span>'; };
       var ovVal = function (v) { return /^#/.test(v) ? '<span class="s-chipc"><i style="--c:' + esc(v) + '"></i><code>' + esc(v) + "</code></span>" : "<code>" + esc(v) + "</code>"; };
-      h.push('<section class="s-sec" id="figma-updates"><h2>Proposed Figma updates</h2><p class="s-lede">These changes are already applied on this site and in the downloads, on top of the Figma exports (<code>tokens/overrides.json</code>). To make them permanent, change them in Figma and re-export; each entry can then be deleted. Values in braces are aliases to other variables.</p>' +
-        '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Collection</th><th>Variable</th><th>Light</th><th>Dark</th><th>Why</th></tr></thead><tbody>' +
-        groupedOv.map(function (o) {
-          var p = o.collection === "Primitives" ? { light: o.modes.light, dark: null } : o.modes;
-          return "<tr><td>" + esc(o.collection) + "</td><td><code>" + esc(o.token) + "</code>" + (o.isNew ? ' <span class="s-tag wf">New</span>' : "") + "</td><td>" + cell(p.light) + "</td><td>" + (o.collection === "Primitives" ? '<span style="color:var(--ds-text-subtle)">single mode</span>' : cell(p.dark)) + '</td><td style="min-width:240px">' + esc(o.why) + "</td></tr>";
-        }).join("") + "</tbody></table></div></section>");
+      var cell = function (m) { return m ? '<span class="s-ov">' + (m.figma === "(new)" ? "" : '<code class="s-was">' + esc(m.figma) + "</code><span>&rarr;</span>") + ovVal(m.proposed) + "</span>" : '<span style="color:var(--ds-text-subtle)">no change</span>'; };
+      var row = function (o) {
+        var name = "<td><code>" + esc(o.token) + "</code>" + (o.isNew ? ' <span class="s-tag wf">New</span>' : "") + "</td>";
+        if (o.removed) return "<tr><td>" + esc(o.collection) + "</td>" + name + '<td colspan="2"><span class="s-tag" style="background:var(--ds-status-error-surface);color:var(--ds-status-error-text)">Remove</span> ' + o.removed.length + " variable" + (o.removed.length === 1 ? "" : "s") + '<details style="margin-top:4px;font-size:12px"><summary style="cursor:pointer;color:var(--ds-text-link)">Show</summary><code>' + o.removed.map(esc).join("<br>") + '</code></details></td><td style="min-width:240px">' + esc(o.why) + "</td></tr>";
+        var single = o.collection === "Primitives";
+        var p = single ? { light: o.modes.light || o.modes.all } : o.modes;
+        return "<tr><td>" + esc(o.collection) + "</td>" + name + "<td" + (single ? ' colspan="2"' : "") + ">" + cell(p.light) + "</td>" + (single ? "" : "<td>" + cell(p.dark) + "</td>") + '<td style="min-width:240px">' + esc(o.why) + "</td></tr>";
+      };
+      var gIntro = { "Contrast": "Fixes for every failing contrast pair.", "New tokens": "Variables the system needs but doesn't have.", "Structure": "Duplicates and conflicting names removed, so each value lives in one place.", "Palette": "Off-palette colors replaced, and hard-coded values linked to primitives.", "New primitives": "Palette entries the changes above link to.", "Units": "Values that look like the wrong unit." };
+      h.push('<section class="s-sec" id="figma-updates"><h2>Proposed Figma updates</h2><p class="s-lede">' + groupedOv.length + ' changes, already applied on this site and in the downloads on top of the Figma exports (<code>tokens/overrides.json</code>). To make them permanent, change them in Figma and re-export; each entry can then be deleted. Values in braces are aliases to other variables. Primitives have a single mode.</p>' +
+        ovGroups.map(function (gname) {
+          var items = groupedOv.filter(function (o) { return o.group === gname; });
+          return '<h3>' + esc(gname) + ' <span style="font-weight:400;color:var(--ds-text-subtle);font-size:14px">' + items.length + "</span></h3>" + (gIntro[gname] ? '<p style="margin:-6px 0 12px;color:var(--ds-text-body)">' + gIntro[gname] + "</p>" : "") +
+            '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Collection</th><th>Variable</th><th>Light</th><th>Dark</th><th>Why</th></tr></thead><tbody>' + items.map(row).join("") + "</tbody></table></div>";
+        }).join("") + "</section>");
     }
 
     // ---------- audit ----------

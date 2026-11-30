@@ -1,4 +1,4 @@
-// Unity Tailwind preset v0.2.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
+// Unity Tailwind preset v0.3.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
 // tailwind.config.js -> presets: [require("./tailwind.preset.js")]
 module.exports = { theme: { extend: {
   "colors": {
@@ -32,7 +32,8 @@ module.exports = { theme: { extend: {
       "divider": "var(--ds-border-divider)",
       "focus": "var(--ds-border-focus)",
       "brand-subtle": "var(--ds-border-brand-subtle)",
-      "warning": "var(--ds-border-warning)"
+      "warning": "var(--ds-border-warning)",
+      "input": "var(--ds-border-input)"
     },
     "status": {
       "success": {
@@ -104,39 +105,6 @@ module.exports = { theme: { extend: {
     },
     "progress": {
       "brand-fill": "var(--ds-progress-brand-fill)"
-    },
-    "stepper": {
-      "node": {
-        "upcoming": {
-          "bg": "var(--ds-stepper-node-upcoming-bg)",
-          "fg": "var(--ds-stepper-node-upcoming-fg)"
-        },
-        "active": {
-          "bg": "var(--ds-stepper-node-active-bg)",
-          "fg": "var(--ds-stepper-node-active-fg)"
-        },
-        "exception": {
-          "bg": "var(--ds-stepper-node-exception-bg)",
-          "fg": "var(--ds-stepper-node-exception-fg)"
-        },
-        "complete": {
-          "bg": "var(--ds-stepper-node-complete-bg)",
-          "fg": "var(--ds-stepper-node-complete-fg)"
-        },
-        "locked": {
-          "bg": "var(--ds-stepper-node-locked-bg)",
-          "fg": "var(--ds-stepper-node-locked-fg)"
-        }
-      },
-      "label": {
-        "upcoming": "var(--ds-stepper-label-upcoming)",
-        "active": "var(--ds-stepper-label-active)",
-        "complete": "var(--ds-stepper-label-complete)"
-      },
-      "connector": {
-        "done": "var(--ds-stepper-connector-done)",
-        "ahead": "var(--ds-stepper-connector-ahead)"
-      }
     }
   },
   "spacing": {
