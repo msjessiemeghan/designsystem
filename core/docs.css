@@ -11,6 +11,7 @@ code, pre, .s-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, mono
 .s-top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 20px;
   background: var(--ds-surface-chrome); color: var(--ds-text-on-chrome); }
 .s-brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.s-brand img { display: block; height: 40px; width: auto; }
 .s-brand b { font: var(--ds-heading-weight) 20px/1 var(--ds-heading-font); letter-spacing: .04em; }
 .s-brand span { font-size: 13px; opacity: .8; white-space: nowrap; }
 .s-ver { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.14); }
@@ -150,3 +151,13 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
   .s-type { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .s-ctl.s-aud { display: none; } .s-top { gap: 10px; padding: 0 12px; } }
+
+/* logos + overrides */
+.s-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.s-logo-stage { display: grid; place-items: center; height: 150px; border-radius: 8px; background: var(--ds-surface-page); border: 1px solid var(--ds-border-divider); margin-bottom: 6px; }
+.s-logo-stage.on-dark { background: var(--p-color-brand-600); border-color: transparent; }
+.s-logo-stage.small { height: 70px; }
+.s-logo-stage img { height: 96px; width: auto; max-width: 80%; min-height: 0; object-fit: contain; }
+.s-logo-stage.small img { height: 44px; }
+.s-ov { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.s-was { color: var(--ds-text-subtle) !important; text-decoration: line-through; }

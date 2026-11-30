@@ -51,9 +51,15 @@ scripts/
 node scripts/build-tokens.mjs
 ```
 
+**Fix a token before Figma is updated.** Add an entry to `orgs/<slug>/tokens/overrides.json`
+(hex value or `{alias/name}`, with a reason) and rebuild. It's applied on top of the Figma exports
+and listed on the org page under *Proposed Figma updates*. After the change is made in Figma and
+re-exported, delete the entry.
+
 **Add an org.** Copy `orgs/unity-cv5qg6/` to `orgs/<name>-<random>/`, delete `dist/` and
 `screens/`, drop in the new Figma exports, edit `org.json` (name, prefix, fonts, token
-mapping), update `index.html`'s font link and title, then run the build. An org with no
+mapping, logos), put logo SVGs in `assets/`, update `index.html`'s font link, title and favicon,
+then run the build. An org with no
 Figma file yet can start from a hand-written set of token files in the same format.
 
 **Turn a wireframe into a designed screen.** Put the wireframe in `orgs/<slug>/screens/`, then:

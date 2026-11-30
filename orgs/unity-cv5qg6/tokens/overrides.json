@@ -1,0 +1,42 @@
+{
+  "about": "Proposed fixes, applied on top of the Figma exports by scripts/build-tokens.mjs. Make these changes in Figma, re-export, and delete each entry once the export matches. Values are hex or {alias/name}.",
+  "changes": [
+    { "collection": "Primitives", "token": "color/cool/500", "modes": { "all": "#666D7A" },
+      "why": "text/subtle (cool/500) was 4.42:1 on the page background. Slightly darker passes on page, muted and raised surfaces." },
+
+    { "collection": "Theme", "token": "category/gen-ed/text", "modes": { "light": "#0070A3" },
+      "why": "2.87:1 on its tag background. Same blue, darker. Dark mode already passes." },
+    { "collection": "Theme", "token": "category/program-core/text", "modes": { "light": "#966106" },
+      "why": "1.91:1 on its tag background. Same amber, darker. Dark mode already passes." },
+    { "collection": "Theme", "token": "category/environmental/text", "modes": { "light": "#4E7527", "dark": "#6CA336" },
+      "why": "2.92:1 (light) and 4.15:1 (dark) on its tag background. Same green, darker in light and lighter in dark." },
+    { "collection": "Theme", "token": "category/electives/text", "modes": { "dark": "#CB6498" },
+      "why": "2.42:1 on its dark tag background. Same berry, lighter. Light mode already passes." },
+    { "collection": "Theme", "token": "text/link", "modes": { "dark": "{color/brand/350}" },
+      "why": "brand/400 was 4.07:1 on dark raised surfaces. brand/350 (already the dark heading color) is 4.93:1." },
+
+    { "collection": "Theme", "token": "action/primary", "modes": { "all": "{color/brand/600}" },
+      "why": "New. Primary buttons used surface/chrome, which is near-black in dark mode. Same green as chrome in light mode." },
+    { "collection": "Theme", "token": "action/primary-hover", "modes": { "light": "{color/brand/900}", "dark": "{color/brand/500}" },
+      "why": "New. Hover state for action/primary." },
+    { "collection": "Theme", "token": "action/on-primary", "modes": { "all": "{color/alpha/white-100}" },
+      "why": "New. Text on action/primary (9.25:1)." },
+
+    { "collection": "Theme", "token": "stepper/node/upcoming/fg", "modes": { "all": "{text/subtle}" }, "why": "Matches the Component collection change below (Theme duplicates these stepper tokens)." },
+    { "collection": "Theme", "token": "stepper/label/upcoming", "modes": { "all": "{text/subtle}" }, "why": "Matches the Component collection change below." },
+
+    { "collection": "Component", "token": "input/placeholder", "modes": { "all": "{text/subtle}" },
+      "why": "text/muted is 2.54:1. Muted can't pass without becoming subtle, so keep muted for disabled text and use subtle anywhere text or icons need to be read." },
+    { "collection": "Component", "token": "stepper/node/upcoming/fg", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted (2.54:1). Step numbers are meaningful." },
+    { "collection": "Component", "token": "stepper/label/upcoming", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted (2.54:1). Step names are meaningful." },
+    { "collection": "Component", "token": "upload/file-meta", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted (2.54:1). File size and type are readable text." },
+    { "collection": "Component", "token": "upload/icon-default", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted. Icons need 3:1." },
+    { "collection": "Component", "token": "upload/remove-default", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted. The remove button needs 3:1." },
+    { "collection": "Component", "token": "stat/sub", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted (2.54:1)." },
+    { "collection": "Component", "token": "accordion/chevron", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted. Icons need 3:1." },
+    { "collection": "Component", "token": "search/icon", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted. Icons need 3:1." },
+    { "collection": "Component", "token": "search/clear", "modes": { "all": "{text/subtle}" }, "why": "Was text/muted. The clear button needs 3:1." },
+    { "collection": "Component", "token": "input/border", "modes": { "light": "#868FA2", "dark": "{color/alpha/white-40}" },
+      "why": "border/default is 1.18:1 (light) and 1.35:1 (dark) against the input. Field edges need 3:1 to be found. Light needs a new gray between cool/400 and cool/500 (consider adding it as cool/450); dark reuses white-40." }
+  ]
+}

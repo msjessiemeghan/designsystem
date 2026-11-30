@@ -7,7 +7,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 14.68,
-      "dark": 16.74
+      "lightFigma": 14.68,
+      "dark": 16.74,
+      "darkFigma": 16.74
     },
     {
       "label": "Body text on raised surface",
@@ -16,7 +18,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 10.31,
-      "dark": 8.75
+      "lightFigma": 10.31,
+      "dark": 8.75,
+      "darkFigma": 8.75
     },
     {
       "label": "Subtle text on raised surface",
@@ -24,17 +28,54 @@
       "bg": "--ds-surface-raised",
       "kind": "text",
       "need": 4.5,
-      "light": 4.83,
-      "dark": 5.92
+      "light": 5.21,
+      "lightFigma": 4.83,
+      "dark": 5.92,
+      "darkFigma": 5.92
     },
     {
-      "label": "Muted text on raised surface",
+      "label": "Muted text (disabled only) on raised surface",
       "fg": "--ds-text-muted",
+      "bg": "--ds-surface-raised",
+      "kind": "disabled",
+      "need": 0,
+      "light": 2.54,
+      "lightFigma": 2.54,
+      "dark": 3.78,
+      "darkFigma": 3.78
+    },
+    {
+      "label": "Input placeholder",
+      "fg": "--c-input-placeholder",
+      "bg": "--c-input-bg",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.98,
+      "lightFigma": 2.43,
+      "dark": 5.92,
+      "darkFigma": 3.78
+    },
+    {
+      "label": "Upcoming step label",
+      "fg": "--c-stepper-label-upcoming",
       "bg": "--ds-surface-raised",
       "kind": "text",
       "need": 4.5,
-      "light": 2.54,
-      "dark": 3.78
+      "light": 5.21,
+      "lightFigma": 2.54,
+      "dark": 5.92,
+      "darkFigma": 3.78
+    },
+    {
+      "label": "Upload file details",
+      "fg": "--c-upload-file-meta",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.21,
+      "lightFigma": 2.54,
+      "dark": 5.92,
+      "darkFigma": 3.78
     },
     {
       "label": "Subtle text on page",
@@ -42,8 +83,10 @@
       "bg": "--ds-surface-page",
       "kind": "text",
       "need": 4.5,
-      "light": 4.42,
-      "dark": 6.19
+      "light": 4.76,
+      "lightFigma": 4.42,
+      "dark": 6.19,
+      "darkFigma": 6.19
     },
     {
       "label": "Heading on raised surface",
@@ -52,7 +95,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 9.25,
-      "dark": 4.93
+      "lightFigma": 9.25,
+      "dark": 4.93,
+      "darkFigma": 4.93
     },
     {
       "label": "Link on raised surface",
@@ -61,7 +106,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 9.25,
-      "dark": 4.07
+      "lightFigma": 9.25,
+      "dark": 4.93,
+      "darkFigma": 4.07
     },
     {
       "label": "Text on chrome (header, nav)",
@@ -70,7 +117,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 9.25,
-      "dark": 18.31
+      "lightFigma": 9.25,
+      "dark": 18.31,
+      "darkFigma": 18.31
     },
     {
       "label": "Text on CTA button",
@@ -79,7 +128,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 7.05,
-      "dark": 7.05
+      "lightFigma": 7.05,
+      "dark": 7.05,
+      "darkFigma": 7.05
     },
     {
       "label": "Success text on success surface",
@@ -88,7 +139,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.93,
-      "dark": 6.3
+      "lightFigma": 6.93,
+      "dark": 6.3,
+      "darkFigma": 6.3
     },
     {
       "label": "Warning text on warning surface",
@@ -97,7 +150,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.86,
-      "dark": 7.45
+      "lightFigma": 6.86,
+      "dark": 7.45,
+      "darkFigma": 7.45
     },
     {
       "label": "Error text on error surface",
@@ -106,7 +161,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 7.83,
-      "dark": 6.27
+      "lightFigma": 7.83,
+      "dark": 6.27,
+      "darkFigma": 6.27
     },
     {
       "label": "Info text on info surface",
@@ -115,7 +172,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 8.23,
-      "dark": 6.32
+      "lightFigma": 8.23,
+      "dark": 6.32,
+      "darkFigma": 6.32
     },
     {
       "label": "Review chip",
@@ -124,7 +183,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.88,
-      "dark": 9.28
+      "lightFigma": 6.88,
+      "dark": 9.28,
+      "darkFigma": 9.28
     },
     {
       "label": "Hold chip",
@@ -133,7 +194,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.62,
-      "dark": 10.11
+      "lightFigma": 6.62,
+      "dark": 10.11,
+      "darkFigma": 10.11
     },
     {
       "label": "Pending chip",
@@ -142,7 +205,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.6,
-      "dark": 10.11
+      "lightFigma": 6.6,
+      "dark": 10.11,
+      "darkFigma": 10.11
     },
     {
       "label": "Incomplete chip",
@@ -151,7 +216,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 6.92,
-      "dark": 5.71
+      "lightFigma": 6.92,
+      "dark": 5.71,
+      "darkFigma": 5.71
     },
     {
       "label": "Gen ed tag",
@@ -159,8 +226,10 @@
       "bg": "--ds-category-gen-ed-surface",
       "kind": "text",
       "need": 4.5,
-      "light": 2.87,
-      "dark": 4.55
+      "light": 4.69,
+      "lightFigma": 2.87,
+      "dark": 4.55,
+      "darkFigma": 4.55
     },
     {
       "label": "Program core tag",
@@ -168,8 +237,10 @@
       "bg": "--ds-category-program-core-surface",
       "kind": "text",
       "need": 4.5,
-      "light": 1.91,
-      "dark": 6.87
+      "light": 4.65,
+      "lightFigma": 1.91,
+      "dark": 6.87,
+      "darkFigma": 6.87
     },
     {
       "label": "Electives tag",
@@ -178,7 +249,9 @@
       "kind": "text",
       "need": 4.5,
       "light": 5.46,
-      "dark": 2.42
+      "lightFigma": 5.46,
+      "dark": 4.66,
+      "darkFigma": 2.42
     },
     {
       "label": "Environmental tag",
@@ -186,8 +259,10 @@
       "bg": "--ds-category-environmental-surface",
       "kind": "text",
       "need": 4.5,
-      "light": 2.92,
-      "dark": 4.15
+      "light": 4.63,
+      "lightFigma": 2.92,
+      "dark": 4.66,
+      "darkFigma": 4.15
     },
     {
       "label": "Focus ring on raised surface",
@@ -196,16 +271,31 @@
       "kind": "ui",
       "need": 3,
       "light": 9.25,
-      "dark": 4.93
+      "lightFigma": 9.25,
+      "dark": 4.93,
+      "darkFigma": 4.93
     },
     {
-      "label": "Input border on input surface",
-      "fg": "--ds-border-default",
-      "bg": "--ds-surface-input",
+      "label": "Input border on input background",
+      "fg": "--c-input-border",
+      "bg": "--c-input-bg",
       "kind": "ui",
       "need": 3,
-      "light": 1.18,
-      "dark": 1.35
+      "light": 3.11,
+      "lightFigma": 1.18,
+      "dark": 3.78,
+      "darkFigma": 1.35
+    },
+    {
+      "label": "Search and accordion icons",
+      "fg": "--c-search-icon",
+      "bg": "--ds-surface-raised",
+      "kind": "ui",
+      "need": 3,
+      "light": 5.21,
+      "lightFigma": 2.54,
+      "dark": 5.92,
+      "darkFigma": 3.78
     },
     {
       "label": "Error icon on raised surface",
@@ -214,75 +304,17 @@
       "kind": "ui",
       "need": 3,
       "light": 3.76,
-      "dark": 4.45
+      "lightFigma": 3.76,
+      "dark": 4.45,
+      "darkFigma": 4.45
     }
   ],
   "issues": [
     {
-      "severity": "high",
-      "area": "Contrast",
-      "title": "Muted text on raised surface (light): 2.54:1",
-      "detail": "--ds-text-muted on --ds-surface-raised. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "high",
-      "area": "Contrast",
-      "title": "Gen ed tag (light): 2.87:1",
-      "detail": "--ds-category-gen-ed-text on --ds-category-gen-ed-surface. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "high",
-      "area": "Contrast",
-      "title": "Program core tag (light): 1.91:1",
-      "detail": "--ds-category-program-core-text on --ds-category-program-core-surface. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "high",
-      "area": "Contrast",
-      "title": "Electives tag (dark): 2.42:1",
-      "detail": "--ds-category-electives-text on --ds-category-electives-surface. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "high",
-      "area": "Contrast",
-      "title": "Environmental tag (light): 2.92:1",
-      "detail": "--ds-category-environmental-text on --ds-category-environmental-surface. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "medium",
-      "area": "Contrast",
-      "title": "Muted text on raised surface (dark): 3.78:1",
-      "detail": "--ds-text-muted on --ds-surface-raised. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "medium",
-      "area": "Contrast",
-      "title": "Subtle text on page (light): 4.42:1",
-      "detail": "--ds-text-subtle on --ds-surface-page. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "medium",
-      "area": "Contrast",
-      "title": "Link on raised surface (dark): 4.07:1",
-      "detail": "--ds-text-link on --ds-surface-raised. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "medium",
-      "area": "Contrast",
-      "title": "Environmental tag (dark): 4.15:1",
-      "detail": "--ds-category-environmental-text on --ds-category-environmental-surface. WCAG AA needs 4.5:1 for body text."
-    },
-    {
-      "severity": "medium",
-      "area": "Contrast",
-      "title": "Input border on input surface (light): 1.18:1",
-      "detail": "--ds-border-default on --ds-surface-input. WCAG AA needs 3:1 for UI parts."
-    },
-    {
-      "severity": "medium",
-      "area": "Contrast",
-      "title": "Input border on input surface (dark): 1.35:1",
-      "detail": "--ds-border-default on --ds-surface-input. WCAG AA needs 3:1 for UI parts."
+      "severity": "info",
+      "area": "Overrides",
+      "title": "39 proposed Figma updates are applied in this build",
+      "detail": "See Proposed Figma updates. Once they're made in Figma and re-exported, the matching overrides become no-ops and can be deleted."
     },
     {
       "severity": "medium",
@@ -307,8 +339,8 @@
     {
       "severity": "low",
       "area": "Structure",
-      "title": "18 Theme colors aren't linked to a primitive",
-      "detail": "surface/chrome-hover #F1F5F9, surface/doc-status #F8FAFC, border/brand-subtle #C7D2FE, border/warning #FED7AA, status/success/surface rgba(220, 252, 231, 0.3), status/warning/surface rgba(254, 243, 199, 0.3), status/error/surface rgba(254, 226, 226, 0.3), status/info/surface rgba(219, 234, 254, 0.3), status/pending/text #854D0E, status/incomplete/surface #F1F5F9, status/incomplete/text #475569, action/cta #F7A700, action/on-cta #143200, action/cta-hover #FFCD66, category/gen-ed/surface #D9F2FC, category/program-core/surface #FFF0D1, category/electives/surface #F5DEE8, category/environmental/surface #E5F2D9. They'll drift if the palette changes."
+      "title": "21 Theme colors aren't linked to a primitive",
+      "detail": "surface/chrome-hover #F1F5F9, surface/doc-status #F8FAFC, border/brand-subtle #C7D2FE, border/warning #FED7AA, status/success/surface rgba(220, 252, 231, 0.3), status/warning/surface rgba(254, 243, 199, 0.3), status/error/surface rgba(254, 226, 226, 0.3), status/info/surface rgba(219, 234, 254, 0.3), status/pending/text #854D0E, status/incomplete/surface #F1F5F9, status/incomplete/text #475569, action/cta #F7A700, action/on-cta #143200, action/cta-hover #FFCD66, category/gen-ed/surface #D9F2FC, category/gen-ed/text #0070A3, category/program-core/surface #FFF0D1, category/program-core/text #966106, category/electives/surface #F5DEE8, category/environmental/surface #E5F2D9, category/environmental/text #4E7527. They'll drift if the palette changes."
     },
     {
       "severity": "low",
@@ -321,12 +353,6 @@
       "area": "Palette",
       "title": "surface/doc-status is off-palette",
       "detail": "Light #F8FAFC, Dark #1E1E32: violet-tinted in dark mode, in an otherwise green and neutral system. Possibly left over from a starter kit."
-    },
-    {
-      "severity": "low",
-      "area": "Structure",
-      "title": "No primary button token",
-      "detail": "Primary buttons use surface/chrome, which is near-black in dark mode. components.css adds --ds-action-primary (brand/600 in dark) until an action/primary token exists in Figma."
     },
     {
       "severity": "low",
@@ -361,8 +387,361 @@
     {
       "severity": "info",
       "area": "Structure",
-      "title": "Component Light and Dark modes differ in 1 token",
-      "detail": "stepper/connector/done. Component tokens already point at Theme tokens, which switch for dark mode, so the Component collection may only need one mode."
+      "title": "Component Light and Dark modes differ in 2 tokens",
+      "detail": "stepper/connector/done, input/border. Component tokens already point at Theme tokens, which switch for dark mode, so the Component collection may only need one mode."
+    }
+  ],
+  "overrides": [
+    {
+      "collection": "Primitives",
+      "token": "color/cool/500",
+      "mode": "light",
+      "figma": "#6B7280",
+      "proposed": "#666D7A",
+      "why": "text/subtle (cool/500) was 4.42:1 on the page background. Slightly darker passes on page, muted and raised surfaces.",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "category/gen-ed/text",
+      "mode": "light",
+      "figma": "{color/category/gen-ed}",
+      "proposed": "#0070A3",
+      "why": "2.87:1 on its tag background. Same blue, darker. Dark mode already passes.",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "category/program-core/text",
+      "mode": "light",
+      "figma": "{color/category/program-core}",
+      "proposed": "#966106",
+      "why": "1.91:1 on its tag background. Same amber, darker. Dark mode already passes.",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "category/environmental/text",
+      "mode": "light",
+      "figma": "{color/category/environmental}",
+      "proposed": "#4E7527",
+      "why": "2.92:1 (light) and 4.15:1 (dark) on its tag background. Same green, darker in light and lighter in dark.",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "category/environmental/text",
+      "mode": "dark",
+      "figma": "{color/category/environmental}",
+      "proposed": "#6CA336",
+      "why": "2.92:1 (light) and 4.15:1 (dark) on its tag background. Same green, darker in light and lighter in dark.",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "category/electives/text",
+      "mode": "dark",
+      "figma": "{color/category/electives}",
+      "proposed": "#CB6498",
+      "why": "2.42:1 on its dark tag background. Same berry, lighter. Light mode already passes.",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "text/link",
+      "mode": "dark",
+      "figma": "{color/brand/400}",
+      "proposed": "{color/brand/350}",
+      "why": "brand/400 was 4.07:1 on dark raised surfaces. brand/350 (already the dark heading color) is 4.93:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "action/primary",
+      "mode": "light",
+      "figma": "(new)",
+      "proposed": "{color/brand/600}",
+      "why": "New. Primary buttons used surface/chrome, which is near-black in dark mode. Same green as chrome in light mode.",
+      "isNew": true
+    },
+    {
+      "collection": "Theme",
+      "token": "action/primary",
+      "mode": "dark",
+      "figma": "(new)",
+      "proposed": "{color/brand/600}",
+      "why": "New. Primary buttons used surface/chrome, which is near-black in dark mode. Same green as chrome in light mode.",
+      "isNew": true
+    },
+    {
+      "collection": "Theme",
+      "token": "action/primary-hover",
+      "mode": "light",
+      "figma": "(new)",
+      "proposed": "{color/brand/900}",
+      "why": "New. Hover state for action/primary.",
+      "isNew": true
+    },
+    {
+      "collection": "Theme",
+      "token": "action/primary-hover",
+      "mode": "dark",
+      "figma": "(new)",
+      "proposed": "{color/brand/500}",
+      "why": "New. Hover state for action/primary.",
+      "isNew": true
+    },
+    {
+      "collection": "Theme",
+      "token": "action/on-primary",
+      "mode": "light",
+      "figma": "(new)",
+      "proposed": "{color/alpha/white-100}",
+      "why": "New. Text on action/primary (9.25:1).",
+      "isNew": true
+    },
+    {
+      "collection": "Theme",
+      "token": "action/on-primary",
+      "mode": "dark",
+      "figma": "(new)",
+      "proposed": "{color/alpha/white-100}",
+      "why": "New. Text on action/primary (9.25:1).",
+      "isNew": true
+    },
+    {
+      "collection": "Theme",
+      "token": "stepper/node/upcoming/fg",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Matches the Component collection change below (Theme duplicates these stepper tokens).",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "stepper/node/upcoming/fg",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Matches the Component collection change below (Theme duplicates these stepper tokens).",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "stepper/label/upcoming",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Matches the Component collection change below.",
+      "isNew": false
+    },
+    {
+      "collection": "Theme",
+      "token": "stepper/label/upcoming",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Matches the Component collection change below.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "input/placeholder",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "text/muted is 2.54:1. Muted can't pass without becoming subtle, so keep muted for disabled text and use subtle anywhere text or icons need to be read.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "input/placeholder",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "text/muted is 2.54:1. Muted can't pass without becoming subtle, so keep muted for disabled text and use subtle anywhere text or icons need to be read.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "stepper/node/upcoming/fg",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted (2.54:1). Step numbers are meaningful.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "stepper/node/upcoming/fg",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted (2.54:1). Step numbers are meaningful.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "stepper/label/upcoming",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted (2.54:1). Step names are meaningful.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "stepper/label/upcoming",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted (2.54:1). Step names are meaningful.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "upload/file-meta",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted (2.54:1). File size and type are readable text.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "upload/file-meta",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted (2.54:1). File size and type are readable text.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "upload/icon-default",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. Icons need 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "upload/icon-default",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. Icons need 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "upload/remove-default",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. The remove button needs 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "upload/remove-default",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. The remove button needs 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "stat/sub",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted (2.54:1).",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "stat/sub",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted (2.54:1).",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "accordion/chevron",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. Icons need 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "accordion/chevron",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. Icons need 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "search/icon",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. Icons need 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "search/icon",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. Icons need 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "search/clear",
+      "mode": "light",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. The clear button needs 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "search/clear",
+      "mode": "dark",
+      "figma": "{text/muted}",
+      "proposed": "{text/subtle}",
+      "why": "Was text/muted. The clear button needs 3:1.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "input/border",
+      "mode": "light",
+      "figma": "{border/default}",
+      "proposed": "#868FA2",
+      "why": "border/default is 1.18:1 (light) and 1.35:1 (dark) against the input. Field edges need 3:1 to be found. Light needs a new gray between cool/400 and cool/500 (consider adding it as cool/450); dark reuses white-40.",
+      "isNew": false
+    },
+    {
+      "collection": "Component",
+      "token": "input/border",
+      "mode": "dark",
+      "figma": "{border/default}",
+      "proposed": "{color/alpha/white-40}",
+      "why": "border/default is 1.18:1 (light) and 1.35:1 (dark) against the input. Field edges need 3:1 to be found. Light needs a new gray between cool/400 and cool/500 (consider adding it as cool/450); dark reuses white-40.",
+      "isNew": false
     }
   ]
 }

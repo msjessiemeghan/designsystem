@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "updated": "2026-11-30",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -14,13 +14,20 @@
   "figma": "",
   "tokens": {
     "primitives": "primitives.tokens.json",
-    "theme": { "light": "theme.light.tokens.json", "dark": "theme.dark.tokens.json" },
+    "theme": {
+      "light": "theme.light.tokens.json",
+      "dark": "theme.dark.tokens.json"
+    },
     "audiences": {
       "applicant": "semantic.applicant.tokens.json",
       "prospect": "semantic.prospect.tokens.json",
       "student": "semantic.student.tokens.json"
     },
-    "components": { "light": "component.light.tokens.json", "dark": "component.dark.tokens.json" }
+    "components": {
+      "light": "component.light.tokens.json",
+      "dark": "component.dark.tokens.json"
+    },
+    "overrides": "overrides.json"
   },
   "screens": [
     {
@@ -35,6 +42,15 @@
   ],
   "changelog": [
     {
+      "version": "0.2.0",
+      "date": "2026-11-30",
+      "notes": [
+        "Logos: full lockup (white and green) and logomark, used in the docs header, favicon and designed screens; downloadable.",
+        "Contrast fixes applied as proposed Figma updates (tokens/overrides.json): category tag text, text/subtle, dark link color, input borders, and component tokens that used text/muted for readable text.",
+        "New tokens: action/primary, action/primary-hover, action/on-primary."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-11-30",
       "notes": [
@@ -43,5 +59,26 @@
         "Student Portal wireframes (20 screens) shown in the Unity design system."
       ]
     }
-  ]
+  ],
+  "logos": [
+    {
+      "file": "assets/unity-lockup-white-green.svg",
+      "name": "Full lockup, white and green",
+      "use": "Dark backgrounds only (chrome, dark mode). Includes clear space."
+    },
+    {
+      "file": "assets/unity-lockup-white-green-tight.svg",
+      "name": "Full lockup, cropped",
+      "use": "Same artwork cropped to the edges, for headers where clear space comes from padding."
+    },
+    {
+      "file": "assets/unity-logomark.svg",
+      "name": "Logomark (U tree, circle)",
+      "use": "Favicons, avatars, app icons, and small spaces. Works on light and dark."
+    }
+  ],
+  "header": {
+    "logo": "assets/unity-lockup-white-green-tight.svg",
+    "mark": "assets/unity-logomark.svg"
+  }
 }

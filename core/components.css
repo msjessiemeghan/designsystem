@@ -90,14 +90,6 @@ html:root:root {
 :where(.ftype) { flex: none; }
 :where(.avatar) { flex: none; }
 
-/* ---------- 1c. Derived tokens ----------
-   The Figma file has no primary-action token. Light mode uses surface/chrome
-   (as the Figma components do); in dark mode chrome is near-black, so
-   primary actions fall back to brand/600. Flagged in the audit. */
-:root { --ds-action-primary: var(--ds-surface-chrome); --ds-action-primary-hover: var(--ds-surface-nav-active); --ds-on-action-primary: var(--ds-text-on-chrome); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ds-action-primary: var(--p-color-brand-600); --ds-action-primary-hover: var(--p-color-brand-500); } }
-:root[data-theme="dark"], [data-theme="dark"] { --ds-action-primary: var(--p-color-brand-600); --ds-action-primary-hover: var(--p-color-brand-500); }
-
 /* ---------- 2. Base ---------- */
 :where(body) {
   font-family: var(--ds-font-sans);
@@ -138,8 +130,8 @@ html:root:root {
   transition: background var(--ds-duration) var(--ds-ease), color var(--ds-duration) var(--ds-ease), border-color var(--ds-duration) var(--ds-ease);
 }
 .btn:hover { background: var(--ds-surface-brand-subtle); }
-.btn--pri { background: var(--ds-action-primary); border-color: var(--ds-action-primary); color: var(--ds-on-action-primary); }
-.btn--pri:hover { background: var(--ds-action-primary-hover); border-color: var(--ds-action-primary-hover); opacity: 1; }
+.btn--pri { background: var(--ds-action-primary, var(--ds-surface-chrome)); border-color: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-action-on-primary, var(--ds-text-on-chrome)); }
+.btn--pri:hover { background: var(--ds-action-primary-hover, var(--ds-surface-nav-active)); border-color: var(--ds-action-primary-hover, var(--ds-surface-nav-active)); opacity: 1; }
 .btn--cta { background: var(--ds-action-cta); border-color: var(--ds-action-cta); color: var(--ds-action-on-cta); font-weight: var(--p-font-weight-semibold); }
 .btn--cta:hover { background: var(--ds-action-cta-hover); border-color: var(--ds-action-cta-hover); }
 .btn--danger { color: var(--ds-status-error-text); border-color: var(--ds-status-error-base); }
@@ -200,7 +192,7 @@ html:root:root {
   background: var(--c-input-bg); border: 1px solid var(--c-input-border); border-radius: var(--c-input-radius);
   transition: border-color var(--ds-duration) var(--ds-ease), box-shadow var(--ds-duration) var(--ds-ease);
 }
-.field input::placeholder, .field textarea::placeholder { color: var(--ds-text-subtle); }
+.field input::placeholder, .field textarea::placeholder { color: var(--c-input-placeholder); }
 .field input:focus, .field textarea:focus, .field select:focus, .input:focus {
   outline: none; border-color: var(--c-input-border-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-input-border-focus) 18%, transparent);
 }
@@ -388,6 +380,10 @@ td .sub, td.sub { color: var(--c-table-row-secondary); }
 /* Portal header */
 .p-head { background: var(--ds-surface-chrome); border-bottom: 0; color: var(--ds-text-on-chrome); padding: var(--p-space-100) var(--p-space-500); min-height: 60px; }
 .p-logo { font: var(--p-font-weight-medium) var(--p-font-size-600) var(--ds-font-display); letter-spacing: 0.06em; border: 0; padding: 0 var(--p-space-200) 0 0; color: var(--ds-text-on-chrome); }
+/* Logos: each page sets background-image on .p-logo (artwork for dark chrome) and .p-mark (logomark)
+   and adds data-has-logo to <html>. The text inside stays for screen readers. */
+html[data-has-logo] .p-logo { font-size: 0; color: transparent; width: 88px; height: 46px; padding: 0; margin-right: var(--p-space-200); background-position: left center; background-size: contain; background-repeat: no-repeat; }
+.p-mark { display: inline-block; width: 48px; height: 48px; font-size: 0; color: transparent; background-position: center; background-size: contain; background-repeat: no-repeat; flex: none; }
 .p-nav { gap: var(--p-space-50); font-family: var(--ds-font-sans); font-size: var(--p-font-size-400); letter-spacing: 0; text-transform: none; }
 .p-nav button { color: var(--c-nav-item-default-text); padding: var(--p-space-100) var(--p-space-250); border-radius: var(--ds-radius-control); font-weight: var(--p-font-weight-medium); opacity: 0.88; }
 .p-nav button:hover { background: var(--c-nav-item-hover-bg); opacity: 1; }
@@ -452,7 +448,7 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
 .pager { display: flex; gap: var(--p-space-50); align-items: center; }
 .pager a, .pager button { min-width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--ds-radius-control); border: 1px solid transparent; background: none; color: var(--ds-text-body); text-decoration: none; font: inherit; font-size: var(--p-font-size-400); cursor: pointer; }
 .pager a:hover, .pager button:hover { background: var(--ds-surface-hover); }
-.pager [aria-current="page"] { background: var(--ds-action-primary); color: var(--ds-text-on-chrome); }
+.pager [aria-current="page"] { background: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-text-on-chrome); }
 
 /* ---------- 8. Overlays ---------- */
 .dscrim, .dscrim2, .scrim { background: var(--p-color-overlay-scrim); }
@@ -481,12 +477,12 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
 .doc .t b { color: var(--ds-text-default); }
 .doc .t span { color: var(--ds-text-subtle); font-size: var(--p-font-size-200); }
 .ftype { font: var(--p-font-weight-semibold) 10px var(--ds-font-sans); border: 0; padding: 2px 6px; border-radius: var(--p-radius-xs); background: var(--ds-surface-brand-subtle); color: var(--ds-text-link); }
-.cal .d.today, .mcal button[aria-pressed="true"] { background: var(--ds-action-primary); color: var(--ds-text-on-chrome); }
+.cal .d.today, .mcal button[aria-pressed="true"] { background: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-text-on-chrome); }
 .cal .d.mk { border-color: var(--ds-border-focus); color: var(--ds-text-link); font-weight: var(--p-font-weight-semibold); }
 .cal .dh, .mcal .dh { font-family: var(--ds-font-sans); color: var(--ds-text-subtle); font-weight: var(--p-font-weight-medium); }
 .mcal button:hover:not([disabled]) { background: var(--ds-surface-hover); }
 .tlist button, .tpill { border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-control); background: var(--ds-surface-raised); }
-.tlist button[aria-pressed="true"], .tpill[aria-pressed="true"] { background: var(--ds-action-primary); border-color: var(--ds-action-primary); color: var(--ds-text-on-chrome); }
+.tlist button[aria-pressed="true"], .tpill[aria-pressed="true"] { background: var(--ds-action-primary, var(--ds-surface-chrome)); border-color: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-text-on-chrome); }
 .tc { border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-control); }
 .tc.past, .tc.stop { background: var(--ds-surface-muted); }
 .tc.sel, .tc.flag { border: 2px solid var(--ds-border-focus); }
@@ -502,7 +498,7 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
 .rr.hl { background: var(--ds-surface-brand-subtle); }
 .needs { color: var(--ds-status-review-text); }
 .trl, .trl-sm .th { background: var(--ds-surface-brand-subtle); border: 0; border-radius: var(--ds-radius-container); }
-.trl .pb, .trl-sm .th span { background: var(--ds-action-primary); color: var(--ds-text-on-chrome); }
+.trl .pb, .trl-sm .th span { background: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-text-on-chrome); }
 .player { background: var(--p-color-forest-dark-850); }
 .survey-strip { border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-container); background: var(--ds-surface-card-alt); }
 .fbtab { background: var(--ds-surface-chrome); color: var(--ds-text-on-chrome); font-family: var(--ds-font-sans); }
@@ -523,5 +519,5 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
 .toggle { display: inline-flex; gap: var(--p-space-200); align-items: center; cursor: pointer; font-size: var(--p-font-size-400); color: var(--ds-text-default); }
 .toggle input { appearance: none; -webkit-appearance: none; width: 40px; height: 24px; margin: 0; flex: none; border-radius: var(--p-radius-full); background: var(--ds-border-strong); position: relative; cursor: pointer; transition: background var(--ds-duration) var(--ds-ease); }
 .toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform var(--ds-duration) var(--ds-ease); }
-.toggle input:checked { background: var(--ds-action-primary); }
+.toggle input:checked { background: var(--ds-action-primary, var(--ds-surface-chrome)); }
 .toggle input:checked::after { transform: translateX(16px); }

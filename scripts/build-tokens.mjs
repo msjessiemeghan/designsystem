@@ -107,6 +107,49 @@ function buildOrg(slugDir) {
 
   const primNames = new Set(prim.map((t) => t.path.join("/")));
   const themeNames = new Set(theme.light.map((t) => t.path.join("/")));
+  const before = structuredClone({ prim, theme, comp });
+
+  // ---------- overrides ----------
+  // tokens/overrides.json: proposed fixes applied on top of the Figma exports until they're made in Figma.
+  // Each change: { collection: Primitives|Theme|Component, token, modes: { all|light|dark: "#hex" | "{alias/name}" }, why, new? }
+  const applied = [];
+  const ovPath = cfg.overrides ? path.join(dir, "tokens", cfg.overrides) : null;
+  const overrides = ovPath && fs.existsSync(ovPath) ? JSON.parse(fs.readFileSync(ovPath, "utf8")).changes || [] : [];
+  const show = (t) => (t ? (t.alias ? `{${t.alias.name}}` : typeof t.value === "string" && /^\{/.test(t.value) ? t.value.replace(/\./g, "/") : literal(t)) : "(new)");
+  function target(name, coll, mode) {
+    const inTheme = theme[mode].find((x) => x.path.join("/") === name);
+    const inPrim = prim.find((x) => x.path.join("/") === name);
+    if (coll === "Theme") return inPrim ? [inPrim, "Primitives"] : inTheme ? [inTheme, "Theme"] : [null];
+    return inTheme ? [inTheme, "Theme"] : inPrim ? [inPrim, "Primitives"] : [null];
+  }
+  function applyOne(list, ch, mode, spec) {
+    let t = list.find((x) => x.path.join("/") === ch.token);
+    const was = show(t);
+    if (!t) { t = { path: ch.token.split("/"), type: "color", value: null, alias: null, scopes: [] }; list.push(t); }
+    if (/^\{.+\}$/.test(spec)) {
+      const name = spec.slice(1, -1);
+      const [tg, set] = target(name, ch.collection, mode);
+      if (!tg) throw new Error(`override ${ch.token}: unknown alias ${name}`);
+      t.alias = { name, set }; t.value = structuredClone(tg.value); t.type = tg.type;
+    } else {
+      t.alias = null; t.value = { colorSpace: "srgb", hex: spec.toUpperCase(), alpha: 1 }; t.type = "color";
+    }
+    if (was !== show(t)) applied.push({ collection: ch.collection, token: ch.token, mode, figma: was, proposed: show(t), why: ch.why, isNew: was === "(new)" });
+  }
+  const collOrder = { Primitives: 0, Theme: 1, Component: 2 };
+  for (const ch of [...overrides].sort((a, b) => collOrder[a.collection] - collOrder[b.collection])) {
+    for (const [m, spec] of Object.entries(ch.modes)) {
+      const modes = m === "all" ? ["light", "dark"] : [m];
+      if (ch.collection === "Primitives") { applyOne(prim, ch, "light", spec); continue; }
+      for (const mode of modes) applyOne(ch.collection === "Theme" ? theme[mode] : comp[mode], ch, mode, spec);
+    }
+  }
+  // Re-resolve aliases whose target changed (e.g. a primitive was adjusted)
+  for (const mode of ["light", "dark"]) for (const list of [theme[mode], comp[mode]]) for (const t of list) if (t.alias) {
+    const [tg] = target(t.alias.name, t.alias.set === "Primitives" ? "Theme" : "Component", mode);
+    if (tg && tg.type === t.type && typeof tg.value !== "string") t.value = structuredClone(tg.value);
+  }
+  for (const name of new Set(applied.filter((a) => a.isNew && a.collection === "Theme").map((a) => a.token))) themeNames.add(name);
 
   // A reference -> CSS var. Figma alias data names the collection; "{a.b}" strings are same-collection refs.
   function refVar(name, set) {
@@ -120,23 +163,27 @@ function buildOrg(slugDir) {
   }
 
   // Resolved maps (for JSON, Tailwind fallbacks and contrast)
-  const resolved = { light: {}, dark: {} };
-  for (const mode of ["light", "dark"]) {
-    const R = resolved[mode];
-    for (const t of prim) R[`--p-${cssName(t.path)}`] = literal(t);
-    const pending = [];
-    for (const t of theme[mode]) {
-      const k = `--ds-${cssName(t.path)}`;
-      if (typeof t.value === "string" && /^\{.+\}$/.test(t.value)) pending.push([k, `--ds-${cssName(t.value.slice(1, -1).replace(/\./g, "/"))}`]);
-      else R[k] = literal(t);
+  function resolveModes(P, TH, CO) {
+    const out = { light: {}, dark: {} };
+    for (const mode of ["light", "dark"]) {
+      const R = out[mode];
+      for (const t of P) R[`--p-${cssName(t.path)}`] = literal(t);
+      const pending = [];
+      for (const t of TH[mode]) {
+        const k = `--ds-${cssName(t.path)}`;
+        if (typeof t.value === "string" && /^\{.+\}$/.test(t.value)) pending.push([k, `--ds-${cssName(t.value.slice(1, -1).replace(/\./g, "/"))}`]);
+        else { const m = cssValue(t).match(/^var\((--p-[a-z0-9-]+)\)$/); R[k] = m && R[m[1]] ? R[m[1]] : literal(t); }
+      }
+      for (let i = 0; i < 3; i++) for (const [k, r] of pending) if (R[r]) R[k] = R[r];
+      for (const t of CO[mode]) {
+        const m = cssValue(t).match(/^var\((--[a-z0-9-]+)\)$/);
+        R[`--c-${cssName(t.path)}`] = m && R[m[1]] ? R[m[1]] : literal(t);
+      }
     }
-    for (let i = 0; i < 3; i++) for (const [k, r] of pending) if (R[r]) R[k] = R[r];
-    for (const t of comp[mode]) {
-      const v = cssValue(t);
-      const m = v.match(/^var\((--[a-z0-9-]+)\)$/);
-      R[`--c-${cssName(t.path)}`] = m && R[m[1]] ? R[m[1]] : literal(t);
-    }
+    return out;
   }
+  const resolved = resolveModes(prim, theme, comp);
+  const resolvedBefore = resolveModes(before.prim, before.theme, before.comp);
   const audResolved = {};
   for (const [a, list] of Object.entries(aud)) {
     audResolved[a] = {};
@@ -229,7 +276,10 @@ function buildOrg(slugDir) {
     ["Default text on raised surface", "--ds-text-default", "--ds-surface-raised", "text"],
     ["Body text on raised surface", "--ds-text-body", "--ds-surface-raised", "text"],
     ["Subtle text on raised surface", "--ds-text-subtle", "--ds-surface-raised", "text"],
-    ["Muted text on raised surface", "--ds-text-muted", "--ds-surface-raised", "text"],
+    ["Muted text (disabled only) on raised surface", "--ds-text-muted", "--ds-surface-raised", "disabled"],
+    ["Input placeholder", "--c-input-placeholder", "--c-input-bg", "text"],
+    ["Upcoming step label", "--c-stepper-label-upcoming", "--ds-surface-raised", "text"],
+    ["Upload file details", "--c-upload-file-meta", "--ds-surface-raised", "text"],
     ["Subtle text on page", "--ds-text-subtle", "--ds-surface-page", "text"],
     ["Heading on raised surface", "--ds-text-heading", "--ds-surface-raised", "text"],
     ["Link on raised surface", "--ds-text-link", "--ds-surface-raised", "text"],
@@ -248,18 +298,21 @@ function buildOrg(slugDir) {
     ["Electives tag", "--ds-category-electives-text", "--ds-category-electives-surface", "text"],
     ["Environmental tag", "--ds-category-environmental-text", "--ds-category-environmental-surface", "text"],
     ["Focus ring on raised surface", "--ds-border-focus", "--ds-surface-raised", "ui"],
-    ["Input border on input surface", "--ds-border-default", "--ds-surface-input", "ui"],
+    ["Input border on input background", "--c-input-border", "--c-input-bg", "ui"],
+    ["Search and accordion icons", "--c-search-icon", "--ds-surface-raised", "ui"],
     ["Error icon on raised surface", "--ds-status-error-base", "--ds-surface-raised", "ui"],
   ];
   const contrastRows = pairs.map(([label, fg, bg, kind]) => {
-    const row = { label, fg, bg, kind, need: kind === "text" ? 4.5 : 3 };
+    const row = { label, fg, bg, kind, need: kind === "text" ? 4.5 : kind === "ui" ? 3 : 0 };
     for (const m of ["light", "dark"]) {
-      const base = R[m]["--ds-surface-raised"];
-      row[m] = contrast(R[m][fg], R[m][bg], base);
+      row[m] = contrast(R[m][fg], R[m][bg], R[m]["--ds-surface-raised"]);
+      const B = resolvedBefore[m];
+      row[m + "Figma"] = contrast(B[fg], B[bg], B["--ds-surface-raised"]);
     }
     return row;
   });
   for (const r of contrastRows) for (const m of ["light", "dark"]) {
+    if (!r.need) continue;
     if (r[m] != null && r[m] < r.need) issues.push({
       severity: r.kind === "text" && r[m] < 3 ? "high" : "medium", area: "Contrast",
       title: `${r.label} (${m}): ${r[m]}:1`,
@@ -305,7 +358,9 @@ function buildOrg(slugDir) {
   const finalIssues = issues.filter((i) => !i.once || (!seen.has(i.once) && seen.add(i.once)));
   const order = { high: 0, medium: 1, low: 2, info: 3 };
   finalIssues.sort((a, b) => order[a.severity] - order[b.severity]);
-  fs.writeFileSync(path.join(out, "audit.json"), JSON.stringify({ contrast: contrastRows, issues: finalIssues }, null, 2));
+  if (applied.length) finalIssues.unshift({ severity: "info", area: "Overrides", title: `${applied.length} proposed Figma updates are applied in this build`,
+    detail: "See Proposed Figma updates. Once they're made in Figma and re-exported, the matching overrides become no-ops and can be deleted." });
+  fs.writeFileSync(path.join(out, "audit.json"), JSON.stringify({ contrast: contrastRows, issues: finalIssues, overrides: applied }, null, 2));
 
   // ---------- bundle ----------
   const bundle = path.join(out, "_bundle");
@@ -314,6 +369,9 @@ function buildOrg(slugDir) {
   for (const f of ["tokens.css", "tokens.json", "tailwind.preset.js"]) fs.copyFileSync(path.join(out, f), path.join(bundle, f));
   fs.copyFileSync(path.join(ROOT, "core", "components.css"), path.join(bundle, "components.css"));
   for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(bundle, "figma-source", f));
+  if (ovPath && fs.existsSync(ovPath)) fs.copyFileSync(ovPath, path.join(bundle, "figma-source", "proposed-updates.json"));
+  const assets = path.join(dir, "assets");
+  if (fs.existsSync(assets)) { fs.mkdirSync(path.join(bundle, "logos")); for (const f of fs.readdirSync(assets)) fs.copyFileSync(path.join(assets, f), path.join(bundle, "logos", f)); }
   fs.writeFileSync(path.join(bundle, "README.txt"),
 `${org.fullName || org.name} design system v${org.version}
 
@@ -324,7 +382,9 @@ function buildOrg(slugDir) {
 
 Dark mode follows the OS; force it with <html data-theme="dark">.
 Audience: <html data-audience="${audKeys.join("|")}"> (default ${audKeys[0]}).
-figma-source/ holds the original Figma variable exports.
+figma-source/ holds the original Figma variable exports, plus proposed-updates.json:
+fixes applied in this build that still need to be made in Figma.
+logos/ holds the logo files.
 `);
   const zipName = `${org.prefix}-design-system.zip`;
   fs.rmSync(path.join(out, zipName), { force: true });

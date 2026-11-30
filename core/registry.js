@@ -207,7 +207,7 @@ window.DS_REGISTRY = (function () {
 
   { id: "pattern-sign-in", name: "Sign in", cat: "Patterns",
     desc: "Centered card on the page background.",
-    html: '<div style="display:grid;place-items:center;padding:32px;background:var(--ds-surface-page);border-radius:12px">\n  <div class="ccard" style="width:min(380px,100%);gap:16px">\n    <span class="p-logo" style="color:var(--ds-text-heading)">UNITY</span>\n    <h3 style="margin:0">Sign in to your portal</h3>\n    <div class="field"><label for="u">Email</label><input id="u" type="email" autocomplete="username"></div>\n    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>\n    <button class="btn btn--pri">Sign in</button>\n    <button class="btn btn--link" style="align-self:center">Forgot your password?</button>\n  </div>\n</div>' }
+    html: '<div style="display:grid;place-items:center;padding:32px;background:var(--ds-surface-page);border-radius:12px">\n  <div class="ccard" style="width:min(380px,100%);gap:16px">\n    <span class="p-mark" role="img" aria-label="Unity"></span>\n    <h3 style="margin:0">Sign in to your portal</h3>\n    <div class="field"><label for="u">Email</label><input id="u" type="email" autocomplete="username"></div>\n    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>\n    <button class="btn btn--pri">Sign in</button>\n    <button class="btn btn--link" style="align-self:center">Forgot your password?</button>\n  </div>\n</div>' }
   ];
   return { components: C, patterns: P };
 })();

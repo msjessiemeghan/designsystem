@@ -23,6 +23,8 @@ const tokens = rel(path.join(orgDir, "dist", "tokens.css"));
 const comps = rel(path.join(ROOT, "core", "components.css"));
 const wire = rel(inPath);
 const docs = rel(path.join(orgDir, "index.html")).replace(/index\.html$/, "") || "./";
+const logo = org.header?.logo ? rel(path.join(orgDir, org.header.logo)) : null;
+const mark = org.header?.mark ? rel(path.join(orgDir, org.header.mark)) : null;
 
 const layer = `
 <!-- ${org.name} design system v${org.version}: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
@@ -30,6 +32,7 @@ const layer = `
 <link rel="stylesheet" href="${tokens}">
 <link rel="stylesheet" href="${comps}">
 <style>
+${logo ? `.p-logo{background-image:url("${logo}");}` : ""}${mark ? `.p-mark{background-image:url("${mark}");}` : ""}
 /* Viewer chrome (screen list, top bar, design notes): kept, restyled. */
 .rail-head h1{font:var(--ds-heading-weight) 18px/1.25 var(--ds-heading-font);letter-spacing:0;}
 .rail-group h2{font-family:var(--ds-font-sans);font-weight:600;}
@@ -57,7 +60,8 @@ if (anchor < 0) throw new Error('No <div class="app"> found; add the layer manua
 html = html.slice(0, anchor) + layer + html.slice(anchor);
 
 // Page metadata, audience, and a pointer back to the docs + original wireframe
-html = html.replace(/<html([^>]*)>/i, (m, a) => `<html${a.replace(/\s*data-audience="[^"]*"/, "")} lang="en" data-audience="${audience || ""}">`);
+html = html.replace(/<html([^>]*)>/i, (m, a) => `<html${a.replace(/\s*data-audience="[^"]*"/, "")} lang="en" data-audience="${audience || ""}"${logo ? " data-has-logo" : ""}>`);
+if (mark) html = html.replace(/<head>/i, `<head><link rel="icon" href="${mark}">`);
 html = html.replace(/<head>/i, '<head><meta name="robots" content="noindex,nofollow">');
 html = html.replace(/<title>([^<]*)<\/title>/i, (m, t) => `<title>${t.replace(/\s*Wireframes?\s*$/i, "")} · ${org.name}</title>`);
 html = html.replace(/(<div class="rail-head">[\s\S]*?<\/p>)/, `$1<div class="ds-applied"><span>Designed with the ${org.name} design system v${org.version}.</span><span><a href="${docs}">Design system</a> &middot; <a href="${wire}">Original wireframe</a></span></div>`);

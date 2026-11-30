@@ -29,18 +29,36 @@
     var dv = function (k) { return dark[k] || light[k]; };
     var cats = []; comps.forEach(function (c) { if (cats.indexOf(c.cat) < 0) cats.push(c.cat); });
     var orgUrl = BASE + "orgs/" + org.slug + "/";
+    var abs = function (p) { return new URL(p, location.href).href; };
+    var hdr = org.header || {};
+    if (hdr.logo || hdr.mark) {
+      var st = document.createElement("style");
+      st.textContent = (hdr.logo ? '.p-logo{background-image:url("' + abs(hdr.logo) + '")}' : "") + (hdr.mark ? '.p-mark{background-image:url("' + abs(hdr.mark) + '")}' : "");
+      document.head.appendChild(st);
+      if (hdr.logo) document.documentElement.setAttribute("data-has-logo", "");
+      if (hdr.mark) { var ic = document.querySelector("link[rel=icon]") || document.head.appendChild(document.createElement("link")); ic.rel = "icon"; ic.href = hdr.mark; }
+    }
+    var groupedOv = (function () {
+      var g = {}, out = [];
+      (audit.overrides || []).forEach(function (o) {
+        var k = o.collection + "|" + o.token;
+        if (!g[k]) { g[k] = { collection: o.collection, token: o.token, why: o.why, isNew: o.isNew, modes: {} }; out.push(g[k]); }
+        g[k].modes[o.mode] = { figma: o.figma, proposed: o.proposed };
+      });
+      return out;
+    })();
 
     // ---------- shell ----------
     var nav = [
       ["Start", [["overview", "Overview"], ["start", "Getting started"], ["screens", "Screens"], ["downloads", "Downloads"]]],
-      ["Foundations", [["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]]],
+      ["Foundations", [["brand", "Logos"], ["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]]],
       ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
       ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
-      ["Reference", [["tokens", "All tokens"], ["audit", "Token audit"], ["changelog", "Changelog"]]]
+      ["Reference", [["tokens", "All tokens"]].concat(groupedOv.length ? [["figma-updates", "Proposed Figma updates"]] : []).concat([["audit", "Token audit"], ["changelog", "Changelog"]])]
     ];
     var h = [];
     h.push('<header class="s-top"><button class="s-ctl s-menu" aria-label="Sections" aria-expanded="false" style="all:unset;cursor:pointer;padding:6px;color:inherit">&#9776;</button>' +
-      '<a class="s-brand" href="#overview"><b>' + esc(org.name.toUpperCase()) + '</b><span>Design system</span></a><span class="s-ver">v' + esc(org.version) + '</span><span class="s-sp"></span>' +
+      '<a class="s-brand" href="#overview">' + (hdr.logo ? '<img src="' + esc(hdr.logo) + '" alt="' + esc(org.fullName || org.name) + '" height="40">' : "<b>" + esc(org.name.toUpperCase()) + "</b>") + '<span>Design system</span></a><span class="s-ver">v' + esc(org.version) + '</span><span class="s-sp"></span>' +
       (audiences.length ? '<span class="s-ctl s-aud"><label for="audSel">Audience</label><select id="audSel">' + audiences.map(function (a) { return '<option value="' + a + '">' + a[0].toUpperCase() + a.slice(1) + "</option>"; }).join("") + "</select></span>" : "") +
       '<span class="s-ctl"><label for="themeSel">Theme</label><select id="themeSel"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></span>' +
       '<a class="s-dl" href="dist/' + esc(man.zip) + '" download>Download</a></header>');
@@ -55,7 +73,8 @@
       '<a class="s-card" href="#screens"><b>Designed screens</b><span>' + org.screens.map(function (s) { return esc(s.title) + " (" + s.count + " screens)"; }).join(", ") + '</span><span class="s-go">Open screens &rarr;</span></a>' +
       '<a class="s-card" href="#components"><b>Components</b><span>Live examples with copy-ready HTML, tokens used and accessibility notes.</span><span class="s-go">Browse &rarr;</span></a>' +
       '<a class="s-card" href="#downloads"><b>Downloads</b><span>CSS variables, JSON, Tailwind preset, Figma source files, everything in one zip.</span><span class="s-go">Get files &rarr;</span></a>' +
-      '<a class="s-card" href="#audit"><b>Token audit</b><span>' + audit.issues.filter(function (i) { return i.severity === "high"; }).length + " high-priority findings, mostly contrast.</span><span class=\"s-go\">Review &rarr;</span></a>" +
+      (groupedOv.length ? '<a class="s-card" href="#figma-updates"><b>Proposed Figma updates</b><span>' + groupedOv.length + " token changes that fix contrast and add a primary-action color. Already applied here; still to be made in Figma.</span><span class=\"s-go\">Review &rarr;</span></a>"
+        : '<a class="s-card" href="#audit"><b>Token audit</b><span>' + audit.issues.length + ' findings.</span><span class="s-go">Review &rarr;</span></a>') +
       "</div></section>");
 
     // ---------- getting started ----------
@@ -97,6 +116,17 @@
     ];
     h.push('<section class="s-sec" id="downloads"><h2>Downloads</h2><p class="s-lede">Built ' + esc(man.built) + '.</p><div class="s-cards">' +
       dls.map(function (d) { return '<a class="s-card" href="' + esc(d[0]) + '" download><b>' + esc(d[1]) + "</b><span>" + esc(d[2]) + '</span><span class="s-go">Download</span></a>'; }).join("") + "</div></section>");
+
+    // ---------- logos ----------
+    if (org.logos && org.logos.length) {
+      h.push('<section class="s-sec" id="brand"><h2>Logos</h2><p class="s-lede">Use the files as supplied; don\'t recolor, stretch or rebuild the lockup. Click a card to download the SVG.</p><div class="s-logos">' +
+        org.logos.map(function (l) {
+          var darkOnly = /dark backgrounds only|for headers/i.test(l.use);
+          return '<a class="s-card s-logo" href="' + esc(l.file) + '" download><span class="s-logo-stage' + (darkOnly ? " on-dark" : "") + '"><img src="' + esc(l.file) + '" alt=""></span>' +
+            (darkOnly ? "" : '<span class="s-logo-stage on-dark small"><img src="' + esc(l.file) + '" alt=""></span>') +
+            "<b>" + esc(l.name) + "</b><span>" + esc(l.use) + '</span><span class="s-go">Download SVG</span></a>';
+        }).join("") + '</div><div class="callout info" style="margin-top:16px"><h4>Missing: a lockup for light backgrounds</h4><p>The full lockup is white and green, so it only works on dark green or dark mode. A version with dark lettering is needed for white pages, documents and email. Until then, use the logomark on light backgrounds.</p></div></section>');
+    }
 
     // ---------- color ----------
     var groups = {};
@@ -180,15 +210,28 @@
           (d ? '<span class="s-chipc"><i style="--c:' + esc(d) + '"></i>' + esc(d) + "</span>" : '<span style="color:var(--ds-text-subtle)">same</span>') + "</td><td><code>" + esc((refs[k] || "").replace(/var\((--[^)]+)\)/, "$1")) + "</code></td></tr>";
       }).join("") + "</tbody></table></div></section>");
 
+    // ---------- proposed figma updates ----------
+    if (groupedOv.length) {
+      var cell = function (m) { return m ? '<span class="s-ov">' + (m.figma === "(new)" ? "" : '<code class="s-was">' + esc(m.figma) + "</code><span>&rarr;</span>") + ovVal(m.proposed) + "</span>" : '<span style="color:var(--ds-text-subtle)">no change</span>'; };
+      var ovVal = function (v) { return /^#/.test(v) ? '<span class="s-chipc"><i style="--c:' + esc(v) + '"></i><code>' + esc(v) + "</code></span>" : "<code>" + esc(v) + "</code>"; };
+      h.push('<section class="s-sec" id="figma-updates"><h2>Proposed Figma updates</h2><p class="s-lede">These changes are already applied on this site and in the downloads, on top of the Figma exports (<code>tokens/overrides.json</code>). To make them permanent, change them in Figma and re-export; each entry can then be deleted. Values in braces are aliases to other variables.</p>' +
+        '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Collection</th><th>Variable</th><th>Light</th><th>Dark</th><th>Why</th></tr></thead><tbody>' +
+        groupedOv.map(function (o) {
+          var p = o.collection === "Primitives" ? { light: o.modes.light, dark: null } : o.modes;
+          return "<tr><td>" + esc(o.collection) + "</td><td><code>" + esc(o.token) + "</code>" + (o.isNew ? ' <span class="s-tag wf">New</span>' : "") + "</td><td>" + cell(p.light) + "</td><td>" + (o.collection === "Primitives" ? '<span style="color:var(--ds-text-subtle)">single mode</span>' : cell(p.dark)) + '</td><td style="min-width:240px">' + esc(o.why) + "</td></tr>";
+        }).join("") + "</tbody></table></div></section>");
+    }
+
     // ---------- audit ----------
-    h.push('<section class="s-sec" id="audit"><h2>Token audit</h2><p class="s-lede">Generated on every build. Contrast uses WCAG 2.2 AA: 4.5:1 for text, 3:1 for UI parts such as borders and focus rings. Semi-transparent colors are blended onto the raised surface first. These are flags for the Figma file, not changes I made to it; where the component CSS works around one, the component\'s Accessibility tab says so.</p>' +
+    h.push('<section class="s-sec" id="audit"><h2>Token audit</h2><p class="s-lede">Generated on every build. Contrast uses WCAG 2.2 AA: 4.5:1 for text, 3:1 for UI parts such as borders and focus rings. Semi-transparent colors are blended onto the raised surface first. Contrast fixes are listed under Proposed Figma updates; where a value changed, the Figma value is shown in brackets. Disabled text is exempt from contrast rules, so text/muted is reserved for it.</p>' +
       '<div class="s-table-wrap" style="margin-bottom:24px">' + audit.issues.map(function (i) {
         return '<div class="s-issue"><span class="s-sev ' + i.severity + '">' + i.severity + "</span><b>" + esc(i.title) + "</b><p>" + esc(i.detail) + "</p></div>";
       }).join("") + "</div><h3>Contrast checks</h3>" +
       '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Pair</th><th>Need</th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
       audit.contrast.map(function (r) {
-        var cell = function (v) { return v == null ? "-" : '<span class="' + (v >= r.need ? "s-pass" : "s-fail") + '">' + v + ":1</span>"; };
-        return "<tr><td>" + esc(r.label) + '<br><code style="font-size:11px;color:var(--ds-text-subtle)">' + esc(r.fg) + " on " + esc(r.bg) + "</code></td><td>" + r.need + ":1</td><td>" + cell(r.light) + "</td><td>" + cell(r.dark) + "</td></tr>";
+        var one = function (v) { return v == null ? "-" : !r.need ? v + ":1" : '<span class="' + (v >= r.need ? "s-pass" : "s-fail") + '">' + v + ":1</span>"; };
+        var cell = function (now, fig) { return one(now) + (fig != null && fig !== now ? ' <span style="color:var(--ds-text-subtle);font-size:12px">(Figma ' + one(fig) + ")</span>" : ""); };
+        return "<tr><td>" + esc(r.label) + '<br><code style="font-size:11px;color:var(--ds-text-subtle)">' + esc(r.fg) + " on " + esc(r.bg) + "</code></td><td>" + (r.need ? r.need + ":1" : "n/a") + "</td><td>" + cell(r.light, r.lightFigma) + "</td><td>" + cell(r.dark, r.darkFigma) + "</td></tr>";
       }).join("") + "</tbody></table></div></section>");
 
     // ---------- changelog ----------

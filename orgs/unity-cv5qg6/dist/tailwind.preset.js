@@ -1,4 +1,4 @@
-// Unity Tailwind preset v0.1.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
+// Unity Tailwind preset v0.2.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
 // tailwind.config.js -> presets: [require("./tailwind.preset.js")]
 module.exports = { theme: { extend: {
   "colors": {
@@ -79,7 +79,10 @@ module.exports = { theme: { extend: {
     "action": {
       "cta": "var(--ds-action-cta)",
       "on-cta": "var(--ds-action-on-cta)",
-      "cta-hover": "var(--ds-action-cta-hover)"
+      "cta-hover": "var(--ds-action-cta-hover)",
+      "primary": "var(--ds-action-primary)",
+      "primary-hover": "var(--ds-action-primary-hover)",
+      "on-primary": "var(--ds-action-on-primary)"
     },
     "category": {
       "gen-ed": {
