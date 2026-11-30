@@ -41,7 +41,7 @@
 
     // ---------- shell ----------
     var nav = [
-      ["Start", [["overview", "Overview"], ["start", "Getting started"], ["screens", "Screens"], ["downloads", "Downloads"]]],
+      ["Start", [["overview", "Overview"], ["start", "Getting started"], ["screens", "Screens"], ["downloads", "Downloads and versions"]]],
       ["Foundations", [["brand", "Logos"], ["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]]],
       ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
       ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
@@ -68,10 +68,17 @@
       "</div></section>");
 
     // ---------- getting started ----------
-    var link = '<link rel="stylesheet" href="' + org.fonts.googleFontsHref + '">\n<link rel="stylesheet" href="' + orgUrl + 'dist/tokens.css">\n<link rel="stylesheet" href="' + BASE + 'core/components.css">';
+    var releases = man.releases || [];
+    var pinned = releases[0] ? releases[0].version : null;
+    var linkTo = function (base) { return '<link rel="stylesheet" href="' + org.fonts.googleFontsHref + '">\n<link rel="stylesheet" href="' + base + 'tokens.css">\n<link rel="stylesheet" href="' + (base.indexOf("/dist/v") > 0 ? base : BASE + "core/") + 'components.css">'; };
+    var link = pinned ? linkTo(orgUrl + "dist/v" + pinned + "/") : linkTo(orgUrl + "dist/");
+    var latestLink = linkTo(orgUrl + "dist/");
     h.push('<section class="s-sec" id="start"><h2>Getting started</h2><p class="s-lede">Copy code from this page or download the files. This page always shows the latest version (v' + esc(org.version) + '); the Changelog says what changed in each one.</p>' +
       "<h3>For developers</h3><ol class=\"s-steps\">" +
-      "<li><div><b>Add the fonts, tokens and components</b>" + code(link) + "<span style=\"font-size:13px;color:var(--ds-text-subtle)\">Linking to these hosted files means you get updates automatically, including changes you didn't plan for. For production, download the zip and host the files yourself, then update when the Changelog shows something you want.</span></div></li>" +
+      "<li><div><b>Add the fonts, tokens and components</b>" + code(link) + (pinned
+        ? "<span>These links are pinned to v" + esc(pinned) + " and will never change. To upgrade, read the Changelog, then change the version number in both links. Versions lists every release.</span>" +
+          '<details class="more" style="margin-top:4px"><summary>Always-latest links instead</summary><p>These update whenever a new version is published, including changes you didn\'t plan for. Fine for prototypes; for production, pin a version.</p>' + code(latestLink) + "</details>"
+        : "") + "</div></li>" +
       "<li><div><b>Copy component markup</b><span>Every component below has its HTML. Classes are plain CSS; no framework required.</span></div></li>" +
       "<li><div><b>Use tokens for anything custom</b>" + code(".my-banner {\n  background: var(--ds-surface-brand-subtle);\n  color: var(--ds-text-heading);\n  border-radius: var(--ds-radius-container);\n  padding: var(--p-space-300);\n}") + "</div></li>" +
       "<li><div><b>Theme and audience</b>" + code('<html data-theme="dark">                 <!-- force dark; omit to follow the OS -->\n<html data-audience="' + (audiences[1] || audiences[0] || "") + '">            <!-- ' + audiences.join(" | ") + " -->") + "</div></li></ol>" +
@@ -100,8 +107,13 @@
       ["dist/tailwind.preset.js", "tailwind.preset.js", "Tailwind theme preset that points at the CSS variables."],
       ["dist/audit.json", "audit.json", "Contrast checks for every color pairing, light and dark."]
     ];
-    h.push('<section class="s-sec" id="downloads"><h2>Downloads</h2><p class="s-lede">Built ' + esc(man.built) + '.</p><div class="s-cards">' +
-      dls.map(function (d) { return '<a class="s-card" href="' + esc(d[0]) + '" download><b>' + esc(d[1]) + "</b><span>" + esc(d[2]) + '</span><span class="s-go">Download</span></a>'; }).join("") + "</div></section>");
+    h.push('<section class="s-sec" id="downloads"><h2>Downloads</h2><p class="s-lede">The latest version (v' + esc(org.version) + '). For a specific version, use Versions below.</p><div class="s-cards">' +
+      dls.map(function (d) { return '<a class="s-card" href="' + esc(d[0]) + '" download><b>' + esc(d[1]) + "</b><span>" + esc(d[2]) + '</span><span class="s-go">Download</span></a>'; }).join("") + "</div>" +
+      (releases.length ? '<h3 id="versions">Versions</h3><p style="margin:-6px 0 12px;color:var(--ds-text-body)">Each version is frozen once published: its links and files never change.</p><div class="s-table-wrap"><table class="s-table"><thead><tr><th>Version</th><th>Released</th><th>Files</th><th>Links to paste</th></tr></thead><tbody>' +
+        releases.map(function (r, i) {
+          var b = "dist/v" + r.version + "/";
+          return "<tr><td><b>v" + esc(r.version) + "</b>" + (i === 0 ? ' <span class="s-tag wf">Latest</span>' : "") + "</td><td>" + esc(r.date) + '</td><td><a href="' + b + 'tokens.css" download>tokens.css</a> &middot; <a href="' + b + 'components.css" download>components.css</a> &middot; <a href="' + b + 'tokens.json" download>tokens.json</a> &middot; <a href="' + b + 'tailwind.preset.js" download>tailwind</a> &middot; <a href="' + b + esc(man.zip) + '" download>zip</a></td><td><button class="btn btn--sm" data-copy="' + esc(linkTo(orgUrl + b)) + '">Copy links</button></td></tr>';
+        }).join("") + "</tbody></table></div>" : "") + "</section>");
 
     // ---------- logos ----------
     if (org.logos && org.logos.length) {
@@ -219,7 +231,8 @@
 
     // ---------- changelog ----------
     h.push('<section class="s-sec" id="changelog"><h2>Changelog</h2>' + org.changelog.map(function (c) {
-      return "<h3>" + esc(c.version) + ' <span style="font-weight:400;color:var(--ds-text-subtle);font-size:14px">' + esc(c.date) + "</span></h3><ul>" + c.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
+      var has = releases.some(function (r) { return r.version === c.version; });
+      return "<h3>" + esc(c.version) + ' <span style="font-weight:400;color:var(--ds-text-subtle);font-size:14px">' + esc(c.date) + "</span>" + (has ? ' <a href="#versions" style="font-size:13px;font-weight:500">Files</a>' : "") + "</h3><ul>" + c.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
     }).join("") + "</section>");
 
     h.push('</main></div><div class="s-toast" role="status"></div>');

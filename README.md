@@ -36,6 +36,12 @@ No dependencies beyond Node 18+ and `zip`.
 | `--aud-*` | `audience.<name>` | What differs by audience; switch via `data-audience` |
 | `--c-*` | `components.tokens.json` | Per-component decisions used by `components.css` |
 
+## Versions
+
+Each org release is frozen in `orgs/<slug>/dist/v<version>/` and never changes, so teams can pin
+links to it. `orgs/<slug>/dist/` (no version) always holds the latest. The build refuses to
+change a published version; bump `version` in `org.json` instead.
+
 ## Publishing
 
 GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`. Every push to `main` redeploys.

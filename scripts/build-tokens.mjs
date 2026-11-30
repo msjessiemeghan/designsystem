@@ -309,14 +309,42 @@ tokens/ holds the source token files (W3C design-token JSON); logos/ the logo fi
   catch (e) { console.warn("zip failed; bundle not created", e.message); }
   fs.rmSync(bundle, { recursive: true, force: true });
 
-  const counts = { primitives: prim.length, theme: theme.light.length, audience: Object.values(aud)[0]?.length || 0, components: comp.light.length };
-  fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify({ built: new Date().toISOString().slice(0, 10), counts, zip: zipName, issues: finalIssues.length }, null, 2));
-
   const failing = finalIssues.filter((i) => i.area === "Contrast");
+
+  // ---------- versioned release ----------
+  // dist/v<version>/ is a frozen copy that pinned links point at. It's written once and never
+  // changed: if the files would differ from what's already published, bump the version instead.
+  const RELEASED = ["tokens.css", "tokens.json", "tailwind.preset.js", "components.css"];
+  const current = (f) => fs.readFileSync(f === "components.css" ? path.join(ROOT, "core", "components.css") : path.join(out, f), "utf8");
+  const relDir = path.join(out, `v${org.version}`);
+  let releaseNote, conflict = 0;
+  if (fs.existsSync(relDir)) {
+    const changed = RELEASED.filter((f) => !fs.existsSync(path.join(relDir, f)) || fs.readFileSync(path.join(relDir, f), "utf8") !== current(f));
+    if (changed.length) {
+      conflict = 1;
+      releaseNote = `  ✖ v${org.version} is already published and these would change: ${changed.join(", ")}. Bump "version" in org.json (and add a changelog entry), then rebuild.`;
+    } else releaseNote = `  release: v${org.version} unchanged`;
+  } else if (failing.length) {
+    releaseNote = `  release: v${org.version} not published (fix contrast first)`;
+  } else {
+    fs.mkdirSync(relDir);
+    for (const f of RELEASED) fs.writeFileSync(path.join(relDir, f), current(f));
+    fs.copyFileSync(path.join(out, zipName), path.join(relDir, zipName));
+    releaseNote = `  release: published v${org.version}`;
+  }
+  const semver = (v) => v.split(".").map(Number);
+  const releases = fs.readdirSync(out).filter((d) => /^v\d+\.\d+\.\d+$/.test(d)).map((d) => d.slice(1))
+    .sort((a, b) => { const [x, y] = [semver(a), semver(b)]; return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; })
+    .map((v) => ({ version: v, date: (org.changelog || []).find((c) => c.version === v)?.date || "", path: `dist/v${v}/` }));
+
+  const counts = { primitives: prim.length, theme: theme.light.length, audience: Object.values(aud)[0]?.length || 0, components: comp.light.length };
+  fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify({ built: new Date().toISOString().slice(0, 10), counts, zip: zipName, issues: finalIssues.length, releases }, null, 2));
+
   console.log(`${slugDir}: ${JSON.stringify(counts)}`);
   console.log(failing.length ? `  contrast: ${failing.length} failing\n${failing.map((i) => "    - " + i.title).join("\n")}` : `  contrast: all ${contrastRows.filter((r) => r.need).length} checks pass in light and dark`);
+  console.log(releaseNote);
   for (const i of finalIssues.filter((i) => i.area !== "Contrast" && i.severity !== "info")) console.log(`  ${i.severity}: ${i.title}`);
-  return failing.length;
+  return failing.length + conflict;
 }
 
 const orgs = fs.readdirSync(path.join(ROOT, "orgs")).filter((d) => fs.existsSync(path.join(ROOT, "orgs", d, "org.json")));
@@ -325,4 +353,4 @@ for (const o of orgs) if (!only || o === only) {
   try { fails += buildOrg(o); }
   catch (e) { console.error(`✖ ${e.message}`); process.exit(1); }
 }
-if (strict && fails) { console.error(`\n${fails} contrast check(s) failing.`); process.exit(1); }
+if (strict && fails) { console.error(`\n${fails} problem(s): see above.`); process.exit(1); }

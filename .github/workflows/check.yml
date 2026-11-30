@@ -17,3 +17,6 @@ jobs:
         run: |
           git diff --exit-code -- 'orgs/*/dist/*.css' 'orgs/*/dist/*.json' ':!orgs/*/dist/manifest.json' ':!orgs/*/dist/*.zip' \
             || { echo "::error::dist/ is out of date. Run: node scripts/build-tokens.mjs --strict, then commit."; exit 1; }
+          if [ -n "$(git status --porcelain --untracked-files=all -- 'orgs/*/dist/v*')" ]; then
+            echo "::error::A release folder wasn't committed. Run the build and commit orgs/*/dist/v*/."; exit 1
+          fi
