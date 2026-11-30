@@ -1,0 +1,277 @@
+/* Renders an org's documentation page from org.json + dist/*.json + core/registry.js.
+   The org's index.html only needs <div id="app"></div> and these scripts. */
+(function () {
+  "use strict";
+  var BASE = "https://msjessiemeghan.github.io/designsystem/";
+  var app = document.getElementById("app");
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  function j(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
+
+  Promise.all([j("org.json"), j("dist/tokens.json"), j("dist/audit.json"), j("dist/manifest.json")])
+    .then(function (d) { render(d[0], d[1], d[2], d[3]); })
+    .catch(function (e) { app.innerHTML = '<p style="padding:24px">Could not load this design system: ' + esc(e.message) + "</p>"; });
+
+  function code(src, lang) {
+    return '<div class="s-code"><button class="s-copy" data-copy="' + esc(src) + '">Copy</button><pre><code>' + esc(src) + "</code></pre></div>";
+  }
+  function toast(msg) {
+    var t = document.querySelector(".s-toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("on"); }, 1400);
+  }
+
+  function render(org, T, audit, man) {
+    var R = window.DS_REGISTRY, comps = R.components, pats = R.patterns;
+    var audiences = Object.keys(T.audiences || {});
+    var light = T.light, dark = T.dark;
+    var refs = Object.assign({}, T.references.theme, T.references.components);
+    var dv = function (k) { return dark[k] || light[k]; };
+    var cats = []; comps.forEach(function (c) { if (cats.indexOf(c.cat) < 0) cats.push(c.cat); });
+    var orgUrl = BASE + "orgs/" + org.slug + "/";
+
+    // ---------- shell ----------
+    var nav = [
+      ["Start", [["overview", "Overview"], ["start", "Getting started"], ["screens", "Screens"], ["downloads", "Downloads"]]],
+      ["Foundations", [["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]]],
+      ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
+      ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
+      ["Reference", [["tokens", "All tokens"], ["audit", "Token audit"], ["changelog", "Changelog"]]]
+    ];
+    var h = [];
+    h.push('<header class="s-top"><button class="s-ctl s-menu" aria-label="Sections" aria-expanded="false" style="all:unset;cursor:pointer;padding:6px;color:inherit">&#9776;</button>' +
+      '<a class="s-brand" href="#overview"><b>' + esc(org.name.toUpperCase()) + '</b><span>Design system</span></a><span class="s-ver">v' + esc(org.version) + '</span><span class="s-sp"></span>' +
+      (audiences.length ? '<span class="s-ctl s-aud"><label for="audSel">Audience</label><select id="audSel">' + audiences.map(function (a) { return '<option value="' + a + '">' + a[0].toUpperCase() + a.slice(1) + "</option>"; }).join("") + "</select></span>" : "") +
+      '<span class="s-ctl"><label for="themeSel">Theme</label><select id="themeSel"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></span>' +
+      '<a class="s-dl" href="dist/' + esc(man.zip) + '" download>Download</a></header>');
+    h.push('<div class="s-wrap"><nav class="s-nav" aria-label="Sections">' + nav.map(function (g) {
+      return "<h4>" + g[0] + "</h4>" + g[1].map(function (i) { return '<a href="#' + i[0] + '">' + esc(i[1]) + "</a>"; }).join("");
+    }).join("") + '</nav><main class="s-main">');
+
+    // ---------- overview ----------
+    h.push('<section class="s-sec" id="overview"><div class="s-hero"><h1>' + esc(org.fullName || org.name) + '</h1><p>' + esc(org.summary) + '</p><div class="s-meta"><span>Version ' + esc(org.version) + "</span><span>Updated " + esc(org.updated) + "</span><span>" +
+      man.counts.primitives + " primitives &middot; " + man.counts.theme + " theme &middot; " + man.counts.components + " component tokens</span><span>" + comps.length + " components &middot; " + pats.length + " patterns</span></div></div>" +
+      '<div class="s-cards">' +
+      '<a class="s-card" href="#screens"><b>Designed screens</b><span>' + org.screens.map(function (s) { return esc(s.title) + " (" + s.count + " screens)"; }).join(", ") + '</span><span class="s-go">Open screens &rarr;</span></a>' +
+      '<a class="s-card" href="#components"><b>Components</b><span>Live examples with copy-ready HTML, tokens used and accessibility notes.</span><span class="s-go">Browse &rarr;</span></a>' +
+      '<a class="s-card" href="#downloads"><b>Downloads</b><span>CSS variables, JSON, Tailwind preset, Figma source files, everything in one zip.</span><span class="s-go">Get files &rarr;</span></a>' +
+      '<a class="s-card" href="#audit"><b>Token audit</b><span>' + audit.issues.filter(function (i) { return i.severity === "high"; }).length + " high-priority findings, mostly contrast.</span><span class=\"s-go\">Review &rarr;</span></a>" +
+      "</div></section>");
+
+    // ---------- getting started ----------
+    var link = '<link rel="stylesheet" href="' + org.fonts.googleFontsHref + '">\n<link rel="stylesheet" href="' + orgUrl + 'dist/tokens.css">\n<link rel="stylesheet" href="' + BASE + 'core/components.css">';
+    var kitPrompt = "Build this wireframe as a single HTML file using the wireframe kit at " + BASE + "core/wireframe-kit.css.\n" +
+      "Use only the kit's class names for components (btn, btn--pri, btn--link, field, callout info|good|warn|stop, chip you|us|done|no, panel / panel-h / panel-b, ccard, sbox, kv, stat, steps / step, hsteps / hs, details.more, opt, ackl, drop, file, dbox, pop, p-head / p-nav, icob, switcher, avatar, bar-track / bar-fill).\n" +
+      "Keep layout-only CSS in your own <style> block, and use the kit's variables (--ink, --paper, --line, ...) for any color.\n" +
+      "Keep the screen list in a left rail with data-screen sections.";
+    h.push('<section class="s-sec" id="start"><h2>Getting started</h2><p class="s-lede">Everything is generated from the Figma variables, so Figma and code use the same names. Dark mode follows the device setting unless <code>data-theme</code> is set.</p>' +
+      "<h3>For developers</h3><ol class=\"s-steps\">" +
+      "<li><div><b>Add the fonts, tokens and components</b>" + code(link) + "<span style=\"font-size:13px;color:var(--ds-text-subtle)\">For production, download the zip and host the files yourself; these links can change between versions.</span></div></li>" +
+      "<li><div><b>Copy component markup</b><span>Every component below has its HTML. Classes are plain CSS; no framework required.</span></div></li>" +
+      "<li><div><b>Use tokens for anything custom</b>" + code(".my-banner {\n  background: var(--ds-surface-brand-subtle);\n  color: var(--ds-text-heading);\n  border-radius: var(--ds-radius-container);\n  padding: var(--p-space-300);\n}") + "</div></li>" +
+      "<li><div><b>Theme and audience</b>" + code('<html data-theme="dark">                 <!-- force dark; omit to follow the OS -->\n<html data-audience="' + (audiences[1] || audiences[0] || "") + '">            <!-- ' + audiences.join(" | ") + " -->") + "</div></li></ol>" +
+      "<h3>Token layers</h3><div class=\"s-table-wrap\"><table class=\"s-table\"><thead><tr><th>Prefix</th><th>Figma collection</th><th>Use it for</th></tr></thead><tbody>" +
+      "<tr><td><code>--p-*</code></td><td>Primitives</td><td>Raw palette and scales (space, radius, type). Prefer the layers below for color.</td></tr>" +
+      "<tr><td><code>--ds-*</code></td><td>Theme (Light, Dark)</td><td>Colors in product code: surfaces, text, borders, status, categories, actions.</td></tr>" +
+      "<tr><td><code>--aud-*</code></td><td>Semantic (" + audiences.join(", ") + ")</td><td>Values that change by audience, such as container radius and heading type.</td></tr>" +
+      "<tr><td><code>--c-*</code></td><td>Component (Light, Dark)</td><td>Per-component decisions. Used by components.css; override to restyle one component.</td></tr></tbody></table></div>" +
+      "<h3>For designers</h3><ol class=\"s-steps\">" +
+      "<li><div><b>Figma variables</b><span>The original exports are in the zip under <code>figma-source/</code>. Update variables in Figma, export each mode as <code>.tokens.json</code>, and send them over to publish a new version.</span></div></li>" +
+      "<li><div><b>Make wireframes that convert</b><span>Wireframes built with the shared kit turn into designed screens by swapping one stylesheet. Paste this into Claude when you start a wireframe:</span>" + code(kitPrompt) + "</div></li></ol></section>");
+
+    // ---------- screens ----------
+    h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens, prototype controls and design notes; only the stylesheet changes.</p><div class="s-cards">' +
+      org.screens.map(function (s) {
+        return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + esc(s.audience) + " &middot; updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px"><a class="btn btn--pri btn--sm" href="' + esc(s.file) + '">Open designed</a><a class="btn btn--sm" href="' + esc(s.wireframe) + '">Original wireframe</a></span></div>';
+      }).join("") + "</div></section>");
+
+    // ---------- downloads ----------
+    var dls = [
+      ["dist/" + man.zip, "Everything (zip)", "Tokens in all formats, components.css, Figma source files and a README."],
+      ["dist/tokens.css", "tokens.css", "CSS custom properties, light/dark and audiences."],
+      [BASE + "core/components.css", "components.css", "Component styles (shared by all orgs, styled by tokens)."],
+      ["dist/tokens.json", "tokens.json", "Resolved values for light, dark and each audience, plus references."],
+      ["dist/tailwind.preset.js", "tailwind.preset.js", "Tailwind theme preset that points at the CSS variables."],
+      ["dist/audit.json", "audit.json", "Contrast checks and structural findings."],
+      [BASE + "core/wireframe-kit.css", "wireframe-kit.css", "Grayscale kit for wireframes that convert to this system."]
+    ];
+    h.push('<section class="s-sec" id="downloads"><h2>Downloads</h2><p class="s-lede">Built ' + esc(man.built) + '.</p><div class="s-cards">' +
+      dls.map(function (d) { return '<a class="s-card" href="' + esc(d[0]) + '" download><b>' + esc(d[1]) + "</b><span>" + esc(d[2]) + '</span><span class="s-go">Download</span></a>'; }).join("") + "</div></section>");
+
+    // ---------- color ----------
+    var groups = {};
+    Object.keys(T.references.theme).forEach(function (k) {
+      if (/^--ds-stepper/.test(k)) return;
+      var g = k.replace("--ds-", "").split("-")[0];
+      (groups[g] = groups[g] || []).push(k);
+    });
+    function sw(k) {
+      return '<button class="s-sw" data-copy="var(' + k + ')" title="Copy var(' + k + ')"><i style="--c:var(' + k + ')"></i><div><b>' + esc(k.replace(/^--ds-/, "")) + "</b><span>" + esc(light[k] || "") + " / " + esc(dv(k) || "") + "</span><span>" + esc((refs[k] || "").replace(/var\((--[^)]+)\)/, "$1")) + "</span></div></button>";
+    }
+    h.push('<section class="s-sec" id="color"><h2>Color</h2><p class="s-lede">Theme tokens. Swatches follow the theme switch at the top. Values show light / dark; the third line is the primitive each one points to. Click to copy.</p>' +
+      Object.keys(groups).map(function (g) { return "<h3>" + g[0].toUpperCase() + g.slice(1) + '</h3><div class="s-swatches">' + groups[g].map(sw).join("") + "</div>"; }).join("") + "</section>");
+
+    // ---------- palette ----------
+    var ramps = {};
+    Object.keys(light).forEach(function (k) {
+      var m = k.match(/^--p-color-([a-z-]+?)-(\d+|tint-[a-z]+|gradient-dark-\d|white-\d+|backdrop|scrim|success|warning|error|info|gen-ed|program-core|electives|environmental)$/);
+      if (m) (ramps[m[1]] = ramps[m[1]] || []).push(k);
+    });
+    function ink(hex) { if (!/^#/.test(hex)) return "#000"; var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? "#111" : "#fff"; }
+    h.push('<section class="s-sec" id="palette"><h2>Palette</h2><p class="s-lede">Primitives. Product code should normally use the theme tokens above; these are here for reference and for building new theme tokens.</p>' +
+      Object.keys(ramps).map(function (r) {
+        return '<div class="s-ramp"><b>' + esc(r) + "</b>" + ramps[r].map(function (k) {
+          return '<button data-copy="var(' + k + ')" title="var(' + k + ')" style="background:' + light[k] + ";color:" + ink(light[k]) + '"><span>' + esc(k.replace("--p-color-" + r + "-", "")) + "</span><span>" + esc(light[k]) + "</span></button>";
+        }).join("") + "</div>";
+      }).join("") + "</section>");
+
+    // ---------- typography ----------
+    var sizes = Object.keys(light).filter(function (k) { return /^--p-font-size-/.test(k); });
+    h.push('<section class="s-sec" id="type"><h2>Typography</h2><p class="s-lede">' + esc(org.fonts.display) + " for headings and big numbers, " + esc(org.fonts.sans) + " for everything else. Headings take their family and weight from the audience tokens.</p>" +
+      '<div class="s-type"><small>Display</small><div style="font:var(--ds-heading-weight) 40px/1.15 var(--ds-heading-font);color:var(--ds-text-heading)">Your path to graduation</div></div>' +
+      '<div class="s-type"><small>Sans</small><div style="font:400 16px/1.6 var(--ds-font-sans)">Post in your course by Saturday to stay enrolled. Terms are five weeks, usually one course at a time.</div></div>' +
+      sizes.slice().reverse().map(function (k) {
+        var big = parseInt(light[k], 10) >= 20;
+        return '<div class="s-type"><small><code>' + k + "</code><br>" + light[k] + '</small><div style="font-size:var(' + k + ");line-height:1.3;" + (big ? "font-family:var(--ds-heading-font);font-weight:var(--ds-heading-weight);color:var(--ds-text-heading)" : "") + '">Degree Progress and registration</div></div>';
+      }).join("") +
+      "<h3>Weights</h3>" + code(Object.keys(light).filter(function (k) { return /^--p-font-weight/.test(k); }).map(function (k) { return k + ": " + light[k] + ";"; }).join("\n")) + "</section>");
+
+    // ---------- space & radius ----------
+    var space = Object.keys(light).filter(function (k) { return /^--p-space-/.test(k); });
+    var radii = Object.keys(light).filter(function (k) { return /^--p-radius-/.test(k); });
+    h.push('<section class="s-sec" id="space"><h2>Spacing and radius</h2><p class="s-lede">Spacing uses a 4px base with a few in-between steps. Controls use <code>--ds-radius-control</code>; cards and panels use <code>--ds-radius-container</code>, which changes by audience.</p><div class="s-scale">' +
+      space.map(function (k) { return '<div><code>' + k + "</code><span>" + light[k] + '</span><i style="width:' + light[k] + '"></i></div>'; }).join("") +
+      '</div><h3>Radius</h3><div class="s-radii">' + radii.map(function (k) { return '<div><i style="border-radius:min(var(' + k + '),36px)"></i><code>' + k.replace("--p-radius-", "") + "</code>" + light[k] + "</div>"; }).join("") +
+      '<div><i style="border-radius:var(--ds-radius-container)"></i><code>container</code>audience</div></div></section>');
+
+    // ---------- motion ----------
+    var mot = Object.keys(light).filter(function (k) { return /^--p-(motion|breakpoint|layout|line-height|letter-spacing|opacity|progress)/.test(k); });
+    h.push('<section class="s-sec" id="motion"><h2>Motion, breakpoints and other scales</h2>' + code(mot.map(function (k) { return k + ": " + light[k] + ";"; }).join("\n")) + "</section>");
+
+    // ---------- components ----------
+    function compCard(c, isPat) {
+      var tid = "t-" + c.id;
+      var tabs = '<div class="s-comp-tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="html">HTML</button>' +
+        (c.tokens && c.tokens.length ? '<button role="tab" aria-selected="false" data-tab="tokens">Tokens</button>' : "") +
+        (c.a11y && c.a11y.length ? '<button role="tab" aria-selected="false" data-tab="a11y">Accessibility</button>' : "") + "</div>";
+      var body = '<div class="s-comp-b" data-pane="html">' + code(c.html) + "</div>" +
+        (c.tokens && c.tokens.length ? '<div class="s-comp-b" data-pane="tokens" hidden><div class="s-tok">' + c.tokens.map(function (k) {
+          var v = light[k] || ""; var col = /^#|^rgba/.test(v);
+          return '<button data-copy="var(' + k + ')" title="' + esc(v) + '">' + (col ? '<i style="--c:var(' + k + ')"></i>' : "") + esc(k) + "</button>";
+        }).join("") + "</div></div>" : "") +
+        (c.a11y && c.a11y.length ? '<div class="s-comp-b" data-pane="a11y" hidden><ul>' + c.a11y.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul></div>" : "");
+      return '<article class="s-comp" id="' + c.id + '" data-name="' + esc((c.name + " " + c.cat + " " + c.desc).toLowerCase()) + '" data-cat="' + esc(c.cat) + '"><div class="s-comp-h"><div><h3>' + esc(c.name) + "</h3><p>" + esc(c.desc) + "</p></div>" +
+        (isPat ? "" : '<span class="s-tag' + (c.from === "wireframe" ? " wf" : "") + '">' + (c.from === "wireframe" ? "From wireframes" : "Core") + "</span>") +
+        '</div><div class="s-preview portal">' + c.html + "</div>" + tabs + body + "</article>";
+    }
+    h.push('<section class="s-sec" id="components"><h2>Components</h2><p class="s-lede">' + comps.length + ' components. "From wireframes" means it appears in this org\'s wireframes; "Core" components are standard for every org.</p>' +
+      '<div class="s-filter"><input type="search" id="cq" placeholder="Filter components" aria-label="Filter components"><button class="s-pill" data-cat="" aria-pressed="true">All</button>' +
+      cats.map(function (c) { return '<button class="s-pill" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + "</button>"; }).join("") + "</div>" +
+      cats.map(function (c) { return '<div id="cat-' + c.toLowerCase().replace(/\s+/g, "-") + '" class="s-catgrp">' + comps.filter(function (x) { return x.cat === c; }).map(function (x) { return compCard(x); }).join("") + "</div>"; }).join("") +
+      "</section>");
+    h.push('<section class="s-sec" id="patterns"><h2>Patterns</h2><p class="s-lede">Common page layouts built from the components.</p>' + pats.map(function (p) { return compCard(p, true); }).join("") + "</section>");
+
+    // ---------- tokens ----------
+    var all = Object.keys(light).filter(function (k) { return !/^--p-/.test(k); }).concat(Object.keys(light).filter(function (k) { return /^--p-/.test(k); }));
+    h.push('<section class="s-sec" id="tokens"><h2>All tokens</h2><p class="s-lede">' + all.length + ' tokens. Click a row to copy its variable.</p><div class="s-filter"><input type="search" id="tq" placeholder="Filter tokens, e.g. surface or #2D5016" aria-label="Filter tokens"></div><div class="s-table-wrap s-scroll"><table class="s-table" id="ttab"><thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>References</th></tr></thead><tbody>' +
+      all.map(function (k) {
+        var v = light[k], d = dark[k] && dark[k] !== v ? dark[k] : "", col = /^#|^rgba/.test(v);
+        return '<tr data-copy="var(' + k + ')" style="cursor:pointer"><td><code>' + esc(k) + "</code></td><td>" + (col ? '<span class="s-chipc"><i style="--c:' + esc(v) + '"></i>' + esc(v) + "</span>" : esc(v)) + "</td><td>" +
+          (d ? '<span class="s-chipc"><i style="--c:' + esc(d) + '"></i>' + esc(d) + "</span>" : '<span style="color:var(--ds-text-subtle)">same</span>') + "</td><td><code>" + esc((refs[k] || "").replace(/var\((--[^)]+)\)/, "$1")) + "</code></td></tr>";
+      }).join("") + "</tbody></table></div></section>");
+
+    // ---------- audit ----------
+    h.push('<section class="s-sec" id="audit"><h2>Token audit</h2><p class="s-lede">Generated on every build. Contrast uses WCAG 2.2 AA: 4.5:1 for text, 3:1 for UI parts such as borders and focus rings. Semi-transparent colors are blended onto the raised surface first. These are flags for the Figma file, not changes I made to it; where the component CSS works around one, the component\'s Accessibility tab says so.</p>' +
+      '<div class="s-table-wrap" style="margin-bottom:24px">' + audit.issues.map(function (i) {
+        return '<div class="s-issue"><span class="s-sev ' + i.severity + '">' + i.severity + "</span><b>" + esc(i.title) + "</b><p>" + esc(i.detail) + "</p></div>";
+      }).join("") + "</div><h3>Contrast checks</h3>" +
+      '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Pair</th><th>Need</th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
+      audit.contrast.map(function (r) {
+        var cell = function (v) { return v == null ? "-" : '<span class="' + (v >= r.need ? "s-pass" : "s-fail") + '">' + v + ":1</span>"; };
+        return "<tr><td>" + esc(r.label) + '<br><code style="font-size:11px;color:var(--ds-text-subtle)">' + esc(r.fg) + " on " + esc(r.bg) + "</code></td><td>" + r.need + ":1</td><td>" + cell(r.light) + "</td><td>" + cell(r.dark) + "</td></tr>";
+      }).join("") + "</tbody></table></div></section>");
+
+    // ---------- changelog ----------
+    h.push('<section class="s-sec" id="changelog"><h2>Changelog</h2>' + org.changelog.map(function (c) {
+      return "<h3>" + esc(c.version) + ' <span style="font-weight:400;color:var(--ds-text-subtle);font-size:14px">' + esc(c.date) + "</span></h3><ul>" + c.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
+    }).join("") + "</section>");
+
+    h.push('</main></div><div class="s-toast" role="status"></div>');
+    app.innerHTML = h.join("");
+    document.title = (org.name) + " Design System";
+    wire(audiences);
+  }
+
+  function wire(audiences) {
+    var root = document.documentElement;
+    var themeSel = document.getElementById("themeSel"), audSel = document.getElementById("audSel");
+    function setTheme(v) { if (v === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", v); store.set("ds-theme", v); }
+    themeSel.value = store.get("ds-theme") || "auto"; setTheme(themeSel.value);
+    themeSel.onchange = function () { setTheme(themeSel.value); };
+    if (audSel) {
+      var a = store.get("ds-aud"); if (a && audiences.indexOf(a) >= 0) audSel.value = a;
+      root.setAttribute("data-audience", audSel.value);
+      audSel.onchange = function () { root.setAttribute("data-audience", audSel.value); store.set("ds-aud", audSel.value); };
+    }
+    document.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-copy]");
+      if (c && !e.target.closest(".s-preview")) {
+        var txt = c.getAttribute("data-copy");
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(c.classList.contains("s-copy") ? "Copied" : "Copied " + txt); }, function () { toast("Copy failed: select and copy manually"); });
+        return;
+      }
+      var tab = e.target.closest(".s-comp-tabs button");
+      if (tab) {
+        var card = tab.closest(".s-comp");
+        card.querySelectorAll(".s-comp-tabs button").forEach(function (b) { b.setAttribute("aria-selected", b === tab); });
+        card.querySelectorAll("[data-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== tab.getAttribute("data-tab"); });
+        return;
+      }
+      var pill = e.target.closest(".s-pill");
+      if (pill) { document.querySelectorAll(".s-pill").forEach(function (p) { p.setAttribute("aria-pressed", p === pill); }); filterComps(); return; }
+      // previews: demo interactivity for toggles inside previews only
+      var pv = e.target.closest(".s-preview");
+      if (pv) {
+        if (e.target.closest("a[href='#']")) e.preventDefault();
+        var o = e.target.closest(".opt[role=radio], .switcher button, .tabs button, .s-preview .opt[aria-pressed]");
+        if (o) {
+          var grp = o.parentElement;
+          grp.querySelectorAll(":scope > " + o.tagName.toLowerCase()).forEach(function (b) {
+            var on = b === o;
+            if (b.hasAttribute("aria-checked")) b.setAttribute("aria-checked", on);
+            if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", on);
+            if (b.hasAttribute("aria-selected")) b.setAttribute("aria-selected", on);
+          });
+        }
+        var ck = e.target.closest(".ackl input");
+        if (ck) ck.closest("label").classList.toggle("on", ck.checked);
+      }
+      var menu = e.target.closest(".s-menu"), navEl = document.querySelector(".s-nav");
+      if (menu) { var open = navEl.classList.toggle("open"); menu.setAttribute("aria-expanded", open); return; }
+      if (e.target.closest(".s-nav a")) navEl.classList.remove("open");
+    });
+    function filterComps() {
+      var q = (document.getElementById("cq").value || "").toLowerCase().trim();
+      var cat = (document.querySelector(".s-pill[aria-pressed=true]") || {}).dataset;
+      cat = cat ? cat.cat : "";
+      document.querySelectorAll("#components .s-comp").forEach(function (c) {
+        c.hidden = !((!cat || c.dataset.cat === cat) && (!q || c.dataset.name.indexOf(q) >= 0));
+      });
+    }
+    document.getElementById("cq").addEventListener("input", filterComps);
+    document.getElementById("tq").addEventListener("input", function () {
+      var q = this.value.toLowerCase().trim();
+      document.querySelectorAll("#ttab tbody tr").forEach(function (r) { r.hidden = q && r.textContent.toLowerCase().indexOf(q) < 0; });
+    });
+    // scroll spy
+    var links = Array.prototype.slice.call(document.querySelectorAll(".s-nav a"));
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (en.isIntersecting) { var i = targets.indexOf(en.target); links.forEach(function (l, n) { l.classList.toggle("on", n === i); }); }
+      });
+    }, { rootMargin: "-70px 0px -70% 0px" });
+    targets.forEach(function (t) { if (t) io.observe(t); });
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }
+})();
