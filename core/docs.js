@@ -69,24 +69,21 @@
 
     // ---------- getting started ----------
     var link = '<link rel="stylesheet" href="' + org.fonts.googleFontsHref + '">\n<link rel="stylesheet" href="' + orgUrl + 'dist/tokens.css">\n<link rel="stylesheet" href="' + BASE + 'core/components.css">';
-    var kitPrompt = "Build this wireframe as a single HTML file using the wireframe kit at " + BASE + "core/wireframe-kit.css.\n" +
-      "Use only the kit's class names for components (btn, btn--pri, btn--link, field, callout info|good|warn|stop, chip you|us|done|no, panel / panel-h / panel-b, ccard, sbox, kv, stat, steps / step, hsteps / hs, details.more, opt, ackl, drop, file, dbox, pop, p-head / p-nav, icob, switcher, avatar, bar-track / bar-fill).\n" +
-      "Keep layout-only CSS in your own <style> block, and use the kit's variables (--ink, --paper, --line, ...) for any color.\n" +
-      "Keep the screen list in a left rail with data-screen sections.";
-    h.push('<section class="s-sec" id="start"><h2>Getting started</h2><p class="s-lede">The token files in the repository are the source of truth. Everything here, including the downloads, is generated from them. Dark mode follows the device setting unless <code>data-theme</code> is set.</p>' +
+    h.push('<section class="s-sec" id="start"><h2>Getting started</h2><p class="s-lede">Copy code from this page or download the files. This page always shows the latest version (v' + esc(org.version) + '); the Changelog says what changed in each one.</p>' +
       "<h3>For developers</h3><ol class=\"s-steps\">" +
-      "<li><div><b>Add the fonts, tokens and components</b>" + code(link) + "<span style=\"font-size:13px;color:var(--ds-text-subtle)\">For production, download the zip and host the files yourself; these links can change between versions.</span></div></li>" +
+      "<li><div><b>Add the fonts, tokens and components</b>" + code(link) + "<span style=\"font-size:13px;color:var(--ds-text-subtle)\">Linking to these hosted files means you get updates automatically, including changes you didn't plan for. For production, download the zip and host the files yourself, then update when the Changelog shows something you want.</span></div></li>" +
       "<li><div><b>Copy component markup</b><span>Every component below has its HTML. Classes are plain CSS; no framework required.</span></div></li>" +
       "<li><div><b>Use tokens for anything custom</b>" + code(".my-banner {\n  background: var(--ds-surface-brand-subtle);\n  color: var(--ds-text-heading);\n  border-radius: var(--ds-radius-container);\n  padding: var(--p-space-300);\n}") + "</div></li>" +
       "<li><div><b>Theme and audience</b>" + code('<html data-theme="dark">                 <!-- force dark; omit to follow the OS -->\n<html data-audience="' + (audiences[1] || audiences[0] || "") + '">            <!-- ' + audiences.join(" | ") + " -->") + "</div></li></ol>" +
-      "<h3>Token layers</h3><div class=\"s-table-wrap\"><table class=\"s-table\"><thead><tr><th>Prefix</th><th>Source file</th><th>Use it for</th></tr></thead><tbody>" +
-      "<tr><td><code>--p-*</code></td><td><code>primitives</code></td><td>Raw palette and scales (space, radius, type). Prefer the layers below for color.</td></tr>" +
-      "<tr><td><code>--ds-*</code></td><td><code>theme.light</code>, <code>theme.dark</code></td><td>Colors in product code: surfaces, text, borders, status, categories, actions.</td></tr>" +
-      "<tr><td><code>--aud-*</code></td><td><code>audience.*</code> (" + audiences.join(", ") + ")</td><td>Values that change by audience, such as container radius and heading type.</td></tr>" +
-      "<tr><td><code>--c-*</code></td><td><code>components</code></td><td>Per-component decisions. Used by components.css; override to restyle one component.</td></tr></tbody></table></div>" +
-      "<h3>Working with Claude Code</h3><p>Designers and developers make changes by asking Claude Code in this repository. It follows the repo\'s CLAUDE.md: edit the token or component, rebuild, check contrast, update the changelog. Some examples:</p>" +
-      code('Make the ' + org.name + ' brand green slightly warmer and check contrast still passes.\nAdd a "Waitlisted" status chip to the ' + org.name + ' design system.\nAdd a date picker component, styled with the existing input tokens.\nTurn screens/advising-wireframe.html into designed screens for ' + org.name + ', audience student.') +
-      "<h3>Wireframes that convert</h3><p>Wireframes built with the shared kit become designed screens by swapping one stylesheet. Paste this into Claude when you start a wireframe:</p>" + code(kitPrompt) + "</section>");
+      "<h3>Token layers</h3><div class=\"s-table-wrap\"><table class=\"s-table\"><thead><tr><th>Prefix</th><th>Use it for</th></tr></thead><tbody>" +
+      "<tr><td><code>--ds-*</code></td><td>Colors in your code: surfaces, text, borders, status, categories, actions. These switch for dark mode.</td></tr>" +
+      "<tr><td><code>--p-*</code></td><td>Spacing, radius and type scales. The raw palette is here too, but use <code>--ds-*</code> for color so dark mode works.</td></tr>" +
+      "<tr><td><code>--aud-*</code></td><td>Values that change by audience (" + audiences.join(", ") + "), such as container radius and heading type.</td></tr>" +
+      "<tr><td><code>--c-*</code></td><td>Per-component values used by components.css.</td></tr></tbody></table></div>" +
+      "<h3>For designers</h3><ol class=\"s-steps\">" +
+      "<li><div><b>Colors and values</b><span>Click any swatch or token on this page to copy it. Color lists every color with its light and dark value; All tokens has everything else.</span></div></li>" +
+      "<li><div><b>Logos, type and screens</b><span>Logos download as SVG from Logos. Fonts are " + esc(org.fonts.display) + " and " + esc(org.fonts.sans) + " (Google Fonts). Screens shows the designed versions of the wireframes.</span></div></li>" +
+      "<li><div><b>Everything at once</b><span>The Download button at the top gets the zip: tokens in every format, components, and logos.</span></div></li></ol></section>");
 
     // ---------- screens ----------
     h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens, prototype controls and design notes; only the stylesheet changes.</p><div class="s-cards">' +
@@ -96,13 +93,12 @@
 
     // ---------- downloads ----------
     var dls = [
-      ["dist/" + man.zip, "Everything (zip)", "Tokens in all formats, components.css, token source files, logos and a README."],
+      ["dist/" + man.zip, "Everything (zip)", "Tokens in every format, components.css, logos and a README."],
       ["dist/tokens.css", "tokens.css", "CSS custom properties, light/dark and audiences."],
       [BASE + "core/components.css", "components.css", "Component styles (shared by all orgs, styled by tokens)."],
       ["dist/tokens.json", "tokens.json", "Resolved values for light, dark and each audience, plus references."],
       ["dist/tailwind.preset.js", "tailwind.preset.js", "Tailwind theme preset that points at the CSS variables."],
-      ["dist/audit.json", "audit.json", "Contrast checks and structural findings."],
-      [BASE + "core/wireframe-kit.css", "wireframe-kit.css", "Grayscale kit for wireframes that convert to this system."]
+      ["dist/audit.json", "audit.json", "Contrast checks for every color pairing, light and dark."]
     ];
     h.push('<section class="s-sec" id="downloads"><h2>Downloads</h2><p class="s-lede">Built ' + esc(man.built) + '.</p><div class="s-cards">' +
       dls.map(function (d) { return '<a class="s-card" href="' + esc(d[0]) + '" download><b>' + esc(d[1]) + "</b><span>" + esc(d[2]) + '</span><span class="s-go">Download</span></a>'; }).join("") + "</div></section>");

@@ -15,9 +15,10 @@ HTML, designed screens, downloads, accessibility checks and a changelog. The sit
 One component library is shared by every org, and each org's design tokens restyle it.
 Think of one set of recipes cooked from a different pantry at each org.
 
-The token files in `orgs/<slug>/tokens/` are the source of truth. Designers and developers make
-changes by asking Claude Code in this repository; `CLAUDE.md` holds the rules and steps it follows
-(token layers, contrast checks, versioning, adding components, converting wireframes, adding orgs).
+The token files in `orgs/<slug>/tokens/` are the source of truth. Only the repo owner edits them,
+through Claude Code; `CLAUDE.md` holds the rules it follows (token layers, contrast checks,
+backward compatibility, versioning, components, wireframes, new orgs). Each org's designers and
+developers only use the published page: copying markup and values, or downloading files.
 
 ```bash
 node scripts/build-tokens.mjs --strict    # rebuild every org; fails if a contrast check fails

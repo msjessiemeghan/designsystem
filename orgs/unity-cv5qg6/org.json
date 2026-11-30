@@ -40,10 +40,8 @@
       "version": "0.4.0",
       "date": "2026-11-30",
       "notes": [
-        "The token files in this repository are now the source of truth; there's no Figma round-trip. Teams make changes through Claude Code.",
-        "All fixes from 0.2.0 and 0.3.0 are now part of the tokens themselves. Every color value is unchanged from 0.3.0.",
-        "Token files simplified to plain W3C design-token JSON, with descriptions on tokens whose purpose isn't obvious from the name.",
-        "The build now stops on broken references and reports contrast on every run."
+        "Behind-the-scenes cleanup of how the tokens are stored. Every color and value is the same as 0.3.0, so nothing to update.",
+        "Download zip: the tokens folder now holds plain W3C design-token JSON (it previously held Figma exports)."
       ]
     },
     {

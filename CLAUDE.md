@@ -1,8 +1,22 @@
 # Design systems repo
 
 Multi-org design systems published with GitHub Pages at `https://msjessiemeghan.github.io/designsystem/`.
-Designers and developers change things by asking Claude Code here. There is no Figma round-trip:
-**the token files in this repo are the source of truth.**
+The repo owner is the only person who edits it, through Claude Code. Each org's designers and
+developers only read the published pages: they copy markup and values, link the hosted CSS, or
+download the zip. There is no Figma round-trip: **the token files in this repo are the source of truth.**
+
+## Treat everything published as a public API
+
+Teams paste component markup into their products and may link `dist/tokens.css` and
+`core/components.css` directly, so a push changes their sites. Before changing anything:
+
+- Don't rename or remove CSS classes or token variables. If one must go, keep the old name working
+  (an alias such as `--ds-old: var(--ds-new);` or a duplicate selector) for at least one minor version,
+  and mark it deprecated in the changelog.
+- Changes to `core/components.css` reach every org at once; check each org's page.
+- Write changelog entries for the teams reading them: what looks or works differently and whether
+  they need to do anything (for example "re-copy the Tabs markup"). No file names or internal detail.
+- Keep contributor instructions off the org pages; those pages are for the teams only.
 
 ## Layout
 
@@ -84,6 +98,17 @@ and dark (Playwright, or `python3 -m http.server` and a browser). Then:
 - Check every org's page, since the change ships to all of them.
 
 ## Wireframes -> designed screens
+
+When starting a new wireframe in Claude, use this prompt so it converts cleanly:
+
+> Build this wireframe as a single HTML file using the wireframe kit at
+> https://msjessiemeghan.github.io/designsystem/core/wireframe-kit.css. Use only the kit's class
+> names for components (btn, btn--pri, btn--link, field, callout info|good|warn|stop,
+> chip you|us|done|no, panel / panel-h / panel-b, ccard, sbox, kv, stat, steps / step,
+> hsteps / hs, details.more, opt, ackl, drop, file, dbox, pop, p-head / p-nav, icob, switcher,
+> avatar, bar-track / bar-fill). Keep layout-only CSS in your own <style> block, and use the kit's
+> variables (--ink, --paper, --line, ...) for any color. Keep the screen list in a left rail with
+> data-screen sections.
 
 1. Put the wireframe at `orgs/<slug>/screens/<name>-wireframe.html`. Best results come from
    wireframes built on `core/wireframe-kit.css` class names.
