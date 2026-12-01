@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "updated": "2026-12-01",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.7.3",
+      "date": "2026-12-01",
+      "notes": [
+        "The three sets of designed screens now link to each other: references like \"Financial Aid file B1\" or \"Student Portal DP4\" open that screen in the other set.",
+        "Every screen has its own address (for example financial-aid.html#B1), so you can link straight to it. Nothing to update."
+      ]
+    },
     {
       "version": "0.7.2",
       "date": "2026-12-01",

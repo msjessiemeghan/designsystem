@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-audience="applicant-student" data-has-logo><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/unity-logomark.svg"><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en" data-audience="applicant-student" data-has-logo><head><link rel="icon" href="../assets/unity-logomark.svg"><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Applicant to Student Portal · Unity</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -208,7 +208,7 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 </style>
 
 
-<!-- Unity design system v0.7.1: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.7.2: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1597,6 +1597,67 @@ document.addEventListener("click",function(e){
 });
 function fallback(t){ var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); }
 window.renderBM = render;
+})();
+</script>
+
+<style>
+a.xref{color:var(--ds-text-link);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-weight:var(--p-font-weight-medium);}
+a.xref:hover{text-decoration-style:solid;}
+</style>
+<script>
+/* Added by scripts/apply-design.mjs: deep links (#ID) and links between screen sets. */
+(function () {
+  var SETS = [{"title":"Applicant to Student Portal","href":"","ids":["BM","A1","A2","A3","A4","A5","B1","B2","B3","B4","B5","B6","B7","C1","C2","C3","C4","C5","C6","C7","C8","D1","D2","D3","D4","D5","D6","D7","E1","E2","E3","E4","E5","S1","S2","R1","R2","R3","R4","R5","S3"]},{"title":"Student Portal","href":"student-portal.html","ids":["H1","DP1","DP2","DP3","DP4","DP5","DP6","DP7","DP8","TE1","TE2","TE3","SS1","SS2","SS3","SS4","SS5","SS6","GR1","GR2","BM"]},{"title":"Financial Aid","href":"financial-aid.html","ids":["BM","A1","A2","A3","A4","A5","A6","P1","P2","P3","P4","F1","F2","F3","B1","B2","B3","P5","P6","P7","P8","P9","P10","P11","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","SA1","SA2","SA3","SA4","SA5","SA6","SA7","CA1","CA2","CA3","CA4","CA5","CA6","CA7"]}];
+  var re = new RegExp("\\b(Applicant to Student Portal|Student Portal|Financial Aid)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?", "g");
+  function code(el) { return ((el.querySelector("code") || el).textContent || "").trim(); }
+  function openScreen(id) {
+    var b = [].slice.call(document.querySelectorAll(".rail-item")).filter(function (x) { return code(x) === id; })[0];
+    if (b) { b.click(); return true; }
+    return false;
+  }
+  function target(m) {
+    var set = SETS.filter(function (s) { return s.title === m[1]; })[0];
+    if (!set) return null;
+    if (m[3] && set.ids.indexOf(m[3]) >= 0) return { href: (set.href || "") + "#" + m[3], title: "Open " + set.title + " " + m[3], self: !set.href, id: m[3] };
+    if (m[2] && set.href) return { href: set.href, title: "Open the " + set.title + " screens" };
+    return null;
+  }
+  var busy = false;
+  function linkify(root) {
+    if (busy || !root) return;
+    busy = true;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      for (var p = n.parentNode; p && p !== root; p = p.parentNode) if (/^(A|BUTTON|SCRIPT|STYLE|LABEL|SELECT|TEXTAREA|SUMMARY)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+      re.lastIndex = 0; return re.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    } });
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var text = n.nodeValue, frag = document.createDocumentFragment(), last = 0, m, did = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        var t = target(m); if (!t) continue;
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var a = document.createElement("a"); a.className = "xref"; a.href = t.href; a.title = t.title; a.textContent = m[0];
+        if (t.self) a.addEventListener("click", function (id) { return function (e) { e.preventDefault(); openScreen(id); history.replaceState(null, "", "#" + id); window.scrollTo(0, 0); var st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }; }(t.id));
+        frag.appendChild(a); last = m.index + m[0].length; did = true;
+      }
+      if (did) { frag.appendChild(document.createTextNode(text.slice(last))); n.parentNode.replaceChild(frag, n); }
+    });
+    busy = false;
+  }
+  function start() {
+    var stage = document.querySelector(".stage") || document.body;
+    if (location.hash.length > 1) openScreen(decodeURIComponent(location.hash.slice(1)));
+    linkify(stage);
+    var queued = false;
+    new MutationObserver(function () { if (queued || busy) return; queued = true; requestAnimationFrame(function () { queued = false; linkify(stage); }); })
+      .observe(stage, { childList: true, subtree: true, characterData: true });
+    var sid = document.getElementById("sid");
+    if (sid) new MutationObserver(function () { var id = sid.textContent.trim(); if (id && location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); })
+      .observe(sid, { childList: true, characterData: true, subtree: true });
+    window.addEventListener("hashchange", function () { openScreen(decodeURIComponent(location.hash.slice(1))); });
+  }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
 })();
 </script>
 </body></html>

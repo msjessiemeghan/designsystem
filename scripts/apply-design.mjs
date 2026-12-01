@@ -62,9 +62,83 @@ html = html.slice(0, anchor) + layer + html.slice(anchor);
 // Page metadata, audience, and a pointer back to the docs + original wireframe
 html = html.replace(/<html([^>]*)>/i, (m, a) => `<html${a.replace(/\s*data-audience="[^"]*"/, "")} lang="en" data-audience="${audience || ""}"${logo ? " data-has-logo" : ""}>`);
 if (mark) html = html.replace(/<head>/i, `<head><link rel="icon" href="${mark}">`);
-html = html.replace(/<head>/i, '<head><meta name="robots" content="noindex,nofollow">');
+if (!/name="robots"/.test(html)) html = html.replace(/<head>/i, '<head><meta name="robots" content="noindex,nofollow">');
 html = html.replace(/<title>([^<]*)<\/title>/i, (m, t) => `<title>${t.replace(/\s*Wireframes?\s*$/i, "")} · ${org.name}</title>`);
 html = html.replace(/(<div class="rail-head">[\s\S]*?<\/p>)/, `$1<div class="ds-applied"><span>Designed with the ${org.name} design system.</span><span><a href="${docs}">Design system</a> &middot; <a href="${wire}">Original wireframe</a></span></div>`);
+
+// Cross-file links. Every screen set listed in org.json (including this one) is a link target:
+// "Financial Aid file B1" or "Student Portal DP4" become links to that screen, and #ID in the
+// address opens a screen directly. Only codes that exist in the target file are linked.
+const sets = (org.screens || []).map((sc) => {
+  const wf = path.join(orgDir, sc.wireframe);
+  const ids = fs.existsSync(wf) ? [...new Set([...fs.readFileSync(wf, "utf8").matchAll(/<section data-screen="([A-Z0-9]+)"/g)].map((m) => m[1]))] : [];
+  return { title: sc.title, href: path.basename(sc.file) === path.basename(outRel) ? "" : rel(path.join(orgDir, sc.file)), ids };
+}).filter((x) => x.ids.length).sort((a, b) => b.title.length - a.title.length);
+const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const xrefSource = String.raw`\b(` + sets.map((x) => reEsc(x.title)).join("|") + String.raw`)(\s+(?:wireframe file|wireframes?|file))?(?:\s*\(?\s*([A-Z]{1,2}[0-9]{1,2})\b)?`;
+const xref = `
+<style>
+a.xref{color:var(--ds-text-link);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-weight:var(--p-font-weight-medium);}
+a.xref:hover{text-decoration-style:solid;}
+</style>
+<script>
+/* Added by scripts/apply-design.mjs: deep links (#ID) and links between screen sets. */
+(function () {
+  var SETS = ${JSON.stringify(sets)};
+  var re = new RegExp(${JSON.stringify(xrefSource)}, "g");
+  function code(el) { return ((el.querySelector("code") || el).textContent || "").trim(); }
+  function openScreen(id) {
+    var b = [].slice.call(document.querySelectorAll(".rail-item")).filter(function (x) { return code(x) === id; })[0];
+    if (b) { b.click(); return true; }
+    return false;
+  }
+  function target(m) {
+    var set = SETS.filter(function (s) { return s.title === m[1]; })[0];
+    if (!set) return null;
+    if (m[3] && set.ids.indexOf(m[3]) >= 0) return { href: (set.href || "") + "#" + m[3], title: "Open " + set.title + " " + m[3], self: !set.href, id: m[3] };
+    if (m[2] && set.href) return { href: set.href, title: "Open the " + set.title + " screens" };
+    return null;
+  }
+  var busy = false;
+  function linkify(root) {
+    if (busy || !root) return;
+    busy = true;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      for (var p = n.parentNode; p && p !== root; p = p.parentNode) if (/^(A|BUTTON|SCRIPT|STYLE|LABEL|SELECT|TEXTAREA|SUMMARY)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+      re.lastIndex = 0; return re.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    } });
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var text = n.nodeValue, frag = document.createDocumentFragment(), last = 0, m, did = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        var t = target(m); if (!t) continue;
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var a = document.createElement("a"); a.className = "xref"; a.href = t.href; a.title = t.title; a.textContent = m[0];
+        if (t.self) a.addEventListener("click", function (id) { return function (e) { e.preventDefault(); openScreen(id); history.replaceState(null, "", "#" + id); window.scrollTo(0, 0); var st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }; }(t.id));
+        frag.appendChild(a); last = m.index + m[0].length; did = true;
+      }
+      if (did) { frag.appendChild(document.createTextNode(text.slice(last))); n.parentNode.replaceChild(frag, n); }
+    });
+    busy = false;
+  }
+  function start() {
+    var stage = document.querySelector(".stage") || document.body;
+    if (location.hash.length > 1) openScreen(decodeURIComponent(location.hash.slice(1)));
+    linkify(stage);
+    var queued = false;
+    new MutationObserver(function () { if (queued || busy) return; queued = true; requestAnimationFrame(function () { queued = false; linkify(stage); }); })
+      .observe(stage, { childList: true, subtree: true, characterData: true });
+    var sid = document.getElementById("sid");
+    if (sid) new MutationObserver(function () { var id = sid.textContent.trim(); if (id && location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); })
+      .observe(sid, { childList: true, characterData: true, subtree: true });
+    window.addEventListener("hashchange", function () { openScreen(decodeURIComponent(location.hash.slice(1))); });
+  }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+})();
+</script>
+`;
+html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, xref + "</body>") : html + xref;
 
 fs.writeFileSync(outPath, html);
 console.log(`wrote ${path.relative(ROOT, outPath)}`);
