@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "updated": "2026-12-01",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -18,9 +18,15 @@
       "dark": "theme.dark.tokens.json"
     },
     "audiences": {
-      "applicant": "audience.applicant.tokens.json",
-      "prospect": "audience.prospect.tokens.json",
-      "student": "audience.student.tokens.json"
+      "applicant-student": {
+        "file": "audience.applicant-student.tokens.json",
+        "label": "Applicant/Student",
+        "aliases": [
+          "applicant",
+          "student"
+        ]
+      },
+      "prospect": "audience.prospect.tokens.json"
     },
     "components": "components.tokens.json"
   },
@@ -30,12 +36,20 @@
       "file": "screens/student-portal.html",
       "wireframe": "screens/student-portal-wireframe.html",
       "count": 20,
-      "audience": "student",
+      "audience": "applicant-student",
       "updated": "2026-12-01",
       "summary": "Home, Degree Progress, Transfer Evaluation, Student Support (ADA) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.7.0",
+      "date": "2026-12-01",
+      "notes": [
+        "Applicant and Student are now one audience, Applicant/Student, since they always looked the same. Use data-audience=\"applicant-student\".",
+        "data-audience=\"applicant\" and \"student\" still work for now but are deprecated; switch to \"applicant-student\" when you next update. Nothing looks different."
+      ]
+    },
     {
       "version": "0.6.1",
       "date": "2026-12-01",

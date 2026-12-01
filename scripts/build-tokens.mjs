@@ -145,7 +145,10 @@ function buildOrg(slugDir) {
 
   const prim = load(src, cfg.primitives);
   const theme = { light: load(src, cfg.theme.light), dark: load(src, cfg.theme.dark) };
-  const aud = Object.fromEntries(Object.entries(cfg.audiences || {}).map(([k, f]) => [k, load(src, f)]));
+  // audiences: { key: "file" } or { key: { file, label, aliases: ["old-name"] } }. Aliases keep old
+  // data-audience values working after audiences are merged or renamed.
+  const audCfg = Object.fromEntries(Object.entries(cfg.audiences || {}).map(([k, v]) => [k, typeof v === "string" ? { file: v } : v]));
+  const aud = Object.fromEntries(Object.entries(audCfg).map(([k, v]) => [k, load(src, v.file)]));
   const comp = { light: load(src, compCfg.light), dark: load(src, compCfg.dark) };
 
   const primNames = new Set(prim.map(key));
@@ -208,7 +211,11 @@ function buildOrg(slugDir) {
   L.push(`@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${darkDecl("    ")}\n  }\n}`);
   L.push(`:root[data-theme="dark"],\n[data-theme="dark"] {\n${darkDecl("  ")}\n}`);
   const audKeys = Object.keys(aud);
-  audKeys.forEach((a, i) => L.push(block(i === 0 ? `:root,\n[data-audience="${a}"]` : `[data-audience="${a}"]`, aud[a], "aud")));
+  audKeys.forEach((a, i) => {
+    const sel = [a, ...(audCfg[a].aliases || [])].map((n) => `[data-audience="${n}"]`);
+    if (audCfg[a].aliases?.length) L.push(`/* data-audience="${audCfg[a].aliases.join('" and "')}" still work${audCfg[a].aliases.length === 1 ? "s" : ""} but ${audCfg[a].aliases.length === 1 ? "is" : "are"} deprecated: use "${a}". */`);
+    L.push(block((i === 0 ? [":root", ...sel] : sel).join(",\n"), aud[a], "aud"));
+  });
   // Contract the shared component CSS relies on, so every org exposes the same names.
   L.push(`:root {
   --ds-font-sans: var(--p-font-family-sans);
@@ -233,6 +240,7 @@ function buildOrg(slugDir) {
     light: resolved.light,
     dark: Object.fromEntries(Object.entries(resolved.dark).filter(([k, v]) => !k.startsWith("--p-") && resolved.light[k] !== v)),
     audiences: audResolved,
+    audienceInfo: Object.fromEntries(audKeys.map((a) => [a, { label: audCfg[a].label || a[0].toUpperCase() + a.slice(1), aliases: audCfg[a].aliases || [] }])),
     references: {
       theme: Object.fromEntries(theme.light.map((t) => [`--ds-${cssName(t.path)}`, cssValue(t)])),
       components: Object.fromEntries(comp.light.map((t) => [`--c-${cssName(t.path)}`, cssValue(t)])),

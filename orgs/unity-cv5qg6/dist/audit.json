@@ -357,7 +357,7 @@
       "severity": "info",
       "area": "Structure",
       "title": "Audiences differ in 1 token",
-      "detail": "applicant, prospect, student differ in: --aud-radius-container. Fine if they'll diverge further; otherwise fewer audiences are easier to keep in sync."
+      "detail": "applicant-student, prospect differ in: --aud-radius-container. Fine if they'll diverge further; otherwise fewer audiences are easier to keep in sync."
     }
   ]
 }

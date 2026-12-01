@@ -24,6 +24,7 @@
   function render(org, T, audit, man) {
     var R = window.DS_REGISTRY, comps = R.components, pats = R.patterns;
     var audiences = Object.keys(T.audiences || {});
+    var audLabel = function (a) { return (T.audienceInfo && T.audienceInfo[a] && T.audienceInfo[a].label) || (a ? a[0].toUpperCase() + a.slice(1) : ""); };
     var light = T.light, dark = T.dark;
     var refs = Object.assign({}, T.references.theme, T.references.components);
     var dv = function (k) { return dark[k] || light[k]; };
@@ -50,7 +51,7 @@
     var h = [];
     h.push('<header class="s-top"><button class="s-ctl s-menu" aria-label="Sections" aria-expanded="false" style="all:unset;cursor:pointer;padding:6px;color:inherit">&#9776;</button>' +
       '<a class="s-brand" href="#overview">' + (hdr.logo ? '<img src="' + esc(hdr.logo) + '" alt="' + esc(org.fullName || org.name) + '" height="40">' : "<b>" + esc(org.name.toUpperCase()) + "</b>") + '<span>Design system</span></a><span class="s-ver">v' + esc(org.version) + '</span><span class="s-sp"></span>' +
-      (audiences.length ? '<span class="s-ctl s-aud"><label for="audSel">Audience</label><select id="audSel">' + audiences.map(function (a) { return '<option value="' + a + '">' + a[0].toUpperCase() + a.slice(1) + "</option>"; }).join("") + "</select></span>" : "") +
+      (audiences.length ? '<span class="s-ctl s-aud"><label for="audSel">Audience</label><select id="audSel">' + audiences.map(function (a) { return '<option value="' + a + '">' + esc(audLabel(a)) + "</option>"; }).join("") + "</select></span>" : "") +
       '<span class="s-ctl"><label for="themeSel">Theme</label><select id="themeSel"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></span>' +
       '<a class="s-dl" href="dist/' + esc(man.zip) + '" download>Download</a></header>');
     h.push('<div class="s-wrap"><nav class="s-nav" aria-label="Sections">' + nav.map(function (g) {
@@ -85,7 +86,7 @@
       "<h3>Token layers</h3><div class=\"s-table-wrap\"><table class=\"s-table\"><thead><tr><th>Prefix</th><th>Use it for</th></tr></thead><tbody>" +
       "<tr><td><code>--ds-*</code></td><td>Colors in your code: surfaces, text, borders, status, categories, actions. These switch for dark mode.</td></tr>" +
       "<tr><td><code>--p-*</code></td><td>Spacing, radius and type scales. The raw palette is here too, but use <code>--ds-*</code> for color so dark mode works.</td></tr>" +
-      "<tr><td><code>--aud-*</code></td><td>Values that change by audience (" + audiences.join(", ") + "), such as container radius and heading type.</td></tr>" +
+      "<tr><td><code>--aud-*</code></td><td>Values that change by audience (" + audiences.map(audLabel).join(", ") + "), such as container radius and heading type.</td></tr>" +
       "<tr><td><code>--c-*</code></td><td>Per-component values used by components.css.</td></tr></tbody></table></div>" +
       "<h3>For designers</h3><ol class=\"s-steps\">" +
       "<li><div><b>Colors and values</b><span>Click any swatch or token on this page to copy it. Color lists every color with its light and dark value; All tokens has everything else.</span></div></li>" +
@@ -95,7 +96,7 @@
     // ---------- screens ----------
     h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens, prototype controls and design notes; only the stylesheet changes.</p><div class="s-cards">' +
       org.screens.map(function (s) {
-        return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + esc(s.audience) + " &middot; updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px"><a class="btn btn--pri btn--sm" href="' + esc(s.file) + '">Open designed</a><a class="btn btn--sm" href="' + esc(s.wireframe) + '">Original wireframe</a></span></div>';
+        return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + esc(audLabel(s.audience)) + " &middot; updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px"><a class="btn btn--pri btn--sm" href="' + esc(s.file) + '">Open designed</a><a class="btn btn--sm" href="' + esc(s.wireframe) + '">Original wireframe</a></span></div>';
       }).join("") + "</div></section>");
 
     // ---------- downloads ----------

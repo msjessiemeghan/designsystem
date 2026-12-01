@@ -54,6 +54,9 @@ Files: `primitives.tokens.json`, `theme.light.tokens.json`, `theme.dark.tokens.j
 - **Every theme token needs a value in both `theme.light` and `theme.dark`.**
 - Audience files hold only what genuinely differs by audience (container radius, heading type).
   Don't put colors there; they don't switch for dark mode.
+- Audiences in `org.json` can be `"key": "file"` or `"key": { "file", "label", "aliases" }`. When
+  merging or renaming an audience, list the old keys in `aliases` so existing `data-audience`
+  values keep working, and say in the changelog that they're deprecated.
 - `text/muted` is for disabled text only. Anything people need to read uses `text/subtle` or stronger.
 - Numbers get units from their names in the build: sizes are px, `duration` ms, `weight`,
   `opacity` and `line-height` unitless, `letter-spacing` is a percent of font size.
