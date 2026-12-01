@@ -75,7 +75,10 @@ const sets = (org.screens || []).map((sc) => {
   return { title: sc.title, href: path.basename(sc.file) === path.basename(outRel) ? "" : rel(path.join(orgDir, sc.file)), ids };
 }).filter((x) => x.ids.length).sort((a, b) => b.title.length - a.title.length);
 const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const xrefSource = String.raw`\b(` + sets.map((x) => reEsc(x.title)).join("|") + String.raw`)(\s+(?:wireframe file|wireframes?|file))?(?:\s*\(?\s*([A-Z]{1,2}[0-9]{1,2})\b)?`;
+// Group 1-3: another set's title (+ "file"/"wireframes") (+ code). Group 4: a bare code from this file.
+const own = sets.find((x) => !x.href);
+const xrefSource = String.raw`\b(` + sets.map((x) => reEsc(x.title)).join("|") + String.raw`)(\s+(?:wireframe file|wireframes?|file))?(?:\s*\(?\s*([A-Z]{1,2}[0-9]{1,2})\b)?`
+  + (own ? String.raw`|\b(` + [...own.ids].sort((a, b) => b.length - a.length).join("|") + String.raw`)\b` : "");
 const xref = `
 <style>
 a.xref{color:var(--ds-text-link);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-weight:var(--p-font-weight-medium);}
@@ -93,6 +96,11 @@ a.xref:hover{text-decoration-style:solid;}
     return false;
   }
   function target(m) {
+    if (m[4]) { // same-file code; a screen's mention of itself stays plain text
+      var cur = document.getElementById("sid");
+      if (cur && cur.textContent.trim() === m[4]) return null;
+      return { href: "#" + m[4], title: "Go to " + m[4], self: true, id: m[4] };
+    }
     var set = SETS.filter(function (s) { return s.title === m[1]; })[0];
     if (!set) return null;
     if (m[3] && set.ids.indexOf(m[3]) >= 0) return { href: (set.href || "") + "#" + m[3], title: "Open " + set.title + " " + m[3], self: !set.href, id: m[3] };

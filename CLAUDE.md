@@ -139,7 +139,8 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
 3. Add it to `screens` in `org.json` (title, file, wireframe, count, audience, updated, summary).
    Then re-run `apply-design.mjs` for **every** screen set in that org. Designed screens link to
    each other: a mention of another set's title plus a screen code ("Financial Aid file B1",
-   "Student Portal DP4") becomes a link, and `#ID` in the address opens that screen. The `title`
+   "Student Portal DP4") becomes a link, bare codes for screens in the same file ("see S3") link
+   within it, and `#ID` in the address opens that screen. The `title`
    in `org.json` is what's matched, and each file only knows the sets that existed when it was
    generated.
 4. Screenshot a few screens in light and dark; if something looks off, fix it in

@@ -593,7 +593,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.7.2: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.7.3: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -2370,7 +2370,7 @@ a.xref:hover{text-decoration-style:solid;}
 /* Added by scripts/apply-design.mjs: deep links (#ID) and links between screen sets. */
 (function () {
   var SETS = [{"title":"Applicant to Student Portal","href":"applicant-to-student.html","ids":["BM","A1","A2","A3","A4","A5","B1","B2","B3","B4","B5","B6","B7","C1","C2","C3","C4","C5","C6","C7","C8","D1","D2","D3","D4","D5","D6","D7","E1","E2","E3","E4","E5","S1","S2","R1","R2","R3","R4","R5","S3"]},{"title":"Student Portal","href":"","ids":["H1","DP1","DP2","DP3","DP4","DP5","DP6","DP7","DP8","TE1","TE2","TE3","SS1","SS2","SS3","SS4","SS5","SS6","GR1","GR2","BM"]},{"title":"Financial Aid","href":"financial-aid.html","ids":["BM","A1","A2","A3","A4","A5","A6","P1","P2","P3","P4","F1","F2","F3","B1","B2","B3","P5","P6","P7","P8","P9","P10","P11","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","SA1","SA2","SA3","SA4","SA5","SA6","SA7","CA1","CA2","CA3","CA4","CA5","CA6","CA7"]}];
-  var re = new RegExp("\\b(Applicant to Student Portal|Student Portal|Financial Aid)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?", "g");
+  var re = new RegExp("\\b(Applicant to Student Portal|Student Portal|Financial Aid)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?|\\b(DP1|DP2|DP3|DP4|DP5|DP6|DP7|DP8|TE1|TE2|TE3|SS1|SS2|SS3|SS4|SS5|SS6|GR1|GR2|H1|BM)\\b", "g");
   function code(el) { return ((el.querySelector("code") || el).textContent || "").trim(); }
   function openScreen(id) {
     var b = [].slice.call(document.querySelectorAll(".rail-item")).filter(function (x) { return code(x) === id; })[0];
@@ -2378,6 +2378,11 @@ a.xref:hover{text-decoration-style:solid;}
     return false;
   }
   function target(m) {
+    if (m[4]) { // same-file code; a screen's mention of itself stays plain text
+      var cur = document.getElementById("sid");
+      if (cur && cur.textContent.trim() === m[4]) return null;
+      return { href: "#" + m[4], title: "Go to " + m[4], self: true, id: m[4] };
+    }
     var set = SETS.filter(function (s) { return s.title === m[1]; })[0];
     if (!set) return null;
     if (m[3] && set.ids.indexOf(m[3]) >= 0) return { href: (set.href || "") + "#" + m[3], title: "Open " + set.title + " " + m[3], self: !set.href, id: m[3] };

@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "updated": "2026-12-01",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.7.4",
+      "date": "2026-12-01",
+      "notes": [
+        "In the designed screens, references to other screens in the same set (\"see S3\", \"(DP5, DP6)\") are now links too. Nothing to update."
+      ]
+    },
     {
       "version": "0.7.3",
       "date": "2026-12-01",
