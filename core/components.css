@@ -125,7 +125,7 @@ html:root:root {
   min-height: 40px; padding: var(--p-space-100) var(--p-space-400);
   font: var(--p-font-weight-medium) var(--p-font-size-400)/1.2 var(--ds-font-sans);
   color: var(--ds-text-link); background: var(--ds-surface-raised);
-  border: 1px solid var(--ds-border-focus); border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-border-focus); border-radius: var(--ds-radius-button);
   cursor: pointer; text-decoration: none;
   transition: background var(--ds-duration) var(--ds-ease), color var(--ds-duration) var(--ds-ease), border-color var(--ds-duration) var(--ds-ease);
 }
@@ -469,7 +469,7 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
 .pager [aria-current="page"] { background: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-text-on-chrome); }
 
 /* ---------- 8. Overlays ---------- */
-.dscrim, .dscrim2, .scrim { background: var(--p-color-overlay-scrim); }
+.dscrim, .dscrim2, .scrim { background: var(--ds-surface-overlay); }
 .dbox { background: var(--ds-surface-raised); border: 0; border-radius: var(--ds-radius-container); box-shadow: var(--ds-shadow-overlay); overflow: hidden; }
 .dbox-h { padding: var(--p-space-300) var(--p-space-500); border-bottom: 1px solid var(--ds-border-divider); }
 .dbox-h h4 { font-family: var(--ds-heading-font); font-weight: var(--ds-heading-weight); color: var(--ds-text-heading); font-size: var(--p-font-size-700) !important; }
@@ -517,7 +517,7 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
 .needs { color: var(--ds-status-review-text); }
 .trl, .trl-sm .th { background: var(--ds-surface-brand-subtle); border: 0; border-radius: var(--ds-radius-container); }
 .trl .pb, .trl-sm .th span { background: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-text-on-chrome); }
-.player { background: var(--p-color-forest-dark-850); }
+.player { background: var(--ds-surface-deep); }
 .survey-strip { border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-container); background: var(--ds-surface-card-alt); }
 .fbtab { background: var(--ds-surface-chrome); color: var(--ds-text-on-chrome); font-family: var(--ds-font-sans); }
 .pickbar, .pvbar { border: 2px solid var(--ds-border-focus); border-radius: var(--ds-radius-container); background: var(--ds-surface-raised); }
@@ -539,3 +539,7 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
 .toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform var(--ds-duration) var(--ds-ease); }
 .toggle input:checked { background: var(--ds-action-primary, var(--ds-surface-chrome)); }
 .toggle input:checked::after { transform: translateX(16px); }
+
+/* Variable display faces (for example Anybody's width axis) take their axis settings from the theme. */
+.wf h3, .portal h3, .adacard h3, .case h3, .ds-h1, .ds-h2, .sbox-h h4, .ccard h4, .crd h4, .countdown .big, .dstat .big,
+.evc-c b, .dbox-h h4, .empty h4, .stat .v, .p-logo { font-variation-settings: var(--ds-heading-variation, normal); }

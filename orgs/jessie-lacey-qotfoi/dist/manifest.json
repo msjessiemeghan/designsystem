@@ -1,0 +1,18 @@
+{
+  "built": "2026-12-01",
+  "counts": {
+    "primitives": 86,
+    "theme": 70,
+    "audience": 0,
+    "components": 100
+  },
+  "zip": "jl-design-system.zip",
+  "issues": 0,
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "path": "dist/v0.1.0/"
+    }
+  ]
+}

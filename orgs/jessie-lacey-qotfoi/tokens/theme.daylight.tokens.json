@@ -1,0 +1,333 @@
+{
+  "role": {
+    "ground": {
+      "$type": "color",
+      "$value": "{color.violet.50}",
+      "$description": "Page background."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.violet.900}",
+      "$description": "Text and heavy rules."
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.slate.500}",
+      "$description": "Secondary text (the contract calls this text/subtle)."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.violet.600}",
+      "$description": "Links, surname, hover."
+    },
+    "bloom": {
+      "$type": "color",
+      "$value": "{color.pink.300}",
+      "$description": "The one decorative stroke."
+    },
+    "rule": {
+      "$type": "color",
+      "$value": "{color.violet.200}",
+      "$description": "Hairlines."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.violet.600}",
+      "$description": "Keyboard focus ring."
+    }
+  },
+  "heading": {
+    "variation": {
+      "$type": "string",
+      "$value": "\"wdth\" 112, \"wght\" 800",
+      "$description": "Anybody axis settings for display type in this theme."
+    }
+  },
+  "display": {
+    "width": {
+      "$type": "number",
+      "$value": 112
+    },
+    "weight": {
+      "$type": "number",
+      "$value": 800
+    }
+  },
+  "surface": {
+    "page": {
+      "$type": "color",
+      "$value": "{role.ground}"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.white}"
+    },
+    "card-alt": {
+      "$type": "color",
+      "$value": "{color.violet.50}"
+    },
+    "chrome": {
+      "$type": "color",
+      "$value": "{color.violet.900}",
+      "$description": "Header bands: an ink-colored strip."
+    },
+    "nav-active": {
+      "$type": "color",
+      "$value": "{color.violet.800}"
+    },
+    "chrome-hover": {
+      "$type": "color",
+      "$value": "{color.violet.800}"
+    },
+    "sunken": {
+      "$type": "color",
+      "$value": "{color.violet.100}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.violet.100}"
+    },
+    "brand-subtle": {
+      "$type": "color",
+      "$value": "{color.violet.100}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{color.white}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.violet.50}",
+      "$description": "Insets inside raised surfaces: the ground showing through."
+    },
+    "deep": {
+      "$type": "color",
+      "$value": "{color.violet.950}",
+      "$description": "Darkest surface: video players and code blocks."
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.overlay.scrim}"
+    }
+  },
+  "text": {
+    "default": {
+      "$type": "color",
+      "$value": "{role.ink}"
+    },
+    "body": {
+      "$type": "color",
+      "$value": "{color.violet.800}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{role.muted}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.slate.300}",
+      "$description": "Disabled text and decoration only."
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.slate.300}"
+    },
+    "heading": {
+      "$type": "color",
+      "$value": "{role.ink}"
+    },
+    "on-chrome": {
+      "$type": "color",
+      "$value": "{color.violet.50}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{role.accent}"
+    },
+    "link-on-tint": {
+      "$type": "color",
+      "$value": "{color.violet.600}",
+      "$description": "Links inside tinted boxes such as callouts."
+    }
+  },
+  "border": {
+    "default": {
+      "$type": "color",
+      "$value": "{role.rule}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{role.rule}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{role.focus}"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.slate.300}"
+    },
+    "brand-subtle": {
+      "$type": "color",
+      "$value": "{color.violet.200}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.amber.300}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{color.slate.500}",
+      "$description": "Form field edges: at least 3:1."
+    }
+  },
+  "status": {
+    "success": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.green.100}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.green.100}"
+      },
+      "emphasis": {
+        "$type": "color",
+        "$value": "{color.green.300}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.green.700}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{color.green.700}"
+      }
+    },
+    "warning": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.amber.100}"
+      },
+      "emphasis": {
+        "$type": "color",
+        "$value": "{color.amber.300}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.amber.700}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{color.amber.700}"
+      }
+    },
+    "error": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.red.100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.red.700}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{color.red.700}"
+      }
+    },
+    "info": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.violet.100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.violet.600}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{color.violet.600}"
+      }
+    },
+    "review": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.raspberry.100}",
+        "$description": "Needs you."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.raspberry.700}"
+      },
+      "surface-hover": {
+        "$type": "color",
+        "$value": "{color.raspberry.100}"
+      }
+    },
+    "hold": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.amber.100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.amber.700}"
+      }
+    },
+    "pending": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.amber.100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.amber.700}"
+      }
+    },
+    "incomplete": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.violet.100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.slate.500}"
+      }
+    }
+  },
+  "action": {
+    "primary": {
+      "$type": "color",
+      "$value": "{role.ink}",
+      "$description": "Primary buttons: ink pills, as on the portfolio."
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.violet.800}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{role.ground}"
+    },
+    "cta": {
+      "$type": "color",
+      "$value": "{role.accent}",
+      "$description": "The single most important action on a page."
+    },
+    "cta-hover": {
+      "$type": "color",
+      "$value": "{color.violet.800}"
+    },
+    "on-cta": {
+      "$type": "color",
+      "$value": "{color.white}"
+    }
+  },
+  "progress": {
+    "brand-fill": {
+      "$type": "color",
+      "$value": "{role.accent}"
+    }
+  }
+}

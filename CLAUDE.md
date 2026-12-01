@@ -34,13 +34,16 @@ scripts/build-tokens.mjs   tokens/ -> dist/ for every org, plus contrast and str
 scripts/apply-design.mjs   Wireframe -> designed screen for an org.
 ```
 
+Each org's details are in `orgs/*/org.json`. The Jessie Lacey org is the repo owner's own system,
+taken from https://github.com/msjessiemeghan/portfolio (its `src/tokens/tokens.ts`) and extended.
+
 Org slugs end in a random suffix (for example `unity-cv5qg6`) so links are hard to guess. Never list
 org links on the root `index.html` or anywhere public outside the org's own folder.
 
 ## Token rules
 
-Files: `primitives.tokens.json`, `theme.light.tokens.json`, `theme.dark.tokens.json`,
-`audience.<name>.tokens.json`, `components.tokens.json`. Format:
+Files: `primitives.tokens.json`, one file per theme, optional `audience.<name>.tokens.json`,
+`components.tokens.json`; `org.json` maps them. Format:
 
 ```json
 { "color": { "brand": { "600": { "$type": "color", "$value": "#2D5016" } } } }
@@ -51,7 +54,18 @@ Files: `primitives.tokens.json`, `theme.light.tokens.json`, `theme.dark.tokens.j
 - **Raw colors live only in primitives.** Theme tokens point at primitives; component tokens point at
   theme tokens. If a new color is needed, add it to primitives with a name that fits its ramp, then
   reference it.
-- **Every theme token needs a value in both `theme.light` and `theme.dark`.**
+- **Every theme token needs a value in every theme.** Themes in `org.json` are `"light"` and
+  `"dark"` (dark follows the OS) plus any extra named themes; each is `"file"` or
+  `{ "file", "label", "aliases", "media" }`. `media: "print"` also applies the theme when printing.
+  Jessie Lacey's org uses Daylight (light), Night (dark) and Print.
+- **The shared contract.** `core/components.css` reads these, so every org must provide them:
+  theme tokens `surface.*` (page, raised, card-alt, chrome, nav-active, sunken, hover, brand-subtle,
+  input, muted, deep, overlay), `text.*` (default, body, subtle, muted, disabled, heading, on-chrome,
+  link, link-on-tint), `border.*` (default, strong, divider, focus, input), `status.*`, `action.*`,
+  `progress.brand-fill`; primitives `space.*`, `font.size.100-900`, `font.weight.*`,
+  `font.family.sans|display`, `radius.*`, `motion.*`, `progress.height.*`. Optional hooks:
+  `radius.control`, `radius.button`, `shadow.raised|overlay` (primitives) and `heading.variation`
+  (theme string, for variable display faces). Copy an existing org's theme files to see the full set.
 - Audience files hold only what genuinely differs by audience (container radius, heading type).
   Don't put colors there; they don't switch for dark mode.
 - Audiences in `org.json` can be `"key": "file"` or `"key": { "file", "label", "aliases" }`. When
@@ -133,6 +147,7 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
 2. Replace the tokens. From brand guidelines: build primitives first, then map theme tokens to them.
    From Figma: the build also reads Figma variable exports directly; convert them to the plain format
    above once they work.
-3. Edit `org.json` (name, fullName, slug, prefix, fonts, logos, header, screens: [], changelog) and
+3. Edit `org.json` (name, fullName, slug, prefix, fonts, logos, header, screens: [], changelog;
+   optional `wordmark` for the text logo and `docs.hero` for the page's hero background) and
    `index.html` (title, font link, favicon). Put logos in `assets/`.
 4. Build with `--strict`, fix contrast, screenshot, commit, and share the org's URL with that team only.

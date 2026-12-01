@@ -47,6 +47,16 @@
     "doc-status": {
       "$type": "color",
       "$value": "{color.cool.50}"
+    },
+    "deep": {
+      "$type": "color",
+      "$value": "{color.forest-dark.850}",
+      "$description": "Darkest surface, the same in both themes: video players and code blocks."
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.overlay.scrim}",
+      "$description": "Scrim behind modals and drawers."
     }
   },
   "text": {

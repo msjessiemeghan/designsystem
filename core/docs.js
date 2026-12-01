@@ -22,8 +22,14 @@
   }
 
   function render(org, T, audit, man) {
-    var R = window.DS_REGISTRY, comps = R.components, pats = R.patterns;
+    var R = window.DS_REGISTRY;
+    var orgText = function (html) { return html.replace(/\{ORG\}/g, esc(org.wordmark || org.name.toUpperCase())).replace(/\{ORG_NAME\}/g, esc(org.name)); };
+    var withOrg = function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.html = orgText(c.html); return o; };
+    var comps = R.components.map(withOrg), pats = R.patterns.map(withOrg);
+    var hasScreens = (org.screens || []).length > 0;
     var audiences = Object.keys(T.audiences || {});
+    var themeKeys = Object.keys(T.themes || { light: 0, dark: 0 });
+    var themeLabel = function (m) { return (T.themes && T.themes[m] && T.themes[m].label) || m[0].toUpperCase() + m.slice(1); };
     var audLabel = function (a) { return (T.audienceInfo && T.audienceInfo[a] && T.audienceInfo[a].label) || (a ? a[0].toUpperCase() + a.slice(1) : ""); };
     var light = T.light, dark = T.dark;
     var refs = Object.assign({}, T.references.theme, T.references.components);
@@ -42,30 +48,30 @@
 
     // ---------- shell ----------
     var nav = [
-      ["Start", [["overview", "Overview"], ["start", "Getting started"], ["screens", "Screens"], ["downloads", "Downloads and versions"]]],
-      ["Foundations", [["brand", "Logos"], ["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]]],
+      ["Start", [["overview", "Overview"], ["start", "Getting started"]].concat(hasScreens ? [["screens", "Screens"]] : []).concat([["downloads", "Downloads and versions"]])],
+      ["Foundations", (org.logos && org.logos.length ? [["brand", "Logos"]] : []).concat([["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]])],
       ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
       ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
       ["Reference", [["tokens", "All tokens"], ["audit", "Token audit"], ["changelog", "Changelog"]]]
     ];
     var h = [];
     h.push('<header class="s-top"><button class="s-ctl s-menu" aria-label="Sections" aria-expanded="false" style="all:unset;cursor:pointer;padding:6px;color:inherit">&#9776;</button>' +
-      '<a class="s-brand" href="#overview">' + (hdr.logo ? '<img src="' + esc(hdr.logo) + '" alt="' + esc(org.fullName || org.name) + '" height="40">' : "<b>" + esc(org.name.toUpperCase()) + "</b>") + '<span>Design system</span></a><span class="s-ver">v' + esc(org.version) + '</span><span class="s-sp"></span>' +
+      '<a class="s-brand" href="#overview">' + (hdr.logo ? '<img src="' + esc(hdr.logo) + '" alt="' + esc(org.fullName || org.name) + '" height="40">' : "<b>" + esc(org.wordmark || org.name.toUpperCase()) + "</b>") + '<span>Design system</span></a><span class="s-ver">v' + esc(org.version) + '</span><span class="s-sp"></span>' +
       (audiences.length ? '<span class="s-ctl s-aud"><label for="audSel">Audience</label><select id="audSel">' + audiences.map(function (a) { return '<option value="' + a + '">' + esc(audLabel(a)) + "</option>"; }).join("") + "</select></span>" : "") +
-      '<span class="s-ctl"><label for="themeSel">Theme</label><select id="themeSel"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></span>' +
+      '<span class="s-ctl"><label for="themeSel">Theme</label><select id="themeSel"><option value="auto">Auto</option>' + themeKeys.map(function (m) { return '<option value="' + esc(m) + '">' + esc(themeLabel(m)) + "</option>"; }).join("") + '</select></span>' +
       '<a class="s-dl" href="dist/' + esc(man.zip) + '" download>Download</a></header>');
     h.push('<div class="s-wrap"><nav class="s-nav" aria-label="Sections">' + nav.map(function (g) {
       return "<h4>" + g[0] + "</h4>" + g[1].map(function (i) { return '<a href="#' + i[0] + '">' + esc(i[1]) + "</a>"; }).join("");
     }).join("") + '</nav><main class="s-main">');
 
     // ---------- overview ----------
-    h.push('<section class="s-sec" id="overview"><div class="s-hero"><h1>' + esc(org.fullName || org.name) + '</h1><p>' + esc(org.summary) + '</p><div class="s-meta"><span>Version ' + esc(org.version) + "</span><span>Updated " + esc(org.updated) + "</span><span>" +
+    h.push('<section class="s-sec" id="overview"><div class="s-hero"' + (org.docs && org.docs.hero ? ' style="background:' + esc(org.docs.hero) + '"' : "") + '><h1>' + esc(org.fullName || org.name) + '</h1><p>' + esc(org.summary) + '</p><div class="s-meta"><span>Version ' + esc(org.version) + "</span><span>Updated " + esc(org.updated) + "</span><span>" +
       man.counts.primitives + " primitives &middot; " + man.counts.theme + " theme &middot; " + man.counts.components + " component tokens</span><span>" + comps.length + " components &middot; " + pats.length + " patterns</span></div></div>" +
       '<div class="s-cards">' +
-      '<a class="s-card" href="#screens"><b>Designed screens</b><span>' + org.screens.map(function (s) { return esc(s.title) + " (" + s.count + " screens)"; }).join(", ") + '</span><span class="s-go">Open screens &rarr;</span></a>' +
+      (hasScreens ? '<a class="s-card" href="#screens"><b>Designed screens</b><span>' + org.screens.map(function (s) { return esc(s.title) + " (" + s.count + " screens)"; }).join(", ") + '</span><span class="s-go">Open screens &rarr;</span></a>' : "") +
       '<a class="s-card" href="#components"><b>Components</b><span>Live examples with copy-ready HTML, tokens used and accessibility notes.</span><span class="s-go">Browse &rarr;</span></a>' +
       '<a class="s-card" href="#downloads"><b>Downloads</b><span>CSS variables, JSON, Tailwind preset, token source files and logos, in one zip.</span><span class="s-go">Get files &rarr;</span></a>' +
-      '<a class="s-card" href="#audit"><b>Accessibility checks</b><span>' + (function () { var f = audit.issues.filter(function (i) { return i.area === "Contrast"; }).length, n = audit.contrast.filter(function (r) { return r.need; }).length; return f ? f + " contrast checks failing." : "All " + n + " contrast checks pass in light and dark."; })() + '</span><span class="s-go">Review &rarr;</span></a>' +
+      '<a class="s-card" href="#audit"><b>Accessibility checks</b><span>' + (function () { var f = audit.issues.filter(function (i) { return i.area === "Contrast"; }).length, n = audit.contrast.filter(function (r) { return r.need; }).length; return f ? f + " contrast checks failing." : "All " + n + " contrast checks pass in " + themeKeys.map(themeLabel).join(", ") + "."; })() + '</span><span class="s-go">Review &rarr;</span></a>' +
       "</div></section>");
 
     // ---------- getting started ----------
@@ -89,12 +95,12 @@
       "<tr><td><code>--aud-*</code></td><td>Values that change by audience (" + audiences.map(audLabel).join(", ") + "), such as container radius and heading type.</td></tr>" +
       "<tr><td><code>--c-*</code></td><td>Per-component values used by components.css.</td></tr></tbody></table></div>" +
       "<h3>For designers</h3><ol class=\"s-steps\">" +
-      "<li><div><b>Colors and values</b><span>Click any swatch or token on this page to copy it. Color lists every color with its light and dark value; All tokens has everything else.</span></div></li>" +
+      "<li><div><b>Colors and values</b><span>Click any swatch or token on this page to copy it. Color lists every color with its value in each theme; All tokens has everything else.</span></div></li>" +
       "<li><div><b>Logos, type and screens</b><span>Logos download as SVG from Logos. Fonts are " + esc(org.fonts.display) + " and " + esc(org.fonts.sans) + " (Google Fonts). Screens shows the designed versions of the wireframes.</span></div></li>" +
       "<li><div><b>Everything at once</b><span>The Download button at the top gets the zip: tokens in every format, components, and logos.</span></div></li></ol></section>");
 
     // ---------- screens ----------
-    h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens, prototype controls and design notes; only the stylesheet changes.</p><div class="s-cards">' +
+    if (hasScreens) h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens, prototype controls and design notes; only the stylesheet changes.</p><div class="s-cards">' +
       org.screens.map(function (s) {
         return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + esc(audLabel(s.audience)) + " &middot; updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px"><a class="btn btn--pri btn--sm" href="' + esc(s.file) + '">Open designed</a><a class="btn btn--sm" href="' + esc(s.wireframe) + '">Original wireframe</a></span></div>';
       }).join("") + "</div></section>");
@@ -106,7 +112,7 @@
       [BASE + "core/components.css", "components.css", "Component styles (shared by all orgs, styled by tokens)."],
       ["dist/tokens.json", "tokens.json", "Resolved values for light, dark and each audience, plus references."],
       ["dist/tailwind.preset.js", "tailwind.preset.js", "Tailwind theme preset that points at the CSS variables."],
-      ["dist/audit.json", "audit.json", "Contrast checks for every color pairing, light and dark."]
+      ["dist/audit.json", "audit.json", "Contrast checks for every color pairing, in every theme."]
     ];
     h.push('<section class="s-sec" id="downloads"><h2>Downloads</h2><p class="s-lede">The latest version (v' + esc(org.version) + '). For a specific version, use Versions below.</p><div class="s-cards">' +
       dls.map(function (d) { return '<a class="s-card" href="' + esc(d[0]) + '" download><b>' + esc(d[1]) + "</b><span>" + esc(d[2]) + '</span><span class="s-go">Download</span></a>'; }).join("") + "</div>" +
@@ -130,14 +136,14 @@
     // ---------- color ----------
     var groups = {};
     Object.keys(T.references.theme).forEach(function (k) {
-      if (/^--ds-stepper/.test(k)) return;
+      if (/^--ds-stepper/.test(k) || !/^(#|rgba)/.test(light[k] || "")) return;
       var g = k.replace("--ds-", "").split("-")[0];
       (groups[g] = groups[g] || []).push(k);
     });
     function sw(k) {
       return '<button class="s-sw" data-copy="var(' + k + ')" title="Copy var(' + k + ')"><i style="--c:var(' + k + ')"></i><div><b>' + esc(k.replace(/^--ds-/, "")) + "</b><span>" + esc(light[k] || "") + " / " + esc(dv(k) || "") + "</span><span>" + esc((refs[k] || "").replace(/var\((--[^)]+)\)/, "$1")) + "</span></div></button>";
     }
-    h.push('<section class="s-sec" id="color"><h2>Color</h2><p class="s-lede">Theme tokens. Swatches follow the theme switch at the top. Values show light / dark; the third line is the primitive each one points to. Click to copy.</p>' +
+    h.push('<section class="s-sec" id="color"><h2>Color</h2><p class="s-lede">Theme tokens. Swatches follow the theme switch at the top. Values show ' + themeKeys.slice(0, 2).map(themeLabel).join(" / ") + '; the third line is the primitive each one points to. Click to copy.</p>' +
       Object.keys(groups).map(function (g) { return "<h3>" + g[0].toUpperCase() + g.slice(1) + '</h3><div class="s-swatches">' + groups[g].map(sw).join("") + "</div>"; }).join("") + "</section>");
 
     // ---------- palette ----------
@@ -199,10 +205,10 @@
         }).join("") + "</div></div>" : "") +
         (c.a11y && c.a11y.length ? '<div class="s-comp-b" data-pane="a11y" hidden><ul>' + c.a11y.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul></div>" : "");
       return '<article class="s-comp" id="' + c.id + '" data-name="' + esc((c.name + " " + c.cat + " " + c.desc).toLowerCase()) + '" data-cat="' + esc(c.cat) + '"><div class="s-comp-h"><div><h3>' + esc(c.name) + "</h3><p>" + esc(c.desc) + "</p></div>" +
-        (isPat ? "" : '<span class="s-tag' + (c.from === "wireframe" ? " wf" : "") + '">' + (c.from === "wireframe" ? "From wireframes" : "Core") + "</span>") +
+        (isPat || !hasScreens ? "" : '<span class="s-tag' + (c.from === "wireframe" ? " wf" : "") + '">' + (c.from === "wireframe" ? "From wireframes" : "Core") + "</span>") +
         '</div><div class="s-preview portal">' + c.html + "</div>" + tabs + body + "</article>";
     }
-    h.push('<section class="s-sec" id="components"><h2>Components</h2><p class="s-lede">' + comps.length + ' components. "From wireframes" means it appears in this org\'s wireframes; "Core" components are standard for every org.</p>' +
+    h.push('<section class="s-sec" id="components"><h2>Components</h2><p class="s-lede">' + comps.length + ' components.' + (hasScreens ? ' "From wireframes" means it appears in this org\'s wireframes; "Core" components are standard for every org.' : "") + '</p>' +
       '<div class="s-filter"><input type="search" id="cq" placeholder="Filter components" aria-label="Filter components"><button class="s-pill" data-cat="" aria-pressed="true">All</button>' +
       cats.map(function (c) { return '<button class="s-pill" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + "</button>"; }).join("") + "</div>" +
       cats.map(function (c) { return '<div id="cat-' + c.toLowerCase().replace(/\s+/g, "-") + '" class="s-catgrp">' + comps.filter(function (x) { return x.cat === c; }).map(function (x) { return compCard(x); }).join("") + "</div>"; }).join("") +
@@ -223,11 +229,11 @@
       '<div class="s-table-wrap" style="margin-bottom:24px">' + audit.issues.map(function (i) {
         return '<div class="s-issue"><span class="s-sev ' + i.severity + '">' + i.severity + "</span><b>" + esc(i.title) + "</b><p>" + esc(i.detail) + "</p></div>";
       }).join("") + "</div><h3>Contrast checks</h3>" +
-      '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Pair</th><th>Need</th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
+      '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Pair</th><th>Need</th>' + themeKeys.map(function (m) { return "<th>" + esc(themeLabel(m)) + "</th>"; }).join("") + '</tr></thead><tbody>' +
       audit.contrast.map(function (r) {
         var one = function (v) { return v == null ? "-" : !r.need ? v + ":1" : '<span class="' + (v >= r.need ? "s-pass" : "s-fail") + '">' + v + ":1</span>"; };
         var cell = function (now) { return one(now); };
-        return "<tr><td>" + esc(r.label) + '<br><code style="font-size:11px;color:var(--ds-text-subtle)">' + esc(r.fg) + " on " + esc(r.bg) + "</code></td><td>" + (r.need ? r.need + ":1" : "n/a") + "</td><td>" + cell(r.light) + "</td><td>" + cell(r.dark) + "</td></tr>";
+        return "<tr><td>" + esc(r.label) + '<br><code style="font-size:11px;color:var(--ds-text-subtle)">' + esc(r.fg) + " on " + esc(r.bg) + "</code></td><td>" + (r.need ? r.need + ":1" : "n/a") + "</td>" + themeKeys.map(function (m) { return "<td>" + cell(r[m]) + "</td>"; }).join("") + "</tr>";
       }).join("") + "</tbody></table></div></section>");
 
     // ---------- changelog ----------

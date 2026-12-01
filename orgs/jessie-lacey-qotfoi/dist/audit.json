@@ -1,0 +1,355 @@
+{
+  "contrast": [
+    {
+      "label": "Default text on raised surface",
+      "fg": "--ds-text-default",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 16.96,
+      "dark": 15.34,
+      "print": 21
+    },
+    {
+      "label": "Body text on raised surface",
+      "fg": "--ds-text-body",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 13.33,
+      "dark": 13.08,
+      "print": 21
+    },
+    {
+      "label": "Subtle text on raised surface",
+      "fg": "--ds-text-subtle",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.97,
+      "dark": 7.11,
+      "print": 21
+    },
+    {
+      "label": "Subtle text on page",
+      "fg": "--ds-text-subtle",
+      "bg": "--ds-surface-page",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.3,
+      "dark": 7.68,
+      "print": 21
+    },
+    {
+      "label": "Muted text (disabled only) on raised surface",
+      "fg": "--ds-text-muted",
+      "bg": "--ds-surface-raised",
+      "kind": "disabled",
+      "need": 0,
+      "light": 2.39,
+      "dark": 2.44,
+      "print": 21
+    },
+    {
+      "label": "Input placeholder",
+      "fg": "--c-input-placeholder",
+      "bg": "--c-input-bg",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.97,
+      "dark": 7.68,
+      "print": 21
+    },
+    {
+      "label": "Upcoming step label",
+      "fg": "--c-stepper-label-upcoming",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.97,
+      "dark": 7.11,
+      "print": 21
+    },
+    {
+      "label": "Upload file details",
+      "fg": "--c-upload-file-meta",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.97,
+      "dark": 7.11,
+      "print": 21
+    },
+    {
+      "label": "Heading on raised surface",
+      "fg": "--ds-text-heading",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 16.96,
+      "dark": 15.34,
+      "print": 21
+    },
+    {
+      "label": "Link on raised surface",
+      "fg": "--ds-text-link",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.43,
+      "dark": 5.74,
+      "print": 21
+    },
+    {
+      "label": "Text on chrome (header, nav)",
+      "fg": "--ds-text-on-chrome",
+      "bg": "--ds-surface-chrome",
+      "kind": "text",
+      "need": 4.5,
+      "light": 15.34,
+      "dark": 15.34,
+      "print": 21
+    },
+    {
+      "label": "Text on primary button",
+      "fg": "--ds-action-on-primary",
+      "bg": "--ds-action-primary",
+      "kind": "text",
+      "need": 4.5,
+      "light": 15.34,
+      "dark": 16.57,
+      "print": 21
+    },
+    {
+      "label": "Text on CTA button",
+      "fg": "--ds-action-on-cta",
+      "bg": "--ds-action-cta",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.43,
+      "dark": 6.2,
+      "print": 21
+    },
+    {
+      "label": "Success text on success surface",
+      "fg": "--ds-status-success-text",
+      "bg": "--ds-status-success-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.47,
+      "dark": 8.24,
+      "print": 21
+    },
+    {
+      "label": "Warning text on warning surface",
+      "fg": "--ds-status-warning-text",
+      "bg": "--ds-status-warning-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.05,
+      "dark": 9.5,
+      "print": 21
+    },
+    {
+      "label": "Error text on error surface",
+      "fg": "--ds-status-error-text",
+      "bg": "--ds-status-error-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.44,
+      "dark": 7.18,
+      "print": 21
+    },
+    {
+      "label": "Info text on info surface",
+      "fg": "--ds-status-info-text",
+      "bg": "--ds-status-info-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.96,
+      "dark": 9.26,
+      "print": 21
+    },
+    {
+      "label": "Review chip",
+      "fg": "--ds-status-review-text",
+      "bg": "--ds-status-review-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.38,
+      "dark": 7.92,
+      "print": 21
+    },
+    {
+      "label": "Hold chip",
+      "fg": "--ds-status-hold-text",
+      "bg": "--ds-status-hold-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.05,
+      "dark": 9.5,
+      "print": 21
+    },
+    {
+      "label": "Pending chip",
+      "fg": "--ds-status-pending-text",
+      "bg": "--ds-status-pending-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.05,
+      "dark": 9.5,
+      "print": 21
+    },
+    {
+      "label": "Incomplete chip",
+      "fg": "--ds-status-incomplete-text",
+      "bg": "--ds-status-incomplete-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.37,
+      "dark": 5.58,
+      "print": 21
+    },
+    {
+      "label": "Callout tag: info",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-info-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.43,
+      "dark": 11.78,
+      "print": 21
+    },
+    {
+      "label": "Callout tag: success",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-success-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 7.42,
+      "dark": 9.57,
+      "print": 21
+    },
+    {
+      "label": "Callout tag: warning",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-warning-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.8,
+      "dark": 10.63,
+      "print": 21
+    },
+    {
+      "label": "Callout tag: error",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-error-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.54,
+      "dark": 7.43,
+      "print": 21
+    },
+    {
+      "label": "Callout tag: note",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-text-subtle",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.97,
+      "dark": 7.11,
+      "print": 21
+    },
+    {
+      "label": "Callout link on info tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-info-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.96,
+      "dark": 9.26,
+      "print": 21
+    },
+    {
+      "label": "Callout link on success tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-success-subtle",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.61,
+      "dark": 10.14,
+      "print": 21
+    },
+    {
+      "label": "Callout link on warning tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-hold-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.72,
+      "dark": 10.53,
+      "print": 21
+    },
+    {
+      "label": "Callout link on error tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-error-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.35,
+      "dark": 11.38,
+      "print": 21
+    },
+    {
+      "label": "Callout link on note tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-surface-muted",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.82,
+      "dark": 12.73,
+      "print": 21
+    },
+    {
+      "label": "Focus ring on raised surface",
+      "fg": "--ds-border-focus",
+      "bg": "--ds-surface-raised",
+      "kind": "ui",
+      "need": 3,
+      "light": 6.43,
+      "dark": 8.08,
+      "print": 21
+    },
+    {
+      "label": "Input border on input background",
+      "fg": "--c-input-border",
+      "bg": "--c-input-bg",
+      "kind": "ui",
+      "need": 3,
+      "light": 6.97,
+      "dark": 7.68,
+      "print": 21
+    },
+    {
+      "label": "Search and accordion icons",
+      "fg": "--c-search-icon",
+      "bg": "--ds-surface-raised",
+      "kind": "ui",
+      "need": 3,
+      "light": 6.97,
+      "dark": 7.11,
+      "print": 21
+    },
+    {
+      "label": "Error icon on raised surface",
+      "fg": "--ds-status-error-base",
+      "bg": "--ds-surface-raised",
+      "kind": "ui",
+      "need": 3,
+      "light": 6.54,
+      "dark": 7.43,
+      "print": 21
+    }
+  ],
+  "issues": []
+}

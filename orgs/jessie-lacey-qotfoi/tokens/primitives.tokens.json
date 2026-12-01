@@ -1,0 +1,445 @@
+{
+  "color": {
+    "violet": {
+      "50": {
+        "$type": "color",
+        "$value": "#F4F2FF",
+        "$description": "From the portfolio."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#E4DEFF",
+        "$description": "From the portfolio."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#D9D3F5",
+        "$description": "From the portfolio."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#9C83FF",
+        "$description": "From the portfolio."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#5E2BFF",
+        "$description": "From the portfolio."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2E2760",
+        "$description": "From the portfolio."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1C1446",
+        "$description": "From the portfolio."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#140F33",
+        "$description": "From the portfolio."
+      }
+    },
+    "slate": {
+      "300": {
+        "$type": "color",
+        "$value": "#A9A3CC",
+        "$description": "From the portfolio."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#5A5480",
+        "$description": "From the portfolio."
+      }
+    },
+    "pink": {
+      "300": {
+        "$type": "color",
+        "$value": "#FF8FC6",
+        "$description": "Bloom. From the portfolio."
+      }
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "From the portfolio."
+    },
+    "black": {
+      "$type": "color",
+      "$value": "#000000",
+      "$description": "From the portfolio."
+    },
+    "green": {
+      "100": {
+        "$type": "color",
+        "$value": "#DDF5EA",
+        "$description": "Added for the design system."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#6FD6A6",
+        "$description": "Added for the design system."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#116149",
+        "$description": "Added for the design system."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0F2E25",
+        "$description": "Added for the design system."
+      }
+    },
+    "amber": {
+      "100": {
+        "$type": "color",
+        "$value": "#FFF0D6",
+        "$description": "Added for the design system."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FFC266",
+        "$description": "Added for the design system."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#8A4B00",
+        "$description": "Added for the design system."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#33230A",
+        "$description": "Added for the design system."
+      }
+    },
+    "red": {
+      "100": {
+        "$type": "color",
+        "$value": "#FFE4E4",
+        "$description": "Added for the design system."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FF8A80",
+        "$description": "Added for the design system."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#B3261E",
+        "$description": "Added for the design system."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#3B1212",
+        "$description": "Added for the design system."
+      }
+    },
+    "raspberry": {
+      "100": {
+        "$type": "color",
+        "$value": "#FFE6F2",
+        "$description": "Added for the design system."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#A3135A",
+        "$description": "Added for the design system."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#3A0D24",
+        "$description": "Added for the design system."
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$type": "color",
+        "$value": "#140F3399",
+        "$description": "Violet 950 at 60%. Added for the design system."
+      },
+      "scrim-night": {
+        "$type": "color",
+        "$value": "#000000A6",
+        "$description": "Black at 65%, for Night. Added for the design system."
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "string",
+        "$value": "\"Anybody\", \"Arial Narrow\", sans-serif",
+        "$description": "Variable: width 50-150, weight 100-900. Each theme sets the axes."
+      },
+      "sans": {
+        "$type": "string",
+        "$value": "\"Atkinson Hyperlegible\", system-ui, sans-serif",
+        "$description": "Body text. Designed by the Braille Institute for low-vision readers."
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "number",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "number",
+        "$value": 700,
+        "$description": "Atkinson Hyperlegible ships 400 and 700 only, so medium and semibold are bold."
+      },
+      "semibold": {
+        "$type": "number",
+        "$value": 700
+      },
+      "bold": {
+        "$type": "number",
+        "$value": 700
+      },
+      "display": {
+        "$type": "number",
+        "$value": 800
+      }
+    },
+    "size": {
+      "100": {
+        "$type": "number",
+        "$value": 12
+      },
+      "200": {
+        "$type": "number",
+        "$value": 13
+      },
+      "300": {
+        "$type": "number",
+        "$value": 14.4,
+        "$description": "step -1 on the portfolio."
+      },
+      "400": {
+        "$type": "number",
+        "$value": 16
+      },
+      "500": {
+        "$type": "number",
+        "$value": 18,
+        "$description": "step 0: body text on the portfolio."
+      },
+      "600": {
+        "$type": "number",
+        "$value": 22.5,
+        "$description": "step 1"
+      },
+      "700": {
+        "$type": "number",
+        "$value": 28.1,
+        "$description": "step 2"
+      },
+      "800": {
+        "$type": "number",
+        "$value": 35.2,
+        "$description": "step 3"
+      },
+      "900": {
+        "$type": "number",
+        "$value": 44,
+        "$description": "step 4"
+      }
+    }
+  },
+  "line-height": {
+    "tight": {
+      "$type": "number",
+      "$value": 1.1
+    },
+    "normal": {
+      "$type": "number",
+      "$value": 1.55,
+      "$description": "Body text on the portfolio."
+    },
+    "relaxed": {
+      "$type": "number",
+      "$value": 1.7
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "number",
+      "$value": 0
+    },
+    "25": {
+      "$type": "number",
+      "$value": 2
+    },
+    "50": {
+      "$type": "number",
+      "$value": 4
+    },
+    "75": {
+      "$type": "number",
+      "$value": 6
+    },
+    "100": {
+      "$type": "number",
+      "$value": 8
+    },
+    "200": {
+      "$type": "number",
+      "$value": 12
+    },
+    "250": {
+      "$type": "number",
+      "$value": 14
+    },
+    "300": {
+      "$type": "number",
+      "$value": 16
+    },
+    "400": {
+      "$type": "number",
+      "$value": 20
+    },
+    "500": {
+      "$type": "number",
+      "$value": 24
+    },
+    "600": {
+      "$type": "number",
+      "$value": 32
+    },
+    "700": {
+      "$type": "number",
+      "$value": 40
+    },
+    "800": {
+      "$type": "number",
+      "$value": 48
+    },
+    "900": {
+      "$type": "number",
+      "$value": 64
+    },
+    "1000": {
+      "$type": "number",
+      "$value": 104
+    }
+  },
+  "radius": {
+    "xs": {
+      "$type": "number",
+      "$value": 2
+    },
+    "sm": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Inline code."
+    },
+    "md": {
+      "$type": "number",
+      "$value": 10
+    },
+    "lg": {
+      "$type": "number",
+      "$value": 14,
+      "$description": "Decision boxes on the portfolio."
+    },
+    "xl": {
+      "$type": "number",
+      "$value": 14
+    },
+    "full": {
+      "$type": "number",
+      "$value": 9999
+    },
+    "control": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Inputs and small controls."
+    },
+    "button": {
+      "$type": "number",
+      "$value": 9999,
+      "$description": "Buttons are pills, as on the portfolio."
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "number",
+        "$value": 200
+      },
+      "medium": {
+        "$type": "number",
+        "$value": 300
+      },
+      "slow": {
+        "$type": "number",
+        "$value": 700,
+        "$description": "Display-axis transitions on the portfolio."
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "string",
+        "$value": "cubic-bezier(0.2, 0.7, 0.1, 1)",
+        "$description": "From the portfolio."
+      }
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$type": "number",
+      "$value": 640
+    },
+    "md": {
+      "$type": "number",
+      "$value": 832,
+      "$description": "52rem: where the portfolio drops to one column."
+    },
+    "lg": {
+      "$type": "number",
+      "$value": 1024
+    }
+  },
+  "layout": {
+    "max-width": {
+      "$type": "number",
+      "$value": 1312,
+      "$description": "82rem"
+    }
+  },
+  "progress": {
+    "height": {
+      "thin": {
+        "$type": "number",
+        "$value": 6
+      },
+      "thick": {
+        "$type": "number",
+        "$value": 16
+      }
+    }
+  },
+  "opacity": {
+    "30": {
+      "$type": "number",
+      "$value": 0.3
+    },
+    "full": {
+      "$type": "number",
+      "$value": 1
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "string",
+      "$value": "none",
+      "$description": "Flat surfaces: edges come from rules, not shadows."
+    },
+    "overlay": {
+      "$type": "string",
+      "$value": "0 18px 48px rgba(20, 15, 51, 0.28)"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Jessie Lacey",
+  "fullName": "Jessie Lacey",
+  "wordmark": "JL",
+  "slug": "jessie-lacey-qotfoi",
+  "prefix": "jl",
+  "version": "0.1.0",
+  "updated": "2026-12-01",
+  "summary": "The design system behind Jessie Lacey's portfolio: ultraviolet on violet-white, a variable display face that changes width with the theme, and type set for legibility.",
+  "fonts": {
+    "googleFontsHref": "https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap",
+    "display": "Anybody",
+    "sans": "Atkinson Hyperlegible"
+  },
+  "tokens": {
+    "primitives": "primitives.tokens.json",
+    "theme": {
+      "light": {
+        "file": "theme.daylight.tokens.json",
+        "label": "Daylight",
+        "aliases": [
+          "daylight"
+        ]
+      },
+      "dark": {
+        "file": "theme.night.tokens.json",
+        "label": "Night",
+        "aliases": [
+          "night"
+        ]
+      },
+      "print": {
+        "file": "theme.print.tokens.json",
+        "label": "Print",
+        "media": "print"
+      }
+    },
+    "components": "components.tokens.json"
+  },
+  "screens": [],
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "notes": [
+        "First release, taken from the portfolio's token file: 13 colors, seven roles (ground, ink, muted, accent, bloom, rule, focus) and three themes (Daylight, Night, Print), with Anybody display type that changes width and weight per theme and Atkinson Hyperlegible for body text.",
+        "Extended for interface components: status colors (green, amber, red, and raspberry for things that need you), form fields, pill buttons in ink, and flat surfaces with 14px corners."
+      ]
+    }
+  ],
+  "docs": {
+    "hero": "var(--ds-surface-chrome)"
+  }
+}

@@ -40,7 +40,7 @@ code, pre, .s-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, mono
 
 /* hero */
 .s-hero { padding: 36px; border-radius: 16px; color: var(--ds-text-on-chrome);
-  background: linear-gradient(135deg, var(--p-color-brand-gradient-dark-1), var(--p-color-brand-gradient-dark-2) 60%, var(--p-color-brand-600)); }
+  background: linear-gradient(135deg, var(--ds-surface-deep), var(--ds-surface-chrome)); }
 .s-hero h1 { font: var(--ds-heading-weight) clamp(30px, 4vw, 44px)/1.1 var(--ds-heading-font); margin: 0 0 10px; }
 .s-hero p { margin: 0; max-width: 60ch; opacity: .9; font-size: 16px; }
 .s-hero .s-meta { margin-top: 18px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; opacity: .85; }
@@ -52,7 +52,7 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
 .s-card .s-go { margin-top: auto; padding-top: 6px; color: var(--ds-text-link); font-weight: 500; font-size: 13px; }
 
 /* code */
-.s-code { position: relative; margin: 0; border-radius: 10px; background: var(--p-color-forest-dark-850); color: #E6EDE3; overflow: hidden; }
+.s-code { position: relative; margin: 0; border-radius: 10px; background: var(--ds-surface-deep); color: #E6EDE3; overflow: hidden; }
 .s-code pre { margin: 0; padding: 40px 18px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; white-space: pre; }
 .s-copy { position: absolute; top: 8px; right: 8px; font: 500 12px var(--ds-font-sans); padding: 4px 10px; border-radius: 6px; cursor: pointer;
   background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.2); }
@@ -155,7 +155,9 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
 /* logos + overrides */
 .s-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .s-logo-stage { display: grid; place-items: center; height: 150px; border-radius: 8px; background: var(--ds-surface-page); border: 1px solid var(--ds-border-divider); margin-bottom: 6px; }
-.s-logo-stage.on-dark { background: var(--p-color-brand-600); border-color: transparent; }
+.s-logo-stage.on-dark { background: var(--ds-surface-chrome); border-color: transparent; }
 .s-logo-stage.small { height: 70px; }
 .s-logo-stage img { height: 96px; width: auto; max-width: 80%; min-height: 0; object-fit: contain; }
 .s-logo-stage.small img { height: 44px; }
+
+.s-brand b, .s-sec > h2, .s-hero h1, .s-comp-h h3 { font-variation-settings: var(--ds-heading-variation, normal); }

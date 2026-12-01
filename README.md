@@ -6,10 +6,6 @@ Design systems for several organizations, published with GitHub Pages at
 Each org has its own page (an unlisted link) with logos, foundations, components with copy-ready
 HTML, designed screens, downloads, accessibility checks and a changelog. The site root lists nothing.
 
-| Org | Link |
-| --- | --- |
-| Unity Environmental University | `/orgs/unity-cv5qg6/` |
-
 ## How it works
 
 One component library is shared by every org, and each org's design tokens restyle it.
@@ -32,7 +28,7 @@ No dependencies beyond Node 18+ and `zip`.
 | CSS prefix | File | Use |
 | --- | --- | --- |
 | `--p-*` | `primitives.tokens.json` | Palette and scales |
-| `--ds-*` | `theme.light` / `theme.dark` | Colors in product code; switch via OS or `data-theme` |
+| `--ds-*` | one file per theme | Colors in product code; switch via OS or `data-theme` |
 | `--aud-*` | `audience.<name>` | What differs by audience; switch via `data-audience` |
 | `--c-*` | `components.tokens.json` | Per-component decisions used by `components.css` |
 
