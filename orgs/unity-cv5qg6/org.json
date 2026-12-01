@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "updated": "2026-12-01",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -32,6 +32,24 @@
   },
   "screens": [
     {
+      "title": "Applicant to Student Portal",
+      "file": "screens/applicant-to-student.html",
+      "wireframe": "screens/applicant-to-student-wireframe.html",
+      "count": 41,
+      "audience": "applicant-student",
+      "updated": "2026-12-01",
+      "summary": "From the submitted application to the Student Portal reveal: confirming your place (identity verification, transfer credits), Items for Success, commitment and registration, returning students, the Enrollment Records staff queue, and the developer build map."
+    },
+    {
+      "title": "Financial Aid",
+      "file": "screens/financial-aid.html",
+      "wireframe": "screens/financial-aid-wireframe.html",
+      "count": 48,
+      "audience": "applicant-student",
+      "updated": "2026-12-01",
+      "summary": "The applicant aid journey, funding sources (private loans, VA, Military TA), verification flags, the Student Portal aid screen, billing and payment plans, three appeal flows (dependency override, income change, higher costs), and the developer build map."
+    },
+    {
       "title": "Student Portal",
       "file": "screens/student-portal.html",
       "wireframe": "screens/student-portal-wireframe.html",
@@ -42,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.7.2",
+      "date": "2026-12-01",
+      "notes": [
+        "Two more wireframe sets are now shown in the Unity design system: Applicant to Student Portal (41 screens) and Financial Aid (48 screens). Find them under Screens. Nothing to update."
+      ]
+    },
     {
       "version": "0.7.1",
       "date": "2026-12-01",
