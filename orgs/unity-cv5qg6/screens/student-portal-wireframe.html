@@ -736,7 +736,7 @@ function bellPanel(){
 
 function announcement(){
  if(!ps.ann) return '';
- return '<div class="callout info"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="display:flex;flex-direction:column;gap:4px"><span class="eyebrow">Announcement</span><h4>Offices closed 26&ndash;27 November</h4><p>Unity offices are closed for Thanksgiving. Courses keep running and deadlines don&rsquo;t move. Messages sent those days are answered on 30 November.</p></div><button class="btn--link" data-pann style="padding:0;flex:0 0 auto" aria-label="Dismiss announcement">Dismiss</button></div></div>';
+ return '<div class="callout info" data-label="Announcement"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="display:flex;flex-direction:column;gap:4px"><h4>Offices closed 26&ndash;27 November</h4><p>Unity offices are closed for Thanksgiving. Courses keep running and deadlines don&rsquo;t move. Messages sent those days are answered on 30 November.</p></div><button class="btn--link" data-pann style="padding:0;flex:0 0 auto" aria-label="Dismiss announcement">Dismiss</button></div></div>';
 }
 
 function cmUrgent(){return ps.lvl==="near"&&ps.app!=="reentry"&&ps.cm==="start"&&ps.cmd==="near";}
