@@ -82,6 +82,11 @@
     "link": {
       "$type": "color",
       "$value": "{color.brand.350}"
+    },
+    "link-on-tint": {
+      "$type": "color",
+      "$value": "{color.brand.300}",
+      "$description": "Links inside tinted boxes such as callouts. Passes 4.5:1 on every status tint."
     }
   },
   "border": {

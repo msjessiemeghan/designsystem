@@ -250,23 +250,41 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ds-border-focu
 .file .remove:hover { color: var(--c-upload-remove-hover); }
 
 /* ---------- 5. Feedback ---------- */
+/* Callout: tinted box with a colored outline and a "trail marker" tag over the top edge.
+   The tag comes from CSS, so plain markup works: <div class="callout warn"><h4>..</h4><p>..</p></div>.
+   Optional: data-label="Needs you" changes the tag text; <div class="callout-actions"> holds links. */
 .callout {
-  display: flex; flex-direction: column; gap: var(--p-space-75);
-  padding: var(--c-callout-padding); border-radius: var(--c-callout-radius);
-  background: var(--ds-surface-muted);
-  border: 1px solid color-mix(in srgb, var(--c-callout-neutral-border) calc(var(--c-callout-border-opacity) * 100%), transparent);
-  border-left: 4px solid var(--ds-border-strong);
+  --co-bg: var(--ds-surface-muted); --co-line: var(--c-callout-neutral-border); --co-tag: var(--ds-text-subtle);
+  --co-label: "Note"; --co-ico: none; --co-ico-show: none; --co-pad: 10px;
+  position: relative; display: flex; flex-direction: column; gap: var(--p-space-75);
+  margin-top: 11px; padding: calc(var(--c-callout-padding) + 8px) var(--c-callout-padding) var(--c-callout-padding);
+  border-radius: var(--c-callout-radius);
 }
-.callout h4 { font-size: var(--p-font-size-400); font-weight: var(--p-font-weight-semibold); color: var(--ds-text-default); }
+/* Listed with the variants so wireframe styles at the same specificity can't override them. */
+.callout, .callout.info, .callout.good, .callout.warn, .callout.stop {
+  background: var(--co-bg);
+  border: 1px solid color-mix(in srgb, var(--co-line) calc(var(--c-callout-border-opacity) * 100%), transparent);
+}
+.callout.info { --co-bg: var(--ds-status-info-surface); --co-line: var(--c-callout-info-border); --co-tag: var(--ds-status-info-text); --co-label: "Info"; --co-ico-show: block; --co-ico: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M11 10h2v8h-2zM11 6h2v2h-2z%27/%3E%3C/svg%3E"); --co-pad: 26px; }
+.callout.good { --co-bg: var(--ds-status-success-subtle); --co-line: var(--c-callout-success-border); --co-tag: var(--ds-status-success-text); --co-label: "Success"; --co-ico-show: block; --co-ico: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z%27/%3E%3C/svg%3E"); --co-pad: 26px; }
+.callout.warn { --co-bg: var(--ds-status-hold-surface); --co-line: var(--c-callout-warning-border); --co-tag: var(--ds-status-warning-text); --co-label: "Warning"; --co-ico-show: block; --co-ico: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M11 6h2v8h-2zM11 16h2v2h-2z%27/%3E%3C/svg%3E"); --co-pad: 26px; }
+.callout.stop { --co-bg: var(--ds-status-error-surface); --co-line: var(--c-callout-error-border); --co-tag: var(--ds-status-error-text); --co-label: "Error"; --co-ico-show: block; --co-ico: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M17.6 7.8 16.2 6.4 12 10.6 7.8 6.4 6.4 7.8l4.2 4.2-4.2 4.2 1.4 1.4 4.2-4.2 4.2 4.2 1.4-1.4-4.2-4.2z%27/%3E%3C/svg%3E"); --co-pad: 26px; }
+.callout::before {
+  position: absolute; top: -11px; left: 14px; height: 22px;
+  font: var(--p-font-weight-semibold) 11px/22px var(--ds-font-sans); letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--c-callout-tag-text);
+  content: var(--co-label); padding: 0 16px 0 var(--co-pad); background: var(--co-tag); white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+.callout[data-label]::before { content: attr(data-label); }
+.callout::after { /* status icon in the tag; decorative, so screen readers skip it */
+  content: ""; display: var(--co-ico-show); position: absolute; top: -6px; left: 22px; width: 12px; height: 12px; background: var(--c-callout-tag-text);
+  -webkit-mask: var(--co-ico) center / contain no-repeat; mask: var(--co-ico) center / contain no-repeat;
+}
+.callout h4 { font-size: var(--p-font-size-500); font-weight: var(--p-font-weight-semibold); color: var(--ds-text-default); line-height: 1.35; }
 .callout p { font-size: var(--p-font-size-400); color: var(--ds-text-body); }
-.callout.info { background: var(--ds-status-info-surface); border-color: color-mix(in srgb, var(--c-callout-info-border) 30%, transparent); border-left-color: var(--c-callout-info-border); }
-.callout.good { background: var(--ds-status-success-subtle); border-color: color-mix(in srgb, var(--c-callout-success-border) 30%, transparent); border-left-color: var(--c-callout-success-border); }
-.callout.warn { background: var(--ds-status-hold-surface); border-color: color-mix(in srgb, var(--c-callout-warning-border) 30%, transparent); border-left-color: var(--c-callout-warning-border); }
-.callout.stop { background: var(--ds-status-error-surface); border-color: color-mix(in srgb, var(--c-callout-error-border) 30%, transparent); border-left-color: var(--c-callout-error-border); }
-.callout.info h4 { color: var(--ds-status-info-text); }
-.callout.good h4 { color: var(--ds-status-success-text); }
-.callout.warn h4 { color: var(--ds-status-warning-text); }
-.callout.stop h4 { color: var(--ds-status-error-text); }
+.callout a:not(.btn), .callout .btn--link { color: var(--c-callout-link); font-weight: var(--p-font-weight-medium); }
+.callout-actions { display: flex; gap: var(--p-space-400); flex-wrap: wrap; align-items: center; margin-top: var(--p-space-50); }
 
 .toast {
   display: flex; gap: var(--p-space-200); align-items: flex-start; max-width: 440px;

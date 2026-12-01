@@ -64,7 +64,7 @@ html = html.replace(/<html([^>]*)>/i, (m, a) => `<html${a.replace(/\s*data-audie
 if (mark) html = html.replace(/<head>/i, `<head><link rel="icon" href="${mark}">`);
 html = html.replace(/<head>/i, '<head><meta name="robots" content="noindex,nofollow">');
 html = html.replace(/<title>([^<]*)<\/title>/i, (m, t) => `<title>${t.replace(/\s*Wireframes?\s*$/i, "")} · ${org.name}</title>`);
-html = html.replace(/(<div class="rail-head">[\s\S]*?<\/p>)/, `$1<div class="ds-applied"><span>Designed with the ${org.name} design system v${org.version}.</span><span><a href="${docs}">Design system</a> &middot; <a href="${wire}">Original wireframe</a></span></div>`);
+html = html.replace(/(<div class="rail-head">[\s\S]*?<\/p>)/, `$1<div class="ds-applied"><span>Designed with the ${org.name} design system.</span><span><a href="${docs}">Design system</a> &middot; <a href="${wire}">Original wireframe</a></span></div>`);
 
 fs.writeFileSync(outPath, html);
 console.log(`wrote ${path.relative(ROOT, outPath)}`);

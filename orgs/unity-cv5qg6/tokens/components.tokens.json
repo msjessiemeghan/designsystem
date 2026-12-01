@@ -227,6 +227,15 @@
     "border-opacity": {
       "$type": "number",
       "$value": "{opacity.30}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{text.link-on-tint}"
+    },
+    "tag-text": {
+      "$type": "color",
+      "$value": "{surface.raised}",
+      "$description": "Text and icon on the callout tag; the tag itself uses the status text color."
     }
   },
   "stat": {

@@ -1,4 +1,4 @@
-// Unity Tailwind preset v0.5.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
+// Unity Tailwind preset v0.6.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
 // tailwind.config.js -> presets: [require("./tailwind.preset.js")]
 module.exports = { theme: { extend: {
   "colors": {
@@ -24,7 +24,8 @@ module.exports = { theme: { extend: {
       "disabled": "var(--ds-text-disabled)",
       "heading": "var(--ds-text-heading)",
       "on-chrome": "var(--ds-text-on-chrome)",
-      "link": "var(--ds-text-link)"
+      "link": "var(--ds-text-link)",
+      "link-on-tint": "var(--ds-text-link-on-tint)"
     },
     "border": {
       "default": "var(--ds-border-default)",

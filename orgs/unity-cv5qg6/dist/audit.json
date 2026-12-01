@@ -226,6 +226,96 @@
       "dark": 4.66
     },
     {
+      "label": "Callout tag: info",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-info-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.72,
+      "dark": 6.4
+    },
+    {
+      "label": "Callout tag: success",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-success-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 7.13,
+      "dark": 7.34
+    },
+    {
+      "label": "Callout tag: warning",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-warning-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 7.09,
+      "dark": 7.79
+    },
+    {
+      "label": "Callout tag: error",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-error-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.31,
+      "dark": 6.04
+    },
+    {
+      "label": "Callout tag: note",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-text-subtle",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.21,
+      "dark": 5.92
+    },
+    {
+      "label": "Callout link on info tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-info-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.5,
+      "dark": 11.16
+    },
+    {
+      "label": "Callout link on success tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-success-subtle",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.84,
+      "dark": 10.06
+    },
+    {
+      "label": "Callout link on warning tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-hold-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.94,
+      "dark": 9.83
+    },
+    {
+      "label": "Callout link on error tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-error-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.45,
+      "dark": 11.72
+    },
+    {
+      "label": "Callout link on note tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-surface-muted",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.4,
+      "dark": 12.62
+    },
+    {
       "label": "Focus ring on raised surface",
       "fg": "--ds-border-focus",
       "bg": "--ds-surface-raised",

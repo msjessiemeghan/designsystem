@@ -1,14 +1,19 @@
 {
-  "built": "2026-11-30",
+  "built": "2026-12-01",
   "counts": {
     "primitives": 160,
-    "theme": 66,
+    "theme": 67,
     "audience": 5,
-    "components": 98
+    "components": 100
   },
   "zip": "unity-design-system.zip",
   "issues": 1,
   "releases": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-01",
+      "path": "dist/v0.6.0/"
+    },
     {
       "version": "0.5.0",
       "date": "2026-11-30",

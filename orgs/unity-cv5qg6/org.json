@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.5.0",
-  "updated": "2026-11-30",
+  "version": "0.6.0",
+  "updated": "2026-12-01",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -36,6 +36,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-01",
+      "notes": [
+        "Callouts have a new look: a tag over the top edge names the type (Info, Success, Warning, Error or Note), with a colored outline and tinted background. Existing callout markup picks this up without changes; leave a little space above each callout for the tag.",
+        "New, optional: set data-label on a callout to change the tag text (for example data-label=\"Needs you\"), and put action links in a callout-actions row under the text. See Callout for the markup.",
+        "Links inside callouts use a new color that stays readable on every tint in dark mode.",
+        "If your links are pinned to v0.5.0, nothing changes until you update the version number."
+      ]
+    },
     {
       "version": "0.5.0",
       "date": "2026-11-30",
