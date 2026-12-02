@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "updated": "2026-12-02",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -46,7 +46,7 @@
       "wireframe": "screens/financial-aid-wireframe.html",
       "count": 48,
       "audience": "applicant-student",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "summary": "The applicant aid journey, funding sources (private loans, VA, Military TA), verification flags, the Student Portal aid screen, billing and payment plans, three appeal flows (dependency override, income change, higher costs), and the developer build map."
     },
     {
@@ -55,11 +55,19 @@
       "wireframe": "screens/student-portal-wireframe.html",
       "count": 20,
       "audience": "applicant-student",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "summary": "Home, Degree Progress, Transfer Evaluation, Student Support (ADA) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.1",
+      "date": "2026-12-02",
+      "notes": [
+        "Financial Aid screens: the income and higher-cost appeals are updated after the review with Financial Aid. The income appeal applies when the Student Aid Index is above −1,500, and one document is enough to start a review. The higher-cost appeal says \"medical-related costs\" and \"additional loan funding\", asks for one document for each cost, and the review screen flags costs that have no document. Nothing to update.",
+        "Student Portal screens: \"Plan how you'll pay\" now opens the current Financial Aid wireframes. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.0",
       "date": "2026-12-02",
