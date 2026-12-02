@@ -133,9 +133,10 @@ a.xref:hover{text-decoration-style:solid;}
   function start() {
     var stage = document.querySelector(".stage") || document.body;
     if (location.hash.length > 1) openScreen(decodeURIComponent(location.hash.slice(1)));
-    linkify(stage);
+    var enhance = window.__dsEnhance || function () {};
+    enhance(document); linkify(stage);
     var queued = false;
-    new MutationObserver(function () { if (queued || busy) return; queued = true; requestAnimationFrame(function () { queued = false; linkify(stage); }); })
+    new MutationObserver(function () { if (queued || busy) return; queued = true; requestAnimationFrame(function () { queued = false; busy = true; try { enhance(document); } finally { busy = false; } linkify(stage); }); })
       .observe(stage, { childList: true, subtree: true, characterData: true });
     var sid = document.getElementById("sid");
     if (sid) new MutationObserver(function () { var id = sid.textContent.trim(); if (id && location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); })
@@ -146,7 +147,75 @@ a.xref:hover{text-decoration-style:solid;}
 })();
 </script>
 `;
-html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, xref + "</body>") : html + xref;
+// Org-specific enhancements (org.json "enhance"): Lucide icons by label, photo cards, and images by subject.
+const enh = org.enhance || null;
+let enhanceBlock = "";
+if (enh) {
+  const lucide = JSON.parse(fs.readFileSync(path.join(ROOT, "core", "icons", "lucide.json"), "utf8")).icons;
+  const names = new Set([...(enh.icons || []).flatMap((r) => Object.values(r.map)), "image"]);
+  const svgs = Object.fromEntries([...names].map((n) => { if (!lucide[n]) throw new Error(`unknown Lucide icon "${n}"`); return [n, lucide[n]]; }));
+  const images = Object.fromEntries(Object.entries(enh.images || {}).map(([k, f]) => [k, rel(path.join(orgDir, f))]));
+  enhanceBlock = `
+<style>
+/* Image slots from the wireframe (.img): a branded stand-in until a photo is mapped. */
+.img{position:relative;overflow:hidden;border:0 !important;border-radius:var(--ds-radius-container);color:var(--ds-text-subtle) !important;font-family:var(--ds-font-sans) !important;
+  background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--ds-accent-base,var(--ds-text-link)) 22%,transparent),transparent 60%),var(--ds-surface-sunken) !important;}
+.img .icon{width:22px;height:22px;opacity:.7;display:block;margin:0 auto 4px;}
+.img.has-photo{background:var(--photo) center/cover no-repeat !important;color:transparent !important;}
+.img.has-photo>*{display:none;}
+.photo-card>.panel-b{padding:0;gap:6px;background:none;}
+.photo-card>.panel-b>.img{display:none;}
+.photo-card .big{color:var(--ds-accent-base,var(--ds-text-on-chrome)) !important;}
+.photo-card .bar-p{background:color-mix(in srgb,var(--ds-text-on-chrome) 20%,transparent);}
+.photo-card .bar-p i{background:var(--ds-action-primary,var(--ds-accent-base));}
+/* Floating assistant button from the wireframe (.una): branded until the mascot image is mapped. */
+.una{background:var(--ds-surface-brand-subtle) !important;color:var(--ds-accent-text,var(--ds-text-link)) !important;box-shadow:0 0 0 2px var(--ds-accent-base,var(--ds-border-focus)),var(--ds-shadow-overlay);font-family:var(--ds-heading-font);}
+.una.has-photo{background:var(--photo) center/cover no-repeat,var(--ds-surface-brand-subtle) !important;color:transparent !important;}
+</style>
+<script>
+/* Added by scripts/apply-design.mjs from org.json "enhance". */
+window.__dsEnhance = (function () {
+  var CFG = ${JSON.stringify({ icons: enh.icons || [], photoCards: enh.photoCards || null })};
+  var SVG = ${JSON.stringify(svgs)};
+  var IMG = ${JSON.stringify(images)};
+  function svg(n) { return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + SVG[n] + "</svg>"; }
+  function slug(t) { return (t || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function subject(label) { return slug(label.replace(/\\b(hero art|hero photo|art|illustration|photo)\\b/gi, "")); }
+  function lookup(key) { return key && (IMG[key] || null); }
+  function text(el) { return (el.textContent || "").replace(/\\s+/g, " ").trim(); }
+  function find(map, t, mode) {
+    var k = Object.keys(map).filter(function (k) { return mode === "startsWith" ? t.toLowerCase().indexOf(k.toLowerCase()) === 0 : t.toLowerCase() === k.toLowerCase(); })[0];
+    return k ? map[k] : null;
+  }
+  return function run(root) {
+    CFG.icons.forEach(function (r) {
+      root.querySelectorAll(r.selector).forEach(function (el) {
+        if (el.hasAttribute("data-ds-icon")) return;
+        var n = find(r.map, text(el), r.match); el.setAttribute("data-ds-icon", n || "");
+        if (!n) return;
+        if (r.into === "i" && el.querySelector("i")) el.querySelector("i").outerHTML = svg(n);
+        else { el.insertAdjacentHTML("afterbegin", svg(n)); if (r.class) el.classList.add(r.class); }
+      });
+    });
+    var pc = CFG.photoCards;
+    root.querySelectorAll(".img:not([data-ds-img])").forEach(function (im) {
+      im.setAttribute("data-ds-img", "");
+      var label = text(im), card = pc ? im.closest(pc.selector) : null, generic = pc && pc.labels.indexOf(label) >= 0;
+      var head = card && card.querySelector("h3, h4");
+      var key = generic && head ? slug(text(head)) : subject(label), src = lookup(key);
+      if (generic && card) {
+        card.classList.add("photo-card"); card.style.background = "";
+        if (src) card.style.setProperty("--photo", 'url("' + src + '")');
+        card.setAttribute("data-ds-subject", key);
+      } else if (src) { im.classList.add("has-photo"); im.style.setProperty("--photo", 'url("' + src + '")'); im.setAttribute("role", "img"); im.setAttribute("aria-label", label); }
+      else { im.insertAdjacentHTML("afterbegin", svg("image")); im.setAttribute("data-ds-subject", key); }
+    });
+  };
+})();
+</script>
+`;
+}
+html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, enhanceBlock + xref + "</body>") : html + enhanceBlock + xref;
 
 fs.writeFileSync(outPath, html);
 console.log(`wrote ${path.relative(ROOT, outPath)}`);

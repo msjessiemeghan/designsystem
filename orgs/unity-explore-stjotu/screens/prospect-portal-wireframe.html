@@ -1,0 +1,1019 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Prospect Portal Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a review tool in the same family as Financial Aid, Student Portal, Applicant and Laika
+   IDEA grey-box wireframe set with a live prototype panel
+   PICTURE the portal frame itself, phone-first, switchable to desktop
+   COLOUR shared wireframe tokens: chrome rail, paper, ink, blue/amber/green/red states
+   TYPE IBM Plex Sans + IBM Plex Mono
+   LAYOUT rail of screens left, controls bar, frame, design notes; rail becomes a drawer on phones */
+:root{
+  --chrome:#1B1E22;--chrome-2:#24282D;--chrome-line:#343A40;--chrome-text:#E6E8EA;--chrome-dim:#99A0A7;
+  --ground:#F2F2F0;--paper:#FFFFFF;--ink:#1F2429;--ink-2:#5C636B;--ink-3:#8A9198;
+  --line:#D6D9DC;--line-strong:#A9AEB3;--fill:#E9EBED;
+  --blue:#2F5D7C;--blue-soft:#E3ECF3;--amber:#8A5F16;--amber-soft:#F7EFDD;
+  --ok:#2E6048;--ok-soft:#E4EFE9;--stop:#8A3A34;--stop-soft:#F7E7E5;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;--r:3px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --chrome:#0D0F12;--chrome-2:#161A1E;--chrome-line:#2A3036;--chrome-text:#E4E7EA;--chrome-dim:#8B9298;
+  --ground:#16191C;--paper:#1D2125;--ink:#E4E7EA;--ink-2:#A3AAB1;--ink-3:#787F86;
+  --line:#333A41;--line-strong:#4C545C;--fill:#252A2F;
+  --blue:#83B4D6;--blue-soft:#1C3040;--amber:#D6AE71;--amber-soft:#302718;
+  --ok:#8AC0A5;--ok-soft:#1A2B23;--stop:#D89A93;--stop-soft:#2E1E1C;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --chrome:#0D0F12;--chrome-2:#161A1E;--chrome-line:#2A3036;--chrome-text:#E4E7EA;--chrome-dim:#8B9298;
+  --ground:#16191C;--paper:#1D2125;--ink:#E4E7EA;--ink-2:#A3AAB1;--ink-3:#787F86;
+  --line:#333A41;--line-strong:#4C545C;--fill:#252A2F;
+  --blue:#83B4D6;--blue-soft:#1C3040;--amber:#D6AE71;--amber-soft:#302718;
+  --ok:#8AC0A5;--ok-soft:#1A2B23;--stop:#D89A93;--stop-soft:#2E1E1C;}
+html,body{height:100%;}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;}
+*{box-sizing:border-box;min-width:0;}
+button{font:inherit;color:inherit;}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+.app{display:grid;grid-template-columns:248px 1fr;height:100%;}
+.rail{background:var(--chrome);color:var(--chrome-text);display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid var(--chrome-line);}
+.rail-head{padding:18px 16px 14px;border-bottom:1px solid var(--chrome-line);}
+.rail-head h1{margin:0;font-size:14px;font-weight:600;}
+.rail-head p{margin:4px 0 0;font-size:11px;color:var(--chrome-dim);line-height:1.45;}
+.rail-group{padding:14px 10px 4px;}
+.rail-group h2{margin:0 0 6px 6px;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--chrome-dim);font-weight:500;}
+.rail-item{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:6px 8px;border-radius:var(--r);cursor:pointer;color:var(--chrome-dim);font-size:12.5px;line-height:1.35;}
+.rail-item:hover{background:var(--chrome-2);color:var(--chrome-text);}
+.rail-item[aria-current="true"]{background:var(--chrome-2);color:var(--chrome-text);box-shadow:inset 2px 0 0 var(--blue);}
+.rail-item code{font-family:var(--mono);font-size:10px;color:var(--chrome-dim);flex:0 0 22px;}
+.rail-item[aria-current="true"] code{color:var(--blue);}
+.rail-foot{margin-top:auto;padding:12px 16px 16px;border-top:1px solid var(--chrome-line);font-size:11px;color:var(--chrome-dim);line-height:1.5;}
+.main{display:flex;flex-direction:column;min-width:0;height:100%;}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line);flex-wrap:wrap;}
+.bar .sid{font-family:var(--mono);font-size:11px;color:var(--blue);border:1px solid var(--line);padding:2px 6px;border-radius:var(--r);}
+.bar h2{margin:0;font-size:14px;font-weight:600;flex:1;min-width:120px;}
+.bar-btn{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:5px 10px;font-size:12px;cursor:pointer;}
+.bar-btn[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);}
+.menu-btn{display:none;}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 20px;background:var(--paper);border-bottom:1px solid var(--line);}
+.ctl .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.ctl .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);}
+.stage{flex:1;overflow-y:auto;padding:20px 20px 96px;}
+.stage-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
+.foot{display:flex;gap:10px;align-items:center;padding:10px 20px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);}
+.foot .spacer{flex:1;}
+.foot .pos{font-family:var(--mono);font-size:11px;color:var(--ink-3);}
+.switcher{display:flex;gap:6px;flex-wrap:wrap;}
+.switcher button{font-family:var(--mono);font-size:10.5px;padding:4px 8px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);cursor:pointer;color:var(--ink-2);}
+.switcher button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.statebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px dashed var(--line-strong);border-radius:var(--r);background:var(--paper);}
+.statebar .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);}
+.layout{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start;}
+.layout.desk{grid-template-columns:minmax(0,1fr);}
+.notes{border:1px solid var(--blue);border-radius:var(--r);background:var(--blue-soft);padding:14px 16px;position:sticky;top:0;}
+.notes h4{margin:0 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:500;}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;}
+.notes li{font-size:12.5px;color:var(--ink-2);}
+.notes li b{color:var(--ink);font-weight:500;}
+.src{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:99px;border:1px solid var(--line-strong);color:var(--ink-2);margin-right:6px;vertical-align:1px;white-space:nowrap;}
+.src.m{border-color:var(--blue);color:var(--blue);background:var(--paper);}
+.src.p{border-color:var(--amber);color:var(--amber);background:var(--amber-soft);}
+.src.d{border-color:var(--ok);color:var(--ok);background:var(--ok-soft);}
+.src.q{border-style:dashed;}
+.src.x{border-color:var(--stop);color:var(--stop);background:var(--stop-soft);}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);align-items:center;}
+
+/* ---------- document (V1) ---------- */
+.wf{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:16px;}
+.wf h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.015em;}
+.wf h4{margin:0;font-size:14px;font-weight:600;}
+.wf p{margin:0;color:var(--ink-2);max-width:70ch;}
+table{border-collapse:collapse;width:100%;font-size:12.5px;}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:500;}
+.scroll-x{overflow-x:auto;}
+
+/* ---------- portal frame ---------- */
+.dev{background:var(--paper);border:1px solid var(--line-strong);position:relative;overflow:hidden;container-type:inline-size;display:flex;flex-direction:column;}
+.dev.phone{width:390px;max-width:100%;border-radius:22px;min-height:720px;}
+.dev.desk{width:100%;border-radius:var(--r);min-height:640px;}
+.ph-status{display:flex;justify-content:space-between;padding:8px 20px 2px;font-family:var(--mono);font-size:10px;color:var(--ink-3);}
+.p-head{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);}
+.p-logo{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;border:1px dashed var(--line-strong);padding:4px 8px;color:var(--ink-2);flex:0 0 auto;cursor:pointer;background:none;}
+.p-nav{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;}
+.p-nav button{background:none;border:0;padding:6px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink-3);cursor:pointer;}
+.p-nav button.on{color:var(--ink);box-shadow:0 2px 0 var(--ink);}
+.p-icons{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.icob{position:relative;width:34px;height:34px;border:1px solid var(--line-strong);border-radius:50%;background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);font-family:var(--mono);font-size:10px;}
+.icob .badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:9px;display:grid;place-items:center;padding:0 4px;}
+.p-body{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px;position:relative;}
+.dev.desk .p-body{padding:22px 28px;}
+.bnav{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:var(--paper);}
+.bnav button{background:none;border:0;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--ink-3);cursor:pointer;}
+.bnav button i{width:18px;height:18px;border:1px solid currentColor;border-radius:4px;display:block;}
+.bnav button.on{color:var(--ink);font-weight:600;}
+.una{position:absolute;right:14px;bottom:72px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:600;border:0;cursor:pointer;z-index:4;}
+.dev.desk .una{bottom:18px;right:18px;}
+.una .badge{position:absolute;top:-3px;right:-3px;background:var(--amber);color:#fff;border-radius:9px;font-size:9.5px;min-width:17px;height:17px;display:grid;place-items:center;}
+.flowhead{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);gap:10px;}
+.flowfoot{border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:8px;background:var(--paper);}
+.inner{width:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+
+/* content primitives */
+.dev h3{margin:0;font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2;}
+.dev h4{margin:0;font-size:14px;font-weight:600;}
+.dev p{margin:0;color:var(--ink-2);}
+.lede{color:var(--ink)!important;}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);}
+.ph{display:inline-block;background:var(--fill);border:1px dashed var(--line-strong);border-radius:2px;padding:0 5px;font-family:var(--mono);font-size:11px;color:var(--ink-2);}
+.img{background:var(--fill);border:1px dashed var(--line-strong);border-radius:var(--r);display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--ink-3);text-align:center;padding:6px;}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);}
+.panel-h{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.panel-b{padding:14px;display:flex;flex-direction:column;gap:10px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.stack{display:flex;flex-direction:column;gap:8px;}
+.btn{border:1px solid var(--line-strong);background:var(--paper);border-radius:var(--r);padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer;text-align:center;}
+.btn:hover{background:var(--fill);}
+.btn--pri{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.btn--pri:hover{background:var(--ink);opacity:.88;}
+.btn--block{width:100%;}
+.btn--link{border:0;background:none;padding:4px 0;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:12.5px;font-weight:500;}
+.field .hint{font-size:12px;color:var(--ink-3);}
+.field .err{font-size:12px;color:var(--stop);}
+.field input,.field textarea,.field select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--paper);color:var(--ink);width:100%;}
+.field input.bad{border-color:var(--stop);}
+.field textarea{min-height:70px;resize:vertical;}
+.callout{border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:var(--r);padding:12px 14px;background:var(--fill);display:flex;flex-direction:column;gap:6px;}
+.callout.info{border-left-color:var(--blue);background:var(--blue-soft);}
+.callout.warn{border-left-color:var(--amber);background:var(--amber-soft);}
+.callout.good{border-left-color:var(--ok);background:var(--ok-soft);}
+.callout.stop{border-left-color:var(--stop);background:var(--stop-soft);}
+.callout p{font-size:12.5px;}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap;}
+.chip.you{background:var(--amber-soft);border-color:var(--amber);color:var(--amber);}
+.chip.us{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);}
+.chip.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);}
+.chip.no{background:var(--stop-soft);border-color:var(--stop);color:var(--stop);}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--ink-2);background:var(--paper);}
+.opt{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;cursor:pointer;background:var(--paper);text-align:left;width:100%;}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--fill);}
+.opt .ico{width:36px;height:36px;flex:0 0 auto;}
+.opt b{display:block;font-weight:500;}
+.opt span{display:block;color:var(--ink-2);font-size:12.5px;}
+.opt .dot{width:18px;height:18px;border:1px solid var(--line-strong);border-radius:50%;flex:0 0 auto;margin-left:auto;display:grid;place-items:center;font-size:11px;}
+.opt[aria-pressed="true"] .dot{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.segs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;}
+.segs i{height:6px;border-radius:3px;background:var(--fill);border:1px solid var(--line);}
+.segs i.on{background:var(--ink);border-color:var(--ink);}
+.bar-p{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;}
+.bar-p>i{display:block;height:100%;background:var(--ink);}
+.kv{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);}
+.kv:last-child{border-bottom:0;}
+.kv .k{font-size:12.5px;color:var(--ink-2);}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.big{font-size:26px;font-weight:600;letter-spacing:-.02em;}
+.lockbox{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.lockbox .sk{padding:14px;display:flex;flex-direction:column;gap:8px;filter:blur(2px);opacity:.5;}
+.lockbox .sk i{display:block;height:10px;background:var(--fill);border-radius:2px;}
+.lockbox .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;background:color-mix(in srgb,var(--paper) 70%,transparent);}
+.lockbox .ov p{font-size:12.5px;max-width:30ch;}
+.lk{font-family:var(--mono);font-size:10px;border:1px solid var(--line-strong);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;}
+.map{position:relative;height:200px;background:repeating-linear-gradient(0deg,var(--fill) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,var(--fill) 0 1px,transparent 1px 28px),var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;border:1px solid var(--blue);background:var(--blue-soft);color:var(--blue);font-family:var(--mono);font-size:9.5px;display:grid;place-items:center;cursor:pointer;transform:translate(-50%,-50%);}
+.pin.act{border-radius:4px;border-color:var(--amber);background:var(--amber-soft);color:var(--amber);}
+.pin.me{width:14px;height:14px;background:var(--ink);border-color:var(--ink);cursor:default;}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;}
+.hscroll>*{flex:0 0 150px;}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.cols{display:flex;flex-direction:column;gap:14px;}
+.cols>div{display:flex;flex-direction:column;gap:14px;}
+@container (min-width:700px){
+  .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;}
+  .cgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .g2w{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+.cgrid{display:flex;flex-direction:column;gap:10px;}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:5;}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-radius:16px 16px 0 0;padding:10px 16px 18px;display:flex;flex-direction:column;gap:12px;max-height:88%;overflow:auto;}
+.dev.desk .sheet{left:50%;right:auto;bottom:50%;transform:translate(-50%,50%);width:460px;border-radius:12px;}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto;}
+.toast{border:1px solid var(--line-strong);background:var(--paper);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 4px 14px rgba(0,0,0,.12);}
+.av{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:600;font-size:12px;flex:0 0 auto;}
+.av.l{background:var(--fill);color:var(--ink-2);border:1px solid var(--line-strong);}
+.bub{border:1px solid var(--line);background:var(--fill);border-radius:12px;padding:9px 12px;font-size:13px;max-width:85%;}
+.bub.me{align-self:flex-end;background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.acc{border:1px solid var(--line);border-radius:var(--r);}
+.acc-h{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;width:100%;background:none;border:0;text-align:left;}
+.acc-b{padding:4px 12px 12px;display:flex;flex-direction:column;gap:8px;}
+.sk-row{display:grid;grid-template-columns:28px minmax(0,1fr) 70px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;}
+.pt{width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-family:var(--mono);font-size:10px;}
+.pt.m{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.pt.hl{box-shadow:0 0 0 3px var(--amber-soft);border-color:var(--amber);}
+.stepper{display:flex;gap:4px;}
+.stepper span{flex:1;text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--ink-3);border-top:3px solid var(--fill);padding-top:4px;}
+.stepper span.on{color:var(--ink);border-color:var(--ink);}
+.stepper span.done{color:var(--ok);border-color:var(--ok);}
+.hifi{border:2px dashed var(--line-strong);border-radius:var(--r);padding:24px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;background:var(--fill);}
+.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;color:var(--ink-2);font-size:13px;}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+.cal button{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:8px 2px;font-size:12px;cursor:pointer;}
+.cal button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr);} .notes{position:static;}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;}
+  .rail{position:fixed;inset:0 auto 0 0;width:260px;z-index:20;transform:translateX(-100%);transition:transform .18s ease;}
+  .rail.open{transform:none;}
+  .menu-btn{display:inline-block;}
+  .stage{padding:14px max(4vw,12px) 96px;}
+  .bar,.ctl{padding-left:max(4vw,12px);padding-right:max(4vw,12px);}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+
+<div class="app">
+  <nav class="rail" id="rail" aria-label="Screens">
+    <div class="rail-head"><h1>Prospect Portal wireframes · v1</h1><p>Prospect and learner side, mobile first. Rebuilt from the Figma Make prototype. Grey boxes are deliberate; visual design comes later.</p></div>
+    <div id="railList"></div>
+    <div class="rail-foot">Sample prospect: Alex Rivera, Portland, Maine. All figures are sample data in one set. Course authoring lives in Laika. v1 · 1 Dec 2026.</div>
+  </nav>
+  <div class="main">
+    <div class="bar">
+      <button class="bar-btn menu-btn" id="menuBtn">Screens</button>
+      <span class="sid" id="sid">V1</span>
+      <h2 id="stitle">Screen</h2>
+      <button class="bar-btn" id="notesBtn" aria-pressed="true">Design notes</button>
+      <button class="bar-btn" id="themeBtn">Theme</button>
+    </div>
+    <div class="ctl" id="ctl">
+      <div class="grp"><span class="lbl">Persona</span><div class="switcher" data-k="persona"><button data-v="exp">Explorer</button><button data-v="onb">Onboarded</button><button data-v="eng">Engaged</button></div></div>
+      <div class="grp"><span class="lbl">Device</span><div class="switcher" data-k="dev"><button data-v="phone">Phone</button><button data-v="desk">Desktop</button></div></div>
+      <div class="grp"><span class="lbl">Personality</span><div class="switcher" data-k="pers"><button data-v="G">Guardian</button><button data-v="I">Innovator</button><button data-v="A">Advocate</button><button data-v="S">Steward</button></div></div>
+    </div>
+    <div class="stage" id="stage"><div class="stage-inner" id="stageInner"></div></div>
+    <div class="foot">
+      <button class="btn" id="prev">Back</button>
+      <button class="btn btn--pri" id="next">Next screen</button>
+      <span class="spacer"></span><span class="pos" id="pos"></span>
+    </div>
+  </div>
+</div>
+<script>
+{
+const GROUPS={V:"About this version",O:"Onboarding",H:"Home",E:"Explore",K:"Skill Tree",U:"Course player",L:"The Lab",P:"Profile",N:"Una",R:"Proposed journeys"};
+const SCREENS=[
+ ["V1","V","What's here"],
+ ["O1","O","Landing"],["O2","O","Una welcome"],["O3","O","Eight questions"],["O4","O","Building your profile"],["O5","O","Personality reveal"],["O6","O","Your first course"],["O7","O","Your journey starts here"],["O8","O","Create your account"],
+ ["H1","H","Home"],["H2","H","Nearby prospect"],["H3","H","Nearby activity"],["H4","H","Leaderboard"],
+ ["E1","E","Courses"],["E2","E","Course details"],["E3","E","Programs"],["E4","E","Program details (new)"],["E5","E","Careers"],["E6","E","Career details"],
+ ["K1","K","Skill Tree"],["K2","K","Skill details"],
+ ["U1","U","Read"],["U2","U","Explore"],["U3","U","Reflect with ALIGN"],["U4","U","Assess"],["U5","U","Course complete"],
+ ["L1","L","The Lab"],["L2","L","Activity overview"],["L3","L","Activity results"],
+ ["P1","P","Account gate"],["P2","P","Profile"],["P3","P","Choose avatar"],["P4","P","Share your profile"],["P5","P","Skills and growth"],["P6","P","Career matches"],["P7","P","Personality"],["P8","P","Résumé and documents"],["P9","P","Settings"],
+ ["N1","N","Una bubble"],["N2","N","Chat with Una"],
+ ["R1","R","Sign in"],["R2","R","Reset password"],["R3","R","Notifications"],["R4","R","Connect with us"],["R5","R","Book a call or visit"],["R6","R","Start your application"],["R7","R","Register for an activity"],["R8","R","Connect with a prospect"]
+];
+const S={i:0,notes:true,persona:"eng",dev:"phone",pers:"G",
+ q:1,qa:"answered",o8:"empty",o8b:true,hq:"q",map:"active",edu:"asking",toast:false,
+ nbp:"JK",nba:0,e1x:0,e2s:"avail",e2f:"courses",e3b:true,e4:0,e6:0,e6c:false,
+ kpts:"prog",kacc:0,u4:"q",lact:0,ltoast:false,p5:"none",p7:"values",p8:1,p9:false,
+ n1:"preview",n2:"answered",r1:"form",r2:"ask",r4:"form",r5:"pick",r5d:2,r5t:-1,r6:"ready",r7:"form",r8:"form",u2:"partial",u3:2,lr:"done"};
+
+const PERS={
+ G:{n:"Guardian",t:"You protect ecosystems and species",st:"Hands-On",stt:"Learns by doing",sr:"Practical",srt:"Gets things done",prog:"Wildlife Conservation",career:0,course:0,
+    s:"You're drawn to wild places and the species that can't speak for themselves, and you learn best with your boots on."},
+ I:{n:"Innovator",t:"You build solutions that scale",st:"Reflective",stt:"Understands first, then acts",sr:"Analytical",srt:"Sees patterns others miss",prog:"Ecology & Ecosystem Science",career:4,course:1,
+    s:"You want to know how a system works, then prove a better one can work at scale."},
+ A:{n:"Advocate",t:"You speak up for people and places",st:"Collaborative",stt:"Learns through conversation",sr:"Relational",srt:"Builds trust",prog:"Environmental Policy",career:2,course:2,
+    s:"You see who carries the burden and you bring people together to change it."},
+ S:{n:"Steward",t:"You tend the systems that sustain us",st:"Hands-On",stt:"Learns by doing",sr:"Practical",srt:"Gets things done",prog:"Sustainable Agriculture",career:3,course:2,
+    s:"You care for soil, water and food, the cycles everything else depends on."}
+};
+const COURSES=[
+ {t:"Field Methods in Wildlife Tracking",code:"WILD 110",h:"2.5",c:"0.25",cat:"Environmental Science & Sustainability",prog:"Wildlife Conservation",badge:"Field Research",tool:true,
+  d:"Learn the field techniques conservation professionals use to monitor wildlife: camera traps, track and sign identification, GPS navigation and data collection protocols.",
+  sk:{"Research & Field Methods":["Field Research & Lab Techniques","Wildlife Monitoring","Scientific Documentation"],"Environmental & Sustainability Core":["Conservation Biology"],"Data & Technology":["Data Analysis & Statistics","GPS Navigation"]},sec:["Read","Explore","Reflect","Assess"]},
+ {t:"Forest Ecology",code:"BIOL 340",h:"3",c:"0.5",cat:"Ecology & Ecosystem Science",prog:"Ecology & Ecosystem Science",badge:"Forest Ecologist",
+  d:"Explore forest structure, biodiversity and nutrient cycling, and how climate change and human activity reshape woodland habitats.",
+  sk:{"Environmental & Sustainability Core":["Conservation Biology","Ecology & Ecosystem Science","Environmental Impact Assessment"],"Data & Technology":["Data Analysis & Statistics"]},sec:["Read","Assess"]},
+ {t:"Introduction to One Health",code:"HLTH 510",h:"4.5",c:"0.75",cat:"Health & Environmental Science",prog:"Wildlife Conservation",badge:"One Health Foundations",prog60:true,
+  d:"How human, animal and environmental health connect: disease outbreaks, environmental degradation and conservation through one lens.",
+  sk:{"Environmental & Sustainability Core":["Conservation Biology","Sustainability Frameworks & Strategy"],"Leadership & Professional":["Ethics & Professional Responsibility"],"Health & Behavioral Science":["Resilience & Well-being"]},sec:["Read","Explore","Reflect","Assess"]},
+ {t:"Environmental Policy Essentials",code:"EVPC 101",h:"2",c:"0.25",cat:"Environmental Policy",prog:"Environmental Policy",badge:"Policy Foundations",locked:"Complete Introduction to One Health first",
+  d:"Environmental law, policy frameworks and the regulatory systems that govern conservation and sustainability.",
+  sk:{"Environmental & Sustainability Core":["Environmental Policy & Law","Sustainability Frameworks & Strategy"]},sec:["Read","Explore","Reflect","Assess"]},
+ {t:"Introduction to GIS",code:"GISC 2010",h:"5",c:"1",cat:"Data & Technology",prog:"Environmental Science",badge:"GIS Fundamentals",locked:"Complete BIOL 340 Forest Ecology first",
+  d:"Geographic Information Systems for mapping, spatial analysis and data visualization in conservation work.",
+  sk:{"Data & Technology":["GIS & Geospatial Analysis"],"Leadership & Professional":["Critical & Systems Thinking"]},sec:["Read","Explore","Assess"]}
+];
+const PROGRAMS=[["Wildlife Conservation","BS","Protect ecosystems and endangered species through field research and conservation strategy."],["Marine Biology","BS","Study ocean ecosystems and marine life to manage marine resources sustainably."],["Sustainable Agriculture","BS","Regenerative farming that restores soil health and local food systems."],["Environmental Policy","BA","Environmental law and policy to drive systemic change."],["Ecology & Ecosystem Science","BS","The relationships within natural systems and the human impact on them."]];
+const MATCH=[87,74,68,62,58];
+const CAREERS=[
+ ["Wildlife Biologist","$55K–$78K","5%","Study animals in their habitats, run field research and write conservation plans.",92],
+ ["Conservation Officer","$48K–$65K","7%","Enforce environmental law, protect natural resources and educate the public.",88],
+ ["Environmental Consultant","$62K–$90K","12%","Advise organizations on compliance, sustainability and resource management.",74],
+ ["Park Ranger","$42K–$58K","4%","Protect parks, lead visitor programs and manage wildlife and trails.",85],
+ ["Ecologist","$58K–$82K","8%","Research ecosystems, analyze environmental data and plan habitat restoration.",81],
+ ["Wildlife Rehabilitation Specialist","$35K–$52K","6%","Care for injured or orphaned wildlife and prepare them for release.",70]
+];
+const QS=[
+ ["","What do you want to protect?",[["Wild places & animals","Species & their habitats — those that can't speak for themselves"],["Living systems","Soil, water, food — the cycles that sustain everything"],["The future","Climate, technology, policy — building what comes next"],["Society","People, justice, access — making sure no one gets left behind"]]],
+ ["","You have a free Saturday and a problem to solve. Which pulls you in?",[["Restoring a damaged trail system","Hands in the dirt, visible results"],["Teaching a neighborhood to grow food","Sharing knowledge, building resilience"],["Mapping pollution sources in your watershed","Data-driven, systemic thinking"],["Organizing a local clean-water campaign","Rallying people, changing policy"]]],
+ ["","When you imagine making a difference, what does the work look like?",[["Studying a system until you truly understand it","Knowing how something works is the first step to solving a problem"],["Launching solutions that prove sustainability works","If it can't scale, it can't change the world"],["Standing between what's vulnerable and what threatens it","Some things need a defender"],["Connecting people to the resources they need","Change happens through relationships"]]],
+ ["","When you read the news about the environment, what hits hardest?",[["Species going silent","Biodiversity loss feels personal"],["Resources being wasted","We already have enough — if we're careful"],["The scale of the climate math","The numbers need better solutions"],["Who bears the burden","Environmental injustice is the root problem"]]],
+ ["How you learn","You're learning something completely new. What feels right?",[["Jump in and try it","Figure it out by doing"],["Read everything first","Understand the theory, then act"],["Talk it through with someone","Ideas sharpen in conversation"],["Wander and discover","Follow curiosity, find connections"]]],
+ ["How you learn","A group project is due. What role do you naturally take?",[["The one who builds it","Prototype first, polish later"],["The one who plans it","Think through every angle"],["The one who aligns everyone","Make sure all voices are heard"],["The one who questions the premise","Are we even solving the right problem?"]]],
+ ["Your strengths","What do people come to you for?",[["Making sense of complexity","You see patterns others miss"],["Imagining what could be","You see possibilities where others see walls"],["Understanding people","You read rooms and build trust"],["Getting things done","You turn ideas into reality"]]],
+ ["Your strengths","If you could teach a class on anything, what would it be about?",[["How systems actually work","The hidden mechanics behind everything"],["How to see differently","Creativity as a way of thinking"],["How to build a coalition","The art of bringing people together"],["How to make things with your hands","The satisfaction of tangible work"]]]
+];
+const PROSPECTS={
+ JK:{n:"Jordan K.",d:"Innovator · Reflective · Analytical",dist:"About 2 miles",city:"Portland, ME",b:["Field Research","Data Analysis","Grid Master"],s:[["Data Analysis",70],["Environmental Science",50],["Research Methods",40]]},
+ ML:{n:"Maya L.",d:"Advocate · Collaborative · Relational",dist:"About 4 miles",city:"South Portland, ME",b:["Policy Writer","Community","Field Research"],s:[["Communication",80],["Stakeholder Engagement",60],["Environmental Policy",45]]},
+ RV:{n:"River V.",d:"Steward · Hands-On · Practical",dist:"About 2 miles",city:"Cape Elizabeth, ME",b:["Food Systems","Companion Garden","Field Observer"],s:[["Field Research",70],["Sustainable Agriculture",65],["Food Systems",55]]}
+};
+const ACTS=[
+ {n:"Environmental Crime Detective",type:"Online activity",m:"~15 min",d:"Use environmental data clues to investigate what happened at a site near you. Real cases, real data.",sk:["Environmental Policy","Risk Assessment"],cta:"Start activity"},
+ {n:"Your Local Ecosystem Snapshot",type:"Online activity",m:"~10 min",d:"Your ZIP code reveals your watershed, local endangered species, and air and water quality data.",sk:["Ecosystem Identification","Water Quality Data"],cta:"Start activity"},
+ {n:"Nature Scavenger Hunt · Back Cove Trail",type:"In-person event",m:"Sat 12 Dec · 10:00 am · ~90 min",d:"A guided seasonal checklist with a Unity field instructor. Submit photos to earn points. Free; meet at the Preble Street trailhead.",sk:["Field Observation","Scientific Note-taking"],cta:"Register"}
+];
+const LAB=[
+ ["The Grid","Systems Thinking","Every town needs power. Every source has tradeoffs. Balance carbon, cost, reliability and land use across five towns.","~12 min","Sustainability Management (MPS)",["Critical & Systems Thinking",2],["Energy Systems",2]],
+ ["Biome Builder","Ecology","Match animals to their home biomes and discover why habitat matters.","~8 min","Ecology & Conservation Biology (BS)",["Ecosystem Identification",5],["Field Observation",1]],
+ ["Invasive or Native?","Conservation","Swipe to sort 30 Northeast species and learn a fact about each.","~6 min","Ecology & Conservation Biology (BS)",["Ecosystem Identification",3],["Conservation Biology",2]],
+ ["Companion Garden","Agriculture","Plant a 4×4 raised bed with 20 vegetables and find which ones help each other thrive.","~8 min","Sustainable Agriculture (BS)",["Sustainable Agriculture",3],["Food Systems",1]],
+ ["Greenhouse of Cards","Plant Science","Diagnose greenhouse pests and treat them with Integrated Pest Management cards.","~15 min","Horticulture",["Sustainable Agriculture",2],["Systems Thinking",1]],
+ ["Stank Town","Waste Management","Build pipe networks and infrastructure to process waste before it reaches the lake.","~15 min","Environmental Science (BS)",["Waste & Circular Economy",2],["Impact Assessment",2]],
+ ["Shopkeeper","Sustainability","Stock a grocery store and watch profit, carbon, health and affordability pull against each other.","~20 min","Sustainable Business",["Sustainability Frameworks",2],["Systems Thinking",1]],
+ ["Career Values","Career Planning","Sort 47 career values into non-negotiable, preferred and low priority. Get interview questions built from your choices.","~15 min","Career Planning",["Career Self-Assessment",3],["Job Search Basics",2]]
+];
+const AREAS=[
+ ["Environmental Science & Sustainability",[[["Field observation and nature literacy",10],["Ecosystem identification",5],["Basic water, soil, and air quality awareness",7],["Environmental vocabulary and systems concepts",4]],[["Scientific note-taking and field documentation",3],["Water quality data interpretation",5],["Conservation tradeoff analysis",1],["Environmental policy navigation",0]],[["Public comment writing",0],["Community environmental assessment",0],["Cross-system analysis",0],["Evidence-based position development",0]]]],
+ ["Health, Wellness & Nutrition",[[["Food label literacy",3],["Basic nutritional awareness",1],["Grocery budgeting",2],["Pesticide and food safety basics",2]],[["Meal planning for health goals",0],["Reading environmental health research",0],["Community nutrition awareness",0],["Stress, sleep, and wellness integration",0]],[["Food systems advocacy",0],["Health equity analysis",0],["Wellness program design",0],["Environmental health communication",0]]]],
+ ["Career Planning & Professional Development",[[["Career self-assessment",2],["Resume fundamentals",2],["Professional communication",2],["Job search basics",2]],[["Interview skills",0],["Networking strategies",0],["Personal branding",0],["Career research methods",0]],[["Salary negotiation",0],["Leadership development",0],["Professional portfolio creation",0],["Career transition planning",0]]]],
+ ["Digital Literacy & AI",[[["Digital file management",1],["Internet research skills",1],["Digital communication etiquette",1],["Data privacy basics",1]],[["Spreadsheet and data tools",0],["AI tool usage and evaluation",0],["Digital collaboration",0],["Content creation basics",0]],[["Data analysis fundamentals",0],["AI ethics and critical evaluation",0],["Digital project management",0],["Coding for non-programmers",0]]]],
+ ["Self-Discovery & Values Alignment",[[["Values identification",3],["Strengths assessment",3],["Personal vision development",0],["Interest exploration",0]],[["Decision-making frameworks",0],["Work-life alignment",0],["Growth mindset practices",0],["Conflict navigation",0]],[["Purpose synthesis",0],["Community role identification",0],["Long-term life planning",0],["Mentorship and leadership identity",0]]]],
+ ["Financial Literacy",[[["Budget basics",0],["Understanding credit",0],["Savings fundamentals",0],["Financial goal setting",0]],[["Debt management strategies",0],["Investment basics",0],["Tax literacy",0],["Emergency fund planning",0]],[["Retirement planning basics",0],["Financial independence strategies",0],["Entrepreneurial finance",0],["Wealth-building principles",0]]]]
+];
+const TIERS=["Foundational","Applied","Advanced"];
+const BADGES=[["Field Research","Field Methods in Wildlife Tracking","1 May 2026",20],["Conservation Biology","Coastal Ecology Foundations","20 Apr 2026",20],["Data Analysis","The Grid · 3 stars","15 Apr 2026",15],["Grid Master","The Grid · all towns","28 Apr 2026",15],["Biome Expert","Biome Builder complete","25 Apr 2026",15],["Species Identifier","Invasive or Native · 90%","22 Apr 2026",10],["Identity Found","Personality questions","18 Apr 2026",10],["7-Day Streak","Seven days in a row","24 Apr 2026",5]];
+const LOCKEDB=["GIS Mapping","Environmental Policy","Community Leader","Résumé Ready"];
+
+const M='<span class="src m">Prototype</span>',P='<span class="src p">Proposed</span>',D='<span class="src d">Decided · 1 Dec</span>',Q='<span class="src q">Open</span>',X='<span class="src x">Defect fixed</span>';
+const pr=n=>'<span class="src m">'+n+'</span>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pers=()=>PERS[S.pers];
+const eng=()=>S.persona==="eng", exp=()=>S.persona==="exp";
+const go=(id,label,cls)=>`<button class="${cls||"btn"}" data-go="${id}">${label}</button>`;
+const set=(kv,label,cls)=>`<button class="${cls||"btn"}" data-set="${kv}">${label}</button>`;
+const sw=(label,k,opts)=>`<div class="row"><span class="lbl">${label}</span><div class="switcher">${opts.map(o=>`<button data-set="${k}=${o[0]}" aria-pressed="${String(S[k])===String(o[0])}">${o[1]}</button>`).join("")}</div></div>`;
+const img=(t,h)=>`<div class="img" style="height:${h||80}px">${t}</div>`;
+const bar=p=>`<div class="bar-p"><i style="width:${p}%"></i></div>`;
+const lockbox=(msg,cta,goto)=>`<div class="lockbox"><div class="sk"><i style="width:60%"></i><i></i><i style="width:80%"></i><i style="width:40%"></i></div><div class="ov"><span class="lk">lock</span><p>${msg}</p>${cta?go(goto,cta,"btn"):""}</div></div>`;
+const una=(msg,btns)=>`<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="av">U</span><div class="stack" style="flex:1"><p class="lede">${msg}</p>${btns?`<div class="row">${btns}</div>`:""}</div></div></div></div>`;
+const NAV=[["H1","Home"],["E1","Courses"],["E3","Programs"],["E5","Careers"],["K1","Skill Tree"],["L1","The Lab"]];
+
+function frame(o){
+  const ph=S.dev==="phone";
+  let h=`<div class="dev ${ph?"phone":"desk"}">`;
+  if(ph) h+=`<div class="ph-status"><span>9:41</span><span>●●●</span></div>`;
+  if(o.mode==="portal"){
+    h+=`<div class="p-head"><button class="p-logo" data-go="H1">UNITY</button>`;
+    if(!ph) h+=`<div class="p-nav">${NAV.map(n=>`<button data-go="${n[0]}" class="${o.nav===n[0]?"on":""}">${n[1]}</button>`).join("")}</div>`;
+    h+=`<div class="p-icons">${exp()?go("R1","Sign in","btn--link"):`<button class="icob" data-go="R3" aria-label="Notifications, 2 new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge">2</span></button>`}<button class="icob" data-go="${exp()?"P1":"P2"}" aria-label="Profile">${exp()?"you":"AR"}</button></div></div>`;
+    h+=`<div class="p-body">${o.body}</div>`;
+    if(o.una!==false) h+=`<button class="una" data-go="N2" aria-label="Open chat with Una">U${S.persona!=="exp"&&o.unaBadge?'<span class="badge">1</span>':""}</button>`;
+    if(ph) h+=`<div class="bnav">${NAV.map(n=>`<button data-go="${n[0]}" class="${o.nav===n[0]?"on":""}"><i></i>${n[1]}</button>`).join("")}</div>`;
+  }else if(o.mode==="flow"){
+    h+=`<div class="flowhead">${o.head||""}</div><div class="p-body"><div class="inner">${o.body}</div></div>`;
+    if(o.foot) h+=`<div class="flowfoot"><div class="inner">${o.foot}</div></div>`;
+  }else{
+    h+=`<div class="p-body"><div class="inner">${o.body}</div></div>`;
+  }
+  if(o.over) h+=o.over;
+  return h+"</div>";
+}
+const sheet=(inner)=>`<div class="scrim" data-go="${S._back||"H1"}"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${inner}</div>`;
+
+/* ---------- shared blocks ---------- */
+function persCard(withCourses){
+  const p=pers(),c=COURSES[p.course];
+  return `<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap">${img(p.n+"<br>art",64).replace('class="img"','class="img" style="width:64px;height:64px;flex:0 0 auto"')}<div><div class="eyebrow">Your personality</div><h3>${p.n}</h3><p>${p.t}</p></div></div>
+  <div class="g3">${[["Values",p.n],["Learning",p.st],["Strength",p.sr]].map(x=>`<div class="panel" style="padding:8px"><div class="eyebrow">${x[0]}</div><b style="font-size:13px">${x[1]}</b></div>`).join("")}</div>
+  ${withCourses?`<div class="kv"><span class="k">Matches how you learn</span><button class="btn--link" data-go="E2">${c.t}</button></div>`:""}
+  <div class="row">${go("P7","What this means","btn--link")}</div></div></div>`;
+}
+function nearYou(){
+  let inner="";
+  const st=exp()?"locked":S.map;
+  if(st==="locked") inner=`<div class="map" style="filter:blur(1px)"></div><div class="lockbox" style="position:absolute;inset:44px 0 0;border:0;background:none"><div class="ov"><span class="lk">lock</span><h4>Create an account to see who's exploring near you</h4><p>Your location stays private. Others only see your town, and only if you choose to appear.</p>${go("O1","Create a free account","btn btn--pri")}</div></div>`;
+  else if(st==="zip"||st==="error") inner=`<div class="row" style="flex-wrap:nowrap"><div class="field" style="flex:1"><input aria-label="ZIP code" inputmode="numeric" value="${st==="error"?"0410":""}" placeholder="Enter your ZIP code" class="${st==="error"?"bad":""}">${st==="error"?`<span class="err">Enter a 5-digit ZIP code.</span>`:""}</div>${set("map=active","Explore")}</div><div class="map" style="display:grid;place-items:center"><p style="max-width:28ch;text-align:center">Find prospective students and environmental activities near you. Your exact location is never shared.</p></div>`;
+  else inner=`<div class="row" style="justify-content:space-between"><span class="tag">Near 04101 · Portland</span>${set("map=zip","Change","btn--link")}</div>
+  <div class="map"><span class="pin me" style="left:50%;top:52%"></span>
+  ${[["JK",30,30],["ML",72,64],["RV",58,22]].map(p=>`<button class="pin" style="left:${p[1]}%;top:${p[2]}%" data-go="H2" data-set="nbp=${p[0]}">${p[0]}</button>`).join("")}
+  ${[[0,22,72],[1,80,30],[2,40,80]].map(a=>`<button class="pin act" style="left:${a[1]}%;top:${a[2]}%" data-go="H3" data-set="nba=${a[0]}">A${a[0]+1}</button>`).join("")}</div>
+  <div class="row" style="font-size:12px"><span class="chip us">3 prospects nearby</span><span class="chip you">3 activities</span>${go("P9","Who sees me?","btn--link")}</div>`;
+  return `<div class="panel" style="position:relative"><div class="panel-h"><div><h4>Unity near you</h4><p style="font-size:12px">Prospective students and activities nearby</p></div></div><div class="panel-b" style="position:relative;min-height:${st==="locked"?260:0}px">${inner}</div></div>`;
+}
+function courseCard(i,feat){
+  const c=COURSES[i],lk=c.locked&&!(S.persona==="eng"&&false);
+  const label=lk?`<span class="chip">Locked</span>`:c.prog60&&eng()?`<span class="chip you">In progress · 60%</span>`:feat?`<span class="chip us">${eng()?"Recommended":"Matches your style"}</span>`:"";
+  const n=Object.values(c.sk).flat().length,b=Object.keys(c.sk).length,open=S.e1x===i&&!lk;
+  return `<div class="panel" style="${lk?"opacity:.75":""}"><div class="panel-b"><div class="row" style="justify-content:space-between"><span class="eyebrow">${c.code}</span>${label}</div>
+  <h4>${c.t}</h4><p class="num" style="font-size:12.5px">${c.h} hrs · ${c.c} credit · Free</p>
+  ${lk?`<p style="font-size:12.5px">${c.locked}.</p>`:`<button class="btn--link" data-set="e1x=${open?-1:i}">${b} branches · ${n} skills ${open?"▴":"▾"}</button>`}
+  ${open?Object.entries(c.sk).map(e=>`<div><div class="eyebrow">${e[0]}</div><div class="row" style="gap:6px;margin-top:4px">${e[1].map(s=>`<span class="tag">${s}</span>`).join("")}</div></div>`).join(""):""}
+  ${c.prog60&&eng()?bar(60):""}
+  <div class="row">${lk?`<button class="btn" data-go="E2" data-set="e2s=locked">See what unlocks it</button>`:`${go("U1",c.prog60&&eng()?"Continue":"Start course","btn btn--pri")}<button class="btn" data-go="E2" data-set="e2s=${c.prog60&&eng()?"progress":i===1?"partial":"avail"}">Details</button>`}</div></div></div>`;
+}
+const SCR={};
+/* ================= V ================= */
+SCR.V1=()=>({doc:true,html:`<div class="wf">
+<div><span class="eyebrow">Prospect Portal · wireframes v1 · 1 Dec 2026</span><h3>What's here</h3></div>
+<p class="lede">The prospect and learner side of the Prospect Portal, rebuilt from the Figma Make prototype as grey-box wireframes. 150 prototype states collapse to 47 screens; states that only differ by data are now switchers.</p>
+<p>Mobile first. Every portal screen draws in a phone frame by default; use <b>Device</b> above to see the desktop layout. <b>Persona</b> changes every screen at once (Explorer, Onboarded, Engaged). <b>Personality</b> shows the intended personalization, where the prototype hard-coded Guardian everywhere. Screen-level switchers sit above each frame.</p>
+<div class="legend"><span><span class="src m">S##</span>Traces to a prototype state</span><span><span class="src d">Decided · 1 Dec</span>Agreed in this round</span><span><span class="src p">Proposed</span>Claude's proposal, not yet reviewed</span><span><span class="src q">Open</span>Needs a decision</span><span><span class="src x">Defect fixed</span>Prototype bug, drawn as intended</span></div>
+<h4>Decisions this round</h4>
+<div class="scroll-x"><table><thead><tr><th>Decision</th><th>Where</th><th>Status</th></tr></thead><tbody>
+<tr><td>Micro-course authoring (Course Builder, Reviewer, Tool Builder; prototype S117–S150) is replaced by Laika. Not drawn here.</td><td>All</td><td>${D}</td></tr>
+<tr><td>The course player renders Laika sections. Read, Explore, Reflect, Assess is the default micro-course shape, not a fixed template. Laika C1–C6 are the desktop rendering of the same courses.</td><td>U1–U5, E2</td><td>${D}</td></tr>
+<tr><td>Phone and Desktop are a prototype control; phone is the default.</td><td>All</td><td>${D}</td></tr>
+<tr><td>Intended behavior is drawn. Prototype defects are listed below and in notes, never drawn.</td><td>All</td><td>${D}</td></tr>
+<tr><td>Journeys the prototype lacks are drawn as proposals, reusing Financial Aid and Applicant components.</td><td>E4, R1–R8</td><td>${D}</td></tr>
+<tr><td>Lab games stay high fidelity. Wireframes cover the library, each activity's overview and its results only.</td><td>L1–L3</td><td>${D}</td></tr>
+<tr><td>Prospects appear on the map only if they opt in; location is approximate; connecting is a request the other person accepts; under-18s are excluded until policy says otherwise.</td><td>H1–H3, R8, P9</td><td>${D}</td></tr>
+<tr><td>What each Skill Tree tier unlocks is drawn as placeholders.</td><td>K1, K2</td><td>${D} ${Q}</td></tr>
+<tr><td>Developer build map follows after this review.</td><td>—</td><td>${D}</td></tr>
+</tbody></table></div>
+<h4>How the prototype maps onto these screens</h4>
+<div class="scroll-x"><table><thead><tr><th>Here</th><th>Prototype</th><th>What changed</th></tr></thead><tbody>
+<tr><td>O1–O8</td><td>S04–S19</td><td>Eight question screens become one with a switcher. S16 restored. Sign in now goes somewhere (R1).</td></tr>
+<tr><td>H1</td><td>S20–S31</td><td>Three homes become one, driven by Persona. Question card, education card, map and welcome toast are states on it.</td></tr>
+<tr><td>H2–H4</td><td>S32, S33, S45</td><td>Drawers keep their content; CTAs now lead to R7 and R8. Leaderboard sorted.</td></tr>
+<tr><td>E1–E6</td><td>S34–S44, S48–S51, S63–S65</td><td>One course details screen with status and origin switchers. Profile career matches and portal career details merge into E6.</td></tr>
+<tr><td>K1–K2</td><td>S52–S56</td><td>Legacy tree S46/S47/S50/S51 dropped as duplicates.</td></tr>
+<tr><td>U1–U5</td><td>S104–S112</td><td>Player shows the course that was chosen, with real copy, not placeholders.</td></tr>
+<tr><td>L1–L3</td><td>S71–S103</td><td>33 game states become an overview and a results template per activity.</td></tr>
+<tr><td>P1–P9</td><td>S57–S70</td><td>Badge share, avatar change and résumé flag now take effect. Save confirms inline.</td></tr>
+<tr><td>N1–N2</td><td>S113–S116</td><td>Una reads the prospect's actual profile.</td></tr>
+<tr><td>—</td><td>S01, S03, S117–S150</td><td>Demo index, unused toast host, and authoring (now Laika).</td></tr>
+</tbody></table></div>
+<h4>Prototype defects recorded, not drawn</h4>
+<ul class="list">
+<li>Unity near you crashes the engaged home (<code>google.maps.Map is not a constructor</code>), and the Maps key is hard-coded in source. Rotate it.</li>
+<li>Back from account creation (S18) renders a blank screen; S16 is skipped; S05 "Skip for now" passes a click event instead of results.</li>
+<li>S04 Sign in, notification bell, Learn More, Start Application, Connect with Us, Save &amp; Exit, Start Next Course and every map drawer CTA are inert.</li>
+<li>S25 Create Account opens a browser alert; S70 Save uses a native alert.</li>
+<li>Every Start Course opens the same placeholder course; course progress, Lab results and badges never reach the profile or Skill Tree.</li>
+<li>Avatar choice, badge share and résumé upload don't update Profile Home.</li>
+<li>Assessment fail copy says "Review your answers below" but shows none.</li>
+<li>Dialogs lack focus trap, Escape and titles; answer cards aren't radio groups; no live regions for Una or toasts.</li>
+</ul>
+<h4>One dataset</h4>
+<p>The prototype disagreed with itself. These wireframes use one set of numbers everywhere.</p>
+<div class="scroll-x"><table><thead><tr><th>Item</th><th>Prototype said</th><th>Used here</th></tr></thead><tbody>
+<tr><td>Alex's points</td><td>147 (profile), 245 (home), 45 (leaderboard)</td><td>147</td></tr>
+<tr><td>Next level</td><td>"45 / 100 to Trailblazer"; Una said 45 and 100</td><td>Trailblazer at 200 points: 53 to go</td></tr>
+<tr><td>Leaderboard rank</td><td>#12 (home, Una), 3rd (list)</td><td>#6 of 10 shown, sorted by points</td></tr>
+<tr><td>Environmental Consultant pay</td><td>$62K–$90K and $62K–$92K</td><td>$62K–$90K, 12% growth</td></tr>
+<tr><td>Prospect names</td><td>Full names on a public map</td><td>First name and initial</td></tr>
+</tbody></table></div>
+<p style="font-size:12.5px">Personality names besides Guardian, and their taglines and matches, are drafts built from the scoring engine's four value types. ${Q}</p>
+</div>`});
+
+/* ================= O ================= */
+SCR.O1=()=>({html:frame({mode:"bare",body:`<div class="row" style="justify-content:space-between">${go("H1","← Back","btn--link")}<span class="p-logo">UNITY</span></div>
+${img("Landscape illustration",160)}
+<h3>Discover where your purpose leads.</h3>
+<p class="lede">Take 10 minutes to explore who you are, and find the program, career and courses that fit.</p>
+${go("O2","Let's get started","btn btn--pri btn--block")}
+<p style="font-size:12.5px;text-align:center">No account needed. Your results are yours to keep.</p>
+<p style="text-align:center;font-size:13px">Already have a profile? ${go("R1","Sign in","btn--link")}</p>`}),
+notes:[`${pr("S04")} Copy kept as built.`,`${X} "Sign in" was a styled span. It now opens R1.`,`${X} Back used browser history and could leave the portal. It returns to the page the prospect came from, or Home.`,`${P} "10 minutes" is a promise. Eight questions take about three; the rest is the reveal. Consider "a few minutes".`]});
+
+SCR.O2=()=>({html:frame({mode:"bare",body:`${set("","← Back","btn--link").replace('data-set=""','data-go="O1"')}
+<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="av">U</span><div class="bub" style="max-width:none"><b>Welcome to Unity.</b><br>I'm Una. I'll be here whenever you need me.<br><br>Before we show you anything, let's find out what drives you. Eight quick questions. No wrong answers.</div></div>
+${go("O3","I'm ready","btn btn--pri btn--block")}
+<button class="btn--link" data-go="H1" data-set="persona=exp">Skip for now →</button>`}),
+notes:[`${pr("S05")} Copy kept as built.`,`${X} Skip handed the portal a click event instead of results, so the prospect landed in the Engaged home as a Guardian with no answers. Skip now lands on the Explorer home, which keeps the questions available as a card.`]});
+
+SCR.O3=()=>{const q=QS[S.q-1],ans=S.qa==="answered";return{
+ctl:[sw("Question","q",[1,2,3,4,5,6,7,8].map(n=>[n,n])),sw("State","qa",[["none","Unanswered"],["answered","Answered"]])],
+html:frame({mode:"flow",head:`${S.q>1?`<button class="btn--link" data-set="q=${S.q-1}">← Back</button>`:go("O2","← Back","btn--link")}<span class="eyebrow">Question ${S.q} of 8</span><button class="btn--link" data-set="q=${Math.min(8,S.q+1)}" ${S.q===8?'data-go="O4"':""}>Skip</button>`,
+body:`<div class="segs">${[1,2,3,4,5,6,7,8].map(n=>`<i class="${n<=S.q?"on":""}"></i>`).join("")}</div>
+${q[0]?`<div class="eyebrow" style="text-align:center">${q[0]}</div>`:""}<h3 style="text-align:center">${q[1]}</h3>
+<div class="stack" role="radiogroup">${q[2].map((o,i)=>`<button class="opt" role="radio" aria-checked="${ans&&i===0}" aria-pressed="${ans&&i===0}" data-set="qa=answered">${img("art",36).replace('style="height:36px"','style="width:36px;height:36px;flex:0 0 auto;padding:0"')}<div><b>${o[0]}</b><span>${o[1]}</span></div><span class="dot">${ans&&i===0?"✓":""}</span></button>`).join("")}</div>`,
+foot:`<button class="btn btn--pri btn--block" ${ans?"":"disabled"} data-set="q=${Math.min(8,S.q+1)}" ${S.q===8?'data-go="O4"':""}>Continue</button>`}),
+notes:[`${pr("S06–S13")} One template, eight questions. All copy is the prototype's.`,`${P} Values questions (1–4) show no category label because the code maps values to an empty string. Label them "What you care about" so all three groups read the same.`,`${P} Answer cards are a radio group: arrow keys move, Space selects. The prototype used plain buttons.`,`${P} Progress shows "Question n of 8" in words as well as segments.`,`${pr("S09")} The half-second pause after question 4 leaves the screen clickable, so a double tap skips a question. Disable controls during the pause, or drop it.`,`${Q} Skipped questions aren't scored. If the prospect skips more than four, what does the reveal say?`]};};
+
+SCR.O4=()=>({html:frame({mode:"bare",body:`<div style="min-height:420px;display:grid;place-items:center;text-align:center"><div class="stack" style="align-items:center">${img("Sprout, pulsing",110).replace('style="height:110px"','style="height:110px;width:110px"')}<p class="lede" role="status">Building your personality profile…</p></div></div>`}),
+notes:[`${pr("S14")} About 2.5 seconds, then the reveal opens on its own.`,`${X} Back from the reveal re-ran the scoring. Back from O5 now returns to question 8.`,`${P} If scoring fails, show "We couldn't build your profile. Try again" with a retry, rather than a blank screen.`,`${P} The status line is a live region so a screen reader announces it.`]});
+
+SCR.O5=()=>{const p=pers();return{html:frame({mode:"bare",body:`<button class="btn--link" data-go="O3" data-set="q=8">← Back</button>
+${img(p.n+" illustration",170)}
+<div style="text-align:center"><h3>${p.n}</h3><p>${p.t}</p></div>
+<div class="stack">${[["Values",p.n,p.t],["Learning",p.st,p.stt],["Strength",p.sr,p.srt]].map(x=>`<div class="kv"><span class="chip">${x[1]}</span><span class="k" style="text-align:right">${x[2]}</span></div>`).join("")}</div>
+<p class="lede">${p.s}</p>
+<div class="panel"><div class="panel-h"><h4>Top program matches</h4></div><div class="panel-b"><div class="kv"><b>${p.prog}</b><span class="num">87%</span></div><div class="kv"><span>${PROGRAMS.find(x=>x[0]!==p.prog)[0]}</span><span class="num">74%</span></div></div></div>
+${go("O6","See what you've unlocked →","btn btn--pri btn--block")}`}),
+notes:[`${pr("S15")} Six stages appear one second apart. Drawn here fully revealed.`,`${P} Use the <b>Personality</b> control above: every later screen follows it. The prototype showed Guardian on Profile, Una and Courses whatever the answers were.`,`${P} Respect reduced motion: show all six stages at once.`,`${Q} Are the match percentages explanatory or predictive? They need a one-line disclaimer either way (E3 carries one).`]};};
+
+SCR.O6=()=>{const p=pers(),c=COURSES[p.course];return{html:frame({mode:"bare",body:`<button class="btn--link" data-go="O5">← Back</button>
+<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="av">U</span><div class="bub">Based on how you learn, here's a good first course.</div></div>
+<div class="panel"><div class="panel-h" style="background:var(--fill)"><div><div class="eyebrow">Your first course</div><h4>${c.t}</h4><p class="num" style="font-size:12.5px">${c.h} hours · ${c.c} transferable credit · Free</p></div></div>
+<div class="panel-b"><p>${c.d}</p><p style="font-size:12.5px">Earns the ${c.badge} badge, ${c.c} credit toward a Unity degree, and points in ${Object.values(c.sk).flat().length} skills on your Skill Tree.</p>
+<div class="row">${go("O8","Start course","btn btn--pri")}${go("E2","View details")}</div></div></div>
+${go("O7","Next →","btn btn--block")}`}),
+notes:[`${X} ${pr("S16")} Built but unreachable: the reveal jumped straight past it. Restored between O5 and O7.`,`${P} "Reward 1 of 3" dropped: there was no reward 2 or 3.`,`${P} Start course goes through account creation first (O8), then opens U1, so progress has somewhere to save.`,`${X} Start course and View details were inert.`]};};
+
+SCR.O7=()=>({html:frame({mode:"bare",body:`<button class="btn--link" data-go="O6">← Back</button>
+<h3>Your journey starts here</h3>
+<p class="lede">You've answered a few questions and we're already building a picture of who you are. Here's what's open, and what opens as you explore.</p>
+<div class="stack">
+<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap"><span class="chip done">Open</span><div><b>The Lab</b><p style="font-size:12.5px">Activities that earn your first skill points.</p></div></div></div></div>
+<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap"><span class="chip done">Open</span><div><b>Courses matched to how you learn</b><p style="font-size:12.5px">Your ${pers().st} learning style picks the order.</p></div></div></div></div>
+<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap"><span class="chip">Next</span><div><b>Program matches by level</b><p style="font-size:12.5px">Tell us your education background and we'll show programs that fit where you're starting.</p></div></div></div></div></div>
+${go("O8","Save my results","btn btn--pri btn--block")}
+<button class="btn--link" data-go="H1" data-set="persona=onb">Explore without an account</button>`}),
+notes:[`${pr("S17")} Kept as a summary.`,`${P} "Course recommendations: answer two more questions" contradicted itself: after eight questions courses <i>are</i> matched. Courses now show as open.`,`${P} CTA renamed from "Explore the portal" to what actually happens next: saving results.`,`${Q} Without an account, do results survive a reload? Proposal: keep them on the device for 30 days and say so.`]});
+
+SCR.O8=()=>{const st=S.o8,bad=st==="invalid";return{ctl:[sw("State","o8",[["empty","Empty"],["invalid","Errors"],["valid","Ready"]])],
+html:frame({mode:"bare",body:`${go("O7","← Back","btn--link")}
+<div class="eyebrow">Save your results</div><h3>Create your account</h3>
+<p class="lede">Keep your profile, skill points and badges, and pick up on any device.</p>
+<div class="field"><label for="o8e">Email</label><input id="o8e" class="${bad?"bad":""}" value="${st==="empty"?"":bad?"alex.rivera@":"alex.rivera@email.com"}" aria-invalid="${bad}" aria-describedby="o8ee">${bad?`<span class="err" id="o8ee">Enter an email like name@example.com.</span>`:""}</div>
+<div class="field"><label for="o8p">Create a password</label><div class="row" style="flex-wrap:nowrap"><input id="o8p" type="password" value="${st==="empty"?"":"••••••••••••••"}" class="${bad?"bad":""}"><button class="btn" type="button">Show</button></div>
+<span class="hint">Tip: 3 or 4 unrelated words is long, strong and easy to remember. For example: <i>river lantern maple spoon</i>.</span>
+<ul class="list" style="list-style:none;padding-left:0;font-size:12.5px">${[["At least 12 characters",st==="valid"],["A mix of letters and numbers or symbols",st!=="empty"],["Doesn't include your name or email",st!=="empty"]].map(r=>`<li>${r[1]?"✓":"○"} ${r[0]}</li>`).join("")}</ul>${bad?`<span class="err">Use at least 12 characters.</span>`:""}</div>
+<div class="field"><label>Are you 18 or older?</label><div class="row"><button class="btn" aria-pressed="true">Yes</button><button class="btn">No, I'm under 18</button></div><span class="hint">Under 18? You can still save results. A few social features stay off.</span></div>
+<button class="btn btn--pri btn--block" ${st==="valid"?`data-go="H1" data-set="persona=eng"`:""}>Create account</button>
+<button class="btn--link">Email me a sign-in link instead</button>
+<p style="font-size:12px">By creating an account you agree to Unity's <a href="#O8">Terms</a> and <a href="#O8">Privacy Policy</a>.</p>`}),
+notes:[`${pr("S18–S19")} Same job; pattern borrowed from Applicant A2 so a prospect who applies keeps one account and one set of password rules.`,`${P} Confirm-password dropped in favour of Show. The prototype's Show toggled both fields at once.`,`${X} The prototype disabled Create until valid, so its error messages never appeared. Here the button stays enabled and errors show on submit, linked to their fields.`,`${X} Back led to a missing state and a blank screen. It returns to O7.`,`${D} The age question decides the social features (map, leaderboard, connect) per the under-18 rule.`,`${X} Terms and Privacy were plain text. They're links.`,`${Q} Prototype minimum was 8 characters; Applicant uses 12. IT to confirm.`]};};
+/* ================= H ================= */
+function homeBody(){
+  const p=pers(),c=COURSES[p.course];
+  const labRow=`<div class="panel"><div class="panel-h"><h4>New in The Lab</h4>${go("L1","See all","btn--link")}</div><div class="panel-b"><p style="font-size:12.5px">Hands-on activities you can start right now. No account needed.</p><div class="hscroll">${[1,2,3].map(i=>`<button class="panel" style="padding:8px;text-align:left;cursor:pointer;background:var(--paper)" data-go="L2" data-set="lact=${i}">${img("art",56)}<b style="font-size:12.5px;display:block;margin-top:6px">${LAB[i][0]}</b><span style="font-size:11.5px;color:var(--ink-2)">${LAB[i][3]}</span></button>`).join("")}</div></div></div>`;
+  if(exp()){
+    const q=QS[0];
+    const card=S.hq==="q"?`<div class="panel"><div class="panel-h"><span class="eyebrow">Get to know you</span><span class="eyebrow">1 of 8</span></div><div class="panel-b"><h4>${q[1]}</h4><div class="stack" role="radiogroup">${q[2].map((o,i)=>`<button class="opt" role="radio" aria-pressed="${i===0}" style="padding:8px 10px"><div><b>${o[0]}</b></div><span class="dot">${i===0?"✓":""}</span></button>`).join("")}</div><div class="row" style="justify-content:space-between"><button class="btn--link" data-set="hq=aff">Skip</button>${set("hq=aff","Continue","btn btn--pri")}</div></div></div>`
+      :S.hq==="aff"?`<div class="panel"><div class="panel-b" style="min-height:150px;display:grid;place-items:center"><p class="lede" role="status">Got it. Question 2 of 8 next.</p></div></div>`
+      :`<div class="panel"><div class="panel-b"><h4>Your personality is ready</h4><p>You've answered all eight. See what they say, then save your results.</p><div class="row">${go("O5","See my results","btn btn--pri")}${go("O8","Save with an account","btn")}</div></div></div>`;
+    return `<div class="cols"><div>${card}${labRow}</div><div>${nearYou()}
+    <div><h4 style="margin-bottom:8px">Your course match</h4>${lockbox("Answer the questions above to see courses matched to how you learn.","Answer now","H1")}</div>
+    <div><h4 style="margin-bottom:8px">Program matches</h4>${lockbox("Tell us your education background to see programs that fit.","Answer now","H1")}</div>
+    ${una("The Lab is open, no account needed. Start exploring and earn your first skill points.",go("L1","Play now","btn"))}</div></div>`;
+  }
+  if(S.persona==="onb"){
+    return `<div class="cols"><div>${persCard(false)}
+    <div class="panel"><div class="panel-h"><h4>Courses that match how you learn</h4><span class="chip us">Your style</span></div><div class="panel-b"><p style="font-size:12.5px">Based on your ${p.st} learning style.</p><div class="kv"><b>${c.t}</b><span class="num">${c.h} hrs</span></div>${go("E1","See what matches you","btn")}</div></div>
+    ${labRow}</div><div>${nearYou()}
+    <div class="panel"><div class="panel-h"><h4>Programs worth exploring</h4></div><div class="panel-b"><div class="kv"><b>${p.prog}</b>${go("E4","View","btn--link")}</div><div class="kv"><span>Ecology & Ecosystem Science</span></div>${go("E3","Explore your matches","btn")}</div></div>
+    ${una("Your career matches are taking shape. Explore a course or two to sharpen them.",go("E5","See what's possible","btn")+set("toast=false","Not now","btn--link"))}</div></div>`;
+  }
+  const edu=S.edu==="asking"?`<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="av">U</span><div><b>Sharpen your program matches</b><p style="font-size:12.5px">Your recommendations are based on your personality. Knowing where you're starting helps me show the right degree path.</p></div></div>
+    <div class="stack" role="radiogroup">${["High school diploma or GED","Some college or associate degree","Bachelor's degree","Graduate degree"].map((x,i)=>`<button class="opt" role="radio" aria-pressed="${i===1}" style="padding:8px 10px"><b>${x}</b><span class="dot">${i===1?"✓":""}</span></button>`).join("")}</div>
+    <div class="row">${set("edu=confirmed","Update my recommendations","btn btn--pri")}${set("edu=dismissed","Skip for now","btn--link")}</div></div></div>`
+    :S.edu==="confirmed"?`<div class="callout good"><div class="row" style="justify-content:space-between"><b>Program recommendations updated</b>${set("edu=asking","Edit","btn--link")}</div><p>Showing undergraduate programs and pathways.</p></div>`
+    :`<div class="callout"><div class="row" style="justify-content:space-between"><p>Add your education level anytime to sharpen program matches.</p>${set("edu=asking","Add it now","btn--link")}</div></div>`;
+  return `${S.toast?`<div class="toast" role="status"><span class="av">U</span><p style="flex:1;font-size:13px">Welcome to your portal, ${p.n}! Start your recommended course to earn your first badge.</p>${set("toast=false","✕","btn--link")}</div>`:""}
+  <div class="cols"><div>
+  <div class="panel"><div class="panel-h" style="background:var(--fill)"><div><div class="eyebrow">Your recommended course</div><h4>${c.t}</h4><p class="num" style="font-size:12.5px">${c.h} hours · ${c.c} transferable credit · Free</p></div></div><div class="panel-b"><div class="row" style="justify-content:space-between;font-size:12px"><span>Not started</span><span>0%</span></div>${bar(0)}<div class="row">${go("U1","Start course","btn btn--pri")}${go("E2","View details")}</div></div></div>
+  ${persCard(true)}
+  <div class="panel"><div class="panel-h"><h4>Your career pathways</h4>${go("E5","View all","btn--link")}</div><div class="panel-b">${[p.career,1,3].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3).map(i=>`<button class="kv" style="background:none;border-left:0;border-right:0;border-top:0;width:100%;cursor:pointer;text-align:left" data-go="E6" data-set="e6=${i}"><span><b>${CAREERS[i][0]}</b><br><span class="k num">${CAREERS[i][1]} · ${CAREERS[i][2]} growth</span></span><span class="num big" style="font-size:18px">${CAREERS[i][4]}%</span></button>`).join("")}</div></div>
+  </div><div>
+  <div class="panel"><div class="panel-h"><h4>Your progress</h4>${go("P5","Details","btn--link")}</div><div class="panel-b"><div class="g3"><div><div class="big num">147</div><span class="k" style="font-size:12px">points</span></div><div><div class="big num">#6</div><span class="k" style="font-size:12px">rank</span></div><div><div class="big num">8</div><span class="k" style="font-size:12px">badges</span></div></div>
+  <p style="font-size:12.5px">Pathfinder · 53 points to Trailblazer</p>${bar(47)}<div class="row">${go("K1","Skill Tree")}${go("H4","Leaderboard")}</div></div></div>
+  ${nearYou()}
+  <div class="panel"><div class="panel-h"><span class="chip you">New in The Lab</span></div><div class="panel-b"><h4>Companion Garden</h4><p style="font-size:12.5px">Plant a 4×4 raised bed with 20 vegetables. Which pairings help each other thrive?</p><p class="num" style="font-size:12px">~8 min · up to 4 points</p><div class="row">${set("lact=3","Play now","btn btn--pri").replace("data-set","data-go=\"L2\" data-set")}${go("L1","View Lab","btn--link")}</div></div></div>
+  ${edu}
+  ${una(`Based on your ${p.n} profile, you might also enjoy Marine Biology. Want to look?`,`<button class="btn" data-go="E4" data-set="e4=1">Show me</button>`+set("toast=false","Not now","btn--link"))}
+  </div></div>`;
+}
+SCR.H1=()=>({wide:S.dev==="desk",
+ ctl:exp()?[sw("Question card","hq",[["q","Question"],["aff","Affirmed"],["done","All answered"]])]:[sw("Map","map",[["zip","ZIP prompt"],["error","ZIP error"],["active","Active"]]),...(eng()?[sw("Education card","edu",[["asking","Asking"],["confirmed","Confirmed"],["dismissed","Dismissed"]]),sw("Welcome toast","toast",[["true","On"],["false","Off"]])]:[])],
+ html:frame({mode:"portal",nav:"H1",unaBadge:true,body:`<div><div class="eyebrow">${exp()?"Welcome":"Hi Alex"}</div><h3>${exp()?"Find where you fit at Unity":"Welcome back"}</h3></div>`+homeBody()}),
+ notes:[`${pr("S20–S33")} Three homes become one, driven by the Persona control.`,
+  exp()?`${P} Explorer: the question card now asks the same eight onboarding questions and keeps answers. The prototype's card asked five different questions, threw the answers away, then opened a browser alert.`:`${P} ${S.persona==="onb"?"Onboarded":"Engaged"}: personality and recommendations follow the Personality control. The prototype said "Based on your Guardian personality" whatever the result.`,
+  `${X} The map crashed the engaged home. Unity near you must load on its own, and fail to a plain "Map unavailable" card without taking the page down.`,
+  `${D} Map shows only prospects who opted in (P9), as initials at approximate positions. Under-18 accounts never appear and see activities only.`,
+  `${P} Change ZIP added; the prototype had no way back once a ZIP was entered.`,
+  eng()?`${P} Education card's dismissed state now has a way back. The prototype said "update anytime in your profile", but no profile screen had the field.`:`${P} Locked cards say what unlocks them and the button does that thing.`,
+  `${P} Progress numbers are one dataset: 147 points, rank #6, 53 to Trailblazer. See V1.`,
+  `${Q} Is a public leaderboard right for prospects, some of them minors? H4 carries the options.`]});
+
+SCR.H2=()=>{const x=PROSPECTS[S.nbp];S._back="H1";return{ctl:[sw("Prospect","nbp",[["JK","Jordan"],["ML","Maya"],["RV","River"]])],
+ html:frame({mode:"portal",nav:"H1",una:false,body:`<h3>Unity near you</h3>${nearYou()}`,over:sheet(`<div class="row" style="flex-wrap:nowrap"><span class="av l">${S.nbp}</span><div style="flex:1"><h4>${x.n}</h4><p style="font-size:12.5px">${x.d}</p><p style="font-size:12px">${x.dist} · ${x.city}</p></div>${go("H1","✕","btn--link")}</div>
+<div><div class="eyebrow">Recent badges</div><div class="row" style="gap:6px;margin-top:6px">${x.b.map(b=>`<span class="tag">${b}</span>`).join("")}</div></div>
+<div><div class="eyebrow">Skill progress (public)</div>${x.s.map(s=>`<div class="stack" style="gap:3px;margin-top:8px"><div class="row" style="justify-content:space-between;font-size:12.5px"><span>${s[0]}</span><span class="num">${s[1]} pts</span></div>${bar(s[1])}</div>`).join("")}</div>
+${go("R8","Ask to connect with "+x.n.split(" ")[0],"btn btn--pri btn--block")}
+<p style="font-size:12px">${x.n.split(" ")[0]} sees your first name, initial, town and personality. Nothing else until they accept.</p>`)}),
+ notes:[`${pr("S32")} Same content.`,`${D} First name and initial only; distance rounded ("about 2 miles"); markers jittered so a home can't be found.`,`${X} Connect was inert. It now sends a request (R8).`,`${P} Sheet traps focus, closes on Escape and on the scrim, and returns focus to the marker.`,`${Q} What counts as "public" skill progress, and can a prospect hide it?`]};};
+
+SCR.H3=()=>{const a=ACTS[S.nba];S._back="H1";return{ctl:[sw("Activity","nba",[[0,"Crime Detective"],[1,"Ecosystem Snapshot"],[2,"Scavenger Hunt (event)"]])],
+ html:frame({mode:"portal",nav:"H1",una:false,body:`<h3>Unity near you</h3>${nearYou()}`,over:sheet(`<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="av l">A${S.nba+1}</span><div style="flex:1"><h4>${a.n}</h4><p style="font-size:12.5px">${a.m}</p><span class="chip ${a.type==="In-person event"?"you":"us"}">${a.type}</span></div>${go("H1","✕","btn--link")}</div>
+<div><div class="eyebrow">About this activity</div><p style="margin-top:4px">${a.d}</p></div>
+<div><div class="eyebrow">Skills you'll build</div><div class="row" style="gap:6px;margin-top:6px">${a.sk.map(s=>`<span class="tag">${s}</span>`).join("")}</div></div>
+${a.type==="In-person event"?go("R7","Register","btn btn--pri btn--block")+`<p style="font-size:12px">Free. 14 of 20 places left.</p>`:`<button class="btn btn--pri btn--block" data-go="L2" data-set="lact=1">${a.cta}</button>`}`)}),
+ notes:[`${pr("S33")} Same content.`,`${X} Launch Activity was inert.`,`${P} Two kinds of pin: online activities start in The Lab; in-person events register (R7). The prototype mixed them under one "Launch Activity" button.`,`${Q} Who creates in-person events, and in which system? Likely the CRM's events tool.`]};};
+
+SCR.H4=()=>{const rows=[["TreeRunner42","Maine · Wildlife Conservation",340],["OceanGuardian","California · Marine Biology",315],["EcoWarrior99","Vermont · Sustainable Agriculture",280],["GreenThumb22","Washington · Environmental Science",265],["ForestKeeper","Colorado · Wildlife Conservation",245],["You (Alex R.)","Maine · Wildlife Conservation",147],["RiverWatch","Oregon · Marine Biology",130],["SoilSaver","Iowa · Sustainable Agriculture",115],["TrailBlazer88","Montana · Ecology",100],["NatureNerd","North Carolina · Wildlife Conservation",85]];
+return{html:frame({mode:"portal",nav:"H1",body:`<button class="btn--link" data-go="H1">← Home</button><h3>Leaderboard</h3><p>Points from courses and Lab activities. This month, all prospects.</p>
+<div class="switcher"><button aria-pressed="true">This month</button><button>All time</button><button>Near me</button></div>
+<div class="panel"><div class="panel-b" style="gap:0">${rows.map((r,i)=>`<div class="kv" style="${i===5?"background:var(--amber-soft);margin:0 -14px;padding:8px 14px":""}"><span class="row" style="flex-wrap:nowrap;gap:10px"><span class="num" style="width:22px;font-family:var(--mono);font-size:11px">#${i+1}</span><span><b style="font-size:13px">${r[0]}</b><br><span class="k">${r[1]}</span></span></span><span class="num">${r[2]} pts</span></div>`).join("")}</div></div>
+<p style="font-size:12px">You appear as your display name. ${go("P9","Change how you appear","btn--link")}</p>`}),
+ notes:[`${pr("S45")} Reached from Home > Rankings.`,`${X} Sorted by points. The prototype listed "You" third with 45 points.`,`${P} Filters for this month, all time and near me.`,`${D} Under-18 accounts are left off.`,`${Q} Keep the leaderboard at all? Options: keep as is, show only your own rank and percentile, or rank only among people you've connected with.`]};};
+
+/* ================= E ================= */
+SCR.E1=()=>({ctl:eng()||S.persona==="onb"?[sw("Expanded card","e1x",[[-1,"None"],[0,"First"],[2,"One Health"]])]:[],
+ html:frame({mode:"portal",nav:"E1",body:`<h3>Courses</h3>
+${exp()?`<div class="callout info"><p>Answer the eight questions to see which courses match how you learn. You can still start any course now.</p>${go("O3","Answer now","btn--link")}</div>`:`<p>Free micro-courses that earn badges, skill points and transferable credit. Ordered for your ${pers().st} learning style.</p>`}
+<div class="switcher"><button aria-pressed="true">All</button><button>In progress</button><button>Completed</button></div>
+<div class="cgrid">${[pers().course,...[0,1,2,3,4].filter(i=>i!==pers().course)].map((i,n)=>courseCard(i,n===0&&!exp())).join("")}</div>`}),
+ notes:[`${pr("S34–S37")} Persona drives the framing. Expand a card to see skills by branch.`,`${P} Explorer can open and start unlocked courses. The prototype locked everything for Explorers, which blocks the very thing that converts a browser.`,`${X} In-progress course now shows its 60%; the prototype stored it but didn't display it.`,`${X} Locked courses show their prerequisite and open details. The prototype hid both.`,`${D} Catalog is published from Laika. Course title, hours, credit, badge and skills come from the course record there.`]});
+
+SCR.E2=()=>{const i=S.e2s==="locked"?3:S.e2s==="progress"?2:S.e2s==="partial"?1:pers().course,c=COURSES[i],lk=S.e2s==="locked",pg=S.e2s==="progress";
+const back={courses:["E1","Courses"],career:["E6","Career"],home:["H1","Home"]}[S.e2f];
+return{ctl:[sw("Status","e2s",[["avail","Available"],["partial","Fewer sections"],["progress","In progress"],["locked","Locked"]]),sw("Came from","e2f",[["courses","Courses"],["career","Career"],["home","Home"]])],
+ html:frame({mode:"portal",nav:"E1",body:`${go(back[0],"← "+back[1],"btn--link")}
+<div><div class="eyebrow">${c.cat}</div><h3>${c.t}</h3><p class="num">${c.code} · ${c.h} hours · ${c.c} transferable credit · Free</p><p style="font-size:12.5px">Counts toward ${c.prog}</p></div>
+${pg?`<div class="stack" style="gap:4px"><div class="row" style="justify-content:space-between;font-size:12px"><span>Module 2 of 4 · Explore</span><span>60%</span></div>${bar(60)}</div>`:""}
+${lk?`<div class="callout warn"><b>Locked</b><p>${c.locked}. It takes about 4.5 hours.</p>${go("E2","Go to Introduction to One Health","btn--link").replace('data-go="E2"','data-go="E2" data-set="e2s=progress"')}</div>`:""}
+<div class="cols"><div>
+<div class="panel"><div class="panel-h"><h4>About this course</h4>${c.tool?`<span class="chip">Interactive tool</span>`:""}</div><div class="panel-b"><p>${c.d}</p></div></div>
+<div class="panel"><div class="panel-h"><h4>What to expect</h4><span class="eyebrow">${c.sec.length} sections</span></div><div class="panel-b">${c.sec.map((s,n)=>`<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="pt ${pg&&n<1?"m":""}">${n+1}</span><div><b>${s}</b><p style="font-size:12.5px">${{Read:"Reading and video that build the concepts.",Explore:"A field activity: go outside, observe and document.",Reflect:"A short conversation with ALIGN to deepen your thinking.",Assess:"A knowledge check. Pass with 4 of 5."}[s]}</p></div></div>`).join("")}</div></div>
+</div><div>
+<div class="panel"><div class="panel-h"><h4>Badge</h4></div><div class="panel-b"><div class="row" style="flex-wrap:nowrap">${img("badge",48).replace('style="height:48px"','style="height:48px;width:48px;flex:0 0 auto"')}<div><b>${c.badge}</b><p style="font-size:12.5px">Earned when you finish the course.</p></div></div></div></div>
+<div class="panel"><div class="panel-h"><h4>Skills you'll build</h4></div><div class="panel-b">${Object.entries(c.sk).map(e=>`<div><div class="eyebrow">${e[0]}</div><div class="row" style="gap:6px;margin-top:4px">${e[1].map(s=>`<button class="tag" data-go="K2" style="cursor:pointer">${s}</button>`).join("")}</div></div>`).join("")}</div></div>
+</div></div>
+<div class="panel" style="position:sticky;bottom:0"><div class="panel-b" style="flex-direction:row;align-items:center;justify-content:space-between"><span class="num" style="font-size:12.5px">Free · ${c.c} credit</span>${lk?`<button class="btn" disabled>Locked</button>`:go("U1",pg?"Continue course":"Start course","btn btn--pri")}</div></div>`}),
+ notes:[`${pr("S48–S51")} One screen; status and origin are switchers.`,`${D} "What to expect" lists the course's Laika sections. A course with Read and Assess only (Forest Ecology) shows two.`,`${X} Back label and target follow where the prospect came from. Locked details are reachable and say what unlocks them, with a link.`,`${X} Skill chips open that skill in the Skill Tree (K2). They were decorative.`,`${P} In progress shows where you are ("Module 2 of 4 · Explore") and Continue resumes there.`,`${Q} "Transferable credit": is the wording legally approved? Toward which programs does it count?`]};};
+
+SCR.E3=()=>{const p=pers(),order=[PROGRAMS.findIndex(x=>x[0]===p.prog),...[0,1,2,3,4].filter(i=>PROGRAMS[i][0]!==p.prog)];
+return{ctl:S.persona==="onb"?[sw("Explanation banner","e3b",[["true","Shown"],["false","Dismissed"]])]:[],
+ html:frame({mode:"portal",nav:"E3",body:`<h3>${exp()?"Programs":"Your program matches"}</h3>
+${exp()?`<div class="callout info"><p>Answer the eight questions and tell us your education level, and we'll rank programs for you.</p>${go("O3","Answer now","btn--link")}</div>`:`<p>Ranked by how well each fits your ${p.n} values. ${eng()&&S.edu==="confirmed"?"Showing undergraduate programs.":""}</p>`}
+${S.persona==="onb"&&S.e3b?`<div class="callout"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p>Match percentages come from your answers. They're a starting point, not a verdict.</p>${set("e3b=false","✕","btn--link")}</div></div>`:""}
+<div class="cgrid">${order.map((i,n)=>`<div class="panel"><div class="panel-b">${img("Program photo",70)}<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h4>${PROGRAMS[i][0]}</h4><span class="eyebrow">${PROGRAMS[i][1]} · Online</span></div>${exp()?"":`<span class="num big" style="font-size:20px">${MATCH[n]}%</span>`}</div>${exp()?"":bar(MATCH[n])}<p style="font-size:12.5px">${PROGRAMS[i][2]}</p><button class="btn" data-go="E4" data-set="e4=${i}">Learn more</button></div></div>`).join("")}</div>
+<p style="font-size:12px">Looking for something else? ${go("R4","Ask an admissions counselor","btn--link")}</p>`}),
+ notes:[`${pr("S38–S40")} Persona drives locking and the banner.`,`${X} Learn more was inert. It opens Program details (E4, new).`,`${P} Explorers see programs and descriptions unlocked, without percentages. Hiding the catalog from a prospect costs more than it gains.`,`${P} Engaged keeps the disclaimer as a footnote rather than dropping it.`,`${Q} Program list source: the catalog, the CRM, or Laika's program records?`]};};
+
+SCR.E4=()=>{const pg=PROGRAMS[S.e4],n=Math.max(0,[PROGRAMS.findIndex(x=>x[0]===pers().prog),...[0,1,2,3,4].filter(i=>PROGRAMS[i][0]!==pers().prog)].indexOf(S.e4));
+return{ctl:[sw("Program","e4",PROGRAMS.map((x,i)=>[i,x[0].split(" ")[0]]))],
+ html:frame({mode:"portal",nav:"E3",body:`${go("E3","← Programs","btn--link")}
+${img("Program hero photo",110)}
+<div><div class="eyebrow">${pg[1]} · Online · Unity Environmental University</div><h3>${pg[0]}</h3><p class="lede">${pg[2]}</p></div>
+<div class="cols"><div>
+${exp()?"":`<div class="panel"><div class="panel-h"><h4>Why it fits you</h4><span class="num big" style="font-size:20px">${MATCH[n]}%</span></div><div class="panel-b"><p style="font-size:13px">Your ${pers().n} values and ${pers().st} learning style line up with the program's field work and applied projects.</p>${go("P7","How matches work","btn--link")}</div></div>`}
+<div class="panel"><div class="panel-h"><h4>At a glance</h4></div><div class="panel-b">${[["Format","Online, with optional field intensives"],["Length","About 4 years full time; 120 credits"],["Starts","Six terms a year · next 11 Jan"],["Cost per credit","About $480 · see Financial Aid"]].map(k=>`<div class="kv"><span class="k">${k[0]}</span><span style="text-align:right">${k[1]}</span></div>`).join("")}<p style="font-size:11.5px">Sample figures for the wireframe.</p></div></div>
+<div class="panel"><div class="panel-h"><h4>What you'd study</h4></div><div class="panel-b"><ul class="list"><li>Conservation biology and population ecology</li><li>Field methods, GPS and wildlife monitoring</li><li>GIS and spatial analysis</li><li>Environmental policy and stakeholder work</li></ul></div></div>
+</div><div>
+${eng()?`<div class="panel"><div class="panel-h"><h4>You've already started</h4><span class="chip done">0.25 credit</span></div><div class="panel-b"><p style="font-size:12.5px">Field Methods in Wildlife Tracking counts toward this program. 3 of 7 career competencies built.</p>${bar(8)}</div></div>`:""}
+<div class="panel"><div class="panel-h"><h4>Careers it leads to</h4></div><div class="panel-b">${[0,1,3].map(i=>`<button class="kv" style="width:100%;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;text-align:left" data-go="E6" data-set="e6=${i}"><span>${CAREERS[i][0]}</span><span class="k num">${CAREERS[i][1]}</span></button>`).join("")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Next steps</h4></div><div class="panel-b">${go("R6","Start your application","btn btn--pri btn--block")}${go("R5","Talk to an admissions counselor","btn btn--block")}${go("R4","Request information","btn--link")}</div></div>
+</div></div>`}),
+ notes:[`${P} New screen. The prototype had no program details; every Learn more was inert.`,`${P} Next steps reuse the three actions the prototype implied but never built: apply (R6), talk to someone (R5), request information (R4).`,`${P} "You've already started" ties portal progress to the degree, the reason to come back.`,`${Q} Content source for format, length, starts and cost: catalog or CRM. Figures are samples.`,`${Q} Does cost belong here or only on Financial Aid's pages?`]};};
+
+SCR.E5=()=>({html:frame({mode:"portal",nav:"E5",body:exp()?`<h3>Careers</h3><div style="text-align:center;padding:30px 10px" class="stack"><span class="lk" style="margin:0 auto">brief</span><h4>Your career paths are waiting</h4><p>Answer a few questions and explore a course, and your career matches start taking shape. You can browse all careers now.</p><div class="row" style="justify-content:center">${go("O3","Start with a question","btn btn--pri")}<button class="btn" data-set="persona=onb">Browse careers</button></div></div>`
+:`<h3>Career pathways</h3><p>Careers aligned with ${pers().prog}. Median pay and projected growth from the US Bureau of Labor Statistics.</p>
+<div class="cgrid">${CAREERS.map((c,i)=>`<button class="panel" style="text-align:left;cursor:pointer;background:var(--paper)" data-go="E6" data-set="e6=${i}"><div class="panel-b">${img("Career photo",60)}<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h4>${c[0]}</h4>${eng()?`<span class="num big" style="font-size:18px">${c[4]}%</span>`:""}</div><p class="num" style="font-size:12px">${c[1]} · +${c[2]} growth</p><p style="font-size:12.5px">${c[3]}</p></div></button>`).join("")}</div>
+${S.persona==="onb"?`<div class="callout"><p>Finish your first course to see how closely you match each career.</p></div>`:""}`}),
+ notes:[`${pr("S41–S43")} Persona drives the state.`,`${P} Engaged shows match percentages. The prototype described the list as personalized but showed none.`,`${P} Cards are single buttons. The prototype nested a button inside a clickable card.`,`${Q} Salary and growth need a named source and a date. BLS assumed here.`]});
+
+SCR.E6=()=>{const c=CAREERS[S.e6],full=S.e6===0;const comps=[["Species identification","Built","Biome Builder and Invasive or Native"],["Field research methods","Built","Field Methods in Wildlife Tracking"],["Data analysis & statistics","In progress","Data Analysis badge; no statistics course yet"],["GIS & spatial analysis","In progress","Introduction to GIS (needs Forest Ecology first)"],["Conservation planning","Not started",""],["Environmental policy","Not started","Environmental Policy Essentials"],["Stakeholder communication","Not started",""]];
+return{ctl:[sw("Career","e6",CAREERS.map((x,i)=>[i,x[0].split(" ")[0]])),sw("How match works","e6c",[["false","Closed"],["true","Open"]])],
+ html:frame({mode:"portal",nav:"E5",body:`${go("E5","← Careers","btn--link")}
+<div><div class="eyebrow">Career pathway</div><h3>${c[0]}</h3><p class="num">${c[1]} a year · +${c[2]} projected growth</p></div>
+${eng()?`<div class="panel"><div class="panel-b"><div class="row" style="justify-content:space-between"><b>Your match</b><span class="big num">${c[4]}%</span></div><button class="btn--link" data-set="e6c=${!S.e6c}">How is this calculated? ${S.e6c?"▴":"▾"}</button>${S.e6c?[["Personality alignment","95%","40%"],["Skill match","88%","35%"],["Engagement","93%","25%"]].map(r=>`<div class="kv"><span class="k">${r[0]} · weight ${r[2]}</span><span class="num">${r[1]}</span></div>`).join(""):""}</div></div>`:""}
+<div class="cols"><div>
+<div class="panel"><div class="panel-h"><h4>About this career</h4></div><div class="panel-b"><p>${c[3]} Expect field work, data analysis and collaboration with conservation organizations.</p></div></div>
+${eng()?`<div class="panel"><div class="panel-h"><h4>What you'll need</h4><span class="eyebrow">${full?"2 of 7 built":"Not mapped yet"}</span></div><div class="panel-b">${full?comps.map(x=>`<div class="kv"><span><b style="font-size:13px">${x[0]}</b>${x[2]?`<br><span class="k">${x[2]}</span>`:""}</span><span class="chip ${x[1]==="Built"?"done":x[1]==="In progress"?"you":""}">${x[1]}</span></div>`).join(""):`<p style="font-size:12.5px">Competencies for this career haven't been mapped yet. The courses below still build relevant skills.</p>`}</div></div>`:""}
+</div><div>
+<div class="panel"><div class="panel-h"><h4>Courses that build these skills</h4></div><div class="panel-b">${[0,1,2].map(i=>`<div class="kv"><span><b style="font-size:13px">${COURSES[i].t}</b><br><span class="k num">${COURSES[i].code} · ${COURSES[i].h} hrs</span></span><button class="btn--link" data-go="E2" data-set="e2f=career">View</button></div>`).join("")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Close the gap with a degree</h4></div><div class="panel-b"><p style="font-size:12.5px">Unity's BS in Wildlife Conservation covers 5 of the 7 competencies.</p><button class="btn" data-go="E4" data-set="e4=0">Learn about this program</button></div></div>
+</div></div>`}),
+ notes:[`${pr("S44, S64, S65")} Portal career details and Profile career gap analysis merged. Profile's career matches (P6) link here.`,`${P} Signed-in prospects see their match and gaps on the same screen as everyone else's career facts, so the two never disagree.`,`${X} Careers without mapped competencies showed "0 of 0" and divided by zero. They now say "Not mapped yet".`,`${X} Course links open the chosen course, with Back returning here. Competency CTAs were inert; the course list carries that job.`,`${Q} Who maps competencies to careers and courses? Likely the same team that owns the skills taxonomy in Laika.`]};};
+/* ================= K ================= */
+const KP={start:0,prog:5,mast:10,adv:0};
+const UNLOCKS=[["Foundational","Open from the start","A Lab activity for each skill"],["Applied","When 2 Foundational skills in the area reach 10","An applied course and an Una deep dive"],["Advanced","When 2 Applied skills reach 10","A field event or a program preview"]];
+SCR.K1=()=>{const pts=KP[S.kpts];
+return{ctl:[sw("Highlighted skill","kpts",[["start","Not started"],["prog","In progress"],["mast","Mastered"],["adv","Advanced, locked"]]),sw("Open area","kacc",AREAS.map((a,i)=>[i,a[0].split(/[ ,&]/)[0]]))],
+ html:frame({mode:"portal",nav:"K1",body:`<h3>Skill Tree</h3>${exp()?`<div class="callout info"><p>Your Skill Tree fills in as you do Lab activities and courses. Points you earn now are kept for 30 days on this device. ${go("O8","Create an account","btn--link")} to keep them for good.</p></div>`:""}
+<p>Track your growth across six skill areas. Earn points through courses and Lab activities.</p>
+<div class="g3"><div class="panel" style="padding:10px"><div class="big num">${exp()?0:pts>=10?2:1}</div><span class="k" style="font-size:12px">mastered</span></div><div class="panel" style="padding:10px"><div class="big num">${exp()?0:20}</div><span class="k" style="font-size:12px">in progress</span></div><div class="panel" style="padding:10px"><div class="big num">72</div><span class="k" style="font-size:12px">skills</span></div></div>
+<div class="panel"><div class="panel-h"><h4>What each tier unlocks</h4>${Q.replace("src q","src q")}</div><div class="panel-b">${UNLOCKS.map(u=>`<div class="kv"><span><b style="font-size:13px">${u[0]}</b><br><span class="k">${u[1]}</span></span><span class="ph">${u[2]}</span></div>`).join("")}</div></div>
+<div class="stack">${AREAS.map((a,ai)=>{const open=S.kacc===ai;const tot=a[1].flat().reduce((s,x)=>s+x[1],0);return `<div class="acc"><button class="acc-h" data-set="kacc=${open?-1:ai}" aria-expanded="${open}"><div style="flex:1"><b style="font-size:13px">${a[0]}</b>${bar(Math.round(tot/1.2))}</div><span class="num k" style="font-size:12px">${exp()?0:tot} pts</span><span>${open?"▴":"▾"}</span></button>${open?`<div class="acc-b">${a[1].map((tier,ti)=>`<div><div class="row" style="justify-content:space-between"><span class="eyebrow">${TIERS[ti]}</span>${ti===2&&S.kpts!=="adv"&&ai===0?`<span class="chip">Locked</span>`:""}</div>${tier.map((s,si)=>{let v=exp()?0:s[1];const hl=ai===0&&ti===(S.kpts==="adv"?2:0)&&si===1;if(hl)v=pts;return `<button class="sk-row" data-go="K2"><span class="pt ${v>=10?"m":""} ${hl?"hl":""}">${v>=10?"✓":v}</span><span style="font-size:12.5px">${s[0]}</span>${bar(Math.min(100,v*10))}</button>`}).join("")}</div>`).join("")}</div>`:""}</div>`}).join("")}</div>`}),
+ notes:[`${pr("S52–S53")} Main Skill Tree. The legacy tree (S46, S47, S50, S51) is dropped as a duplicate.`,`${P} The <b>Highlighted skill</b> control moves one skill (amber ring) through its states. Its details open at K2.`,`${D} ${Q} Tier unlocks are placeholders until the content team decides what each tier opens: grey boxes, not copy.`,`${P} Explorers see the tree with zeroes, not a gate. Points earned before an account are kept on the device and offered back at sign-up.`,`${Q} Is the Skill Tree a learning record that can appear on a transcript, a motivation feature, or both? It changes how strict the point rules must be.`]};};
+
+SCR.K2=()=>{const st=S.kpts,pts=KP[st],adv=st==="adv",name=adv?"Community environmental assessment":"Ecosystem identification",tier=adv?"Advanced":"Foundational";
+return{ctl:[sw("State","kpts",[["start","Not started"],["prog","In progress"],["mast","Mastered"],["adv","Advanced, locked"]])],
+ html:frame({mode:"portal",nav:"K1",body:`${go("K1","← Skill Tree","btn--link")}
+<div class="row" style="flex-wrap:nowrap"><span class="pt ${pts>=10?"m":""}" style="width:56px;height:56px;font-size:15px">${pts>=10?"✓":pts}</span><div><div class="eyebrow">Environmental Science & Sustainability</div><h3>${name}</h3><span class="chip">${tier}</span></div></div>
+<p class="num">${pts} of 10 points${pts>=10?" · Mastered":""}</p>${bar(pts*10)}
+${adv?`<div class="callout warn"><b>Opens after two Applied skills reach 10</b><p>Start with Scientific note-taking or Water quality data interpretation; you're halfway on both.</p></div>`:""}
+${pts>=10?`<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap">${img("badge",48).replace('style="height:48px"','style="height:48px;width:48px;flex:0 0 auto"')}<div style="flex:1"><b>Skill badge: ${name}</b><p style="font-size:12.5px">Earned Nov 2026. Connects to Wildlife Biologist and Ecologist.</p></div>${go("P4","Share","btn")}</div></div></div>`:""}
+<div class="cols"><div>
+<div class="panel"><div class="panel-h"><h4>How you've earned points</h4></div><div class="panel-b">${pts===0?`<p style="font-size:12.5px">No points yet.</p>`:`<div class="kv"><span>Biome Builder</span><span class="num">+5</span></div>${pts>=10?`<div class="kv"><span>Invasive or Native?</span><span class="num">+3</span></div><div class="kv"><span>Field Methods in Wildlife Tracking</span><span class="num">+2</span></div>`:""}`}</div></div>
+<div class="panel"><div class="panel-h"><h4>${tier} unlocks</h4>${Q}</div><div class="panel-b"><span class="ph">${UNLOCKS[adv?2:0][2]}</span></div></div>
+</div><div>
+<div class="panel"><div class="panel-h"><h4>${pts>=10?"Keep growing":"Build this skill"}</h4></div><div class="panel-b">
+<div class="kv"><span><b style="font-size:13px">Forest Ecology</b><br><span class="k">BIOL 340 · 3 hrs</span></span><button class="btn--link" data-go="E2" data-set="e2s=partial">View</button></div>
+<div class="kv"><span><b style="font-size:13px">Invasive or Native?</b><br><span class="k">Lab · ~6 min · +3</span></span><button class="btn--link" data-go="L2" data-set="lact=2">Play</button></div></div></div>
+${adv?una("Your "+pers().n+" profile lines up well with this area. Start with a Foundational course to open this path.",go("E1","Show me","btn")):""}
+</div></div>`}),
+ notes:[`${pr("S54–S56")} One template; the state switcher matches K1's highlighted skill.`,`${X} Course View and Share now go somewhere; they were inert.`,`${P} The lock states its rule ("two Applied skills reach 10") and names the nearest skills. The prototype said only "start with Foundational skills".`,`${Q} Is the lock real or advisory? The prototype let anyone start Advanced content anyway.`]};};
+
+/* ================= U ================= */
+function player(step,body,foot){const c=COURSES[pers().course];
+ return frame({mode:"flow",head:`${go("E2","← Exit","btn--link")}<span style="font-size:12.5px;font-weight:600;flex:1;text-align:center">${c.t}</span>${go("E2","Save and exit","btn--link").replace('data-go="E2"','data-go="E2" data-set="e2s=progress"')}`,
+ body:`<div class="stepper">${["Read","Explore","Reflect","Assess"].map((s,i)=>`<span class="${i<step?"done":i===step?"on":""}">${i<step?"✓ ":""}${s}</span>`).join("")}</div>`+body,foot});}
+const LNOTE=`${D} Sections come from the Laika course. Read, Explore, Reflect, Assess is the default micro-course shape; a course with fewer or other section types shows those.`;
+SCR.U1=()=>({html:player(0,`<div class="eyebrow">Section 1 of 4 · Read</div><h3>How trackers read a landscape</h3><p class="lede">Before you look for animals, look for evidence: tracks, scat, browse lines and trails.</p>
+<p>Every animal leaves a record of where it went and what it did. Field biologists rarely see the animals they study; they read sign. In this section you'll learn the four kinds of sign trackers rely on, and how camera traps confirm what sign suggests…</p>
+${img("Video · 4 min · Setting a camera trap",150)}<div class="callout"><b>Key idea</b><p>Sign tells you what happened; a camera trap tells you who did it.</p></div><p>Track identification starts with gait…</p>`,
+`<button class="btn btn--pri btn--block">Continue to Explore</button><p style="font-size:12px;text-align:center">Continue unlocks at the end of the reading, or ${go("U2","skip ahead","btn--link")}.</p>`),
+ notes:[pr("S104–S105")+" Same gating: scroll to the end or skip.",LNOTE,`${X} The player showed placeholder copy for every course. It renders the course the prospect chose.`,`${X} Save and exit was inert. It saves the position and returns to course details with progress.`]});
+
+SCR.U2=()=>{const ok=S.u2==="ready";return{ctl:[sw("State","u2",[["empty","Empty"],["partial","Partly done"],["ready","Ready"]])],
+ html:player(1,`<div class="eyebrow">Section 2 of 4 · Explore</div><h3>Find three kinds of sign</h3><p>Go to a trail, park edge or backyard for 20 minutes. Look low and slow.</p>
+<div class="stack">${["A track or partial track","Browse: twigs or leaves nibbled at a clean angle","A trail or run through grass","Scat or feeding remains"].map((t,i)=>`<label class="row" style="flex-wrap:nowrap;font-size:13px"><input type="checkbox" ${S.u2!=="empty"&&i<2?"checked":""}> ${t}</label>`).join("")}</div>
+<div class="panel"><div class="panel-b">${S.u2==="empty"?`<b>Add a photo (optional)</b><p style="font-size:12.5px">Take one or choose from your camera roll.</p><button class="btn">Add photo</button>`:`<div class="row">${img("photo",70).replace('style="height:70px"','style="height:70px;width:70px"')}<button class="btn--link">Remove</button></div>`}</div></div>
+<div class="field"><label for="u2t">In a few sentences, what did you find?</label><textarea id="u2t">${S.u2==="empty"?"":S.u2==="partial"?"Deer tracks by the stream":"Deer tracks by the stream, heading uphill. Twigs at knee height clipped at an angle, so probably deer, not rabbit."}</textarea><span class="hint num">${S.u2==="empty"?0:S.u2==="partial"?25:118} / 500 · at least 30 characters</span></div>`,
+`<button class="btn btn--pri btn--block" ${ok?'data-go="U3"':"disabled"}>Talk it through with ALIGN</button>${ok?"":`<p style="font-size:12px;text-align:center">Tick at least one item and write 30 characters.</p>`}`),
+ notes:[pr("S105–S106")+" Rules kept: at least one item ticked and 30 characters written.",`${P} The disabled button says what's missing.`,`${X} Photo upload was a placeholder boolean. It's a real file picker, with camera on phones.`,`${Q} Where are field photos stored, and for how long?`]};};
+
+SCR.U3=()=>{const n=S.u3;return{ctl:[sw("Replies","u3",[[0,"None"],[1,"One"],[2,"Two (done)"]])],
+ html:player(2,`<div class="eyebrow">Section 3 of 4 · Reflect</div><div class="row" style="flex-wrap:nowrap"><span class="av">AL</span><div><b>ALIGN</b><p style="font-size:12px">Asks questions to help you think more deeply. It won't give you answers.</p></div></div>
+<div class="callout"><p>"Deer tracks by the stream, heading uphill. Twigs at knee height clipped at an angle…"</p></div>
+<div class="bub">You noticed the tracks headed uphill from water. What might draw a deer uphill at that time of day?</div>
+${n>=1?`<div class="bub me">Maybe cover? The slope is thicker with hemlock.</div><div class="bub">If cover is the reason, what would you expect to find if you came back at dawn?</div>`:""}
+${n>=2?`<div class="bub me">Beds, flattened spots in the hemlock.</div><div class="bub">You've linked a track's direction to habitat use. Hold on to that; it's the core of field inference.</div>`:""}
+${n<2?`<div class="row" style="flex-wrap:nowrap"><div class="field" style="flex:1"><input placeholder="Type your reply…" aria-label="Reply to ALIGN"></div><button class="btn" data-set="u3=${n+1}">Send</button></div>`:""}`,
+n>=2?go("U4","Continue to the knowledge check","btn btn--pri btn--block"):`<p style="font-size:12px;text-align:center">Reply ${2-n} more time${n===1?"":"s"} to continue.</p>`),
+ notes:[pr("S107–S108")+" Two learner replies, then a close.",`${P} ALIGN's questions come from the Reflect section in Laika (topic note, opening, follow-up, closing). Whether ALIGN adapts live or follows the script is an AI-policy decision.`,`${Q} Scripted or generative ALIGN? If generative, what are its guardrails for minors?`,`${P} Conversation is a live region so replies are announced.`]};};
+
+SCR.U4=()=>{const st=S.u4;return{ctl:[sw("State","u4",[["q","Question"],["correct","Correct"],["wrong","Incorrect"],["pass","Passed"],["fail","Not yet"]])],
+ html:player(3,st==="pass"||st==="fail"?`<div style="text-align:center" class="stack"><span class="lk" style="margin:12px auto;width:48px;height:48px">${st==="pass"?"✓":"!"}</span><h3>You got ${st==="pass"?4:2} of 5</h3><p>${st==="pass"?"You passed. Nice work.":"You need 4 to pass. Review the two you missed, then try again."}</p></div>
+${st==="fail"?`<div class="panel"><div class="panel-b">${[["Q2","Which sign best shows a deer, not a rabbit?","Twigs cut at an angle at knee height (you chose: cleanly snipped at ground level)"],["Q4","Why pair sign with a camera trap?","Sign shows what happened; the camera shows who did it"]].map(r=>`<div class="kv"><span><b style="font-size:13px">${r[0]} · ${r[1]}</b><br><span class="k">${r[2]}</span></span></div>`).join("")}</div></div>`:""}`
+:`<div class="eyebrow">Section 4 of 4 · Assess</div><h3>Knowledge check</h3><p style="font-size:12.5px">Five questions. Pass with 4. You can retake it.</p>
+<div class="row" style="justify-content:space-between;font-size:12px"><span>Question 2 of 5</span></div>${bar(40)}
+<h4>Which sign best shows a deer was browsing, not a rabbit?</h4>
+<div class="stack" role="radiogroup">${["Twigs snipped cleanly at ground level","Twigs torn at an angle around knee height","Bark stripped in long vertical strips","Leaves with small round holes"].map((o,i)=>{const sel=st==="wrong"?i===0:i===1;const cls=st==="q"?"":i===1?"style=\"border-color:var(--ok);background:var(--ok-soft)\"":st==="wrong"&&i===0?"style=\"border-color:var(--stop);background:var(--stop-soft)\"":"";return `<button class="opt" role="radio" aria-pressed="${sel}" ${cls} ${st!=="q"?"disabled":""}><b>${o}</b><span class="dot">${st!=="q"&&i===1?"✓":st==="wrong"&&i===0?"✕":sel?"●":""}</span></button>`}).join("")}</div>
+${st!=="q"?`<div class="callout ${st==="correct"?"good":"stop"}"><b>${st==="correct"?"Correct":"Not quite"}</b><p>Deer have no upper front teeth, so they tear twigs, leaving a ragged angle at their height. Rabbits snip cleanly, low down.</p></div>`:""}`,
+st==="q"?`<button class="btn btn--pri btn--block">Check answer</button>`:st==="pass"?go("U5","Finish course","btn btn--pri btn--block"):st==="fail"?`<button class="btn btn--pri btn--block" data-set="u4=q">Retake the check</button>`:`<button class="btn btn--pri btn--block">Next question</button>`),
+ notes:[pr("S108–S111")+" Five questions, pass at 4, unlimited retakes.",`${X} The fail screen said "Review your answers below" and showed none. It now lists what was missed with the right answer.`,`${P} Options are a radio group; feedback is announced.`,`${D} Questions come from the Assess section in Laika (multiple choice, multiple answer, matching).`]};};
+
+SCR.U5=()=>{const c=COURSES[pers().course];return{html:player(4,`<div style="text-align:center" class="stack">${img("Badge",90).replace('style="height:90px"','style="height:90px;width:90px;margin:0 auto"')}<div class="eyebrow">Badge earned</div><h3>${c.badge}</h3><p>1 Dec 2026</p></div>
+<div class="panel"><div class="panel-b"><div class="row" style="justify-content:space-between"><b>${c.c} transferable credit</b><span class="num">${c.c} of 3</span></div><p style="font-size:12.5px">Counts toward ${c.prog}. 3 credits from portal courses can be applied when you enroll.</p>${bar(8)}</div></div>
+<div class="panel"><div class="panel-h"><h4>Skill points</h4><span class="num">+19</span></div><div class="panel-b">${[["Field Research & Lab Techniques",7],["Wildlife Monitoring",5],["Scientific Documentation",5],["GPS Navigation",2]].map(s=>`<div class="kv"><span>${s[0]}</span><span class="num">+${s[1]}</span></div>`).join("")}${go("K1","View in Skill Tree","btn--link")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Keep going</h4></div><div class="panel-b"><b>${COURSES[1].t}</b><p class="num" style="font-size:12.5px">${COURSES[1].h} hours · ${COURSES[1].c} credit</p><div class="row">${go("E2","Start next course","btn btn--pri")}${go("E1","All courses","btn--link")}</div></div></div>`,
+`${go("H1","Back to Home","btn btn--block")}`),
+ notes:[pr("S112")+" Four reveals 800 ms apart; drawn complete.",`${X} Points, badge and credit now reach the Skill Tree, Profile and course status. In the prototype nothing changed after completion.`,`${X} View in Skill Tree, Start next course and All courses were inert.`,`${Q} "3 credits from portal courses can be applied": the cap needs confirming with the Registrar.`]};};
+
+/* ================= L ================= */
+SCR.L1=()=>({ctl:exp()?[sw("Guest points toast","ltoast",[["false","Off"],["true","On"]])]:[],
+ html:frame({mode:"portal",nav:"L1",body:`<h3>The Lab</h3><p>Interactive activities and simulations. New ones added regularly. No account needed.</p>
+<div class="cgrid">${LAB.map((a,i)=>`<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${img("art",56).replace('style="height:56px"','style="height:56px;width:56px;flex:0 0 auto"')}<div style="flex:1"><div class="row" style="justify-content:space-between"><h4>${a[0]}</h4>${eng()&&i<3?`<span class="chip done">Done</span>`:""}</div><span class="tag">${a[1]}</span><p style="font-size:12.5px;margin-top:6px">${a[2]}</p><p class="num" style="font-size:12px">${a[3]} · up to ${a[5][1]+a[6][1]} points</p></div></div><div class="row"><button class="btn" data-go="L2" data-set="lact=${i}">Open</button>${eng()&&i<3?`<button class="btn--link" data-go="L3" data-set="lact=${i}">Your results</button>`:""}${i===7&&eng()?`<button class="btn--link" data-go="L3" data-set="lact=7">Your results</button>`:""}</div></div></div>`).join("")}</div>
+${S.ltoast&&exp()?`<div class="toast" style="position:sticky;bottom:70px"><span class="av">U</span><p style="flex:1;font-size:13px">You earned 6 skill points. Create an account to keep them.</p>${go("O8","Create account","btn")}${set("ltoast=false","✕","btn--link")}</div>`:""}`}),
+ notes:[pr("S71–S72")+" Eight activities, same order and copy.",`${X} The guest points toast never appeared because no game reported completion. Every activity must post a completion event with points; the portal shows the toast and keeps points on the device.`,`${P} Engaged prospects see which activities they've done and can reopen results.`,`${D} Games are high-fidelity pieces and aren't wireframed. L2 and L3 are the portal's frame around them.`]});
+
+SCR.L2=()=>{const a=LAB[S.lact];return{ctl:[sw("Activity","lact",LAB.map((x,i)=>[i,x[0].split(" ")[0]]))],
+ html:frame({mode:"portal",nav:"L1",una:false,body:`${go("L1","← The Lab","btn--link")}
+${img(a[0]+" hero art",120)}
+<div><div class="row"><span class="tag">Interactive</span><span class="tag">${a[1]}</span></div><h3 style="margin-top:6px">${a[0]}</h3><p class="num">${a[3]} · earns skill points${S.lact>=4&&S.lact<=5?" · web game":""}</p></div>
+<div class="cols"><div>
+<div class="panel"><div class="panel-h"><h4>About this activity</h4></div><div class="panel-b"><p>${a[2]}</p></div></div>
+<div class="panel"><div class="panel-h"><h4>How it works</h4></div><div class="panel-b">${["Read the situation","Make your choices","See the tradeoffs","Get your score and what it means"].map((s,i)=>`<div class="row" style="flex-wrap:nowrap"><span class="pt">${i+1}</span><span style="font-size:13px">${s}</span></div>`).join("")}<p style="font-size:11.5px">Steps written per activity from its own copy.</p></div></div>
+</div><div>
+<div class="panel"><div class="panel-h"><h4>Points you can earn</h4></div><div class="panel-b">${[a[5],a[6]].map(s=>`<div class="kv"><span>${s[0]}</span><span class="num">+${s[1]}</span></div>`).join("")}${exp()?`<p style="font-size:12px">Kept on this device for 30 days. ${go("O8","Save them with an account","btn--link")}</p>`:""}</div></div>
+<div class="panel"><div class="panel-h"><h4>At Unity</h4></div><div class="panel-b"><p style="font-size:12.5px">Students in ${a[4]} work on problems like this.</p><button class="btn--link" data-go="E4" data-set="e4=0">See the program</button></div></div>
+</div></div>
+<div class="hifi"><b>Launch ${a[0]}</b><p style="font-size:12.5px">Opens full screen. The game itself is high fidelity and outside these wireframes.</p><div class="row" style="justify-content:center"><button class="btn btn--pri" data-go="L3">Launch</button></div></div>`}),
+ notes:[pr("S73–S99")+" Each activity's entry state, normalized to the Greenhouse and Stank Town overview pattern.",`${P} One overview for all eight, so every activity says how long it takes, what it earns and how it ties to a program.`,`${X} Greenhouse and Stank Town "Back" used iframe history and could strand the prospect. Back is the portal's own.`,`${X} Greenhouse loads over plain HTTP and is blocked in most browsers. It must move to HTTPS, with a "Couldn't load" state and retry.`,`${Q} Community claims on the old overview pages ("Leaderboard active", "Progress saves automatically") weren't built. Keep only what's true at launch.`]};};
+
+SCR.L3=()=>{const a=LAB[S.lact],cv=S.lact===7;return{ctl:[sw("Activity","lact",LAB.map((x,i)=>[i,x[0].split(" ")[0]])),sw("Saved results","lr",[["done","Found"],["none","None yet"]])],
+ html:frame({mode:"portal",nav:"L1",una:false,body:`${go("L1","← The Lab","btn--link")}
+${S.lr==="none"?`<h3>${a[0]}</h3><div class="callout"><b>No results yet</b><p>Finish the activity once and your results will be here.</p>${go("L2","Open the activity","btn--link")}</div>`:
+cv?`<div class="eyebrow">Career Values · your results</div><h3>Here's what your choices say</h3><div class="callout info"><p>3 of your 4 non-negotiables are about Mission and Values Alignment: you need to believe in where you work, not just clock in.</p></div>
+<div class="panel"><div class="panel-h"><h4>Your non-negotiables</h4></div><div class="panel-b">${["Sustainability initiatives / commitment","Transparency and accountability","Access and inclusivity","Remote or hybrid options"].map(v=>`<div class="kv"><span>${v}</span></div>`).join("")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Turn this into your job search</h4></div><div class="panel-b"><div><b style="font-size:13px">Sustainability commitment</b><p style="font-size:12.5px"><b>Ask:</b> What sustainability goal did the team miss last year, and what changed? <b>Red flag:</b> Only a published pledge, no named owner.</p></div></div></div>`:
+`<div class="eyebrow">${a[0]} · your results</div><h3>${["Grid powered up","Ecosystem complete","Sharp eye","Green thumb","Greenhouse saved","Lake protected","Season complete"][S.lact]}</h3>
+<div class="g3"><div class="panel" style="padding:10px"><div class="big num">${["★★☆","★★★","86%","★★☆","1,240","92%","$412"][S.lact]}</div><span class="k" style="font-size:12px">${["stars","stars","accuracy","stars","score","diverted","profit"][S.lact]}</span></div><div class="panel" style="padding:10px"><div class="big num">+${a[5][1]+a[6][1]}</div><span class="k" style="font-size:12px">points</span></div><div class="panel" style="padding:10px"><div class="big num">${["3/5","2/2","1/1","1","1","1","4/4"][S.lact]}</div><span class="k" style="font-size:12px">completed</span></div></div>
+<p style="font-size:12.5px">Game-specific detail (charts, pairings, species) comes from the game itself and isn't wireframed.</p>`}
+${S.lr==="done"?`<div class="panel"><div class="panel-h"><h4>Points added</h4></div><div class="panel-b">${[a[5],a[6]].map(s=>`<div class="kv"><span>${s[0]}</span><span class="num">+${s[1]}</span></div>`).join("")}${exp()?`<div class="callout warn"><p>These points are on this device only.</p>${go("O8","Create an account to keep them","btn--link")}</div>`:go("K1","View in Skill Tree","btn--link")}</div></div>
+<div class="row">${go("L2","Play again","btn btn--pri")}${go("L1","More activities")}</div>`:""}`}),
+ notes:[pr("S78, S82, S86, S90, S98, S103")+" The portal's frame for results; each game keeps its own detail.",`${X} No activity reported results to the portal, so no points ever reached the Skill Tree. This screen is the hand-off: points added, where they went, what next.`,`${X} Career Values "View recent results" with nothing saved fell back to the intro silently. It now says there's nothing yet.`,`${Q} Career Values results sit in browser storage. Should they move to the account?`]};};
+/* ================= P ================= */
+const pback=go("P2","← Profile","btn--link");
+SCR.P1=()=>({html:frame({mode:"portal",nav:"",body:`<div style="text-align:center;padding:20px 0" class="stack">${img("you",90).replace('style="height:90px"','style="height:90px;width:90px;border-radius:50%;margin:0 auto"')}<h3>Build your profile</h3><p>Save your results, earn badges and get recommendations that fit you.</p>${go("O8","Create account","btn btn--pri btn--block")}<p style="font-size:13px">Already have one? ${go("R1","Sign in","btn--link")}</p></div>
+<div class="panel"><div class="panel-h"><h4>On this device so far</h4></div><div class="panel-b"><div class="kv"><span>Questions answered</span><span class="num">3 of 8</span></div><div class="kv"><span>Skill points</span><span class="num">6</span></div><p style="font-size:12px">Kept for 30 days. Create an account to keep them for good.</p></div></div>`}),
+ notes:[pr("S57")+" Account gate for Explorers.",`${X} Both buttons only logged to the console. Create account opens O8; Sign in opens R1.`,`${P} Shows what an account would save, from this device.`]});
+
+SCR.P2=()=>{const p=pers();return{html:frame({mode:"portal",nav:"",body:`${exp()?`<div class="callout warn"><p>Explorers see the account gate (P1). Switch Persona to Onboarded or Engaged.</p></div>`:""}
+<div style="text-align:center" class="stack"><button class="av" style="width:80px;height:80px;font-size:22px;margin:0 auto;cursor:pointer" data-go="P3" aria-label="Change avatar">AR</button><h3>Alex Rivera</h3><p>${p.n} · ${p.st} learner · ${p.sr} thinker</p><div class="row" style="justify-content:center">${go("P9","Edit profile","btn")}${go("P4","Share profile","btn")}</div></div>
+<div class="g2 g2w">
+<button class="panel" style="text-align:left;padding:12px;cursor:pointer;background:var(--paper)" data-go="P5"><div class="eyebrow">Skills</div><div class="big num">147</div><p style="font-size:12px">points · 8 badges</p></button>
+<button class="panel" style="text-align:left;padding:12px;cursor:pointer;background:var(--paper)" data-go="P6"><div class="eyebrow">Top career</div><div class="big num">${CAREERS[p.career][4]}%</div><p style="font-size:12px">${CAREERS[p.career][0]}</p></button>
+<button class="panel" style="text-align:left;padding:12px;cursor:pointer;background:var(--paper)" data-go="P7"><div class="eyebrow">Personality</div><div class="big" style="font-size:19px">${p.n}</div><p style="font-size:12px">${p.st} learner</p></button>
+<button class="panel" style="text-align:left;padding:12px;cursor:pointer;background:var(--paper)" data-go="P8"><div class="eyebrow">Résumé</div><div class="big" style="font-size:19px">${S.p8?"Uploaded":"Add one"}</div><p style="font-size:12px">${S.p8?S.p8+" file"+(S.p8>1?"s":""):"Unlock career insights"}</p></button></div>
+<div class="panel"><div class="panel-h"><h4>Recent badges</h4>${go("P5","View all","btn--link")}</div><div class="panel-b"><div class="hscroll">${BADGES.slice(0,5).map((b,i)=>`<button class="panel" style="padding:8px;text-align:left;cursor:pointer;background:var(--paper)" data-go="P5" data-set="p5=${i}">${img("badge",44)}<b style="font-size:12px;display:block;margin-top:4px">${b[0]}</b><span style="font-size:11px;color:var(--ink-2)">${b[1]}</span></button>`).join("")}</div></div></div>
+<div class="panel"><div class="panel-h"><h4>Ready for the next step?</h4></div><div class="panel-b"><p style="font-size:13px">Your ${CAREERS[p.career][0]} match points to the ${p.prog} program.</p><div class="row">${go("E4","See the program","btn btn--pri")}${go("R5","Talk to admissions","btn")}</div></div></div>
+<div class="panel"><div class="panel-h"><h4>Recommended for you</h4></div><div class="panel-b">${S.p8?"":`<div class="kv"><span><b style="font-size:13px">Unlock career insights</b><br><span class="k">Add your résumé to see skill gaps.</span></span>${go("P8","Add","btn--link")}</div>`}<div class="kv"><span><b style="font-size:13px">New in The Lab: Companion Garden</b><br><span class="k">~8 min · up to 4 points</span></span><button class="btn--link" data-go="L2" data-set="lact=3">Play</button></div></div></div>
+<div class="row">${go("P9","Settings","btn--link")}<button class="btn--link" data-go="O1" data-set="persona=exp">Sign out</button></div>`}),
+ notes:[pr("S58")+" Same snapshot cards, badges, recommendations and next step.",`${X} Start Application and Connect with Us were inert. The next-step card now leads to the program (E4) and to a counselor (R5); Start application lives on E4 so it always carries the program.`,`${X} Avatar choice and résumé upload now update this screen.`,`${P} Personality and top career follow the Personality control.`,`${P} Sign out added; the prototype had none.`]};};
+
+SCR.P3=()=>{S._back="P2";return{html:frame({mode:"portal",nav:"",una:false,body:`<h3>Alex Rivera</h3>`,over:sheet(`<div class="row" style="justify-content:space-between"><h4>Choose avatar</h4>${go("P2","✕","btn--link")}</div>
+<button class="opt"><div><b>Upload a photo</b><span>Camera or photo library</span></div></button>
+<div class="eyebrow">Or choose an avatar</div><div class="g3" style="grid-template-columns:repeat(4,1fr)">${["deer","pine","wolf","eagle","wave","peak","flower","moth","turtle","sunflower","leaf","fern"].map((x,i)=>`<button class="img" style="height:56px;cursor:pointer;${i===0?"border:2px solid var(--ink)":""}" aria-pressed="${i===0}">${x}</button>`).join("")}</div>
+${go("P2","Save","btn btn--pri btn--block")}<p style="font-size:12px">Your avatar appears on your profile, the leaderboard and anything you share.</p>`)}),
+ notes:[pr("S59")+" Same choices.",`${X} Picking an avatar closed the sheet without changing anything, and Upload photo had no file input.`,`${P} Explicit Save, so a mis-tap doesn't change it. Emoji are drawn as labelled boxes; the set is a visual-design decision.`]};};
+
+SCR.P4=()=>{S._back="P2";const p=pers();return{html:frame({mode:"portal",nav:"",una:false,body:`<h3>Alex Rivera</h3>`,over:sheet(`<div class="row" style="justify-content:space-between"><h4>Share your profile</h4>${go("P2","✕","btn--link")}</div>
+<div class="panel"><div class="panel-b" style="text-align:center"><span class="av" style="margin:0 auto">AR</span><b>Alex R.</b><p style="font-size:12.5px">${p.n} · ${CAREERS[p.career][4]}% match for ${CAREERS[p.career][0]}</p><div class="g2"><div><b class="num">8</b><br><span class="k" style="font-size:12px">badges</span></div><div><b class="num">147</b><br><span class="k" style="font-size:12px">points</span></div></div><p style="font-size:11.5px">unity.edu</p></div></div>
+<div class="stack">${["Instagram Stories (saves an image)","LinkedIn","X"].map(s=>`<button class="btn btn--block" style="text-align:left">${s}</button>`).join("")}<button class="btn btn--block" style="text-align:left">Copy link</button></div>
+<div class="callout good" role="status"><p>Link copied. Anyone with it can see this card, nothing else.</p></div>`)}),
+ notes:[pr("S60")+" Same card and channels.",`${X} No share action worked. Each now does its job, with a confirmation.`,`${P} The card shows first name and initial. The prototype shared the full name.`,`${Q} Public profile link: on by default or opt-in? Proposal: opt-in, revocable in Settings.`]};};
+
+SCR.P5=()=>{const sel=S.p5==="none"?null:BADGES[+S.p5];if(sel)S._back="P5";return{ctl:[sw("Badge detail","p5",[["none","Closed"],[0,"Field Research"],[3,"Grid Master"]])],
+ html:frame({mode:"portal",nav:"",una:!sel,body:`${pback}<h3>Skills and growth</h3>
+<div class="panel"><div class="panel-b"><div class="row" style="flex-wrap:nowrap">${img("ring",70).replace('style="height:70px"','style="height:70px;width:70px;border-radius:50%;flex:0 0 auto"')}<div style="flex:1"><div class="big num">147 points</div><p>Pathfinder · 53 to Trailblazer</p>${bar(47)}<p style="font-size:12px">+32 this month</p></div></div></div></div>
+<div class="panel"><div class="panel-h"><h4>Levels</h4></div><div class="panel-b">${[["Explorer","0"],["Pathfinder","100"],["Trailblazer","200"],["Changemaker","400"]].map((l,i)=>`<div class="kv"><span>${i===1?"<b>"+l[0]+" · you</b>":l[0]}</span><span class="num k">${l[1]} pts</span></div>`).join("")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Your badges</h4><span class="eyebrow">8 of 12</span></div><div class="panel-b"><div class="g3">${BADGES.map((b,i)=>`<button class="panel" style="padding:8px;cursor:pointer;background:var(--paper);text-align:center" data-set="p5=${i}">${img("badge",40)}<span style="font-size:11.5px">${b[0]}</span></button>`).join("")}${LOCKEDB.map(b=>`<div class="panel" style="padding:8px;text-align:center;opacity:.5">${img("locked",40)}<span style="font-size:11.5px">${b}</span></div>`).join("")}</div></div></div>
+<div class="panel"><div class="panel-h"><h4>How you earn points</h4></div><div class="panel-b">${[["Finishing a course","10–20"],["Course badge","15–25"],["Lab activity","2–10"],["Profile milestones","5–10"]].map(x=>`<div class="kv"><span>${x[0]}</span><span class="num">${x[1]}</span></div>`).join("")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Grow next</h4></div><div class="panel-b"><p style="font-size:12.5px">Policy and communication are your lowest areas, and they open higher-paying paths like Environmental Consultant.</p><button class="btn" data-go="E2" data-set="e2s=locked">Environmental Policy Essentials</button></div></div>`,
+ over:sel?`<div class="scrim" data-set="p5=none"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="row" style="justify-content:space-between"><h4>Badge</h4>${set("p5=none","✕","btn--link")}</div><div style="text-align:center" class="stack">${img("badge",80).replace('style="height:80px"','style="height:80px;width:80px;margin:0 auto"')}<h3>${sel[0]}</h3><p>${sel[1]}</p><p class="num">Earned ${sel[2]} · +${sel[3]} points</p></div>${go("P4","Share badge","btn btn--pri btn--block")}</div>`:""}),
+ notes:[pr("S61–S62")+" Same badges and levels.",`${X} "45 / 100 to Trailblazer" didn't add up with 147 points. Thresholds are now explicit: Explorer 0, Pathfinder 100, Trailblazer 200, Changemaker 400. ${Q}`,`${X} Share badge set a flag nothing displayed. It opens the share sheet (P4) with the badge.`,`${P} Point ranges for courses lowered from 40–60 to match what courses actually award (U5 gives 19).`,`${X} Browse Courses was inert; the growth card links a specific course.`]};};
+
+SCR.P6=()=>({html:frame({mode:"portal",nav:"",body:`${pback}<h3>Your career matches</h3><p>Ranked by personality, skills and activity. ${go("E6","How matches work","btn--link")}</p>
+<div class="stack">${[0,1,3,2].map((i,n)=>`<button class="panel" style="text-align:left;cursor:pointer;background:var(--paper);${n===0?"border-color:var(--ink)":""}" data-go="E6" data-set="e6=${i}"><div class="panel-b"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h4>${CAREERS[i][0]}</h4>${n===0?`<span class="chip done">Top match</span>`:""}</div><span class="big num">${CAREERS[i][4]}%</span></div><p class="num" style="font-size:12px">${CAREERS[i][1]} · +${CAREERS[i][2]} growth</p><p style="font-size:12.5px">${CAREERS[i][3]}</p></div></button>`).join("")}</div>`}),
+ notes:[pr("S63")+" Same list.",`${D} Each card opens the shared career details (E6), which shows the gap analysis when signed in. The separate profile gap screen (S64–S65) is merged there.`,`${X} Environmental Consultant pay matches the Careers tab: $62K–$90K.`]});
+
+SCR.P7=()=>{const p=pers();const dims=[["values","Values type",p.n,"What drives you",`${p.n}s are drawn to the living world: wildlife, forests, oceans, habitats. You want to stand between vulnerable systems and what threatens them.`],["learning","Learning style",p.st,"How you learn best",`${p.st} learners thrive in labs, field studies and projects. Theory clicks once you can apply it to something real.`],["strength","Strength",p.sr,"Your working superpower",`${p.sr} thinkers turn ideas into action plans and figure out what will actually work.`]];
+return{ctl:[sw("Open dimension","p7",[["values","Values"],["learning","Learning"],["strength","Strength"],["none","None"]])],
+ html:frame({mode:"portal",nav:"",body:`${pback}<div style="text-align:center" class="stack">${img(p.n,80).replace('style="height:80px"','style="height:80px;width:80px;margin:0 auto"')}<h3>${p.n}</h3><p>${p.s}</p>${go("O3","Retake the questions","btn--link")}</div>
+<div class="stack">${dims.map(d=>`<div class="acc"><button class="acc-h" data-set="p7=${S.p7===d[0]?"none":d[0]}" aria-expanded="${S.p7===d[0]}"><div style="flex:1"><b style="font-size:13px">${d[1]}: ${d[2]}</b><br><span class="k" style="font-size:12px">${d[3]}</span></div><span>${S.p7===d[0]?"▴":"▾"}</span></button>${S.p7===d[0]?`<div class="acc-b"><p>${d[4]}</p><div class="callout"><p>${d[0]==="values"?"Fits field careers like Wildlife Biologist and Park Ranger.":d[0]==="learning"?"Unity's online programs include field intensives and lab components.":"Builds toward Field Research, Data Collection and Practical Application."}</p></div></div>`:""}</div>`).join("")}</div>
+<div class="panel"><div class="panel-h"><h4>How your personality matches careers</h4></div><div class="panel-b scroll-x"><table><thead><tr><th>Career</th><th>Values</th><th>Learning</th><th>Strength</th><th>Overall</th></tr></thead><tbody>${[["Wildlife Biologist",95,90,92,92],["Conservation Officer",92,85,88,88],["Park Ranger",90,82,85,85]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="num">${v}%</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`}),
+ notes:[pr("S66–S67")+" Same accordion and table.",`${X} Ignored the actual onboarding result and always said Guardian. Follows the Personality control.`,`${X} Retake Quiz was inert. It reopens the questions, keeping previous answers selected.`,`${P} Table scrolls sideways on phones instead of squeezing five columns.`,`${Q} Retaking changes recommendations and the leaderboard personality. Warn before overwriting?`]};};
+
+SCR.P8=()=>({ctl:[sw("Files","p8",[[0,"None"],[1,"One"],[2,"Two"]])],
+ html:frame({mode:"portal",nav:"",body:`${pback}<h3>Résumé and documents</h3>
+<div class="panel"><div class="panel-b" style="border:1px dashed var(--line-strong);text-align:center"><b>Upload your résumé</b><p style="font-size:12.5px">PDF or Word, up to 5 MB</p><button class="btn">Choose a file</button></div></div>
+${S.p8?`<div class="panel"><div class="panel-h"><h4>Your files</h4></div><div class="panel-b">${["Alex_Rivera_Resume_2026.pdf","Resume_fieldwork.docx"].slice(0,S.p8).map((f,i)=>`<div class="kv"><span><b style="font-size:13px">${f}</b><br><span class="k">Uploaded 28 Nov 2026${i===0?" · Primary":""}</span></span><span class="row" style="gap:6px">${i?`<button class="btn--link">Make primary</button>`:""}<button class="btn--link">Download</button><button class="btn--link">Delete</button></span></div>`).join("")}</div></div>`:""}
+<div class="panel"><div class="panel-h"><h4>Résumé insights</h4><span class="chip">Coming later</span></div><div class="panel-b"><p style="font-size:12.5px">We'll map your experience to skills and show gaps against your top careers.</p></div></div>`}),
+ notes:[pr("S68–S69")+" Same list behavior.",`${P} Accepted types and the size limit are stated and enforced; errors say what's wrong ("That file is 8 MB. The limit is 5 MB.").`,`${P} Delete asks to confirm. Deleting the primary promotes the next file.`,`${X} Download was inert. Upload now updates Profile.`,`${Q} Storage, retention and who at Unity can read résumés. AI analysis needs consent wording.`]});
+
+SCR.P9=()=>({ctl:[sw("Saved","p9",[["false","Not yet"],["true","Saved"]])],
+ html:frame({mode:"portal",nav:"",body:`${pback}<h3>Settings</h3>
+${S.p9?`<div class="callout good" role="status"><p>Settings saved.</p></div>`:""}
+<div class="panel"><div class="panel-h"><h4>About you</h4></div><div class="panel-b">
+<div class="field"><label>Display name</label><input value="Alex R."><span class="hint">Shown on the leaderboard and anything you share.</span></div>
+<div class="field"><label>Email</label><input value="alex.rivera@email.com"></div>
+<div class="field"><label>ZIP code</label><input value="04101" inputmode="numeric"><span class="hint">Used for Unity near you. Never shown to others.</span></div>
+<div class="field"><label>Education level</label><select><option>Some college or associate degree</option></select></div></div></div>
+<div class="panel"><div class="panel-h"><h4>Who can see you</h4></div><div class="panel-b">${[["Appear on the Unity near you map","Others see your first name, initial and town",true],["Appear on the leaderboard","As your display name",true],["Allow connection requests","You approve each one",true],["Public profile link","Anyone with the link sees your share card",false]].map(t=>`<label class="kv" style="cursor:pointer"><span><b style="font-size:13px">${t[0]}</b><br><span class="k">${t[1]}</span></span><input type="checkbox" ${t[2]?"checked":""}></label>`).join("")}<p style="font-size:12px">Under 18? These stay off.</p></div></div>
+<div class="panel"><div class="panel-h"><h4>Notifications</h4></div><div class="panel-b">${["New Lab activities","Course recommendations","Career updates","Messages from Una","Events near you"].map(n=>`<label class="kv"><span>${n}</span><input type="checkbox" checked></label>`).join("")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Account</h4></div><div class="panel-b">${go("R2","Change password","btn--link")}<button class="btn--link">Download my data</button><button class="btn--link">Delete my account</button></div></div>
+${set("p9=true","Save changes","btn btn--pri btn--block")}`}),
+ notes:[pr("S69–S70")+" Name, email, avatar and notifications kept.",`${X} Save opened a browser alert and changed nothing. It confirms inline and the changes show across the portal.`,`${D} "Who can see you" holds the opt-ins for the map, leaderboard and connections. Off for under-18s.`,`${P} Location is a ZIP code, not a partial list of 12 states. Theme toggle dropped: the portal follows the device setting.`,`${P} Download my data and Delete my account added.`,`${Q} Map and leaderboard defaults for adults: on or off? Drawn on; privacy review may prefer off.`]});
+
+/* ================= N ================= */
+SCR.N1=()=>{const prev=S.n1==="preview";return{ctl:[sw("State","n1",[["closed","Closed, tooltip"],["preview","Proactive message"]])],
+ html:frame({mode:"portal",nav:"H1",unaBadge:prev,body:`<h3>Welcome back</h3>${persCard(true)}<div style="height:220px"></div>`,
+ over:`<div style="position:absolute;right:14px;bottom:${S.dev==="phone"?126:72}px;z-index:4;max-width:280px">${prev?`<div class="toast" role="status"><span class="av">U</span><div style="flex:1"><b style="font-size:12.5px">Una</b><p style="font-size:12.5px">You're 3 points from mastering Ecosystem identification. Invasive or Native? would get you there in about 6 minutes.</p><div class="row">${go("N2","Reply","btn--link")}<button class="btn--link" data-set="n1=closed">Dismiss</button></div></div></div>`:`<div class="toast"><p style="font-size:12.5px">Need help? Ask Una</p></div>`}</div>`}),
+ notes:[pr("S113–S114")+" Bubble, tooltip and proactive preview.",`${X} Proactive messages fired on timers (15, 45, 90, 150 seconds) with hard-coded claims. They're triggered by real events: near a skill threshold, a new Lab activity, an event nearby.`,`${P} At most one proactive message per visit; muted in Settings.`,`${P} Hidden during Lab activities and the course player, as built.`,`${Q} Una's scope: rules-based, generative, or both? What data may it read?`]};};
+
+SCR.N2=()=>{const st=S.n2;return{ctl:[sw("State","n2",[["start","Just opened"],["typing","Typing"],["answered","Answered"]])],
+ html:frame({mode:"portal",nav:"H1",una:false,body:`<h3>Welcome back</h3><div style="height:420px"></div>`,
+ over:`<div class="scrim" data-go="H1"></div><div class="sheet" style="${S.dev==="phone"?"max-height:92%":""}" role="dialog" aria-modal="true" aria-label="Chat with Una"><div class="row" style="flex-wrap:nowrap"><span class="av">U</span><div style="flex:1"><b>Una</b><p style="font-size:12px">Unity's assistant. Answers can be wrong; a counselor can confirm.</p></div>${go("H1","✕","btn--link")}</div>
+<div class="stack" role="log" aria-live="polite"><div class="bub">Hi Alex. I can help with your matches, courses, skills or the next step toward a program. What would you like to know?</div>
+${st==="start"?`<div class="row" style="gap:6px">${["My career match","How close is Trailblazer?","Recommended courses","Talk to a person"].map(q=>`<button class="tag" style="cursor:pointer" data-set="n2=answered">${q}</button>`).join("")}</div>`:`<div class="bub me">How close am I to Trailblazer?</div>${st==="typing"?`<div class="bub" aria-label="Una is typing">• • •</div>`:`<div class="bub">You have 147 points; Trailblazer is at 200, so 53 to go. Finishing Forest Ecology (about 3 hours) earns around 20. Want me to open it?<div class="row" style="margin-top:6px"><button class="btn" data-go="E2" data-set="e2s=partial">Open Forest Ecology</button></div></div>`}`}</div>
+<div class="row" style="flex-wrap:nowrap"><div class="field" style="flex:1"><input placeholder="Ask Una…" aria-label="Message Una"></div><button class="btn">Send</button></div>
+<p style="font-size:12px">Questions about admission or aid? ${go("R5","Talk to a counselor","btn--link")}</p></div>`}),
+ notes:[pr("S115–S116")+" Same chat, quick prompts and typing state.",`${X} Answers were canned and contradicted the profile (rank #12, "45 points away", "100 points away"). Una reads the prospect's real numbers.`,`${P} Answers carry an action button. Una's fallback, "check with your academic advisor", pointed prospects to someone they don't have; it now offers a counselor (R5).`,`${P} A standing line says Una can be wrong.`,`${Q} Conversation retention and whether admissions staff can read chats.`]};};
+
+/* ================= R ================= */
+SCR.R1=()=>({ctl:[sw("State","r1",[["form","Form"],["error","Wrong password"],["link","Link sent"]])],
+ html:frame({mode:"bare",body:`${go("O1","← Back","btn--link")}<span class="p-logo" style="align-self:flex-start">UNITY</span><h3>Sign in</h3>
+${S.r1==="link"?`<div class="callout good" role="status"><b>Check your email</b><p>We sent a sign-in link to alex.rivera@email.com. It works for 15 minutes.</p></div>${set("r1=form","Use a password instead","btn--link")}`:`
+${S.r1==="error"?`<div class="callout stop" role="alert"><p>That email and password don't match. Try again or ${go("R2","reset your password","btn--link")}.</p></div>`:""}
+<div class="field"><label>Email</label><input value="alex.rivera@email.com"></div>
+<div class="field"><label>Password</label><div class="row" style="flex-wrap:nowrap"><input type="password" value="••••••••••" class="${S.r1==="error"?"bad":""}"><button class="btn">Show</button></div></div>
+<button class="btn btn--pri btn--block" data-go="H1" data-set="persona=eng">Sign in</button>
+<div class="row" style="justify-content:space-between">${set("r1=link","Email me a sign-in link","btn--link")}${go("R2","Forgot password?","btn--link")}</div>`}
+<p style="font-size:13px">New here? ${go("O1","Start with eight questions","btn--link")}</p>`}),
+ notes:[`${P} New. The prototype had no prospect sign-in; O1's link was inert.`,`${P} Pattern from Applicant A2: password or emailed link. An applicant's portal login and their prospect login should be the same account.`,`${P} Error doesn't say which field was wrong.`,`${Q} Identity provider for prospects; does it carry over to the student account?`]});
+
+SCR.R2=()=>({ctl:[sw("State","r2",[["ask","Ask"],["sent","Sent"],["new","New password"]])],
+ html:frame({mode:"bare",body:`${go("R1","← Sign in","btn--link")}<h3>${S.r2==="new"?"Choose a new password":"Reset your password"}</h3>
+${S.r2==="ask"?`<p>Enter your email and we'll send a reset link.</p><div class="field"><label>Email</label><input value="alex.rivera@email.com"></div>${set("r2=sent","Send reset link","btn btn--pri btn--block")}`
+:S.r2==="sent"?`<div class="callout good" role="status"><b>Check your email</b><p>If there's an account for alex.rivera@email.com, a reset link is on its way. It works for 30 minutes.</p></div><button class="btn--link">Didn't get it? Send again</button>`
+:`<div class="field"><label>New password</label><input type="password"><span class="hint">At least 12 characters. 3 or 4 unrelated words works well.</span></div>${go("R1","Save and sign in","btn btn--pri btn--block")}`}`}),
+ notes:[`${P} New. Builder's Forgot password was inert too.`,`${P} The sent message doesn't confirm whether an account exists.`]});
+
+SCR.R3=()=>({html:frame({mode:"portal",nav:"",body:`<div class="row" style="justify-content:space-between"><h3>Notifications</h3><button class="btn--link">Mark all read</button></div>
+<div class="panel"><div class="panel-b" style="gap:0">${[[1,"Maya L. accepted your request","You can message each other now.","R8"],[1,"Nature Scavenger Hunt is Saturday","Back Cove Trail · 10:00 am · you're registered","R7"],[0,"You earned Biome Expert","+15 points","P5"],[0,"New in The Lab: Companion Garden","~8 min","L1"],[0,"Your counselor call is confirmed","Thu 3 Dec · 2:00 pm","R5"]].map(n=>`<button class="kv" style="width:100%;text-align:left;background:${n[0]?"var(--blue-soft)":"none"};border-left:0;border-right:0;border-top:0;cursor:pointer;padding:10px 4px" data-go="${n[3]}"><span><b style="font-size:13px">${n[1]}</b><br><span class="k">${n[2]}</span></span>${n[0]?`<span class="chip us">New</span>`:""}</button>`).join("")}</div></div>
+<p style="font-size:12px">${go("P9","Notification settings","btn--link")}</p>`}),
+ notes:[`${P} New. The bell showed a hard-coded 2 and did nothing; a standalone notifications page existed but wasn't wired.`,`${P} Each item opens the screen it's about. Unread is shown with a label, not colour alone.`,`${Q} Which events also email or push?`]});
+
+SCR.R4=()=>({ctl:[sw("State","r4",[["form","Form"],["done","Sent"]])],
+ html:frame({mode:"portal",nav:"E3",body:`${go("E4","← "+PROGRAMS[S.e4][0],"btn--link")}<h3>${S.r4==="done"?"Thanks, Alex":"Connect with us"}</h3>
+${S.r4==="done"?`<div class="callout good" role="status"><b>We've got your request</b><p>An admissions counselor will email you within 1 business day. You can also book a time now.</p></div>${go("R5","Book a call","btn btn--pri")}
+<div class="panel"><div class="panel-h"><h4>What we sent</h4><span class="chip us">Waiting on us</span></div><div class="panel-b"><div class="kv"><span class="k">Program</span><span>${PROGRAMS[S.e4][0]}</span></div><div class="kv"><span class="k">Question</span><span>Can field intensives be done in Maine?</span></div></div></div>`:`
+<p class="lede">Ask an admissions counselor anything about ${PROGRAMS[S.e4][0]}, credit transfer, cost or starting.</p>
+${eng()||S.persona==="onb"?`<div class="callout"><p>We'll share your program interest and personality so your counselor can help faster. ${go("P9","Change this","btn--link")}</p></div>`:""}
+<div class="field"><label>Name</label><input value="${exp()?"":"Alex Rivera"}"></div><div class="field"><label>Email</label><input value="${exp()?"":"alex.rivera@email.com"}"></div><div class="field"><label>Phone (optional)</label><input placeholder="For a call or text"></div>
+<div class="field"><label>Program</label><select><option>${PROGRAMS[S.e4][0]}</option></select></div>
+<div class="field"><label>Your question (optional)</label><textarea>Can field intensives be done in Maine?</textarea></div>
+<div class="field"><label>Best way to reach you</label><div class="row"><button class="btn" aria-pressed="true">Email</button><button class="btn">Text</button><button class="btn">Call</button></div></div>
+${set("r4=done","Send","btn btn--pri btn--block")}
+<div class="panel"><div class="panel-b"><b>Rather talk now?</b><p style="font-size:12.5px">Admissions · 207-555-0142 · Mon–Fri 8 am–6 pm ET<br>admissions@unity.edu</p></div></div>`}`}),
+ notes:[`${P} New: Request information, the prototype's "Connect with Us" made real.`,`${P} Contact card and the waiting chip come from Financial Aid's help pattern. Phone and email shown as text.`,`${P} Signed-in prospects get fields filled and a plain note on what's shared with admissions.`,`${Q} Which CRM records this, and does it create a counselor task? Consent wording for texts.`]});
+
+SCR.R5=()=>{const days=["Mon 30","Tue 1","Wed 2","Thu 3","Fri 4"],times=["10:00 am","11:30 am","2:00 pm","3:30 pm","5:00 pm","6:30 pm"];
+return{ctl:[sw("Step","r5",[["pick","Pick a time"],["confirm","Confirmed"]])],
+ html:frame({mode:"portal",nav:"E3",body:`${go("E4","← Back","btn--link")}<h3>${S.r5==="confirm"?"You're booked":"Book a call or visit"}</h3>
+${S.r5==="confirm"?`<div class="callout good" role="status"><b>Thu 3 Dec · 2:00 pm ET · 20 minutes</b><p>Video call with Dana Ortiz, Admissions. We emailed the link and will remind you an hour before.</p></div><div class="row"><button class="btn">Add to calendar</button><button class="btn--link" data-set="r5=pick">Reschedule</button><button class="btn--link">Cancel</button></div>`:`
+<div class="switcher"><button aria-pressed="true">Video call · 20 min</button><button>Phone call</button><button>Campus visit · Unity, ME</button></div>
+<div class="row" style="justify-content:space-between"><b>December 2026</b><span class="row" style="gap:4px"><button class="btn" aria-label="Previous week">‹</button><button class="btn" aria-label="Next week">›</button></span></div>
+<div class="cal">${days.map((d,i)=>`<button aria-pressed="${S.r5d===i+1}" data-set="r5d=${i+1}" ${i===0?"disabled":""}>${d}</button>`).join("")}</div>
+<div class="slots">${times.map((t,i)=>`<button class="btn" aria-pressed="${i===2}" style="${i===2?"background:var(--ink);color:var(--paper)":""}" ${i===4?"disabled":""}>${t}</button>`).join("")}</div>
+<p style="font-size:12px">Times in Eastern time.</p>
+<div class="field"><label>Anything we should know? (optional)</label><textarea placeholder="What you'd like to talk about"></textarea></div>
+${set("r5=confirm","Book Thu 3 Dec, 2:00 pm","btn btn--pri btn--block")}`}`}),
+ notes:[`${P} New. The prototype implied visits and counselor calls but had no scheduling.`,`${P} Three meeting types share one picker. The button repeats the chosen time so it's confirmed before booking.`,`${Q} Scheduling tool and whether it syncs to the CRM.`]};};
+
+SCR.R6=()=>({ctl:[sw("State","r6",[["ready","Ready"],["guest","Not signed in"]])],
+ html:frame({mode:"portal",nav:"E3",body:`${go("E4","← "+PROGRAMS[S.e4][0],"btn--link")}<h3>Start your application</h3>
+<p class="lede">Applying is free and takes about 20 minutes. You can save and come back.</p>
+${S.r6==="guest"?`<div class="callout warn"><p>Sign in first so we can carry over what you've already told us.</p><div class="row">${go("R1","Sign in","btn")}${go("O8","Create account","btn--link")}</div></div>`:`
+<div class="panel"><div class="panel-h"><h4>We'll carry over</h4><span class="chip done">Ready</span></div><div class="panel-b"><ul class="list"><li>Name and email</li><li>Program: ${PROGRAMS[S.e4][0]}, BS, online</li><li>Education level: some college</li><li>0.25 credit from portal courses</li></ul><p style="font-size:12px">Your personality results and Lab activity are not part of the application.</p></div></div>`}
+<div class="panel"><div class="panel-h"><h4>What happens next</h4></div><div class="panel-b">${["Apply: about 20 minutes","Decision: usually within 5 business days","Confirm your place","Register for classes"].map((s,i)=>`<div class="row" style="flex-wrap:nowrap"><span class="pt">${i+1}</span><span style="font-size:13px">${s}</span></div>`).join("")}</div></div>
+<button class="btn btn--pri btn--block" ${S.r6==="guest"?"disabled":""}>Continue to the application</button>
+<p style="font-size:12px">Opens the application. After you submit, the Applicant portal takes over (Applicant to Student Portal, A1).</p>`}),
+ notes:[`${P} New. Start Application on Profile was inert.`,`${P} A hand-off, not an application form: it says what carries over and what doesn't, then opens the application system. The steps match the Applicant to Student Portal's progress strip.`,`${P} Personality and Lab activity are kept out of the application by design.`,`${Q} Application system, single sign-on, and whether the program can be preselected.`]});
+
+SCR.R7=()=>({ctl:[sw("State","r7",[["form","Form"],["done","Registered"],["full","Full"]])],
+ html:frame({mode:"portal",nav:"H1",body:`${go("H1","← Home","btn--link")}<div><span class="chip you">In-person event</span><h3 style="margin-top:6px">Nature Scavenger Hunt · Back Cove Trail</h3><p class="num">Sat 12 Dec · 10:00–11:30 am · Preble Street trailhead, Portland</p></div>
+${S.r7==="done"?`<div class="callout good" role="status"><b>You're registered</b><p>We emailed the details and will remind you the day before. Bring a phone for photos.</p></div><div class="row"><button class="btn">Add to calendar</button><button class="btn--link">Cancel registration</button></div>`
+:S.r7==="full"?`<div class="callout warn"><b>This event is full</b><p>Join the waitlist and we'll email you if a place opens.</p></div><button class="btn btn--pri btn--block">Join the waitlist</button>`
+:`<p>A guided seasonal checklist with a Unity field instructor. Free. 14 of 20 places left.</p>
+<div class="field"><label>Name</label><input value="Alex Rivera"></div><div class="field"><label>Email</label><input value="alex.rivera@email.com"></div>
+<div class="field"><label>Bringing anyone?</label><select><option>Just me</option><option>+1</option><option>+2</option></select><span class="hint">Under 18? A parent or guardian must come with you.</span></div>
+${set("r7=done","Register","btn btn--pri btn--block")}`}`}),
+ notes:[`${P} New. The activity drawer's button was inert.`,`${D} Minors attend with a guardian; the event itself doesn't expose who else registered.`,`${Q} Event system (likely the CRM) and who runs local events.`]});
+
+SCR.R8=()=>{const x=PROSPECTS[S.nbp],f=x.n.split(" ")[0];return{ctl:[sw("State","r8",[["form","Request"],["sent","Pending"],["accepted","Accepted"]])],
+ html:frame({mode:"portal",nav:"H1",body:`${go("H2","← "+x.n,"btn--link")}<h3>${S.r8==="accepted"?`You and ${f} are connected`:`Ask to connect with ${f}`}</h3>
+${S.r8==="form"?`<p>${f} gets a request with a short note. Nothing else is shared until they accept.</p>
+<div class="field"><label>Pick a note</label><div class="stack">${["I'm also looking at "+pers().prog+". Want to compare notes?","Saw we both did Biome Builder. How did you find it?","Thinking about the Scavenger Hunt on Saturday?"].map((n,i)=>`<button class="opt" aria-pressed="${i===0}" style="padding:9px 10px"><span style="color:var(--ink)">${n}</span><span class="dot">${i===0?"✓":""}</span></button>`).join("")}</div><span class="hint">Notes are chosen from a list; no free text before you're connected.</span></div>
+${set("r8=sent","Send request","btn btn--pri btn--block")}`
+:S.r8==="sent"?`<div class="callout"><b>Request sent</b><p>We'll let you know if ${f} accepts. Requests expire after 14 days.</p></div><button class="btn--link">Withdraw request</button>`
+:`<div class="callout good"><p>You can now message ${f} in the portal. Keep it about Unity; anyone can report or block.</p></div><div class="row"><button class="btn btn--pri">Message ${f}</button><button class="btn--link">Block or report</button></div>`}`}),
+ notes:[`${P} New. Connect was inert.`,`${D} Requests only; the other person accepts. Under-18 accounts can't send or receive.`,`${P} Notes before acceptance come from a fixed list, so a request can't carry contact details.`,`${Q} Is prospect-to-prospect messaging in scope at all? If not, stop at "connected" and show each other in a Friends list only.`,`${Q} Who moderates reports?`]};};
+/* ================= engine ================= */
+const railList=document.getElementById("railList"),stage=document.getElementById("stageInner");
+const idx=id=>SCREENS.findIndex(s=>s[0]===id);
+railList.innerHTML=Object.keys(GROUPS).map(g=>`<div class="rail-group"><h2>${GROUPS[g]}</h2>${SCREENS.filter(s=>s[1]===g).map(s=>`<button class="rail-item" data-go="${s[0]}"><code>${s[0]}</code><span>${s[2]}</span></button>`).join("")}</div>`).join("");
+function parse(v){if(v==="true")return true;if(v==="false")return false;if(v!==""&&!isNaN(v))return +v;return v;}
+function render(){
+  const s=SCREENS[S.i],id=s[0];S._back=null;
+  let r;try{r=SCR[id]();}catch(e){r={html:`<div class="callout stop"><p>Render error on ${id}: ${esc(e.message)}</p></div>`};console.error(e);}
+  document.getElementById("sid").textContent=id;
+  document.getElementById("stitle").textContent=s[2];
+  document.getElementById("pos").textContent=(S.i+1)+" / "+SCREENS.length;
+  document.getElementById("prev").disabled=S.i===0;
+  document.getElementById("next").disabled=S.i===SCREENS.length-1;
+  railList.querySelectorAll(".rail-item").forEach(b=>b.setAttribute("aria-current",b.dataset.go===id));
+  document.querySelectorAll("#ctl .switcher").forEach(sw=>sw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(S[sw.dataset.k])===b.dataset.v)));
+  document.getElementById("ctl").style.opacity=r.doc?.45:1;
+  const notes=(r.notes&&S.notes)?`<aside class="notes"><h4>Design notes — ${id}</h4><ul>${r.notes.map(n=>`<li>${n}</li>`).join("")}</ul></aside>`:"";
+  if(r.doc){stage.innerHTML=r.html;}
+  else{
+    const ctl=r.ctl&&r.ctl.length?`<div class="statebar"><span class="lbl">Screen states</span>${r.ctl.join("")}</div>`:"";
+    stage.innerHTML=ctl+`<div class="layout ${S.dev==="desk"?"desk":""}"><div>${r.html}</div>${notes}</div>`;
+  }
+  try{history.replaceState(null,"","#"+id);}catch(e){}
+}
+function goTo(id,scroll){const n=idx(id);if(n<0)return;const changed=n!==S.i;S.i=n;render();if(changed||scroll)document.getElementById("stage").scrollTop=0;document.getElementById("rail").classList.remove("open");}
+document.addEventListener("click",e=>{
+  const sw=e.target.closest("#ctl .switcher button");
+  if(sw){S[sw.parentElement.dataset.k]=sw.dataset.v;render();return;}
+  const el=e.target.closest("[data-set],[data-go]");if(!el)return;
+  if(el.dataset.set){const [k,v]=el.dataset.set.split("=");if(k)S[k]=parse(v);}
+  if(el.dataset.go)goTo(el.dataset.go,true);else render();
+});
+document.getElementById("prev").onclick=()=>goTo(SCREENS[Math.max(0,S.i-1)][0]);
+document.getElementById("next").onclick=()=>goTo(SCREENS[Math.min(SCREENS.length-1,S.i+1)][0]);
+document.getElementById("notesBtn").onclick=e=>{S.notes=!S.notes;e.currentTarget.setAttribute("aria-pressed",S.notes);render();};
+document.getElementById("menuBtn").onclick=()=>document.getElementById("rail").classList.toggle("open");
+document.getElementById("themeBtn").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark";};
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key==="ArrowRight")document.getElementById("next").click();if(e.key==="ArrowLeft")document.getElementById("prev").click();});
+const h=(location.hash||"").slice(1);S.i=Math.max(0,idx(h));render();
+}
+</script>
+
+</body></html>

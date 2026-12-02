@@ -37,6 +37,10 @@
     var cats = []; comps.forEach(function (c) { if (cats.indexOf(c.cat) < 0) cats.push(c.cat); });
     var orgUrl = BASE + "orgs/" + org.slug + "/";
     var abs = function (p) { return new URL(p, location.href).href; };
+    // Load the org's fonts from org.json, so a stale <link> in index.html can't leave the page on fallback fonts.
+    if (org.fonts && org.fonts.googleFontsHref && ![].some.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return l.href === org.fonts.googleFontsHref; })) {
+      var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = org.fonts.googleFontsHref; document.head.appendChild(fl);
+    }
     var hdr = org.header || {};
     if (hdr.logo || hdr.mark) {
       var st = document.createElement("style");
@@ -102,7 +106,7 @@
     // ---------- screens ----------
     if (hasScreens) h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens, prototype controls and design notes; only the stylesheet changes.</p><div class="s-cards">' +
       org.screens.map(function (s) {
-        return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + esc(audLabel(s.audience)) + " &middot; updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px"><a class="btn btn--pri btn--sm" href="' + esc(s.file) + '">Open designed</a><a class="btn btn--sm" href="' + esc(s.wireframe) + '">Original wireframe</a></span></div>';
+        return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + (s.audience ? esc(audLabel(s.audience)) + " &middot; " : "") + "updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px"><a class="btn btn--pri btn--sm" href="' + esc(s.file) + '">Open designed</a><a class="btn btn--sm" href="' + esc(s.wireframe) + '">Original wireframe</a></span></div>';
       }).join("") + "</div></section>");
 
     // ---------- downloads ----------

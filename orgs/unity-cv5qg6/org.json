@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.7.4",
-  "updated": "2026-12-01",
+  "version": "0.8.0",
+  "updated": "2026-12-02",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.0",
+      "date": "2026-12-02",
+      "notes": [
+        "New components: Icon (Lucide line icons), Tag, Photo card and Bottom tab bar. Nothing else changes, so there's nothing to update."
+      ]
+    },
     {
       "version": "0.7.4",
       "date": "2026-12-01",

@@ -24,6 +24,7 @@ Teams paste component markup into their products and may link `dist/tokens.css` 
 core/components.css        Shared components (HTML + CSS) for every org. Styled only through tokens.
 core/registry.js           Component docs: description, markup, tokens used, accessibility notes.
 core/wireframe-kit.css     Grayscale kit with the same class names, for wireframes.
+core/icons/lucide.json     Lucide icons (ISC license, LICENSE-lucide.txt) for components and screens.
 core/docs.js, docs.css     Renders each org's documentation page.
 orgs/<slug>/org.json       Name, fonts, logos, token file mapping, screens, version, changelog.
 orgs/<slug>/tokens/        Source token files (W3C design-token JSON). Edit these.
@@ -57,7 +58,8 @@ Files: `primitives.tokens.json`, one file per theme, optional `audience.<name>.t
 - **Every theme token needs a value in every theme.** Themes in `org.json` are `"light"` and
   `"dark"` (dark follows the OS) plus any extra named themes; each is `"file"` or
   `{ "file", "label", "aliases", "media" }`. `media: "print"` also applies the theme when printing.
-  Jessie Lacey's org uses Daylight (light), Night (dark) and Print.
+  Jessie Lacey's org uses Daylight (light), Night (dark) and Print. `"defaultTheme": "dark"` in
+  `tokens` makes dark the default whatever the OS says (Unity Explore is dark-first).
 - **The shared contract.** `core/components.css` reads these, so every org must provide them:
   theme tokens `surface.*` (page, raised, card-alt, chrome, nav-active, sunken, hover, brand-subtle,
   input, muted, deep, overlay), `text.*` (default, body, subtle, muted, disabled, heading, on-chrome,
@@ -65,7 +67,9 @@ Files: `primitives.tokens.json`, one file per theme, optional `audience.<name>.t
   `progress.brand-fill`; primitives `space.*`, `font.size.100-900`, `font.weight.*`,
   `font.family.sans|display`, `radius.*`, `motion.*`, `progress.height.*`. Optional hooks:
   `radius.control`, `radius.button`, `shadow.raised|overlay` (primitives) and `heading.variation`
-  (theme string, for variable display faces). Copy an existing org's theme files to see the full set.
+  (theme string, for variable display faces), and `accent.base|on|subtle|text|line` (theme colors for
+  an org's accent; components fall back to the link and brand colors without them). Copy an existing
+  org's theme files to see the full set.
 - Audience files hold only what genuinely differs by audience (container radius, heading type).
   Don't put colors there; they don't switch for dark mode.
 - Audiences in `org.json` can be `"key": "file"` or `"key": { "file", "label", "aliases" }`. When
@@ -143,7 +147,13 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
    within it, and `#ID` in the address opens that screen. The `title`
    in `org.json` is what's matched, and each file only knows the sets that existed when it was
    generated.
-4. Screenshot a few screens in light and dark; if something looks off, fix it in
+4. Optional `enhance` in `org.json` (see Unity Explore) adds, when screens are generated:
+   Lucide icons by element label (`icons`: selector, `match` exact|startsWith, `into` "i" or
+   prepend, `map` label -> icon name from `core/icons/lucide.json`), photo cards (`photoCards`: card
+   selector and the `.img` placeholder labels that become a photo background), and `images`
+   (subject slug -> file in `assets/`). A card's subject is its heading ("Wildlife Biologist" ->
+   `wildlife-biologist`); other image slots use their label minus words like "art" or "photo".
+5. Screenshot a few screens in light and dark; if something looks off, fix it in
    `components.css` (helps every org) rather than inside the generated file.
 
 ## New org

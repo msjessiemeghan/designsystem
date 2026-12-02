@@ -1,0 +1,392 @@
+{
+  "contrast": [
+    {
+      "label": "Default text on raised surface",
+      "fg": "--ds-text-default",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 14.68,
+      "dark": 16.74
+    },
+    {
+      "label": "Body text on raised surface",
+      "fg": "--ds-text-body",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 10.31,
+      "dark": 8.75
+    },
+    {
+      "label": "Subtle text on raised surface",
+      "fg": "--ds-text-subtle",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.21,
+      "dark": 5.92
+    },
+    {
+      "label": "Subtle text on page",
+      "fg": "--ds-text-subtle",
+      "bg": "--ds-surface-page",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.76,
+      "dark": 6.19
+    },
+    {
+      "label": "Muted text (disabled only) on raised surface",
+      "fg": "--ds-text-muted",
+      "bg": "--ds-surface-raised",
+      "kind": "disabled",
+      "need": 0,
+      "light": 2.54,
+      "dark": 3.78
+    },
+    {
+      "label": "Input placeholder",
+      "fg": "--c-input-placeholder",
+      "bg": "--c-input-bg",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.98,
+      "dark": 5.92
+    },
+    {
+      "label": "Upcoming step label",
+      "fg": "--c-stepper-label-upcoming",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.21,
+      "dark": 5.92
+    },
+    {
+      "label": "Upload file details",
+      "fg": "--c-upload-file-meta",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.21,
+      "dark": 5.92
+    },
+    {
+      "label": "Heading on raised surface",
+      "fg": "--ds-text-heading",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 9.25,
+      "dark": 16.74
+    },
+    {
+      "label": "Link on raised surface",
+      "fg": "--ds-text-link",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 9.25,
+      "dark": 12.98
+    },
+    {
+      "label": "Text on chrome (header, nav)",
+      "fg": "--ds-text-on-chrome",
+      "bg": "--ds-surface-chrome",
+      "kind": "text",
+      "need": 4.5,
+      "light": 9.25,
+      "dark": 18.31
+    },
+    {
+      "label": "Text on primary button",
+      "fg": "--ds-action-on-primary",
+      "bg": "--ds-action-primary",
+      "kind": "text",
+      "need": 4.5,
+      "light": 7.05,
+      "dark": 7.05
+    },
+    {
+      "label": "Text on CTA button",
+      "fg": "--ds-action-on-cta",
+      "bg": "--ds-action-cta",
+      "kind": "text",
+      "need": 4.5,
+      "light": 7.05,
+      "dark": 7.05
+    },
+    {
+      "label": "Success text on success surface",
+      "fg": "--ds-status-success-text",
+      "bg": "--ds-status-success-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.81,
+      "dark": 6.3
+    },
+    {
+      "label": "Warning text on warning surface",
+      "fg": "--ds-status-warning-text",
+      "bg": "--ds-status-warning-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.85,
+      "dark": 7.45
+    },
+    {
+      "label": "Error text on error surface",
+      "fg": "--ds-status-error-text",
+      "bg": "--ds-status-error-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 7.6,
+      "dark": 6.27
+    },
+    {
+      "label": "Info text on info surface",
+      "fg": "--ds-status-info-text",
+      "bg": "--ds-status-info-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.01,
+      "dark": 6.32
+    },
+    {
+      "label": "Review chip",
+      "fg": "--ds-status-review-text",
+      "bg": "--ds-status-review-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.88,
+      "dark": 9.28
+    },
+    {
+      "label": "Hold chip",
+      "fg": "--ds-status-hold-text",
+      "bg": "--ds-status-hold-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.62,
+      "dark": 10.11
+    },
+    {
+      "label": "Pending chip",
+      "fg": "--ds-status-pending-text",
+      "bg": "--ds-status-pending-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.6,
+      "dark": 10.11
+    },
+    {
+      "label": "Incomplete chip",
+      "fg": "--ds-status-incomplete-text",
+      "bg": "--ds-status-incomplete-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 9.37,
+      "dark": 5.76
+    },
+    {
+      "label": "Gen ed tag",
+      "fg": "--ds-category-gen-ed-text",
+      "bg": "--ds-category-gen-ed-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.69,
+      "dark": 4.55
+    },
+    {
+      "label": "Program core tag",
+      "fg": "--ds-category-program-core-text",
+      "bg": "--ds-category-program-core-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.65,
+      "dark": 6.87
+    },
+    {
+      "label": "Electives tag",
+      "fg": "--ds-category-electives-text",
+      "bg": "--ds-category-electives-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.46,
+      "dark": 4.66
+    },
+    {
+      "label": "Environmental tag",
+      "fg": "--ds-category-environmental-text",
+      "bg": "--ds-category-environmental-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 4.63,
+      "dark": 4.66
+    },
+    {
+      "label": "Callout tag: info",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-info-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.72,
+      "dark": 6.4
+    },
+    {
+      "label": "Callout tag: success",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-success-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 7.13,
+      "dark": 7.34
+    },
+    {
+      "label": "Callout tag: warning",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-warning-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 7.09,
+      "dark": 7.79
+    },
+    {
+      "label": "Callout tag: error",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-status-error-text",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.31,
+      "dark": 6.04
+    },
+    {
+      "label": "Callout tag: note",
+      "fg": "--c-callout-tag-text",
+      "bg": "--ds-text-subtle",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.21,
+      "dark": 5.92
+    },
+    {
+      "label": "Callout link on info tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-info-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.5,
+      "dark": 13.95
+    },
+    {
+      "label": "Callout link on success tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-success-subtle",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.84,
+      "dark": 12.58
+    },
+    {
+      "label": "Callout link on warning tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-hold-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.94,
+      "dark": 12.3
+    },
+    {
+      "label": "Callout link on error tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-status-error-surface",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.45,
+      "dark": 14.66
+    },
+    {
+      "label": "Callout link on note tint",
+      "fg": "--c-callout-link",
+      "bg": "--ds-surface-muted",
+      "kind": "text",
+      "need": 4.5,
+      "light": 8.4,
+      "dark": 15.78
+    },
+    {
+      "label": "Text on accent",
+      "fg": "--ds-accent-on",
+      "bg": "--ds-accent-base",
+      "kind": "text",
+      "need": 4.5,
+      "light": 10.97,
+      "dark": 10.97
+    },
+    {
+      "label": "Accent text on raised surface",
+      "fg": "--ds-accent-text",
+      "bg": "--ds-surface-raised",
+      "kind": "text",
+      "need": 4.5,
+      "light": 6.01,
+      "dark": 12.98
+    },
+    {
+      "label": "Accent text on page",
+      "fg": "--ds-accent-text",
+      "bg": "--ds-surface-page",
+      "kind": "text",
+      "need": 4.5,
+      "light": 5.5,
+      "dark": 14.51
+    },
+    {
+      "label": "Accent outline on raised surface",
+      "fg": "--ds-accent-line",
+      "bg": "--ds-surface-raised",
+      "kind": "ui",
+      "need": 3,
+      "light": 3.72,
+      "dark": 10.39
+    },
+    {
+      "label": "Focus ring on raised surface",
+      "fg": "--ds-border-focus",
+      "bg": "--ds-surface-raised",
+      "kind": "ui",
+      "need": 3,
+      "light": 6.01,
+      "dark": 12.98
+    },
+    {
+      "label": "Input border on input background",
+      "fg": "--c-input-border",
+      "bg": "--c-input-bg",
+      "kind": "ui",
+      "need": 3,
+      "light": 3.11,
+      "dark": 3.78
+    },
+    {
+      "label": "Search and accordion icons",
+      "fg": "--c-search-icon",
+      "bg": "--ds-surface-raised",
+      "kind": "ui",
+      "need": 3,
+      "light": 5.21,
+      "dark": 5.92
+    },
+    {
+      "label": "Error icon on raised surface",
+      "fg": "--ds-status-error-base",
+      "bg": "--ds-surface-raised",
+      "kind": "ui",
+      "need": 3,
+      "light": 3.76,
+      "dark": 4.45
+    }
+  ],
+  "issues": []
+}

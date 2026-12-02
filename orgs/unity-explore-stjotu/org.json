@@ -1,0 +1,143 @@
+{
+  "name": "Unity Explore",
+  "fullName": "Unity Explore",
+  "slug": "unity-explore-stjotu",
+  "prefix": "unity-explore",
+  "version": "0.1.0",
+  "updated": "2026-12-02",
+  "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
+  "fonts": {
+    "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
+    "display": "Lora",
+    "sans": "Roboto"
+  },
+  "tokens": {
+    "primitives": "primitives.tokens.json",
+    "defaultTheme": "dark",
+    "theme": {
+      "light": {
+        "file": "theme.light.tokens.json",
+        "label": "Light"
+      },
+      "dark": {
+        "file": "theme.dark.tokens.json",
+        "label": "Dark"
+      }
+    },
+    "components": "components.tokens.json"
+  },
+  "logos": [
+    {
+      "file": "assets/unity-lockup-white-green.svg",
+      "name": "Full lockup, white and green",
+      "use": "Dark backgrounds only (chrome, dark mode). Includes clear space."
+    },
+    {
+      "file": "assets/unity-lockup-white-green-tight.svg",
+      "name": "Full lockup, cropped",
+      "use": "Same artwork cropped to the edges, for headers where clear space comes from padding."
+    },
+    {
+      "file": "assets/unity-logomark.svg",
+      "name": "Logomark (U tree, circle)",
+      "use": "Favicons, avatars, app icons, and small spaces. Works on light and dark."
+    }
+  ],
+  "header": {
+    "logo": "assets/unity-lockup-white-green-tight.svg",
+    "mark": "assets/unity-logomark.svg"
+  },
+  "docs": {
+    "hero": "radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--ds-accent-base) 26%, transparent), transparent 55%), linear-gradient(135deg, var(--ds-surface-deep), var(--ds-surface-chrome))"
+  },
+  "screens": [
+    {
+      "title": "Prospect Portal",
+      "file": "screens/prospect-portal.html",
+      "wireframe": "screens/prospect-portal-wireframe.html",
+      "count": 48,
+      "audience": "",
+      "updated": "2026-12-02",
+      "summary": "Prospect and learner app, mobile first: onboarding and the personality reveal, Home, Explore (courses, programs, careers), Skill Tree, the course player, The Lab, profile, the Una assistant, and proposed journeys."
+    },
+    {
+      "title": "Laika",
+      "file": "screens/laika.html",
+      "wireframe": "screens/laika-wireframe.html",
+      "count": 29,
+      "audience": "",
+      "updated": "2026-12-02",
+      "summary": "Course design for faculty: course settings and anchors, the course map, building modules and sections, assignments and quizzes, AI suggestions and an AI test student, review and publish, plus the learner views."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-02",
+      "notes": [
+        "First release. Unity's palette, type, logos and status colors at the core, with an electric-lime accent for links, focus, progress, tags and highlights, and Unity gold for primary buttons.",
+        "Dark is the default; a light theme is available."
+      ]
+    }
+  ],
+  "enhance": {
+    "icons": [
+      {
+        "selector": ".bnav button",
+        "match": "exact",
+        "into": "i",
+        "map": {
+          "Home": "house",
+          "Courses": "book-open",
+          "Programs": "target",
+          "Careers": "briefcase",
+          "Skill Tree": "git-branch",
+          "The Lab": "flask-conical"
+        }
+      },
+      {
+        "selector": ".p-body h3",
+        "match": "startsWith",
+        "class": "title-icon",
+        "map": {
+          "Courses": "book-open",
+          "Programs": "target",
+          "Your program": "target",
+          "Career pathways": "briefcase",
+          "Careers": "briefcase",
+          "Your career": "briefcase",
+          "The Lab": "flask-conical",
+          "Skill Tree": "git-branch",
+          "Leaderboard": "trophy",
+          "Notifications": "bell",
+          "Settings": "settings",
+          "Account": "user",
+          "Skills and growth": "sprout",
+          "R\u00e9sum\u00e9 and documents": "file-text",
+          "Levels": "layers"
+        }
+      },
+      {
+        "selector": ".p-body .panel-h h4",
+        "match": "startsWith",
+        "class": "title-icon",
+        "map": {
+          "Your career pathways": "briefcase",
+          "Your progress": "trending-up",
+          "Unity near you": "map-pin",
+          "Your badges": "award",
+          "Your files": "folder",
+          "Your recommended course": "book-open"
+        }
+      }
+    ],
+    "photoCards": {
+      "selector": ".panel",
+      "labels": [
+        "Career photo",
+        "Program photo"
+      ]
+    },
+    "images": {}
+  }
+}

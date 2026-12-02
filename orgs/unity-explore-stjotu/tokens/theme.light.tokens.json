@@ -1,0 +1,348 @@
+{
+  "surface": {
+    "page": {
+      "$type": "color",
+      "$value": "{color.warm.50}"
+    },
+    "chrome": {
+      "$type": "color",
+      "$value": "{color.brand.600}"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.warm.0}"
+    },
+    "card-alt": {
+      "$type": "color",
+      "$value": "{color.brand.tint-card}"
+    },
+    "nav-active": {
+      "$type": "color",
+      "$value": "{color.brand.900}"
+    },
+    "sunken": {
+      "$type": "color",
+      "$value": "{color.warm.100}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.warm.300}"
+    },
+    "brand-subtle": {
+      "$type": "color",
+      "$value": "{color.lime.100}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{color.cool.50}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.cool.100}"
+    },
+    "chrome-hover": {
+      "$type": "color",
+      "$value": "{surface.nav-active}"
+    },
+    "doc-status": {
+      "$type": "color",
+      "$value": "{color.cool.50}"
+    },
+    "deep": {
+      "$type": "color",
+      "$value": "{color.forest-dark.850}",
+      "$description": "Darkest surface, the same in both themes: video players and code blocks."
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.overlay.scrim}",
+      "$description": "Scrim behind modals and drawers."
+    }
+  },
+  "text": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.cool.800}"
+    },
+    "body": {
+      "$type": "color",
+      "$value": "{color.cool.700}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.cool.500}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.cool.400}",
+      "$description": "Disabled text and decoration only: below 4.5:1 by design. Use text/subtle for anything people need to read."
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.cool.400}"
+    },
+    "heading": {
+      "$type": "color",
+      "$value": "{color.brand.600}"
+    },
+    "on-chrome": {
+      "$type": "color",
+      "$value": "{color.alpha.white-100}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.brand.600}"
+    },
+    "link-on-tint": {
+      "$type": "color",
+      "$value": "{color.brand.600}"
+    }
+  },
+  "border": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.cool.200}"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.cool.300}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{color.warm.200}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.lime.700}"
+    },
+    "brand-subtle": {
+      "$type": "color",
+      "$value": "{color.lime.200}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.warning.200}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{color.cool.450}",
+      "$description": "Form field edges: at least 3:1 against inputs in both themes."
+    }
+  },
+  "status": {
+    "success": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.success.50}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.success.50}"
+      },
+      "emphasis": {
+        "$type": "color",
+        "$value": "{color.success.300}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.success.700}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{color.success.700}"
+      }
+    },
+    "warning": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.gold.50}"
+      },
+      "emphasis": {
+        "$type": "color",
+        "$value": "{warning-emphasis}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.warning.700}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{color.warning.500}"
+      }
+    },
+    "error": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.error.50}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.error.700}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{color.error.500}"
+      }
+    },
+    "info": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.info.50}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.info.700}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{color.info.500}"
+      }
+    },
+    "review": {
+      "surface": {
+        "$type": "color",
+        "$value": "{chip-review-surface}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{chip-review-text}"
+      },
+      "surface-hover": {
+        "$type": "color",
+        "$value": "{color.gold.100}"
+      }
+    },
+    "hold": {
+      "surface": {
+        "$type": "color",
+        "$value": "{chip-hold-surface}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{chip-hold-text}"
+      }
+    },
+    "pending": {
+      "surface": {
+        "$type": "color",
+        "$value": "{chip-pending-surface}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{chip-hold-text}"
+      }
+    },
+    "incomplete": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.cool.100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.cool.700}"
+      }
+    }
+  },
+  "action": {
+    "cta": {
+      "$type": "color",
+      "$value": "{color.gold.500}"
+    },
+    "on-cta": {
+      "$type": "color",
+      "$value": "{color.brand.900}"
+    },
+    "cta-hover": {
+      "$type": "color",
+      "$value": "{color.gold.400}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.gold.500}",
+      "$description": "Primary buttons: Unity gold."
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.gold.400}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{color.brand.900}"
+    }
+  },
+  "category": {
+    "gen-ed": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.category.gen-ed-100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.category.gen-ed-700}"
+      }
+    },
+    "program-core": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.category.program-core-100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.category.program-core-700}"
+      }
+    },
+    "electives": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.category.electives-100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.category.electives}"
+      }
+    },
+    "environmental": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.category.environmental-100}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.category.environmental-700}"
+      }
+    }
+  },
+  "progress": {
+    "brand-fill": {
+      "$type": "color",
+      "$value": "{color.lime.600}"
+    }
+  },
+  "accent": {
+    "base": {
+      "$type": "color",
+      "$value": "{color.lime.300}",
+      "$description": "Lime fills: tags, highlights, active states."
+    },
+    "on": {
+      "$type": "color",
+      "$value": "{color.brand.900}",
+      "$description": "Text and icons on accent.base."
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.lime.100}",
+      "$description": "Quiet lime tint behind content."
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.lime.700}",
+      "$description": "Lime used as text or icons on surfaces."
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{color.lime.600}",
+      "$description": "Lime outlines, such as a recommended card."
+    }
+  }
+}

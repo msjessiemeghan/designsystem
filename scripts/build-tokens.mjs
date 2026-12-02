@@ -127,6 +127,10 @@ const PAIRS = [
   ["Callout link on warning tint", "--c-callout-link", "--ds-status-hold-surface", "text"],
   ["Callout link on error tint", "--c-callout-link", "--ds-status-error-surface", "text"],
   ["Callout link on note tint", "--c-callout-link", "--ds-surface-muted", "text"],
+  ["Text on accent", "--ds-accent-on", "--ds-accent-base", "text"],
+  ["Accent text on raised surface", "--ds-accent-text", "--ds-surface-raised", "text"],
+  ["Accent text on page", "--ds-accent-text", "--ds-surface-page", "text"],
+  ["Accent outline on raised surface", "--ds-accent-line", "--ds-surface-raised", "ui"],
   ["Focus ring on raised surface", "--ds-border-focus", "--ds-surface-raised", "ui"],
   ["Input border on input background", "--c-input-border", "--c-input-bg", "ui"],
   ["Search and accordion icons", "--c-search-icon", "--ds-surface-raised", "ui"],
@@ -219,8 +223,16 @@ function buildOrg(slugDir) {
   ];
   const darkDecl = (ind) => `${ind}color-scheme: dark;\n${darkBody.map((d) => ind + d).join("\n")}`;
   const notLight = tNames("light").length === 1 ? `[data-theme="light"]` : `:is(${tNames("light").map((n) => `[data-theme="${n}"]`).join(", ")})`;
-  L.push(`@media (prefers-color-scheme: dark) {\n  :root:not(${notLight}) {\n${darkDecl("    ")}\n  }\n}`);
-  L.push(`${sel("dark", true)} {\n${darkDecl("  ")}\n}`);
+  if (cfg.defaultTheme === "dark") {
+    // Dark-first: dark is the default whatever the OS says; light applies only when chosen.
+    L.push(`:root,\n${sel("dark", true)} {\n${darkDecl("  ")}\n}`);
+    const lightDecl = [...modeDiff(theme.light, theme.dark).map((t) => `  --ds-${cssName(t.path)}: ${cssValue(t)};`),
+                       ...modeDiff(comp.light, comp.dark).map((t) => `  --c-${cssName(t.path)}: ${cssValue(t)};`)];
+    L.push(`${sel("light", true)} {\n  color-scheme: light;\n${lightDecl.join("\n")}\n}`);
+  } else {
+    L.push(`@media (prefers-color-scheme: dark) {\n  :root:not(${notLight}) {\n${darkDecl("    ")}\n  }\n}`);
+    L.push(`${sel("dark", true)} {\n${darkDecl("  ")}\n}`);
+  }
   // Extra themes declare every token (they can differ from light anywhere) and come last, so they win.
   for (const m of extras) {
     const body = (ind) => `${ind}color-scheme: light;\n${theme[m].map((t) => `${ind}--ds-${cssName(t.path)}: ${cssValue(t)};`).join("\n")}`;
@@ -259,6 +271,7 @@ function buildOrg(slugDir) {
     dark: Object.fromEntries(Object.entries(resolved.dark).filter(([k, v]) => !k.startsWith("--p-") && resolved.light[k] !== v)),
     extraThemes: Object.fromEntries(extras.map((m) => [m, Object.fromEntries(Object.entries(resolved[m]).filter(([k, v]) => !k.startsWith("--p-") && resolved.light[k] !== v))])),
     themes: Object.fromEntries(modes.map((m) => [m, { label: tLabel(m), aliases: themeCfg[m].aliases || [], media: themeCfg[m].media || null }])),
+    ...(cfg.defaultTheme ? { defaultTheme: cfg.defaultTheme } : {}),
     audiences: audResolved,
     audienceInfo: Object.fromEntries(audKeys.map((a) => [a, { label: audCfg[a].label || a[0].toUpperCase() + a.slice(1), aliases: audCfg[a].aliases || [] }])),
     references: {
