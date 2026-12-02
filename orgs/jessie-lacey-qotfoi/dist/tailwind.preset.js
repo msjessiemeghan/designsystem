@@ -1,4 +1,4 @@
-// Jessie Lacey Tailwind preset v0.1.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
+// Jessie Lacey Tailwind preset v0.2.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
 // tailwind.config.js -> presets: [require("./tailwind.preset.js")]
 module.exports = { theme: { extend: {
   "colors": {

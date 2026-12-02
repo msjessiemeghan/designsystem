@@ -171,8 +171,8 @@
     "family": {
       "display": {
         "$type": "string",
-        "$value": "\"Anybody\", \"Arial Narrow\", sans-serif",
-        "$description": "Variable: width 50-150, weight 100-900. Each theme sets the axes."
+        "$value": "\"Alfa Slab One\", \"Rockwell\", Georgia, serif",
+        "$description": "Slab display face for every heading. One weight (400), no variable axes; themes set letter-spacing instead."
       },
       "sans": {
         "$type": "string",
@@ -200,7 +200,8 @@
       },
       "display": {
         "$type": "number",
-        "$value": 800
+        "$value": 400,
+        "$description": "Alfa Slab One ships one weight."
       }
     },
     "size": {
@@ -376,7 +377,7 @@
       "slow": {
         "$type": "number",
         "$value": 700,
-        "$description": "Display-axis transitions on the portfolio."
+        "$description": "Slow transitions, such as display letter-spacing when the theme changes."
       }
     },
     "easing": {

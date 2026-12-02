@@ -39,18 +39,25 @@
   "heading": {
     "variation": {
       "$type": "string",
-      "$value": "\"wdth\" 50, \"wght\" 700",
-      "$description": "Anybody axis settings for display type in this theme."
+      "$value": "normal",
+      "$description": "Deprecated in 0.2.0: Alfa Slab One has no variable axes. Kept so existing references still work."
     }
   },
   "display": {
     "width": {
       "$type": "number",
-      "$value": 50
+      "$value": 50,
+      "$description": "Deprecated in 0.2.0 (was an Anybody axis). Kept for compatibility; has no effect."
     },
     "weight": {
       "$type": "number",
-      "$value": 700
+      "$value": 700,
+      "$description": "Deprecated in 0.2.0 (was an Anybody axis). Kept for compatibility; has no effect."
+    },
+    "letter-spacing": {
+      "$type": "number",
+      "$value": -3.5,
+      "$description": "Display tracking for this theme, as a percent of font size."
     }
   },
   "surface": {

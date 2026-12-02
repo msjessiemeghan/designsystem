@@ -4,12 +4,12 @@
   "wordmark": "JL",
   "slug": "jessie-lacey-qotfoi",
   "prefix": "jl",
-  "version": "0.1.0",
-  "updated": "2026-12-01",
-  "summary": "The design system behind Jessie Lacey's portfolio: ultraviolet on violet-white, a variable display face that changes width with the theme, and type set for legibility.",
+  "version": "0.2.0",
+  "updated": "2026-12-02",
+  "summary": "The design system behind Jessie Lacey's portfolio: ultraviolet on violet-white, Alfa Slab One headings whose tracking shifts with the theme, and type set for legibility.",
   "fonts": {
-    "googleFontsHref": "https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap",
-    "display": "Anybody",
+    "googleFontsHref": "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap",
+    "display": "Alfa Slab One",
     "sans": "Atkinson Hyperlegible"
   },
   "tokens": {
@@ -39,6 +39,15 @@
   },
   "screens": [],
   "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-02",
+      "notes": [
+        "Headings now use Alfa Slab One instead of Anybody. Update your font link to load Alfa Slab One (the Getting started page has the new link).",
+        "New: a display letter-spacing token for each theme (tighter for Print, looser for Night), since Alfa Slab One has one weight and no width axis.",
+        "The heading variation and display width and weight tokens no longer do anything. They still work for now, so nothing breaks, but they are deprecated and you can stop using them."
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-01",
