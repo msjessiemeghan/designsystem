@@ -154,6 +154,6 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
    From Figma: the build also reads Figma variable exports directly; convert them to the plain format
    above once they work.
 3. Edit `org.json` (name, fullName, slug, prefix, fonts, logos, header, screens: [], changelog;
-   optional `wordmark` for the text logo and `docs.hero` for the page's hero background) and
+   optional `wordmark` for the text logo (plus `wordmarkMark: true` to end it with a filled circle in the theme's `role.mark` color) and `docs.hero` for the page's hero background) and
    `index.html` (title, font link, favicon). Put logos in `assets/`.
 4. Build with `--strict`, fix contrast, screenshot, commit, and share the org's URL with that team only.

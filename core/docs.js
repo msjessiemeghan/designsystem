@@ -56,7 +56,7 @@
     ];
     var h = [];
     h.push('<header class="s-top"><button class="s-ctl s-menu" aria-label="Sections" aria-expanded="false" style="all:unset;cursor:pointer;padding:6px;color:inherit">&#9776;</button>' +
-      '<a class="s-brand" href="#overview">' + (hdr.logo ? '<img src="' + esc(hdr.logo) + '" alt="' + esc(org.fullName || org.name) + '" height="40">' : "<b>" + esc(org.wordmark || org.name.toUpperCase()) + "</b>") + '<span>Design system</span></a><span class="s-ver">v' + esc(org.version) + '</span><span class="s-sp"></span>' +
+      '<a class="s-brand" href="#overview">' + (hdr.logo ? '<img src="' + esc(hdr.logo) + '" alt="' + esc(org.fullName || org.name) + '" height="40">' : "<b>" + esc(org.wordmark || org.name.toUpperCase()) + (org.wordmarkMark ? '<i class="s-mark" aria-hidden="true"></i>' : "") + "</b>") + '<span>Design system</span></a><span class="s-ver">v' + esc(org.version) + '</span><span class="s-sp"></span>' +
       (audiences.length ? '<span class="s-ctl s-aud"><label for="audSel">Audience</label><select id="audSel">' + audiences.map(function (a) { return '<option value="' + a + '">' + esc(audLabel(a)) + "</option>"; }).join("") + "</select></span>" : "") +
       '<span class="s-ctl"><label for="themeSel">Theme</label><select id="themeSel"><option value="auto">Auto</option>' + themeKeys.map(function (m) { return '<option value="' + esc(m) + '">' + esc(themeLabel(m)) + "</option>"; }).join("") + '</select></span>' +
       '<a class="s-dl" href="dist/' + esc(man.zip) + '" download>Download</a></header>');

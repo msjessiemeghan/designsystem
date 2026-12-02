@@ -14,6 +14,7 @@ code, pre, .s-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, mono
 .s-brand img { display: block; height: 40px; width: auto; }
 .s-brand b { font: var(--ds-heading-weight) 20px/1 var(--ds-heading-font); letter-spacing: .04em; }
 .s-brand span { font-size: 13px; opacity: .8; white-space: nowrap; }
+.s-brand .s-mark { display: inline-block; width: .42em; height: .42em; margin-left: .08em; border-radius: 50%; background: var(--ds-role-mark, currentColor); vertical-align: baseline; }
 .s-ver { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.14); }
 .s-top .s-sp { flex: 1; }
 .s-ctl { display: flex; align-items: center; gap: 6px; font-size: 12px; }

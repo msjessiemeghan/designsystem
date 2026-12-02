@@ -34,6 +34,11 @@
       "$type": "color",
       "$value": "{color.black}",
       "$description": "Keyboard focus ring."
+    },
+    "mark": {
+      "$type": "color",
+      "$value": "{color.black}",
+      "$description": "The filled circle after the JL wordmark. Black in Print, like all ink."
     }
   },
   "heading": {

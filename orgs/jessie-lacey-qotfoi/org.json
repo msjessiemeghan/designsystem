@@ -4,7 +4,7 @@
   "wordmark": "JL",
   "slug": "jessie-lacey-qotfoi",
   "prefix": "jl",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "updated": "2026-12-02",
   "summary": "The design system behind Jessie Lacey's portfolio: ultraviolet on violet-white, Alfa Slab One headings whose tracking shifts with the theme, and type set for legibility.",
   "fonts": {
@@ -40,6 +40,14 @@
   "screens": [],
   "changelog": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-02",
+      "notes": [
+        "The JL logo now ends in a filled circle in Greenery (#88B04B), Pantone’s 2017 Color of the Year. It turns black in Print.",
+        "New: a mark color token for that circle, and Greenery added to the palette. Nothing to update unless you draw the logo yourself."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-02",
       "notes": [
@@ -59,5 +67,6 @@
   ],
   "docs": {
     "hero": "var(--ds-surface-chrome)"
-  }
+  },
+  "wordmarkMark": true
 }

@@ -34,6 +34,11 @@
       "$type": "color",
       "$value": "{color.violet.600}",
       "$description": "Keyboard focus ring."
+    },
+    "mark": {
+      "$type": "color",
+      "$value": "{color.greenery}",
+      "$description": "The filled circle after the JL wordmark."
     }
   },
   "heading": {

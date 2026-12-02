@@ -1,4 +1,4 @@
-// Jessie Lacey Tailwind preset v0.2.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
+// Jessie Lacey Tailwind preset v0.3.0. Load dist/tokens.css first; values are CSS variables so light/dark and audiences keep working.
 // tailwind.config.js -> presets: [require("./tailwind.preset.js")]
 module.exports = { theme: { extend: {
   "colors": {
@@ -9,7 +9,8 @@ module.exports = { theme: { extend: {
       "accent": "var(--ds-role-accent)",
       "bloom": "var(--ds-role-bloom)",
       "rule": "var(--ds-role-rule)",
-      "focus": "var(--ds-role-focus)"
+      "focus": "var(--ds-role-focus)",
+      "mark": "var(--ds-role-mark)"
     },
     "surface": {
       "page": "var(--ds-surface-page)",
