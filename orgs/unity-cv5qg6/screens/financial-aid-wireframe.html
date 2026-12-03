@@ -286,6 +286,9 @@ details.fadet > .fadet-b{padding:0 14px 14px;}
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15;}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+/* Degree level: Bachelor's (default) or Graduate. .lv-b bachelor's only, .lv-g graduate only. */
+html:not([data-lv="grad"]) .lv-g{display:none!important}
+html[data-lv="grad"] .lv-b{display:none!important}
 </style>
 
 <div class="app">
@@ -311,6 +314,7 @@ details.fadet > .fadet-b{padding:0 14px 14px;}
       <button class="bar-btn menu-btn" id="menuBtn" aria-label="Screens">Screens</button>
       <span class="sid" id="sid">A1</span>
       <h2 id="stitle">Screen</h2>
+      <span class="switcher" id="lvSwitch" role="group" aria-label="Degree level"><button data-lvset="bacc" aria-pressed="true">Bachelor&rsquo;s</button><button data-lvset="grad" aria-pressed="false">Graduate</button></span>
       <button class="bar-btn" id="notesBtn" aria-pressed="true">Design notes</button>
       <button class="bar-btn" id="encBtn" aria-pressed="false">Enrolled</button>
       <button class="bar-btn" id="themeBtn">Theme</button>
@@ -351,7 +355,8 @@ details.fadet > .fadet-b{padding:0 14px 14px;}
 
   <div class="callout">
     <h4>Not sure? Here&rsquo;s what it costs</h4>
-    <p>Tuition is <b>$470 per credit</b> for bachelor&rsquo;s programs and <b>$550</b> for graduate. A full year is 24 credits, so about <b>$11,280</b> or <b>$13,200</b> before any aid. Military rates are $423 and $535.</p>
+    <p class="lv-b">Tuition is <b>$470 per credit</b>. A full year is 24 credits, so about <b>$11,280</b> before any aid. The military rate is $423.</p>
+    <p class="lv-g">Tuition is <b>$550 per credit</b>. Graduate students take one 3-credit course a term, five terms a year: 15 credits, about <b>$8,250</b> a year before any aid. The military rate is $535.</p>
     <p>Tuition is locked through 2030, over half of courses need no textbook, and the only other charge is a $100 graduation fee at the end.</p>
   </div>
 
@@ -381,7 +386,8 @@ details.fadet > .fadet-b{padding:0 14px 14px;}
 
   <div class="field"><label for="startTerm">When do you plan to start?</label>
     <select id="startTerm"></select>
-    <span class="hint">Your program runs in 5-week terms, eight of them in a full year of aid.</span>
+    <span class="hint lv-b">Your program runs in 5-week terms, eight of them in a full year of aid.</span>
+    <span class="hint lv-g">Your program runs in 8-week terms, five of them in a full year of aid.</span>
   </div>
 
   <div id="fafsaOut"></div>
@@ -403,7 +409,7 @@ details.fadet > .fadet-b{padding:0 14px 14px;}
     <div class="step done"><span class="n">&check;</span><div class="t"><b>You filed your 2026&ndash;27 FAFSA</b><p>Received 3 October.</p></div></div>
     <div class="step on"><span class="n">2</span><div class="t"><b>The Department of Education sends us your information</b><p>This usually takes 3 to 5 business days. Nothing is needed from you during this step.</p></div></div>
     <div class="step"><span class="n">3</span><div class="t"><b>We check whether we need anything from you</b><p>If we do, it will appear here as a task and we'll email you.</p></div></div>
-    <div class="step"><span class="n">4</span><div class="t"><b>We calculate your aid</b><p>You'll get your Financial Aid Offer: what the year costs, the grants you don't repay, your net price, and the loans you can choose to take, for the year and for each term.</p></div></div>
+    <div class="step"><span class="n">4</span><div class="t"><b>We calculate your aid</b><p class="lv-b">You'll get your Financial Aid Offer: what the year costs, the grants you don't repay, your net price, and the loans you can choose to take, for the year and for each term.</p><p class="lv-g">You'll get your Financial Aid Offer: what the year costs, your net price, and the federal student loans you can choose to take, for the year and for each term.</p></div></div>
   </div>
   <div class="callout"><h4>Nothing is needed from you right now</h4><p>We'll tell you as soon as something is. You don't need to check back.</p></div>
   <div class="row"><button class="btn--link" data-goto="C1">My situation is unusual and my FAFSA doesn't reflect it</button></div>
@@ -450,6 +456,7 @@ details.fadet > .fadet-b{padding:0 14px 14px;}
 <section data-screen="A6">
 <div class="wf">
   <div class="wf-nav"><span>Application</span><span class="on">Financial aid</span><span>Enrollment</span></div>
+  <div class="lv-b" style="display:contents">
   <h3>Your estimated Financial Aid Offer for 2026&ndash;27</h3>
   <p style="font-size:12.5px">Undergraduate &middot; 3 credits per term across 8 terms &middot; standard tuition rate</p>
   <div class="grid2">
@@ -483,6 +490,29 @@ details.fadet > .fadet-b{padding:0 14px 14px;}
   <p style="font-size:12.5px">This is an estimate. It can change if your enrollment changes or if your FAFSA is updated.</p>
   <div class="row"><button class="btn--link" data-goto="C1">My situation has changed since I filed my FAFSA</button></div>
 </div>
+  <div class="lv-g" style="display:contents">
+  <h3>Your estimated Financial Aid Offer for 2026&ndash;27</h3>
+  <p style="font-size:12.5px">Graduate &middot; Independent &middot; 3 credits per term across 5 terms &middot; standard tuition rate</p>
+  <div class="grid2">
+    <div class="stat"><span class="k">Estimated cost of attendance</span><span class="v"><span class="ph">$ total</span></span><span class="s">$8,250 billed by Unity, plus <span class="ph">estimated living and study costs</span></span></div>
+    <div class="stat"><span class="k">Estimated net price</span><span class="v"><span class="ph">same as cost</span></span><span class="s">There are no grants at graduate level, so your net price is your cost of attendance. Loans don&rsquo;t lower it.</span></div>
+  </div>
+  <div class="panel"><div class="panel-h"><div class="ph-t"><h4>Grants and scholarships</h4><span class="sub">Money you don&rsquo;t pay back</span></div><span class="chip">$0</span></div><div class="panel-b"><p>Graduate students aren&rsquo;t eligible for Pell Grants, and Unity doesn&rsquo;t offer merit scholarships. Your federal aid is loans.</p></div></div>
+  <div class="panel"><div class="panel-h"><div class="ph-t"><h4>Loans</h4><span class="sub">Must be repaid, with interest</span></div><span class="chip">$20,500</span></div><div class="panel-b">
+  <div class="scroll-x"><table>
+    <thead><tr><th>Loan</th><th class="num">Per term</th><th class="num">Year</th></tr></thead>
+    <tbody><tr><td>Federal Direct Unsubsidized Loan <span style="color:var(--ink-3)">&middot; <span class="ph">graduate rate</span> fixed</span></td><td class="num">$4,100</td><td class="num">$20,500</td></tr></tbody>
+    <tfoot><tr><td>Total loans</td><td class="num">$4,100</td><td class="num">$20,500</td></tr></tfoot>
+  </table></div>
+  <p style="font-size:12.5px">There&rsquo;s no subsidized loan at graduate level, so this is the only federal loan. <span class="ph">Annual amount to confirm with Financial Aid</span></p></div></div>
+  <div class="callout info">
+    <h4>You don't need to accept this aid</h4>
+    <p>Your aid is applied automatically each term once everything is complete. You only need to contact us if you want to decline or reduce your loan, and you can do that up until the term's census date.</p>
+  </div>
+  <p style="font-size:12.5px">This is an estimate. It can change if your enrollment changes or if your FAFSA is updated.</p>
+  <div class="row"><button class="btn--link" data-goto="C1">My situation has changed since I filed my FAFSA</button></div>
+  </div>
+</div>
 </section>
 
 <!-- ============ P1 ============ -->
@@ -490,6 +520,7 @@ details.fadet > .fadet-b{padding:0 14px 14px;}
 <div class="wf">
   <div class="wf-nav"><span>Application</span><span class="on">Financial aid</span><span>Enrollment</span></div>
   <h3>Where are you with your private loan?</h3>
+  <div class="callout info lv-g"><h4>Graduate students rarely need one</h4><p>Fewer than 1 in 100 Unity graduate students use a private loan, because federal loans usually cover enough. Check your federal loans first.</p></div>
   <p class="lede">Private loans are arranged between you and your lender, but we have to certify them before the money reaches your account. Telling us where you are means we can watch for it instead of waiting for you to ask why it hasn't arrived.</p>
   <div class="stack">
     <button class="opt" data-pick="pl" data-val="none"><span class="dot"></span><span><b>I haven't started yet</b><span>Still looking at lenders, or just considering it.</span></span></button>
@@ -1863,6 +1894,11 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
 
   function idx(id){ for(var i=0;i<SCREENS.length;i++){ if(SCREENS[i].id===id) return i; } return 0; }
 
+  function setLv(v){
+    state.level = v; document.documentElement.setAttribute("data-lv", v);
+    document.querySelectorAll("[data-lvl]").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.lvl===v)); });
+    document.querySelectorAll("#lvSwitch [data-lvset]").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.lvset===v)); });
+  }
   function show(id){
     state.i = idx(id);
     state.dochelp = null;   // a help card never greets you on arrival
@@ -1961,13 +1997,13 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
 
   // ---- alternative entry pair (X1 / X2) ----
   var SRC = {
-   fafsa:{n:"Federal financial aid",d:"Grants and federal student loans. Starts with the FAFSA.",next:"You&rsquo;ll file the FAFSA, and we&rsquo;ll work out which year you need and watch for anything we have to ask you for."},
+   fafsa:{n:"Federal financial aid",d:"Grants and federal student loans. Starts with the FAFSA.",dg:"Federal student loans. Starts with the FAFSA.",next:"You&rsquo;ll file the FAFSA, and we&rsquo;ll work out which year you need and watch for anything we have to ask you for.",nextg:"You&rsquo;ll file the FAFSA, and we&rsquo;ll watch for anything we have to ask you for. As a graduate student, your federal aid is unsubsidized loans."},
    va:{n:"VA education benefits",d:"Post-9/11 GI Bill, Dependents&rsquo; Educational Assistance, or another VA program.",next:"We&rsquo;ll ask for your Certificate of Eligibility once, then certify your enrollment to the VA every term."},
    ta:{n:"Military Tuition Assistance",d:"TA through your branch of service while on active duty.",next:"We&rsquo;ll ask for your TA authorization before each term and bill your branch directly."},
    emp:{n:"My employer helps with tuition",d:"Reimbursement after the term, or billed directly to them.",next:"Which of those two it is changes everything &mdash; with reimbursement you still owe Unity on time and your employer pays you back later.",go:"P8",goLabel:"Sort out which one I have"},
    other:{n:"Someone else is paying",d:"A family member, a 529 plan, or a sponsoring organization.",next:"We&rsquo;ll set up billing or a sign-in for them, so they can pay without going through you.",go:"P8",goLabel:"See how each one works"},
    sch:{n:"An outside scholarship",d:"Won or applied for, from somewhere other than Unity.",next:"Tell us the amount when you know it, so we can apply it before you borrow more than you need."},
-   priv:{n:"A private student loan",d:"From a bank or credit union rather than the federal government.",next:"We&rsquo;ll ask where you are in the process and certify the loan when your lender sends it."}
+   priv:{n:"A private student loan",d:"From a bank or credit union rather than the federal government.",dg:"From a bank or credit union. Rarely needed: federal loans usually cover enough, and fewer than 1 in 100 Unity graduate students use one.",next:"We&rsquo;ll ask where you are in the process and certify the loan when your lender sends it.",nextg:"Check what your federal loans cover first; they&rsquo;re usually enough. If you still need one, we&rsquo;ll ask where you are in the process and certify the loan when your lender sends it."}
   };
   var SRCORDER = {
     none:{lead:["fafsa","va","ta","sch"],rest:["emp","other","priv"],restLabel:"Also worth telling us about"},
@@ -1979,7 +2015,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
   function srcCard(k){
     var s = SRC[k], on = !!srcSel[k];
     return '<button class="opt" data-src="'+k+'" aria-pressed="'+on+'"><span class="dot" style="border-radius:3px"></span>'+
-      '<span><b>'+s.n+'</b><span>'+s.d+'</span></span></button>';
+      '<span><b>'+s.n+'</b><span>'+(state.level==="grad"&&s.dg?s.dg:s.d)+'</span></span></button>';
   }
 
   function renderA2(){
@@ -2012,7 +2048,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     } else {
       h += picked.map(function(k){
         var go = SRC[k].go ? '<div class="row" style="margin-top:8px"><button class="btn" data-goto="'+SRC[k].go+'">'+SRC[k].goLabel+'</button></div>' : '';
-        return '<div class="task"><span class="chip us">Step</span><div class="body"><b>'+SRC[k].n+'</b><p>'+SRC[k].next+'</p>'+go+'</div></div>';
+        return '<div class="task"><span class="chip us">Step</span><div class="body"><b>'+SRC[k].n+'</b><p>'+(state.level==="grad"&&SRC[k].nextg?SRC[k].nextg:SRC[k].next)+'</p>'+go+'</div></div>';
       }).join("");
       if(a!=="none"){
         h += '<div class="task"><span class="chip">Option</span><div class="body"><b>A payment plan for whatever is left</b>'+
@@ -2113,10 +2149,48 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     return '<div class="protoctl" style="margin-top:8px"><span class="eyebrow">Prototype control &middot; not student-facing &middot; 17 Nov</span>'+soSwitch()+
       '<div class="hint">A stop out the student requested in Degree Progress (Student Portal DP4) and Advising approved.</div></div>';
   }
+  // ---- 2 Dec: a graduate student's offer (Den). Unsubsidized loan only, 5 terms of 3 credits at $550.
+  function gradOffer(){
+    var tY=8250, tT=1650, lT=4100, lY=20500, net=Math.round(lT*(1-0.01057)), back=net-tT;
+    var ph=function(t){return '<span class="ph">'+t+'</span>';};
+    var kept = state.gradLoan==="kept";
+    return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Cost of Attendance</h4><span class="sub">What a Year at Unity Costs &middot; Graduate &middot; 15 Credits</span></div><span class="chip">'+ph("$ total")+'</span></div><div class="panel-b" style="gap:0">'+
+      '<div class="kv"><div><div class="k">Tuition &middot; billed by Unity</div><div>$8,250 <span style="color:var(--ink-3)">&middot; $550 a credit, one 3-credit course in each of 5 terms</span></div></div></div>'+
+      '<div class="kv"><div><div class="k">Living and study costs &middot; not billed</div><div>'+ph("federal estimate")+'</div></div></div></div></div>'+
+     '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Grants and Scholarships</h4><span class="sub">Money You Don&rsquo;t Pay Back</span></div><span class="chip">$0</span></div><div class="panel-b">'+
+      '<p>Graduate students aren&rsquo;t eligible for Pell Grants, and Unity doesn&rsquo;t offer merit scholarships. Your federal aid is loans.</p></div></div>'+
+     '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Net Price</h4><span class="sub">Cost of Attendance Minus Grants</span></div><span class="chip">'+ph("same as cost")+'</span></div><div class="panel-b">'+
+      '<p>With no grants, your net price is your cost of attendance. Loans don&rsquo;t lower it, because you repay them with interest.</p></div></div>'+
+     '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Loans (Must Be Repaid)</h4><span class="sub">Already Accepted for You, at the Full Amount</span></div><span class="chip">'+money(lY)+' a year</span></div><div class="panel-b">'+
+      '<table><thead><tr><th>Loan</th><th class="num">Per term</th><th class="num">Year</th><th></th></tr></thead><tbody><tr><td><b>Federal Direct Unsubsidized Loan</b><div class="hint">Interest builds from the day it pays out. '+ph("graduate rate")+' fixed.</div></td><td class="num">'+money(lT)+'</td><td class="num">'+money(lY)+'</td><td style="text-align:right">'+(kept?'<span class="chip done">Confirmed</span>':'<button class="btn" data-gradkeep>Keep Full Amount</button>')+'</td></tr></tbody></table>'+
+      '<p style="font-size:12.5px">There&rsquo;s no subsidized loan at graduate level, so this is your only federal loan and there&rsquo;s no order to follow if you borrow less. <button class="btn--link" style="padding:0;font-size:12.5px">Request a change</button></p>'+
+      '<div class="row" style="gap:6px;align-items:center;font-size:12.5px"><b>Before your loan pays out:</b><span class="chip you">Entrance Counseling: not started</span><span class="chip done">Promissory Note: signed</span></div></div></div>'+
+     '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Your Bill for Each 8-Week Term</h4><span class="sub">Billed Every 8 Weeks, After Aid</span></div><span class="chip done">Covered by your aid</span></div><div class="panel-b">'+
+      '<p>'+money(tT)+' tuition, minus '+money(net)+' in loans after fees.</p><p><b>Nothing to pay.</b> About '+money(back)+' comes back to you each term, usually by the end of week 3. It&rsquo;s borrowed money, so you can borrow less if you don&rsquo;t need it.</p>'+
+      '<div class="row"><button class="btn" data-goto="P5">See your bill</button></div></div></div>'+
+     '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Other Ways to Pay</h4><span class="sub">Not Part of Your Offer</span></div></div><div class="panel-b">'+
+      '<ul class="list" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--ink-2)">'+
+      '<li><b style="color:var(--ink)">Split It, Unity&rsquo;s payment plan.</b> Spread what&rsquo;s due each term into automatic payments. <button class="btn--link" style="padding:0;font-size:12.5px" data-goto="P6">How Split It works</button></li>'+
+      '<li><b style="color:var(--ink)">Private loans.</b> Rarely needed: fewer than 1 in 100 Unity graduate students use one, because federal loans usually cover enough.</li>'+
+      '<li><b style="color:var(--ink)">Employer tuition assistance.</b> $550 a credit, locked through 2030, is a concrete number to take to your employer.</li>'+
+      '<li><b style="color:var(--ink)">Military and VA education benefits.</b> <button class="btn--link" style="padding:0;font-size:12.5px" data-goto="P3">VA benefits</button> &middot; <button class="btn--link" style="padding:0;font-size:12.5px" data-goto="P4">Military Tuition Assistance</button></li>'+
+      '</ul></div></div>'+
+     '<div class="panel"><div class="panel-h"><h4>Next Steps</h4></div><div class="panel-b"><div class="steps">'+
+      '<div class="step"><span class="n">1</span><div class="t"><b>Review your offer, and confirm your loan</b><p>It&rsquo;s already accepted for you. Pressing Keep Full Amount tells us you&rsquo;ve checked it.</p></div></div>'+
+      '<div class="step"><span class="n">2</span><div class="t"><b>Borrow less if you want to</b><p>Request a change by '+ph("cutoff")+'.</p></div></div>'+
+      '<div class="step"><span class="n">3</span><div class="t"><b>Finish Loan Entrance Counseling</b><p>At studentaid.gov, about 30 minutes.</p></div></div>'+
+      '<div class="step"><span class="n">4</span><div class="t"><b>File next year&rsquo;s FAFSA when we remind you</b><p>If your terms cross into the next FAFSA year, we&rsquo;ll prompt you in the portal.</p></div></div></div></div></div>'+
+     '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Terms and Conditions</h4><span class="sub">What Keeps This Offer in Place</span></div></div><div class="panel-b">'+
+      '<ul class="list" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)">'+
+      '<li><b style="color:var(--ink)">Satisfactory Academic Progress.</b> Federal aid continues while your grades and completed credits meet Unity&rsquo;s graduate standards.</li>'+
+      '<li><b style="color:var(--ink)">Enrollment.</b> This offer assumes 3 credits in each of your 5 terms. '+ph("Graduate half-time rule, from Financial Aid")+'</li>'+
+      '<li><b style="color:var(--ink)">One year at a time.</b> Next year&rsquo;s aid needs next year&rsquo;s FAFSA.</li></ul></div></div>';
+  }
   function gradCtl(){
     return '<div class="protoctl" style="margin-top:8px"><span class="eyebrow">Prototype control &middot; not student-facing &middot; 23 Nov</span>'+
       '<div class="switcher"><button data-ppg="0" aria-pressed="'+(!pp.gapp)+'">No grad application</button><button data-ppg="1" aria-pressed="'+pp.gapp+'">Grad application open</button>'+
       (pp.gapp?'<button data-ppgo="0" aria-pressed="'+(!pp.gov)+'">Aid years separate</button><button data-ppgo="1" aria-pressed="'+pp.gov+'">Overlap with last B.S. term</button>':'')+'</div>'+
+      (pp.gapp?'<div class="switcher"><button data-ppfy="diff" aria-pressed="'+(pp.gfy!=="same")+'">Different FAFSA year</button><button data-ppfy="same" aria-pressed="'+(pp.gfy==="same")+'">Same FAFSA year</button></div>':'')+
       '<div class="hint">A current bachelor&rsquo;s student who has applied to a master&rsquo;s (Student Portal H1, Your grad application). Replaces the Student Portal&rsquo;s old GR4 screen.</div></div>';
   }
   function gradAid(){
@@ -2124,12 +2198,14 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     var ph=function(t){return '<span class="ph">'+t+'</span>';};
     var head='<div class="panel-h"><div class="ph-t"><h4>Your master&rsquo;s aid &middot; 2027&ndash;28</h4><span class="sub">M.S. in Sustainable Natural Resource Management &middot; grad application</span></div>'+
       '<div class="row" style="gap:6px"><span class="chip you">1 waiting on you</span><button class="btn" data-ppgx="1" aria-expanded="'+pp.gx+'">'+(pp.gx?'Hide details':'Show details')+'</button></div></div>';
-    if(!pp.gx) return '<div class="panel">'+head+'<div class="panel-b"><p>File your 2027&ndash;28 FAFSA. As a graduate student, your federal aid is loans.</p></div></div>';
+    var same = pp.gfy==="same";
+    if(same) head = head.replace('<span class="chip you">1 waiting on you</span>','<span class="chip done">Nothing needed from you</span>').replace('2027&ndash;28</h4>','2026&ndash;27</h4>');
+    if(!pp.gx) return '<div class="panel">'+head+'<div class="panel-b"><p>'+(same?'Your master&rsquo;s starts in the same FAFSA year, so we&rsquo;ll repackage your aid for graduate study. Nothing for you to do. As a graduate student, your federal aid is loans.':'File your 2027&ndash;28 FAFSA. As a graduate student, your federal aid is loans.')+'</p></div></div>';
     var row=function(c,ct,t,p,act){return '<div class="task"><span class="chip '+c+'">'+ct+'</span><div class="body"><b>'+t+'</b><p>'+p+'</p>'+(act?'<div class="row" style="margin-top:8px">'+act+'</div>':'')+'</div></div>';};
     return '<div class="panel">'+head+'<div class="panel-b">'+
       '<div class="callout info"><p>As a graduate student, your federal aid is in the form of loans. Pell Grants and most other grants are for undergraduate students.</p></div>'+
-      '<div>'+row("you","To do","File your 2027&ndash;28 FAFSA","Your master&rsquo;s starts in the 2027&ndash;28 aid year (July to June), so it uses that year&rsquo;s FAFSA. Your bachelor&rsquo;s aid stays on your 2026&ndash;27 FAFSA. "+ph("Start term → aid year rule"),'<button class="btn btn--pri">File my FAFSA</button>')+
-      row("us","With us","Your loan offer","We&rsquo;ll work out your loans once you&rsquo;re admitted and your FAFSA reaches us.")+'</div>'+
+      '<div>'+(same?row("done","We&rsquo;ll handle it","No new FAFSA needed","Your master&rsquo;s starts in the same FAFSA year as your bachelor&rsquo;s, so Financial Aid repackages your aid for graduate study using the FAFSA you already filed."):'')+(same?'':row("you","To do","File your 2027&ndash;28 FAFSA","Your master&rsquo;s starts in the 2027&ndash;28 aid year (July to June), so it uses that year&rsquo;s FAFSA. Your bachelor&rsquo;s aid stays on your 2026&ndash;27 FAFSA. "+ph("Start term → aid year rule"),'<button class="btn btn--pri">File my FAFSA</button>')+
+      '')+row("us","With us","Your loan offer","We&rsquo;ll work out your loans once you&rsquo;re admitted and your FAFSA reaches us.")+'</div>'+
       (pp.gov?'<div class="grid2">'+
         '<div class="stat"><span class="k">Last B.S. term &middot; DE5W05.17.27</span><span class="v" style="font-size:17px">2026&ndash;27 aid</span><span class="s">Pell Grant and loans, as now</span></div>'+
         '<div class="stat"><span class="k">First M.S. term &middot; '+ph("term code")+'</span><span class="v" style="font-size:17px">2027&ndash;28 aid</span><span class="s">Loans only</span></div></div>'+
@@ -3369,10 +3445,16 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     }
     var h = ctl+'<div class="row" style="justify-content:space-between;align-items:flex-start;margin-top:14px">'+
       '<div><div class="eyebrow">'+s.eye+'</div><h3 style="margin-top:6px">'+s.h+'</h3>'+
-      (["awarded","loansonly","holddisb","returning"].indexOf(state.faStage)>-1?'<p style="font-size:12.5px;margin-top:4px">'+AYLAB[ay()]+' Academic Year &middot; Undergraduate &middot; Dependent &middot; 3 credits per term across 8 terms <span class="ph">enrollment status label, e.g. full-time</span></p>':'')+'</div>'+
+      (["awarded","loansonly","holddisb","returning"].indexOf(state.faStage)>-1?'<p style="font-size:12.5px;margin-top:4px">'+AYLAB[ay()]+' Academic Year &middot; '+(state.level==="grad"?'Graduate &middot; Independent &middot; 3 credits per term across 5 terms':'Undergraduate &middot; Dependent &middot; 3 credits per term across 8 terms')+' <span class="ph">enrollment status label, e.g. full-time</span></p>':'')+'</div>'+
       (s.share?'<button class="btn" data-goto="B2">Share or download</button>':'')+'</div>';
     if(s.live && !simple) h += '<div class="callout" style="margin-top:12px"><p><b>These figures can still change.</b> Your aid isn\'t final until it disburses each term, and Pell eligibility in particular can change during the year. Anything you download is a snapshot of today.</p></div>';
     if(pp.gapp) h += '<div style="margin-top:14px">'+gradAid()+'</div>';
+    if(state.level==="grad" && (s.blocks||[]).indexOf("loanplan") > -1){
+      if(s.pre) h += '<div style="margin-top:14px;display:flex;flex-direction:column;gap:14px">'+(typeof s.pre==="function"?s.pre():s.pre)+'</div>';
+      h += '<div style="margin-top:14px;display:flex;flex-direction:column;gap:14px">'+gradOffer()+'</div>';
+      h += '<div class="row" style="margin-top:16px"><button class="btn--link" data-goto="C1">Ask us to review my financial aid</button></div>';
+      document.getElementById("faBody").innerHTML = h; return;
+    }
     var yearly = (s.blocks||[]).indexOf("loanplan") > -1 || (s.blocks||[]).indexOf("grants") > -1;
     if(yearly){
       h += '<div class="aybar"><div><div class="eyebrow">Academic Year</div>'+
@@ -4310,12 +4392,12 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     var p11b = e.target.closest("[data-p11]");
     if(p11b){ pp.p11 = p11b.dataset.p11; renderP11(); return; }
 
+    var lvs = e.target.closest("[data-lvset]");
+    if(lvs){ setLv(lvs.dataset.lvset); show(SCREENS[state.i].id); return; }
     var lv = e.target.closest("[data-lvl]");
-    if(lv){
-      state.level = lv.dataset.lvl;
-      lv.parentNode.querySelectorAll("[data-lvl]").forEach(function(x){ x.setAttribute("aria-pressed", String(x===lv)); });
-      renderFafsa(); return;
-    }
+    if(lv){ setLv(lv.dataset.lvl); renderFafsa(); return; }
+    if(e.target.closest("[data-gradkeep]")){ state.gradLoan="kept"; renderFA(); return; }
+    var pfy = e.target.closest("[data-ppfy]"); if(pfy){ pp.gfy = pfy.dataset.ppfy; renderFA(); return; }
     var sc = e.target.closest("[data-src]");
     if(sc){ var sk = sc.dataset.src; srcSel[sk] = !srcSel[sk]; renderA2(); return; }
     var pso = e.target.closest("[data-ppso]");
@@ -4480,6 +4562,12 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
   NOTES.C9.push("<b>4 Nov meeting:</b> the staff &ldquo;Ask for documents&rdquo; action sends a templated message with guidance, and its due date field may be dropped because it is not always relevant, which is why this request shows no due date. The student answers with an upload or &ldquo;I can&rsquo;t get this&rdquo;, and everything lands in the case&rsquo;s Chatter. The Salesforce build was judged very close to these wireframes.");
   NOTES.A6.unshift("<b>9 Nov: restructured as an estimated Financial Aid Offer.</b> It now shows estimated cost of attendance ($22,720) and estimated net price ($15,325), then grants and loans as separate tables with their own totals, then Federal Work-Study as not offered. The old single table added a grant and loans into one total, which is the mixing the guidance warns against. <i>Source: consultant items 1, 4 and 7; GENERAL-21-70, points 1 to 5.</i>","<b>Loan names and rates:</b> Federal Direct Subsidized and Unsubsidized, 6.52% fixed. <i>Source: consultant item 7; FSA GENERAL-26-33.</i>");
   NOTES.A4.unshift("<b>9 Nov: &ldquo;award letter&rdquo; is now &ldquo;Financial Aid Offer&rdquo;</b>, and the step names what the offer contains. <i>Source: consultant item 1; GENERAL-21-70, point 1.</i>");
+  NOTES.A1=["<b>2 Dec: Bachelor&rsquo;s or Graduate.</b> The switch in the top bar sets the degree level for every screen; Bachelor&rsquo;s stays the default. A graduate applicant sees only graduate costs: $550 a credit, one 3-credit course a term, five terms a year, so 15 credits and about $8,250 a year. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.A1);
+  NOTES.A2=["<b>2 Dec: graduate funding sources.</b> Federal aid reads &ldquo;Federal student loans&rdquo; for graduate students, who get unsubsidized loans only (no grants or work-study). A private loan says it&rsquo;s rarely needed: fewer than 1 in 100 graduate students use one. <span class=\"ph\">Den also suggested an automated email when a graduate student picks a private loan.</span> <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.A2||[]);
+  NOTES.A3=["<b>2 Dec: the top-bar switch and this screen&rsquo;s switch are the same setting.</b> Graduate terms are 8 weeks, five in an aid year. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.A3||[]);
+  NOTES.A6=["<b>2 Dec: graduate estimate.</b> Switch to Graduate: tuition $8,250 billed by Unity, no grants, so the net price is the cost of attendance, and one loan, the Federal Direct Unsubsidized Loan, about $4,100 a term across 5 terms ($20,500). <span class=\"ph\">Living and study costs, the graduate interest rate and the annual amount to confirm with Financial Aid.</span> <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.A6||[]);
+  NOTES.P1=["<b>2 Dec: graduate students rarely need a private loan.</b> Fewer than 1 in 100 use one, so with Graduate on, a callout says federal loans usually cover enough. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.P1||[]);
+  NOTES.B1=["<b>2 Dec: a graduate student&rsquo;s offer.</b> Switch to Graduate on an offered stage. It replaces the bachelor&rsquo;s blocks: cost of attendance at 15 credits ($8,250 tuition), no grants, net price equal to the cost, one unsubsidized loan (about $4,100 a term, $20,500 a year) with Keep Full Amount, and a bill for each 8-week term that the loan covers, with the rest coming back to the student. Billing is every 8 weeks. The unsubsidized-before-subsidized rule doesn&rsquo;t apply, since there&rsquo;s no subsidized loan. Other ways to pay says private loans are rarely needed. This draws the grad student state the 13 Nov note left open. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<b>2 Dec: grad application, same or different FAFSA year.</b> With <i>Grad application open</i>, a new switch: in the same FAFSA year, Financial Aid repackages the aid internally and the student has nothing to do (pitched as &ldquo;we&rsquo;ll handle it&rdquo;); in a different year, they file a new FAFSA as before. The portal prompts for the next FAFSA when a student registers for terms that cross FAFSA years. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.B1||[]);
   NOTES.A1.unshift("<b>9 Nov: &ldquo;work-study&rdquo; removed from the description of federal aid</b>, because Unity doesn&rsquo;t offer it. <i>Source: consultant item 4; Jessie, 9 Nov.</i>");
   NOTES.B2.unshift("<b>9 Nov: the two downloads are the Financial Aid Offer and the College Financing Plan.</b> &ldquo;Just the comparison figures&rdquo; became the College Financing Plan, the standard federal format, which already exists in the portal for everyone. It is offered here, where a student is already comparing, rather than promoted elsewhere. <i>Source: Jessie, 9 Nov; GENERAL-21-70 (recommends the College Financing Plan); Isakson &amp; Roe section 1018 and Executive Order 13607 (required for VA and Tuition Assistance students).</i>","<b>The comparison advice now says net price</b>, cost of attendance minus grants and scholarships, and warns against figures with loans taken off. <i>Source: GENERAL-21-70, point 5.</i>");
   NOTES.P3.unshift("<b>9 Nov: Yellow Ribbon added.</b> Unity is a Yellow Ribbon school according to federal records, and the current letter doesn&rsquo;t say so. The details are placeholders for the School Certifying Official. One caution is on screen: Unity&rsquo;s tuition is probably under the VA&rsquo;s yearly cap for private schools, so Yellow Ribbon may rarely change what a student gets, and the copy shouldn&rsquo;t promise money. <i>Source: consultant item 6.</i>","<b>A quiet link to the College Financing Plan</b>, which VA-benefit students must be given. Unity meets that by making it available to everyone in the portal. <i>Source: Isakson &amp; Roe (Public Law 116-315) section 1018; Jessie, 9 Nov.</i>");
@@ -4662,7 +4750,20 @@ window.BMDATA={file:"Financial Aid wireframes",ids:{"A1": "What can you cover?",
   {when:"Student submits on CA5",fe:"Case status, Submitted, with the total requested.",be:"Create the case with each cost row; route to the pooled review team.",scr:["CA5","CA6"],st:"build"},
   {when:"Review team returns a document",fe:"Send again, with the reason (e.g. confirms the care but not the cost).",be:"Set the document status and reason code.",scr:["CA6"],st:"build"},
   {when:"Appeal approved or partly approved",fe:"New COA and net price; grants and Direct Loans unchanged; additional loan funding.",be:"Adjust the COA components: {{which budget lines}}; repackage. B1 “adjusted on appeal” line: {{Q10}}.",scr:["CA7"],st:"open"}],
- open:["Q5 document lists; Q6 computer once only, internet allowance, × 9; Q7 the “doesn’t count” list. Owner: Zach.","Q8 the room figure depends on the 8-term vs 6-term question on B1.","Q9 medical-cost wording. Owner: Financial Aid and the ADA office.","Later (Zach, 2 Dec): cost categories refined from Zach’s national standards spreadsheet; deadlines and policy timelines, including appeals closed for a missed deadline.","Q10 and Q11: B1 after an approved COA appeal, and a status card while it’s open."]}
+ open:["Q5 document lists; Q6 computer once only, internet allowance, × 9; Q7 the “doesn’t count” list. Owner: Zach.","Q8 the room figure depends on the 8-term vs 6-term question on B1.","Q9 medical-cost wording. Owner: Financial Aid and the ADA office.","Later (Zach, 2 Dec): cost categories refined from Zach’s national standards spreadsheet; deadlines and policy timelines, including appeals closed for a missed deadline.","Q10 and Q11: B1 after an approved COA appeal, and a status card while it’s open."]},
+
+{k:"G",label:"Graduate",scope:"Degree level: Graduate (top bar). A1–A3, A6, P1, B1",
+ intro:"Where a graduate student’s aid differs from the bachelor’s default (Den Suehiro, 2 Dec). Everything not listed here is the same.",
+ tree:{seq:[{s:"A1",d:"$550 a credit, 15 credits, about $8,250 a year"},{s:"A2",d:"Federal aid = student loans; private loans rarely needed"},{s:"A3",d:"One FAFSA, July to June"},{s:"A6",d:"No grants; one unsubsidized loan"},
+  {q:"Current Unity bachelor’s student starting a master’s?",br:[["Same FAFSA year",{end:"Financial Aid repackages; nothing for the student to do"}],["Different FAFSA year",{end:"Student files a new FAFSA"}],["No",{s:"B1",d:"Graduate offer: 8-week terms, loan covers the bill"}]]}]},
+ triggers:[
+  {when:"A graduate student views costs",fe:"Only graduate figures: $550 a credit, 15 credits a year, about $8,250.",be:"Read degree level from the application or enrollment.",scr:["A1","A6","B1"],st:"decided"},
+  {when:"A graduate student is packaged",fe:"No grants block amounts; one unsubsidized loan.",be:"Package the unsubsidized loan only: {{annual amount}}.",scr:["A6","B1"],st:"decided"},
+  {when:"A graduate student picks a private loan",fe:"Says it’s rarely needed.",be:"Optional automated email {{?}}.",scr:["A2","P1"],st:"proposal"},
+  {when:"A Unity bachelor’s student’s master’s starts in the same FAFSA year",fe:"“We’ll handle it”: nothing to file.",be:"Financial Aid repackages the aid for graduate study.",scr:["B1"],st:"decided"},
+  {when:"A student registers for terms that cross FAFSA years",fe:"Prompt to file the next FAFSA.",be:"Compare registered terms with the FAFSA years on file.",scr:["B1"],st:"build"},
+  {when:"A graduate term is billed",fe:"Billed every 8 weeks.",be:"Graduate term calendar: 5 terms a year.",scr:["B1","P5"],st:"decided"}],
+ open:["Graduate living and study costs, the interest rate and the annual loan amount. Owner: Financial Aid.","Graduate half-time rule. Owner: Financial Aid."]}
 ]};
 
 </script>

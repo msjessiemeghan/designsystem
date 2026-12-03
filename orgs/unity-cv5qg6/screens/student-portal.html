@@ -593,7 +593,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.0: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.1: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -706,7 +706,7 @@ var NOTES={H1:[
  "<b>Dropped from the prototype, to discuss:</b> Unity Connect (student counts by program and location). It&rsquo;s community, not a task, and fits better under Student Support or a future community page. The large inline survey moved to the strip."
 ]};
 var NAV=["Home","Degree Progress","Student Support","Financial Aid","Billing"];
-var ps={who:"current",att:"items",survey:"strip",side:"open",drawer:null,bell:false,menu:false,ann:true,fb:false,svy:true,lvl:"near",app:"none",ctx:"student",gst:"review",gfa:"sep",cm:"start",cma:"undecided",cmd:"far"};
+var ps={who:"current",att:"items",survey:"strip",side:"open",drawer:null,bell:false,menu:false,ann:true,fb:false,svy:true,lvl:"near",app:"none",ctx:"student",gst:"review",gfa:"sep",gfy:"same",cm:"start",cma:"undecided",cmd:"far"};
 var notesOn=true;
 
 function chip(c,t){return '<span class="chip '+c+'">'+t+'</span>';}
@@ -721,7 +721,7 @@ function controls(){
   (ps.app==="reentry"?"":sw("Program","lvl",[["bacc","Bachelor&rsquo;s"],["near","Bachelor&rsquo;s, near graduation"],["grad","Graduate"]]))+
   sw("Application","app",[["none","None yet"],["dismissed","Nudge dismissed"],["grad","Grad application"],["reentry","Re-entry application"]])+
   (ps.lvl==="near"&&ps.app!=="reentry"?sw("Commencement","cm",[["start","Not applied"],["applied","Applied and paid"],["done","All steps done"],["live","Ceremony day"]])+(ps.cm==="start"?sw("Apply-to-graduate deadline","cmd",[["far","More than 30 days away"],["near","Within 30 days"]]):""):"")+
-  (ps.app==="grad"?sw("Grad stage","gst",[["review","Under review"],["admitted","Admitted"],["committed","Committed"]]):"")+
+  (ps.app==="grad"?sw("Grad stage","gst",[["review","Before conferral"],["admitted","Admitted after conferral"],["committed","Committed"]])+sw("FAFSA year","gfy",[["same","Same as now"],["diff","Different"]]):"")+
   (ps.app==="reentry"?"":sw("Student","who",[["current","Current"],["returning","Returning"]]))+
   (ps.app==="reentry"?"":sw("Needs attention","att",[["items","Has items"],["none","All caught up"]]))+
   sw("Survey","survey",[["strip","Inline strip"],["side","Sidebar card"],["tab","Feedback tab"],["bell","Notifications only"]])+
@@ -767,23 +767,33 @@ function announcement(){
 }
 
 function cmUrgent(){return ps.lvl==="near"&&ps.app!=="reentry"&&ps.cm==="start"&&ps.cmd==="near";}
+function GL(){return ps.lvl==="grad";}
 function attention(){
  if(ps.att==="none"&&!cmUrgent()) return '<div class="row" style="gap:8px">'+chip("done","All caught up")+'<span style="font-size:12.5px;color:var(--ink-2)">Nothing needs you right now. We&rsquo;ll tell you when something does.</span></div>';
  var it=[];
  var cmi=["you","Due 4 Apr","Apply to graduate and pay the $100 fee","Needed for your name to be in the Commencement program, whether or not you attend.","Apply to graduate"];
  if(ps.att==="none"){it.push(cmi);}else{
- if(ps.who==="current") it.push(["no","2 days left","ENV 301: no course activity for 4 days","Six days without activity leads to administrative withdrawal. Post in the discussion or submit something by <b>Sat 7 Nov</b>.","Open in Canvas"]);
+ if(ps.who==="current") it.push(GL()?["no","2 days left","NRM 550: no course activity for 8 days","Ten days without activity leads to administrative withdrawal. Post in the discussion or submit something by <b>Sat 7 Nov</b>.","Open in Canvas"]:["no","2 days left","ENV 301: no course activity for 4 days","Six days without activity leads to administrative withdrawal. Post in the discussion or submit something by <b>Sat 7 Nov</b>.","Open in Canvas"]);
  if(cmUrgent()) it.push(cmi);
  if(ps.who==="returning") it.push(["you","Not registered","You&rsquo;re not registered for an upcoming term","Would you like to message your advisor about getting registered? They can set it up with you.","Message my advisor"]);
  it.push(["you","Due 22 Nov","$236 due for your next term","What&rsquo;s left after your aid. Pay by 22 Nov, or spread it with a payment plan and pay by 20 Dec.","Pay or set up a plan"]);
- if(ps.who==="current") it.push(["you","Needs your choice","Choose your Humanities course","It&rsquo;s in your plan for the term starting 5 Apr. Want to choose now, or talk it through with your advisor?","Choose a course",' data-dchoice="DP5"']);
- it.push(["you","Before 1 July","File your 2027&ndash;28 FAFSA","Without it, your Pell Grant stops after June. About 30 minutes; most answers carry over.","File my FAFSA"]);}
+ if(ps.who==="current"&&!GL()) it.push(["you","Needs your choice","Choose your Humanities course","It&rsquo;s in your plan for the term starting 5 Apr. Want to choose now, or talk it through with your advisor?","Choose a course",' data-dchoice="DP5"']);
+ it.push(GL()?["you","Before 1 July","File your 2027&ndash;28 FAFSA","Your terms after June need it for your loans. About 30 minutes; most answers carry over.","File my FAFSA"]:["you","Before 1 July","File your 2027&ndash;28 FAFSA","Without it, your Pell Grant stops after June. About 30 minutes; most answers carry over.","File my FAFSA"]);}
  return '<div class="panel"><div class="panel-h"><h4>Needs your attention</h4>'+chip("you",it.length+" waiting on you")+'</div><div class="panel-b">'+
   it.slice(0,3).map(function(x){return '<div class="task">'+chip(x[0],x[1])+'<div class="body"><b>'+x[2]+'</b><p>'+x[3]+'</p><div class="row" style="margin-top:8px"><button class="btn'+(x[0]==="no"?" btn--pri":"")+'"'+(x[5]||'')+'>'+x[4]+'</button></div></div></div>';}).join("")+
   '<div class="row"><button class="btn--link" data-pbell style="padding:0">See everything in notifications</button></div></div></div>';
 }
 
 function currentCourses(){
+ if(GL()&&ps.who!=="returning"){var w=ps.att==="items";
+  return '<section><div class="sec-h"><h3>Current course</h3><span class="eyebrow">8-week term &middot; 12 Oct &ndash; 6 Dec</span></div><div class="cgrid">'+
+  '<div class="ccard"><div class="row" style="justify-content:space-between"><span class="eyebrow">NRM 550 &middot; 3 credits</span>'+chip("done","Enrolled")+'</div>'+
+  '<h4>Human Dimensions of Conservation</h4>'+
+  '<div class="kv"><div><div class="k">This week</div><div>Week 4 of 8</div></div></div>'+
+  '<div class="kv"><div><div class="k">Next deadline</div><div>Assignment 4 &middot; Mon 9 Nov, 3:00 AM '+PH("your time zone")+'</div></div></div>'+
+  '<div class="kv"><div><div class="k">Last activity</div><div>'+(w?'8 days ago':'Yesterday')+'</div></div></div>'+
+  (w?'<div class="callout stop"><h4>2 days left to stay enrolled</h4><p>Ten days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
+  '<button class="btn btn--pri">Open in Canvas</button></div></div></section>';}
  if(ps.who==="returning") return '<section><div class="sec-h"><h3>Welcome back</h3></div><div class="sbox"><p><b>You don&rsquo;t have a course in progress.</b> Your last course, ENV 301, ended on 8 Nov. You&rsquo;re not registered for an upcoming term yet. Would you like to message your advisor about getting registered?</p><div class="row"><button class="btn btn--pri">Message my advisor</button><button class="btn" data-goto="DP1">See my degree progress</button></div></div></section>';
  var warn = ps.att==="items";
  return '<section><div class="sec-h"><h3>Current course</h3><span class="eyebrow">Term DE5W10.05.26 &middot; 5 Oct &ndash; 8 Nov</span></div><div class="cgrid">'+
@@ -801,11 +811,12 @@ function currentCourses(){
 
 function upcomingCourses(){
  if(ps.who==="returning") return '';
+ if(GL()){setCal("grad");var PGr=PG("grad");return '<section><div class="sec-h"><h3>Next course</h3><span class="eyebrow">Jan 4 &ndash; Feb 28 &middot; 8 weeks</span></div><div class="cgrid">'+cardEnrolled(PGr.lock[0],LOCKT,{noAct:true,req:PGr.lock[1],P:"grad"})+'</div><div class="row" style="margin-top:8px"><button class="btn--link" data-goto="DP1" data-dprog="grad" style="padding:0">All terms and registration in Degree Progress</button></div></section>';}
  return '<section><div class="sec-h"><h3>Next course</h3><span class="eyebrow">Nov 16 &ndash; Dec 20 &middot; DE5W11.16.26</span></div><div class="cgrid">'+cardEnrolled("ENV305",LOCKT,{noAct:true,req:"EPF",P:"bacc"})+'</div><div class="row" style="margin-top:8px"><button class="btn--link" data-goto="DP1" style="padding:0">All terms and registration in Degree Progress</button></div></section>';
 }
 function upcomingTerms(){
  function dm(d){return d.getDate()+" "+MON[d.getMonth()];}
- var P=PG("bacc"),ot=openTerms(build("bacc",{so:ds.so.bacc})).slice(0,3);
+ var pk=GL()?"grad":"bacc",P=PG(pk),ot=openTerms(build(pk,{so:ds.so[pk]})).slice(0,3);
  if(ps.who==="returning") return '<section><div class="sec-h"><h3>Upcoming terms</h3><button class="btn" data-goto="DP1">See my plan</button></div><div class="panel"><div class="panel-b" style="gap:0">'+
   ot.map(function(T){return '<div class="kv" style="align-items:center"><div><div class="k">'+dm(T.s)+' &ndash; '+dm(T.e)+' '+T.s.getFullYear()+'</div><div><span style="color:var(--ink-3)">No course yet</span></div></div>'+chip("","Not registered")+'</div>';}).join("")+
   '<div class="row" style="padding-top:12px;justify-content:space-between"><span style="font-size:12.5px">Would you like to message your advisor about getting registered?</span><button class="btn">Message my advisor</button></div></div></div></section>';
@@ -862,7 +873,11 @@ function sSurvey(){
  if(ps.survey!=="side"||!ps.svy) return '';
  return '<div class="sbox" style="border-style:dashed"><span class="eyebrow">Research</span><p style="font-size:12.5px"><b style="color:var(--ink)">Help improve the portal.</b> Two questions, about a minute.</p><div class="row"><button class="btn">Take the survey</button><button class="btn--link" data-psvy style="padding:0">Not now</button></div></div>';
 }
-function sideAll(){ return sProfile()+gradQuiet()+sPast()+sCal()+sAdv()+sDocs()+sSurvey(); }
+function sCareer(){
+ if(!GL()) return '';
+ return '<div class="sbox"><div class="sbox-h"><h4>Career Hub</h4></div><p style="font-size:12.5px">Changing careers with your master&rsquo;s? Job listings, coaching and r&eacute;sum&eacute; help.</p><button class="btn">Open Career Hub</button><p style="font-size:12px">'+PH("Opens by SSO today. A link inside the portal is worth considering (Den, 2 Dec).")+'</p></div>';
+}
+function sideAll(){ return sProfile()+gradQuiet()+sPast()+sCareer()+sCal()+sAdv()+sDocs()+sSurvey(); }
 function sSettings(){
  var cats=[["Billing and financial aid","Email, text, portal"],["Courses and deadlines","Email, portal"],["Announcements","Portal"],["Research surveys","Off"]];
  var mine=[["Preferred first name","Add one"],["Mobile phone",PH("phone")],["Personal email",PH("email")],["Mailing address",PH("address")]];
@@ -880,7 +895,7 @@ function drawerHtml(){return ps.drawer?'<div class="dscrim" data-pclose></div><d
 function drawerScroll(){if(ps.drawer){var t=document.querySelector("section:not([hidden]) #sec-"+ps.drawer)||document.getElementById("sec-"+ps.drawer); var dr=document.querySelector("section:not([hidden]) .drawer"); if(t&&dr) dr.scrollTop=t.offsetTop-dr.offsetTop-12;}}
 function rerender(){var cid=SCREENS[cur].id;if(cid.indexOf("GR")===0){renderGR(cid);return;}if(cid==="H1")render();else if(cid.indexOf("SS")===0)renderSS(cid);else if(cid.indexOf("TE")===0)renderTE(cid);else dpShow(cid,true);}
 function render(){
- controls();
+ controls();setCal(ps.lvl==="grad"?"grad":"bacc");
  var h='<div class="portal">'+header();
  if(ps.bell) h+=bellPanel();
  h+='<div class="p-body'+(ps.side==="min"?" min":"")+'"><div class="p-main">'+
@@ -1044,7 +1059,7 @@ var P0={
   cur:["CARE210","PCF"],lock:["CARE220","PCF"],
   order:["CARE230:PCF","MATH201:GEF",{req:"HUM"},"CARE240:PCF","E","CARE250:PCF","GEO101:GEF","E","CARE310:PCF","E","CARE320:PCF","E*","CARE330:PCF","CARE340:PCF"],
   cx:{trMax:null,cplMax:null,pend:0},rules:["unity30","gpa2","max"]},
- grad:{key:"grad",name:"M.S. in Sustainable Natural Resource Management",plan:"[plan code]",short:"Graduate",total:30,paces:[3,6],tpys:[8,6,4],regAll:true,gpa:"3.90",ch:"METH",el:"EL",
+ grad:{key:"grad",name:"M.S. in Sustainable Natural Resource Management",plan:"[plan code]",short:"Graduate",total:30,paces:[3,6],tpys:[5],regAll:true,gpa:"3.90",ch:"METH",el:"EL",
   groups:[["PC","Program Core"],["EL","Program Electives"],["EP","Capstone"]],
   reqs:{
    PCF:{g:"PC",ty:"fixed",n:"Core courses",need:18},
@@ -1067,20 +1082,25 @@ function mkP(){var P=JSON.parse(JSON.stringify(P0));P.ce.name=PH("Career Edge pr
 var TODAY=new Date(2026,10,4);
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function addD(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
-function calStart(i){var k=0,d;for(var g=0;g<6;g++){d=addD(new Date(2027,0,11),42*i+14*k);if(d.getFullYear()-2027>k)k++;else break;}return d;}
+function calStart(i){if(CALK==="grad")return addD(new Date(2027,2,15),70*i);var k=0,d;for(var g=0;g<6;g++){d=addD(new Date(2027,0,11),42*i+14*k);if(d.getFullYear()-2027>k)k++;else break;}return d;}
 function dmd(d){return MON[d.getMonth()]+" "+d.getDate();}
 function dmdy(d){return dmd(d)+", "+d.getFullYear();}
 function dmy(d){return MONL[d.getMonth()]+" "+d.getFullYear();}
 function tcode(d){function p(n){return (n<10?"0":"")+n;}return "DE5W"+p(d.getMonth()+1)+"."+p(d.getDate())+"."+String(d.getFullYear()).slice(2);}
-var CURT={k:"cur",s:new Date(2026,9,5),e:new Date(2026,10,8)},LOCKT={k:"lock",s:new Date(2026,10,16),e:new Date(2026,11,20),closed:"Nov 2"};
+var BCURT={k:"cur",s:new Date(2026,9,5),e:new Date(2026,10,8)},BLOCKT={k:"lock",s:new Date(2026,10,16),e:new Date(2026,11,20),closed:"Nov 2"};
+// Graduate terms are 8 weeks, 5 a year (Den, 2 Dec). Dates are illustrative; the first grad start after December conferral is 4 Jan.
+var GCURT={k:"cur",s:new Date(2026,9,12),e:new Date(2026,11,6)},GLOCKT={k:"lock",s:new Date(2027,0,4),e:new Date(2027,1,28),closed:"Dec 21"};
+var CALK="bacc",CURT=BCURT,LOCKT=BLOCKT;
+function setCal(k){CALK=k==="grad"?"grad":"bacc";CURT=CALK==="grad"?GCURT:BCURT;LOCKT=CALK==="grad"?GLOCKT:BLOCKT;}
+function tLen(){return CALK==="grad"?55:34;}
 function rng(T){return dmd(T.s)+" &ndash; "+dmd(T.e);}
 function until(T){return dmd(addD(T.s,-14));}
 function daysTo(T){return Math.round((T.s-TODAY)/864e5);}
-function paceTxt(p){return ({3:"1 course a term",4:"a course and a lab a term",6:"2 courses a term",7:"2 courses and a lab a term"})[p[0]]+", "+({8:"year-round",6:"6 terms a year",4:"4 terms a year"})[p[1]];}
-function hrs(cr){return cr*9;}
+function paceTxt(p){return ({3:"1 course a term",4:"a course and a lab a term",6:"2 courses a term",7:"2 courses and a lab a term"})[p[0]]+", "+({8:"year-round",6:"6 terms a year",4:"4 terms a year",5:"5 terms a year, year-round"})[p[1]];}
+function hrs(cr){return CALK==="grad"?cr*7.5:cr*9;}
 
 // ---- state
-var ds={prog:"bacc",st:"none",P:null,pace:{bacc:[3,8],ce:[3,8],grad:[3,8]},pv:null,pvFrom:null,pvLost:false,s8:"pv",sel:0,hl:null,open:{},reqMob:false,
+var ds={prog:"bacc",st:"none",P:null,pace:{bacc:[3,8],ce:[3,8],grad:[3,5]},pv:null,pvFrom:null,pvLost:false,s8:"pv",sel:0,hl:null,open:{},reqMob:false,
  modal:null,flash:null,nav:false,added:{bacc:{},ce:{},grad:{}},so:{bacc:{},ce:{},grad:{}},soI:1,son:1,reason:"",soStep:"form",soOut:"form",
  share:"desk",live:false,trc:"EVPC211",anat:"EVPC211",cardIn:"one",mat:null,got:{},
  r5:null,p5:null,saved5:null,kf5:"any",lv5:"any",r6:"EL",st6:"partial",q6:"",sub6:"any",lv6:"any",kf6:"any",drag:null,projAll:false,t7:1,s7:"before"};
@@ -1111,13 +1131,13 @@ function queue(P){var out=[],its={};function nx(r){if(!its[r])its[r]=mkIter(P,r)
   else if(t==="E*"){while((x=nx(P.el)))out.push(x);}
   else{var p=t.split(":");if(!isTaken(P,p[0]))out.push(item(p[0],p[1],{fixed:true}));}});
  return out;}
-function takes(tpy,i){return tpy===8?true:tpy===6?(i%4!==3):(i%2===0);}
+function takes(tpy,i){return (tpy===8||tpy===5)?true:tpy===6?(i%4!==3):(i%2===0);}
 function soOf(k){var s={},o=ds.so[k];for(var i in o)s[i]=o[i];if(ds.modal==="stop"&&!s[ds.soI]&&dpCurSafe()!=="H1")s[ds.soI]="preview";return s;}
-function build(k,o){o=o||{};k=k||ds.prog;var P=o.P||ds.P[k],pace=o.pace||ds.pace[k],cap=pace[0],tpy=pace[1],add=o.added||ds.added[k],so=o.so||soOf(k);
+function build(k,o){o=o||{};k=k||ds.prog;setCal(k);var P=o.P||ds.P[k],pace=o.pace||ds.pace[k],cap=pace[0],tpy=pace[1],add=o.added||ds.added[k],so=o.so||soOf(k);
  var q=queue(P),terms=[],i=0,n=0,cum=earned(P)+inProg(P).reduce(function(a,x){return a+x.cr;},0),g=0;
  while(q.length&&g<200){g++;
   if(!takes(tpy,i)){i++;continue;}
-  var T={i:i,s:calStart(i),items:[],cr:0,k:(P.regAll||n<4)?"open":"proj",stop:so[i]};T.e=addD(T.s,34);n++;
+  var T={i:i,s:calStart(i),items:[],cr:0,k:(P.regAll||n<4)?"open":"proj",stop:so[i]};T.e=addD(T.s,tLen());n++;
   if(T.stop==="approved"||T.stop==="preview"){T.cum=cum;terms.push(T);i++;continue;}
   var next=[],full=false;
   q.forEach(function(it){if(full||(it.from!=null&&i<it.from)){next.push(it);return;}
@@ -1255,14 +1275,14 @@ function slotCard(it,T,P){var R=P.reqs[it.req],one=R.ty==="one";
   '<p style="font-size:12px;color:var(--ink-3)">You and your advisor both got a notification. You can choose until '+until(T)+'. '+PH("What happens if nothing is picked: open question")+'</p></div>';}
 function meterAdd(n,add){var h='<span class="meter" aria-label="'+(n+add)+' of 7 credits">';for(var i=0;i<7;i++)h+='<i class="'+(i<n?'on':i<n+add?'add':'')+'"></i>';return h+'</span>';}
 function pastPanel(P){var rows=[],np=P.past.length;
- P.past.forEach(function(t,ti){var s=addD(new Date(2026,7,31),-42*(np-1-ti)),T={s:s,e:addD(s,34)};t.forEach(function(x){rows.unshift([rng(T)+', '+s.getFullYear(),cd(x[0])+' '+C[x[0]].t,x[2],C[x[0]].cr,P.reqs[x[1]].n]);});});
+ P.past.forEach(function(t,ti){var s=CALK==="grad"?addD(new Date(2026,7,3),-70*(np-1-ti)):addD(new Date(2026,7,31),-42*(np-1-ti)),T={s:s,e:addD(s,tLen())};t.forEach(function(x){rows.unshift([rng(T)+', '+s.getFullYear(),cd(x[0])+' '+C[x[0]].t,x[2],C[x[0]].cr,P.reqs[x[1]].n]);});});
  P.xc.forEach(function(x){rows.push([x[2]==="t"?"Transfer credit":"Credit for Prior Learning",(C[x[0]].lbl?C[x[0]].t:cd(x[0])+' '+C[x[0]].t),x[2]==="t"?"T":"CPL",C[x[0]].cr,P.reqs[x[1]].n]);});
  return '<div class="dterm-h"><div><div class="eyebrow">Past &middot; '+np+' terms at Unity</div><h3 style="margin-top:4px">Your record</h3></div><b style="font-size:12.5px">'+earned(P)+' credits earned</b></div>'+
   '<div class="scroll-x"><table><thead><tr><th>Term</th><th>Course</th><th>Grade</th><th>Credits</th><th>Requirement filled</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>';}).join("")+'</tbody></table></div>';}
 function termPanel(P,B){var sel=ds.sel,h='<div class="dterm" id="dterm">',ip=inProg(P);
  if(ds.flash)h+=ds.flash;
  if(sel==="past")return h+pastPanel(P)+'</div>';
- if(sel==="cur"){var c=C[ip[0].c];return h+'<div class="dterm-h"><div><div class="eyebrow">Now &middot; '+tcode(CURT.s)+'</div><h3 style="margin-top:4px">'+rng(CURT)+', 2026</h3></div></div><div class="crd en"><div class="row" style="justify-content:space-between"><span class="code">'+cd(ip[0].c)+' &middot; '+c.cr+' credits</span>'+chip("done","In progress")+'</div><h4>'+c.t+'</h4><div class="countdown"><span class="big">Week 5 of 5</span><span style="font-size:12.5px;color:var(--ink-2)">Final project due Mon Nov 9</span></div><div class="row"><button class="btn btn--pri">Open in Canvas</button></div><div style="font-size:12px;color:var(--ink-3)"><span class="req">'+gsq(P.reqs[ip[0].req].g)+'Fulfills '+P.reqs[ip[0].req].n+'</span></div></div></div>';}
+ if(sel==="cur"){var c=C[ip[0].c];return h+'<div class="dterm-h"><div><div class="eyebrow">Now &middot; '+tcode(CURT.s)+'</div><h3 style="margin-top:4px">'+rng(CURT)+', 2026</h3></div></div><div class="crd en"><div class="row" style="justify-content:space-between"><span class="code">'+cd(ip[0].c)+' &middot; '+c.cr+' credits</span>'+chip("done","In progress")+'</div><h4>'+c.t+'</h4><div class="countdown"><span class="big">'+(CALK==="grad"?'Week 4 of 8':'Week 5 of 5')+'</span><span style="font-size:12.5px;color:var(--ink-2)">'+(CALK==="grad"?'Assignment due Mon Nov 9':'Final project due Mon Nov 9')+'</span></div><div class="row"><button class="btn btn--pri">Open in Canvas</button></div><div style="font-size:12px;color:var(--ink-3)"><span class="req">'+gsq(P.reqs[ip[0].req].g)+'Fulfills '+P.reqs[ip[0].req].n+'</span></div></div></div>';}
  if(sel==="lock")return h+'<div class="dterm-h"><div><div class="eyebrow">Locked &middot; '+tcode(LOCKT.s)+'</div><h3 style="margin-top:4px">'+rng(LOCKT)+', 2026</h3></div><span class="row" style="gap:8px">'+meter(ip[1].cr)+'<b style="font-size:12.5px">'+ip[1].cr+' of 7 credits</b></span></div>'+
   '<div class="callout"><p>Registration for this term closed on '+LOCKT.closed+'. Registered courses in locked terms won&rsquo;t move. To change your course, <button class="btn--link" style="padding:0;font-size:12.5px">talk with your advisor</button>.</p></div><div class="ccards">'+cardEnrolled(ip[1].c,LOCKT,{req:ip[1].req})+'</div></div>';
  var T=findT(B,+sel)||B.terms[0];if(!T)return h+'<p>Nothing left to schedule.</p></div>';
@@ -1280,7 +1300,8 @@ function termPanel(P,B){var sel=ds.sel,h='<div class="dterm" id="dterm">',ip=inP
  h+='<div class="ccards">'+T.items.map(function(it){if(it.slot)return open?slotCard(it,T,P):'<div class="crd slot"><span class="req">'+gsq(P.reqs[it.req].g)+P.reqs[it.req].n+'</span><h4>Not picked yet</h4><p style="font-size:12.5px">You&rsquo;ve got time. Pick from your list whenever you like.</p><div class="row"><button class="btn" data-d'+(P.reqs[it.req].ty==="one"?'pick':'list')+'="'+it.req+'">'+(P.reqs[it.req].ty==="one"?'Choose a course':'Add to my list')+'</button></div></div>';
   return cardEnrolled(it.c,TT,{req:it.req,added:it.added,i:T.i});}).join("")+'</div>';
  if(open&&so!=="pending"){var canAdd=T.cr<7&&build(ds.prog,{added:addOne(T.i)}).terms.some(function(x){return x.i===T.i&&x.cr>T.cr;});
-  h+='<div class="row" style="border-top:1px solid var(--line);padding-top:14px;justify-content:space-between"><span class="row"><button class="btn" data-dadd7="'+T.i+'"'+(canAdd?'':' disabled')+'>Add a course</button><button class="btn--link" data-dstop="'+T.i+'">Request a stop out</button></span><span style="font-size:12px;color:var(--ink-3)">'+(T.cr>=7?'This term is full. ':'')+'Up to 7 credits a term. Courses are 3 credits, labs are 1.</span></div>';}
+  if(ds.prog==="grad"&&ds.fast&&ds.fast[T.i])h+='<div class="callout info"><h4>Second course requested &middot; with your advisor</h4><p>We opened a case for your advisor, who will confirm the second course with you and register it. Nothing changes until then.</p></div>';
+  h+='<div class="row" style="border-top:1px solid var(--line);padding-top:14px;justify-content:space-between"><span class="row"><button class="btn" data-dadd7="'+T.i+'"'+(canAdd&&!(ds.fast&&ds.fast[T.i])?'':' disabled')+'>'+(ds.prog==="grad"?'Request a second course':'Add a course')+'</button><button class="btn--link" data-dstop="'+T.i+'">Request a stop out</button></span><span style="font-size:12px;color:var(--ink-3)">'+(T.cr>=7?'This term is full. ':'')+'Up to 7 credits a term. Courses are 3 credits, labs are 1.</span></div>';}
  return h+'</div>';}
 function addOne(i){var a={},o=ds.added[ds.prog];for(var k in o)a[k]=o[k];a[i]=(a[i]||0)+1;return a;}
 
@@ -1328,7 +1349,12 @@ function stopModal(P){var i=ds.soI,n=ds.son,third=n>=3,base=build(ds.prog,{so:ds
   '</div><div class="dbox-f"><button class="btn" data-dclose>Cancel</button><button class="btn btn--pri" data-dsosubmit'+(ds.reason?'':' disabled')+'>'+(third?'Continue':'Submit request')+'</button></div></div>';}
 
 // ---- DP7 add a course: pulls the next requirement into this term (a one-term pace change)
-function addModal(P){var i=ds.t7,base=build(ds.prog),after=build(ds.prog,{added:addOne(i)}),T=findT(base,i),T2=findT(after,i);
+function fastModal(P){var i=ds.t7,base=build(ds.prog),T=findT(base,i);if(!T)return '';
+ return '<div class="dbox" role="dialog" aria-label="Request a second course"><div class="dbox-h"><h4>Take a second course in '+rng(T)+'</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+
+  '<div class="callout"><p><b style="color:var(--ink)">Going faster is optional.</b> Two courses at once can shorten your program. It doubles your weekly time, so we send it to your advisor rather than adding it straight away.</p></div>'+
+  wc([["Courses this term",'1 &rarr; <b>2</b>'],["Weekly workload","about "+hrs(T.cr)+" hours","about "+hrs(T.cr+3)+" hours"],["What happens","We open a case for your advisor, who confirms the second course with you and registers it."]],[aidNote(),'<p style="font-size:12px;color:var(--ink-3)">'+PH("Graduation date after a second course: shown once the advisor confirms")+'</p>'])+
+  '</div><div class="dbox-f"><button class="btn" data-dclose>Cancel</button><button class="btn btn--pri" data-dfastok>Send my request to my advisor</button></div></div>';}
+function addModal(P){if(ds.prog==="grad")return fastModal(P);var i=ds.t7,base=build(ds.prog),after=build(ds.prog,{added:addOne(i)}),T=findT(base,i),T2=findT(after,i);
  if(!T)return '';var pulled=T2?T2.items.filter(function(it){return it.added&&!T.items.some(function(x){return x.c&&x.c===it.c;});}).slice(-1)[0]:null;
  var from=pulled&&!pulled.slot?termOf(base,pulled.c):null,name=pulled?(pulled.slot?'Your next '+P.reqs[pulled.req].short+' slot':cd(pulled.c)+' '+C[pulled.c].t):'';
  var body=pulled?'<div class="callout"><p><b style="color:var(--ink)">'+name+'</b> moves earlier'+(from?', from the term starting '+dmd(from.s)+',':'')+' into this term. Adding a course doesn&rsquo;t mean picking something new: it takes your next requirement and does it sooner.</p></div>'+
@@ -1358,12 +1384,14 @@ function kfOk(x,kf){return kf==="any"||C[x].k.indexOf(kf)<0;}
 function kfSel(id,v){return '<select id="'+id+'">'+[["any","Show all"],["outdoor","No outdoor work"],["lab","No lab materials"],["collab","No collaboration"]].map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>';}
 function dpCrumb(t){return '<div class="eyebrow"><button class="btn--link" style="padding:0;font-size:10px;letter-spacing:.1em" data-goto="DP1">DEGREE PROGRESS</button> &rsaquo; '+t+'</div>';}
 
+function gradFlex(){return '<div class="callout info"><h4>Graduate programs follow a set sequence</h4><p>There are only a few choices to make, and most of your courses come in a fixed order. Your advisor can talk through any change with you.</p><p style="font-size:12px">'+PH("How much flexibility graduate students get: to confirm with Doreen before this is final")+'</p></div>';}
 // ---- DP5 pick one
 function dp5(){var P=PG(),rid=ds.r5&&P.reqs[ds.r5]?ds.r5:P.ch,R=P.reqs[rid],B=build(ds.prog),T=termOfReq(B,rid),done=reqTaken(P,rid)>=R.need;
  var h=dpCrumb(R.lab.toUpperCase())+'<div><h3 style="font-size:20px;margin:4px 0 0">'+(R.pick?'Change your '+R.lab.toLowerCase()+' pick':'Choose '+R.n.replace(/^A /,"a ").toLowerCase())+'</h3><p style="margin-top:4px;font-size:12.5px">'+gsq(R.g)+' Choose 1 &middot; '+R.need+' credits &middot; '+P.groups.filter(function(g){return g[0]===R.g;})[0][1]+(T?' &middot; in your plan for the term starting '+dmd(T.s)+' ('+(T.k==="open"?'registered':'projected')+')':'')+'</p></div>';
  if(done)return h+'<div class="callout good"><p>You&rsquo;ve already done this requirement. Nothing to choose.</p></div>';
  if(ds.saved5)h+='<div class="callout good"><h4>Saved. '+cd(ds.saved5)+' is your pick.</h4><p>'+(T?'It&rsquo;s in the term starting '+dmd(T.s)+'.':'')+' You can change it until that term locks.</p><div class="row"><button class="btn" data-goto="DP1">Back to Degree Progress</button></div></div>';
  else if(!R.pick)h+='<div class="callout warn"><h4>Needs your choice</h4><p>'+(T?'It&rsquo;s in your plan for the term starting '+dmd(T.s)+'. ':'')+'Want to choose now, or talk it through with your advisor?</p><div class="row"><button class="btn">Message my advisor</button></div></div>';
+ if(ds.prog==="grad")h+=gradFlex();
  var opts=R.opts.filter(function(x){return !C[x].ph;}),hidden=R.opts.length-opts.length;
  opts=opts.filter(function(x){return kfOk(x,ds.kf5)&&(ds.lv5==="any"||lvl(x)>=300);});
  h+='<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(180px,240px))"><div class="field"><label for="d5k">Things You Should Know</label>'+kfSel("d5k",ds.kf5)+'</div><div class="field"><label for="d5l">Level</label><select id="d5l"><option value="any"'+(ds.lv5==="any"?' selected':'')+'>Any level</option><option value="300"'+(ds.lv5==="300"?' selected':'')+'>300-level and up</option></select></div></div>';
@@ -1384,6 +1412,7 @@ function dp6(){var P=PG(),rid=ds.r6&&P.reqs[ds.r6]&&P.reqs[ds.r6].ty==="several"
  var h=dpCrumb(R.short.toUpperCase())+'<div><h3 style="font-size:20px;margin:4px 0 0">'+R.short+' &middot; '+picked+' of '+R.need+' credits picked'+(more?' &middot; about '+more+' more course'+(more>1?'s':''):'')+'</h3><p style="margin-top:4px;font-size:12.5px">'+gsq(R.g)+' Choose several. We register you for these in order, as slots open in your plan. Graduating <b>'+dmy(B.grad)+'</b>.</p></div>';
  var empty=!R.list.filter(function(l){return !isTaken(P,l[0]);}).length;
  if(ds.st6==="needs"&&nd)h+='<div class="callout warn"><h4>Needs your choice</h4><p>Your '+R.short.toLowerCase()+' slot in the term starting '+dmd(nd.s)+' has nothing picked. Want to choose now, or talk it through with your advisor?</p><div class="row"><button class="btn">Message my advisor</button></div><p style="font-size:12px">'+PH("How far ahead we notify, and any fallback pick: open question")+'</p></div>';
+ if(ds.prog==="grad")h+=gradFlex();
  h+='<div class="wl"><div class="stack" style="gap:8px"><div class="row" style="justify-content:space-between"><h4>My list</h4><span style="font-size:12px;color:var(--ink-3)">You and your advisor fill this in together</span></div>';
  if(empty&&ds.st6!=="needs")h+='<div class="callout"><h4>Start your list</h4><p>Pick courses you&rsquo;d like for your '+R.need+' credits, in the order you&rsquo;d like them. We take the first one that&rsquo;s offered each time a slot opens. You can change the order any time.</p><div class="row"><button class="btn btn--pri" data-d6focus>Browse courses</button><button class="btn">Talk it through with my advisor</button></div></div>';
  if(taken.length)h+='<div class="wdiv">Taken &middot; '+tk+' credits</div>'+taken.map(function(x){return '<div class="wrow taken"><span class="handle" aria-hidden="true"></span><span class="wt"><b>'+cd(x.c)+'</b> '+C[x.c].t+'<span class="wm">'+x.cr+' cr &middot; '+(x.k==="cur"?'In progress':x.k==="lock"?'Registered':'Taken')+'</span></span><span></span></div>';}).join("");
@@ -1431,7 +1460,7 @@ function gappSw(){if(ds.prog!=="bacc")return "";return '<span class="lbl">Grad a
 function ctlBox(items){return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+items.join("")+'</div>';}
 function progSw(){return sw2("Program","prog",[["bacc","Bachelor&rsquo;s"],["ce","Career Edge"],["grad","Graduate"]]);}
 function paceSw(){var P=PG(),p=ds.pace[ds.prog];return '<span class="lbl">Saved pace</span><span class="switcher">'+P.paces.map(function(c){return '<button data-dset="pc" data-v="'+c+'" aria-pressed="'+(p[0]===c)+'">'+c+' cr</button>';}).join("")+'</span>';}
-function dpRender(id,scroll){var host=document.getElementById(id.toLowerCase());if(!host)return;var P=PG(),h='';
+function dpRender(id,scroll){var host=document.getElementById(id.toLowerCase());if(!host)return;setCal(ds.prog);var P=PG(),h='';
  if(!ds.r5||!P.reqs[ds.r5]||P.reqs[ds.r5].ty!=="one")ds.r5=P.ch;if(!ds.r6||!P.reqs[ds.r6]||P.reqs[ds.r6].ty!=="several")ds.r6=P.el;
  if(id==="DP1")h=dpFrame(ctlBox([progSw(),sw2("Status","st",[["none","Nothing needs you"],["choice","Needs your choice"],["stop","Stop out pending"]]),paceSw(),gappSw()]),planView(),ds.modal==="trailer"?trailerModal():ds.modal==="stop"?stopModal(P):ds.modal==="add"?addModal(P):'');
  if(id==="DP2")h=dp2();
@@ -1456,7 +1485,7 @@ function presetDP8(){var k=ds.prog,P=PG();ds.pvFrom="DP8";ds.flash=null;
  if(ds.s8==="applied"){ds.pace[k]=[3,8];ds.pv=[6,8];applyPace();}
  if(ds.s8==="left"){ds.pace[k]=[3,8];ds.pv=null;ds.pvLost=true;}}
 function applyPace(){var k=ds.prog,base=build(k,{so:ds.so[k]}),pv=build(k,{pace:ds.pv});ds.pace[k]=ds.pv;ds.pv=null;ds.pvLost=false;
- ds.flash='<div class="callout good"><h4>Your new pace is applied: '+paceTxt(ds.pace[k])+'.</h4><p>We updated your registrations in your '+(PG().regAll?'program':'next 4 terms')+'. Graduation moved from '+dmy(base.grad)+' to '+dmy(pv.grad)+'. Your advisor gets a note about the change.</p></div>';}
+ ds.flash='<div class="callout good"><h4>Your new pace is applied: '+paceTxt(ds.pace[k])+'.</h4><p>We updated your registrations in your '+(PG().regAll?'program':'next 4 terms')+'. Graduation moved from '+dmy(base.grad)+' to '+dmy(pv.grad)+'. We opened a case for your advisor, who will reach out about the change.</p></div>';}
 function dpShow(id,keep){
  if(!keep&&!ds.nav){
   if(ds.pv&&ds.pvFrom&&ds.pvFrom!==id){ds.pv=null;ds.pvLost=true;}
@@ -1502,6 +1531,7 @@ document.addEventListener("click",function(e){var b,id=dpCur();
  if(b=e.target.closest("[data-dpick]")){ds.r5=b.dataset.dpick;ds.modal=null;go("DP5");return;}
  if(b=e.target.closest("[data-dlist]")){ds.r6=b.dataset.dlist;ds.modal=null;go("DP6");return;}
  if(b=e.target.closest("[data-dadd7]")){ds.t7=+b.dataset.dadd7;ds.modal="add";if(id==="DP7")ds.s7="before";dpRender(id,true);return;}
+ if(e.target.closest("[data-dfastok]")){ds.fast=ds.fast||{};ds.fast[ds.t7]=true;ds.modal=null;ds.sel=ds.t7;dpRender(id);return;}
  if(e.target.closest("[data-daddok]")){var a=ds.added[ds.prog],before=build(ds.prog);a[ds.t7]=(a[ds.t7]||0)+1;var aft=build(ds.prog);ds.modal=null;ds.sel=ds.t7;if(id==="DP7")ds.s7="after";
   ds.flash='<div class="callout good"><h4>Added to this term.</h4><p>Graduation moved from '+dmy(before.grad)+' to '+dmy(aft.grad)+'. Your advisor gets a note. You can remove it until '+until(findT(aft,ds.t7))+'.</p></div>';dpRender(id);return;}
  if(b=e.target.closest("[data-dremadd]")){var a2=ds.added[ds.prog],i2=+b.dataset.dremadd;a2[i2]=Math.max(0,(a2[i2]||0)-1);ds.flash=null;if(id==="DP7")ds.s7="before";dpRender(id);return;}
@@ -1634,7 +1664,7 @@ SCREENS.push(
  {id:"TE1",g:"DP",t:"Transfer Evaluation: my evaluations"},
  {id:"TE2",g:"DP",t:"Transfer Evaluation: request an evaluation"},
  {id:"TE3",g:"DP",t:"Transfer Evaluation: estimate to official"});
-var te={has:"yes",open:"e1",type:"unofficial",nf:false,schools:1,sent:false,off:"confirm"};
+var te={lvl:"bacc",has:"yes",open:"e1",type:"unofficial",nf:false,schools:1,sent:false,off:"confirm"};
 // course rows: code, title, credits, grade, status, Unity match, requirement key, reason
 var EVALS=[
  {id:"e1",inst:"Lakeside State University",type:"unofficial",st:["you","Estimate ready"],dates:"Uploaded Jan 15, 2026",cr:"7&ndash;10",crl:"credits could transfer",next:"Review your estimate, then submit it for an official evaluation to apply the credits.",
@@ -1683,7 +1713,7 @@ function schoolBlock(n){var nf=te.nf&&n===1;
   (nf?'<div class="grid2"><div class="field"><label for="tIn'+n+'">* School name</label><input id="tIn'+n+'"></div><div class="field"><label for="tIc'+n+'">* City and state or country</label><input id="tIc'+n+'"></div></div>'
      :'<div class="field"><label for="tI'+n+'">* School</label><input id="tI'+n+'" placeholder="Start typing a school name" value="'+(n===1?'Lakeside State University':'')+'"></div>')+
   (n===1?'<label style="display:flex;gap:8px;align-items:center;font-size:12.5px;cursor:pointer"><input type="checkbox" data-tnf'+(te.nf?' checked':'')+'> I can&rsquo;t find my school</label>':'')+
-  '<div class="grid2"><div class="field"><label for="tL'+n+'">* Level</label><select id="tL'+n+'"><option>Undergraduate</option><option>Graduate</option><option>High school dual enrollment</option><option>Military (JST)</option></select></div>'+
+  '<div class="grid2"><div class="field"><label for="tL'+n+'">* Level</label>'+(te.lvl==="grad"?'<select id="tL'+n+'"><option>Graduate</option></select><span class="hint">Only graduate-level courses can transfer into a master&rsquo;s.</span>':'<select id="tL'+n+'"><option>Undergraduate</option><option>Graduate</option><option>High school dual enrollment</option><option>Military (JST)</option></select>')+'</div>'+
   '<div class="field"><label>* When you attended</label><div class="row" style="flex-wrap:nowrap;gap:6px"><input aria-label="From, month and year" placeholder="MM / YYYY"><span>to</span><input aria-label="To, month and year" placeholder="MM / YYYY"></div></div></div>'+
   (te.type==="unofficial"
    ?'<div class="field"><label>* Unofficial transcript</label><div class="drop"><b>Drop a file here or choose a file</b><span>PDF preferred. DOCX, JPG or PNG also work. Up to 10 MB.</span><span>Make sure every page is readable and the grading key is included.</span></div>'+(n===1?'<div class="file"><span class="ftype">PDF</span><span style="flex:1">transcript.pdf</span><button class="btn--link" style="padding:0">Remove</button></div>':'')+'</div>'
@@ -1699,7 +1729,8 @@ function renderTE(id){var host=document.getElementById(id.toLowerCase());if(!hos
    '<p style="font-size:12.5px">Most students start with an estimate. You can turn it into an official evaluation with one click.</p><div class="row"><button class="btn btn--pri" data-goto="TE2" data-tgo="sent:false">Get a free estimate</button><button class="btn" data-goto="TE2" data-tgo="type:official">Request an official evaluation</button></div></div>';
   else body+='<div class="row" style="justify-content:space-between"><h4>Your evaluations</h4><span style="font-size:12px;color:var(--ink-3)">Sorted by what needs you first</span></div><div class="stack" style="gap:10px">'+EVALS.map(evalCard).join("")+'</div>';
   body+='<p style="font-size:12px">Transfer credits count toward the 90-credit maximum from transfer and Credit for Prior Learning combined. Questions? <button class="btn--link" style="padding:0;font-size:12px">Talk with your advisor</button>.</p>';
-  h=teFrame(body,teSw("Student","has",[["yes","Has evaluations"],["no","None yet"]]));
+  if(te.lvl==="grad") body=body.replace('<p style="font-size:12px">Transfer credits count toward the 90-credit maximum','<div class="callout info"><h4>Graduate students: graduate-level courses only</h4><p>Only courses taken for graduate credit can transfer into your master&rsquo;s. Most graduate students have nothing to transfer, and that&rsquo;s fine. Credit for prior learning is the more common way to bring in what you already know.</p></div><p style="font-size:12px">Transfer credits count toward the 90-credit maximum');
+  h=teFrame(body,teSw("Program","lvl",[["bacc","Bachelor&rsquo;s"],["grad","Graduate"]])+teSw("Student","has",[["yes","Has evaluations"],["no","None yet"]]));
  }
  if(id==="TE2"){
   var off=te.type==="official",body2=teCrumb("Request an evaluation");
@@ -1719,7 +1750,7 @@ function renderTE(id){var host=document.getElementById(id.toLowerCase());if(!hos
    for(var n=1;n<=te.schools;n++) body2+=schoolBlock(n);
    body2+='<div><button class="btn--link" style="padding:0" data-tschool="1">+ Add another school</button></div></div>'+
     '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-goto="TE1">Cancel</button><button class="btn btn--pri" data-tset="sent" data-v="true">'+(off?'Request official evaluation':'Get my estimate')+'</button></div>';
-   h=teFrame(body2,teSw("Type","type",[["unofficial","Free estimate"],["official","Official"]])+teSw("State","sent",[[false,"Form"],[true,"Submitted"]]));
+   h=teFrame(body2,teSw("Program","lvl",[["bacc","Bachelor&rsquo;s"],["grad","Graduate"]])+teSw("Type","type",[["unofficial","Free estimate"],["official","Official"]])+teSw("State","sent",[[false,"Form"],[true,"Submitted"]]));
   }
  }
  if(id==="TE3"){var e=EVALS[0],body3=teCrumb("Official evaluation");
@@ -2001,10 +2032,10 @@ var GPROG="M.S. in Sustainable Natural Resource Management";
 function hasApp(){return ps.app==="grad"||ps.app==="reentry";}
 function appLabel(){return ps.app==="reentry"?"Re-entry application":"Grad application";}
 function gradCard(){
- if(ps.app==="grad"){var adm=ps.gst!=="review",com=ps.gst==="committed",open=!!ps.gx,you=com?1:adm?2:1;
-  var sum=com?'You&rsquo;re admitted and committed. Register for your first graduate course when you&rsquo;re ready.':adm?'You&rsquo;re admitted. Two things are waiting on you: financial aid and your commitment.':'Under review. One thing is waiting on you: financial aid.';
+ if(ps.app==="grad"){var adm=ps.gst!=="review",com=ps.gst==="committed",open=!!ps.gx,diff=ps.gfy==="diff",you=com?0:adm?(diff?2:1):0;
+  var sum=com?'You&rsquo;re admitted and committed, and registered for your first graduate course. It starts 4 January.':adm?'Your bachelor&rsquo;s is conferred and you&rsquo;re admitted. Your first graduate course starts 4 January, so finish '+(diff?'these two things':'your commitment')+' in the next 2 business days.':'You&rsquo;re all set. Nothing is needed from you until your bachelor&rsquo;s degree is conferred. Want a head start? You can do the rest now.';
   return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Your grad application</h4><span class="sub">'+GPROG+' &middot; starts '+PH("first term")+'</span></div>'+
-   '<div class="row" style="gap:6px">'+chip("you",you+" waiting on you")+(adm?'':chip("us","1 with us"))+'<button class="btn" data-gx aria-expanded="'+open+'">'+(open?'Hide details':'Show details')+'</button></div></div>'+
+   '<div class="row" style="gap:6px">'+(you?chip("you",you+" waiting on you"):chip("done",com?"Registered":"All set"))+(adm?'':chip("us","Waiting for conferral"))+'<button class="btn" data-gx aria-expanded="'+open+'">'+(open?'Hide details':'Show details')+'</button></div></div>'+
    '<div class="panel-b">'+(open?grRows():'<p>'+sum+'</p>')+'</div></div>';}
  if(ps.app==="reentry") return '';
  if(ps.lvl!=="near"||ps.app==="dismissed") return '';
@@ -2058,16 +2089,24 @@ function grFrame(active,body,ctl){return (ctl||'')+'<div class="portal">'+header
 function row(c,ct,t,p,act){return '<div class="task">'+chip(c,ct)+'<div class="body"><b>'+t+'</b>'+(p?'<p>'+p+'</p>':'')+(act?'<div class="row" style="margin-top:8px">'+act+'</div>':'')+'</div></div>';}
 
 function grRows(){
- var adm=ps.gst!=="review", com=ps.gst==="committed";
+ var adm=ps.gst!=="review", com=ps.gst==="committed", diff=ps.gfy==="diff";
+ var fa = diff
+  ? row(adm?"you":"","To do"+(adm?'':' &middot; head start'),"Financial aid: file your 2027&ndash;28 FAFSA","Your master&rsquo;s starts in a different FAFSA year, so it needs its own FAFSA. As a graduate student, your federal aid is unsubsidized loans.",'<a class="btn btn--pri" href="'+FA_URL+'" target="_blank" rel="noopener" style="text-decoration:none">Plan how you&rsquo;ll pay</a>')
+  : row("done","We&rsquo;ll handle it","Financial aid","Your master&rsquo;s starts in the same FAFSA year, so Financial Aid repackages your aid for graduate study. Nothing for you to do. As a graduate student, your federal aid is unsubsidized loans.");
+ var commit = com ? row("done","Done","Your commitment","Made "+PH("date")+".")
+  : row(adm?"you":"",adm?"To do":"Optional &middot; head start","Make your commitment","Items for Success for graduate study, then your commitment."+(adm?'':' You can do this now.'),'<button class="btn">Start</button>');
+ var reg = com ? row("done","Registered for you","Your first graduate course",PH("first course in the M.S. sequence")+", starting 4 January. It&rsquo;s the first course in your program&rsquo;s sequence. You already have a Unity Account, so there&rsquo;s nothing new to set up.",'<button class="btn--link" data-gconf>[Prototype] Skip to after the first grad term starts</button>')
+  : row("","After your commitment","Your first graduate course","We register you for the first course in your program&rsquo;s sequence, starting 4 January.");
  return '<div style="display:flex;flex-direction:column">'+
   row("done","Done","Application submitted","Received "+PH("date")+". Filled in from your student record.")+
-  row("done","Waived &middot; Unity student","Proof of bachelor&rsquo;s degree","We use your Unity transcript, so there&rsquo;s nothing to upload. "+PH("If admission depends on your degree being conferred, say so here (Q2)"))+
-  (adm?row("done","Admitted","Application review","Admitted "+PH("date")+"."):row("us","Under review","Application review","Your application is under review. We&rsquo;ll email your Unity Account when there&rsquo;s a decision."))+
+  row("done","Waived &middot; Unity student","Proof of bachelor&rsquo;s degree and your GPA","We already have your Unity transcript and GPA, so there&rsquo;s nothing to upload or report.")+
+  (adm?row("done","Admitted","Application review","Admitted "+PH("date")+", after your bachelor&rsquo;s was conferred.")
+      :row("us","Waiting for conferral","Application review","You&rsquo;re all set. We admit Unity graduates once their bachelor&rsquo;s is conferred, usually the Thursday after. Nothing is needed from you before then."))+
   row("done","Already verified","Identity verification","Verified when you started your bachelor&rsquo;s. "+PH("Confirm a past Veriff check can be reused (Q4)"))+
-  row("you","To do","Financial aid: loans only","File the FAFSA for the year your program starts. As a graduate student, your federal aid is loans.",'<a class="btn btn--pri" href="'+FA_URL+'" target="_blank" rel="noopener" style="text-decoration:none">Plan how you&rsquo;ll pay</a>')+
-  row("","Optional","Credit for prior learning","Work, certifications or military training may count toward your master&rsquo;s.",'<button class="btn" data-gdp>See if it applies</button><button class="btn--link" data-goto="TE1">Have graduate coursework from another school?</button>')+
-  (com?row("done","Done","Your commitment","Made "+PH("date")+"."):adm?row("you","To do","Make your commitment","Items for Success for graduate study, then your commitment.",'<button class="btn">Start</button>'):row("","Locked","Make your commitment","Opens once you&rsquo;re admitted."))+
-  (com?row("you","To do","Register for your first graduate course","You already have a Unity Account, so there&rsquo;s nothing new to set up.",'<button class="btn btn--pri">Register</button><button class="btn--link" data-gconf>[Prototype] Skip to after conferral</button>'):row("","Locked","Register for your first graduate course","Opens after your commitment."))+
+  (adm?'':'<div class="eyebrow" style="margin-top:12px">Get a head start</div><p style="font-size:12.5px">Your bachelor&rsquo;s is conferred in December and your first graduate course starts 4 January, about 2 business days later. Doing these now means nothing waits.</p>')+
+  fa+commit+
+  row("","Optional","Credit for prior learning","Work, certifications or military training may count toward your master&rsquo;s. "+PH("Den: CPL is likely hidden until student status, with a profile toggle to show it early. Confirm for Unity bachelor&rsquo;s students."),'<button class="btn" data-gdp>See if it applies</button><button class="btn--link" data-goto="TE1" data-telvl="grad">Have graduate coursework from another school?</button>')+
+  reg+
   '</div>';
 }
 function reentryHome(){
@@ -2131,6 +2170,14 @@ NOTES.DP1=(NOTES.DP1||[]).concat(["<b>23 Nov: grad application panel (was GR5).<
 NOTES.DP1=(NOTES.DP1||[]).concat(["<b>24 Nov: two entry points below the term detail.</b> <i>Transfer Evaluation</i> (with a &ldquo;1 estimate ready&rdquo; pill, amber because the next step is the student&rsquo;s) goes to TE1. <i>Credit for Prior Learning</i> is a placeholder until it is wireframed. They sit below the selected term so the plan reads first, then the ways to add credit. <i>Source: Jessie, 24 Nov.</i>"]);
 NOTES.DP4=(NOTES.DP4||[]).concat(["<b>24 Nov: the request box now opens at the top of the page.</b> It was placed level with the term panel, far down the page, so the student had to scroll to find it. <i>Source: Jessie, 24 Nov.</i>"]);
 // ---------- shell ----------
+NOTES.H1=["<b>2 Dec: graduate student home</b> (Program: Graduate). 8-week terms (Week 4 of 8), the 10-day inactivity limit, the next course and upcoming terms from the graduate plan, and a FAFSA reminder about loans rather than Pell. No Needs your choice item, since graduate programs follow a set sequence. A Career Hub card sits in the sidebar, because graduate students are often changing careers. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<b>2 Dec: back-to-grad application</b> (Application: Grad application). Unity bachelor&rsquo;s students already have a transcript and GPA on file, so both show as waived. Den admits them by hand after conferral, usually the Thursday after, so the first stage is <i>Before conferral</i>: &ldquo;You&rsquo;re all set, nothing needed until your degree is conferred&rdquo;, plus a <i>Get a head start</i> section, because December conferral leaves about 2 business days before the 4 January start. <b>FAFSA year</b> switch: in the same FAFSA year Financial Aid repackages the aid with nothing for the student to do; in a different one the student files a new FAFSA. The first graduate course is registered for them from the program sequence. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<span class=\"ph\">Proposal to confirm with Aislinn and Denise: admit automatically when the student has a master&rsquo;s application and the bachelor&rsquo;s enrollment changes to Graduated with a GPA of 2.25 or higher.</span> <span class=\"ph\">If the student opens the portal before Den removes the self-reported GPA task, they see it as a to-do. It should never be created for Unity students.</span>", "[Superseded 2 Dec] <i>Q2 answered: admission waits for conferral.</i> The Q2 placeholder in the earlier notes below."].concat(NOTES.H1||[]);
+NOTES.DP1=["<b>2 Dec: graduate calendar.</b> Program: Graduate now uses 8-week terms, five a year, and 22.5 hours a week per course (7.5 per credit). Terms a year has one option, 5. Dates are illustrative; the first start after December conferral is 4 January. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP1||[]);
+NOTES.DP5=["<b>2 Dec: graduate students have little to choose.</b> Graduate programs follow their sequence closely, so Program: Graduate shows a callout saying so. <span class=\"ph\">Confirm with Doreen how much flexibility is acceptable before the graduate version is final.</span> <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP5||[]);
+NOTES.DP6=["<b>2 Dec: same graduate callout as DP5.</b> Graduate electives are few. <span class=\"ph\">Doreen to confirm.</span> <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP6||[]);
+NOTES.DP7=["<b>2 Dec: graduate fast track.</b> With Program: Graduate, <i>Add a course</i> becomes <i>Request a second course</i>. The dialog shows the added time (22.5 to 45 hours a week) and sends a request that opens a case for the assigned advisor, who confirms and registers it. That replaces the &ldquo;contact your navigator&rdquo; instruction that sometimes gets lost. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP7||[]);
+NOTES.DP8=["<b>2 Dec: applying a new pace opens a case,</b> and the advisor reaches out automatically. The confirmation says so. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP8||[]);
+NOTES.TE1=["<b>2 Dec: graduate transfer credit.</b> Program: Graduate adds a callout: only graduate-level courses transfer, most graduate students have none, and credit for prior learning is the more common route. On TE2 the level is fixed to Graduate. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.TE1||[]);
+NOTES.TE2=["<b>2 Dec:</b> Program: Graduate limits the level to Graduate. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.TE2||[]);
 var cur=0, notesEl=document.getElementById("notes"), railEl=document.getElementById("rail");
 SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<b>Built for the Salesforce developers, 17 Nov.</b> One map per section of this file: a decision tree, then a trigger table that pairs what the student sees with what the system does. Drawn from the design notes on each screen. <i>Source: Jessie, 17 Nov.</i>", "<b>Back-end names are placeholders, on purpose.</b> Dashed boxes mark the objects, fields and processes Andrew needs to name. Nothing here proposes a schema.", "<b>Status column.</b> Decided: settled in a design note or a stakeholder answer. Build requirement: the behaviour is settled and needs building. Open: waiting on the person named under Open before build. Proposal: suggested, not agreed.", "<b>Keep it in step.</b> When a design note changes a branch or a trigger, update this map in the same edit, or it stops being a source of truth.", "<b>Copy for tickets</b> copies the selected section&rsquo;s trigger table and open items as Markdown, ready to paste into a ticket.", "<b>Fixed 17 Nov:</b> an approved stop out (DP4) now shows its effect on the Financial Aid file&rsquo;s B1 and P5. The recalculation rule is still open in the Degree Progress map."];
 SCREENS.forEach(function(s){var g=railEl.querySelector('[data-group="'+s.g+'"]');var b=document.createElement("button");b.className="rail-item";b.dataset.goto=s.id;b.innerHTML="<code>"+s.id+"</code><span>"+s.t+"</span>";g.appendChild(b);});
@@ -2145,7 +2192,7 @@ function show(id){for(var i=0;i<SCREENS.length;i++) if(SCREENS[i].id===id) cur=i
  renderNotes(id); if(id==="BM"&&window.renderBM) window.renderBM(); if(id==="H1") render(); if(id.indexOf("DP")===0) dpShow(id); if(id.indexOf("SS")===0) renderSS(id); if(id.indexOf("TE")===0) renderTE(id);}
 
 document.addEventListener("click",function(e){
- var g=e.target.closest("[data-goto]"); if(g){ps.drawer=null;ps.bell=false;ps.menu=false;show(g.dataset.goto);return;}
+ var g=e.target.closest("[data-goto]"); if(g){ps.drawer=null;ps.bell=false;ps.menu=false;if(g.dataset.telvl)te.lvl=g.dataset.telvl;if(g.dataset.dprog){ds.prog=g.dataset.dprog;ds.sel=0;}show(g.dataset.goto);return;}
  if(e.target.closest("[data-gx]")){ps.gx=!ps.gx;render();return;}
  if(e.target.closest("[data-gdx]")){ps.gdx=!ps.gdx;rerender();return;}
  if(e.target.closest("[data-gdp]")){ps.gdx=true;ds.prog="bacc";show("DP1");return;}
@@ -2179,7 +2226,7 @@ show("H1");
 window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and returning students", "DP1": "Degree Progress: terms and registration", "DP2": "Course card: search vs. enrolled", "DP3": "Course trailer: watch and share", "DP4": "Stop out request", "TE1": "Transfer Evaluation: my evaluations", "TE2": "Transfer Evaluation: request an evaluation", "TE3": "Transfer Evaluation: estimate to official", "SS1": "Student Support: Accessibility and ADA Services", "SS2": "ADA: before you begin", "SS3": "ADA step 1: request details", "SS4": "ADA step 2: healthcare practitioner", "SS5": "ADA step 3: meeting with an ADA coordinator", "SS6": "ADA step 4: outcome and agreement", "GR1": "Explore grad programs", "GR2": "Start a grad application", "BM": "Build map: decisions and triggers"},sections:[
 {k:"GR",label:"Bachelor’s to graduate",scope:"H1, DP1, GR1, GR2 (and Financial Aid file B1)",
  tree:{seq:[{s:"H1",d:"Near graduation"},{q:"Nudge shown. What does the student do?",br:[["Not now",{end:"Quieter card in the sidebar"}],["Explore",{s:"GR1"}],["Start an application",{seq:[{s:"GR2",d:"Prefilled from the student record"},{sys:"Grad application created",d:"Home gets the application panel"},{s:"H1",d:"Your grad application panel, minimized; student can expand it"},
-   {q:"Stage",br:[["Under review",{end:"Waiting on us"}],["Admitted",{you:"Financial aid (Financial Aid file B1, grad section), optional CPL (DP1 panel), commitment"}],["Committed",{you:"Registers for first grad course"}]]},
+   {q:"Stage",br:[["Before conferral",{end:"All set; head start optional (commitment, FAFSA if a different year)"}],["Admitted after conferral",{you:"About 2 business days: commitment, and FAFSA if a different year"}],["Committed",{sys:"First grad course registered from the program sequence"}]]},
    {q:"Bachelor’s conferred and registered?",br:[["Yes",{s:"H1",d:"Graduate state; B.S. in Past programs"}],["No",{end:"Panel stays on Home"}]]}]}]]}]},
  triggers:[
   {when:"Student reaches the nudge threshold",fe:"Nudge card on H1 under Needs your attention.",be:"Threshold rule: {{credits, terms or degree audit milestone}}.",scr:["H1"],st:"open"},
@@ -2188,6 +2235,9 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
   {when:"Student submits a grad application",fe:"Back to Home with the Your grad application panel open.",be:"Create the grad application: {{second Application on the same Contact?}}. Waive proof of degree: {{automatic or advisor-set}}.",scr:["GR2","H1"],st:"open"},
   {when:"A current student has an open grad application",fe:"Home: minimized panel, expandable. Degree Progress: Your master’s panel. Financial Aid: grad-applicant section. Nav unchanged. Notifications tagged with the application.",be:"Each screen reads the open grad Application: {{status field}}.",scr:["H1","DP1"],st:"open"},
   {when:"A re-entry application exists and the student isn’t current",fe:"Home is the application, in full, in place of courses and terms.",be:"Home chooses its layout from enrollment status and the open Application: {{fields}}.",scr:["H1"],st:"open"},
+  {when:"Bachelor’s enrollment changes to Graduated with GPA ≥ 2.25 and a master’s application is open",fe:"Panel moves from Before conferral to Admitted.",be:"Proposal: admit to the master’s application automatically. Today Den admits by hand, usually the Thursday after conferral. {{Confirm with Aislinn and Denise}}.",scr:["H1"],st:"proposal"},
+  {when:"A Unity bachelor’s student applies to a master’s",fe:"Transcript and GPA show as waived; no GPA task.",be:"Never create the self-reported GPA task for Unity students: {{rule}}.",scr:["H1"],st:"build"},
+  {when:"The master’s starts in the same FAFSA year",fe:"Financial aid: We’ll handle it.",be:"Financial Aid repackages the aid for graduate study (unsubsidized loans).",scr:["H1"],st:"decided"},
   {when:"Identity was verified for the bachelor’s",fe:"Already verified.",be:"Reuse the Veriff result: {{reuse or expiry rule}}.",scr:["H1"],st:"open"},
   {when:"Grad aid year starts",fe:"FAFSA task for the M.S. aid year; loans only; overlap shown side by side (Financial Aid file B1).",be:"Package unsubsidized loans only for the M.S. Aid year handoff: {{rule from Financial Aid}}.",scr:["H1"],st:"open"},
   {when:"Bachelor’s conferred and first grad course registered",fe:"Home shows the Graduate state; B.S. in Past programs.",be:"Make the M.S. the primary program; keep the B.S. catalog edition and records reachable.",scr:["H1"],st:"build"}],
@@ -2225,7 +2275,8 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
   {when:"Student saves a Choose 1 pick",fe:"Preview shows the term it lands in and graduation before → after.",be:"Store the pick: {{Learning Outcome Item selection}}. Re-place the plan. Exclude transfer placeholders from options.",scr:["DP5"],st:"build"},
   {when:"Student or advisor edits the elective list",fe:"Ordered list, backups divider, who changed it.",be:"Store order and editor: {{Wishlist object?}}. When a slot opens, register the first course offered that term.",scr:["DP6"],st:"build"},
   {when:"Student adds a course",fe:"Dialog with preview; Remove on the term after.",be:"Pull the next requirement into the term; enforce 7 credits; notify advisor {{?}}.",scr:["DP7"],st:"open"},
-  {when:"Student applies a new pace",fe:"Live preview, then Apply to my plan.",be:"Recalculate placement; add or remove open-term registrations; flag enrollment-status change to Financial Aid {{?}}.",scr:["DP8"],st:"open"},
+  {when:"Student applies a new pace",fe:"Live preview, then Apply to my plan; confirmation says the advisor will reach out.",be:"Recalculate placement; add or remove open-term registrations; open a case for the advisor (Den, 2 Dec); flag enrollment-status change to Financial Aid {{?}}.",scr:["DP8"],st:"open"},
+  {when:"Graduate student requests a second course",fe:"Dialog shows 22.5 → 45 hours; term shows the request as with the advisor.",be:"Create a case routed to the assigned advisor; the advisor registers the course.",scr:["DP7"],st:"build"},
   {when:"A course is failed or withdrawn",fe:"{{To decide}}",be:"Re-register in the next term and push later courses back? {{Registrar 8}}",scr:["DP1"],st:"open"},
   {when:"Student submits a stop out",fe:"Waiting on the term and its button; can cancel while waiting.",be:"Request with a required reason to Advising: {{Stop out request}}. Count requests; warn on the third.",scr:["DP4"],st:"build"},
   {when:"A stop out is approved",fe:"Approved on the term.",be:"Update the term. Remove that term’s planned charge and stop its disbursements; Financial Aid B1 and P5 show the result. Recalculate aid: {{Pell and loan rule for a skipped payment period}}.",scr:["DP4"],st:"open"},
@@ -2233,7 +2284,7 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
   {when:"Student requests an evaluation",fe:"Submitted state with steps and times; result arrives by email and on Needs your attention.",be:"Create the evaluation request; up to three schools each.",scr:["TE2"],st:"build"},
   {when:"An estimate is ready",fe:"TE1 card: Estimate ready, 66 now and what it could become out of 120.",be:"Turnaround {{24–48 hours?}}; automated or manual to confirm.",scr:["TE1"],st:"open"},
   {when:"Student converts estimate to official",fe:"Confirmation naming the one thing they must do: have the school send the transcript.",be:"Create the official evaluation; wait for the transcript.",scr:["TE3"],st:"build"}],
- open:["Registration horizon, lock date and week-1 drops. Owner: Registrar.","Choose 1 default, elective placement rules, requirement group and type fields, offering schedule. Owner: Registrar.","Who owns the elective order, notification timing, substitution process, add-course discovery. Owner: Advising.","Aid wording for added credits, pace and enrollment status, third stop out. Owner: Financial Aid.","Live preview in the browser or server round-trip; where the list is stored; trailer links. Owners: Andrew, Perceval.","How an approved stop out changes Pell and loans for the year. Owner: Zach.","Estimate and official turnaround, and whether estimates are automated. Owner: Registrar.","Credit for Prior Learning isn’t wireframed yet."]},
+ open:["Registration horizon, lock date and week-1 drops. Owner: Registrar.","Choose 1 default, elective placement rules, requirement group and type fields, offering schedule. Owner: Registrar.","Who owns the elective order, notification timing, substitution process, add-course discovery. Owner: Advising.","Aid wording for added credits, pace and enrollment status, third stop out. Owner: Financial Aid.","Live preview in the browser or server round-trip; where the list is stored; trailer links. Owners: Andrew, Perceval.","How an approved stop out changes Pell and loans for the year. Owner: Zach.","Estimate and official turnaround, and whether estimates are automated. Owner: Registrar.","Credit for Prior Learning isn’t wireframed yet.","Graduate: terms are 8 weeks, 5 a year; how much course flexibility graduate students get. Owner: Doreen."]},
 
 {k:"SS",label:"ADA Services",scope:"SS1–SS6",
  tree:{seq:[{s:"SS1"},{s:"SS2",d:"Gate: confirm it’s deployed"},{s:"SS3",d:"Step 1: reasons as checkboxes"},{s:"SS4",d:"Step 2: practitioner; authorization here only"},

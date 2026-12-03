@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "updated": "2026-12-02",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -37,7 +37,7 @@
       "wireframe": "screens/applicant-to-student-wireframe.html",
       "count": 41,
       "audience": "applicant-student",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "summary": "From the submitted application to the Student Portal reveal: confirming your place (identity verification, transfer credits), Items for Success, commitment and registration, returning students, the Enrollment Records staff queue, and the developer build map."
     },
     {
@@ -60,6 +60,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.2",
+      "date": "2026-12-02",
+      "notes": [
+        "Applicant to Student Portal and Financial Aid screens have a new Bachelor's / Graduate switch at the top, so you can see what a graduate applicant or student sees: graduate costs and billing, loans-only aid, a Submitted status before review, the graduate time commitment, and an optional second course. Nothing to update.",
+        "Student Portal screens: the graduate student home, graduate terms in Degree Progress, a second-course request for graduate students, and an updated grad application for Unity bachelor's students. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.1",
       "date": "2026-12-02",
