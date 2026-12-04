@@ -156,6 +156,24 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
 5. Screenshot a few screens in light and dark; if something looks off, fix it in
    `components.css` (helps every org) rather than inside the generated file.
 
+## Usability research
+
+Designed screens load `core/research/config.js` and `track.js` (added by `apply-design.mjs`), which
+record visits, clicks, feedback and task tests to the Supabase project `designsystem-research`
+(`config.js` has its URL and publishable key, which is public by design). Dashboards are at
+`research/` and need an email sign-in; Supabase's row rules let browsers only insert, and only
+emails in `ux_admins` read. Never record typed text, and keep org links out of `research/index.html`
+(the set list comes from the database after sign-in).
+
+- New screen set: after adding it to `org.json`, insert a `ux_sets` row
+  (`id` = `<org-slug>/<file name without .html>`, `org`, `title`, `url` = path from the repo root).
+- Tasks live in `ux_tasks` and only show to people on a `&test=1` link when `active`. With
+  `success_screens` set, a task ends when the person reaches one of them; left empty, the person
+  presses "I found it" (for sets that only move between screens through the screen list). The
+  screen list and Back/Next are hidden while a task runs. Draft new tasks with `active = false`
+  and let the owner switch them on from the dashboard.
+- Research changes aren't part of an org's release, so they need no version bump or changelog.
+
 ## New org
 
 1. Make `orgs/<name>-<6 random lowercase letters/digits>/` by copying an existing org's `org.json`,

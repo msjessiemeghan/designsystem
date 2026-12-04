@@ -38,6 +38,20 @@ Each org release is frozen in `orgs/<slug>/dist/v<version>/` and never changes, 
 links to it. `orgs/<slug>/dist/` (no version) always holds the latest. The build refuses to
 change a published version; bump `version` in `org.json` instead.
 
+## Usability research
+
+Designed screens (not the wireframes) record how people use them: screens visited and time on
+each, clicks (including clicks on things that aren't clickable), feedback ratings and comments,
+and task tests. Typed text is never recorded. Data goes to a Supabase project; browsers can only
+add records, and only emails listed in its `ux_admins` table can read them.
+
+- Share a screen set with `?p=<code>` (one code per person or group) so sessions are named;
+  add `&test=1` to show the task list. `?notrack` turns recording off.
+- Dashboards: `https://msjessiemeghan.github.io/designsystem/research/` (sign in with an email
+  link). One per screen set: screens, paths, click map, feedback, tasks, and people and links.
+- Code: `core/research/` (`track.js` in the screens, `dashboard.js` for the dashboards,
+  `config.js` with the project URL and its public key).
+
 ## Publishing
 
 GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`. Every push to `main` redeploys.

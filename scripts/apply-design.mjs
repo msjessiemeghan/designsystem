@@ -215,7 +215,13 @@ window.__dsEnhance = (function () {
 </script>
 `;
 }
-html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, enhanceBlock + xref + "</body>") : html + enhanceBlock + xref;
+// Usability research: records how stakeholders use the designed screens (see core/research/).
+const setId = `${slug}/${path.basename(outRel, ".html")}`;
+const research = `
+<script src="${rel(path.join(ROOT, "core", "research", "config.js"))}"></script>
+<script src="${rel(path.join(ROOT, "core", "research", "track.js"))}" data-set="${setId}" defer></script>
+`;
+html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, enhanceBlock + xref + research + "</body>") : html + enhanceBlock + xref + research;
 
 fs.writeFileSync(outPath, html);
 console.log(`wrote ${path.relative(ROOT, outPath)}`);
