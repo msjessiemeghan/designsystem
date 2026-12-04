@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-03",
+  "built": "2026-12-04",
   "counts": {
     "primitives": 160,
     "theme": 69,
@@ -9,6 +9,11 @@
   "zip": "unity-design-system.zip",
   "issues": 1,
   "releases": [
+    {
+      "version": "0.8.3",
+      "date": "2026-12-04",
+      "path": "dist/v0.8.3/"
+    },
     {
       "version": "0.8.2",
       "date": "2026-12-02",

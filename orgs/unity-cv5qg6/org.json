@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.2",
-  "updated": "2026-12-02",
+  "version": "0.8.3",
+  "updated": "2026-12-04",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -53,13 +53,21 @@
       "title": "Student Portal",
       "file": "screens/student-portal.html",
       "wireframe": "screens/student-portal-wireframe.html",
-      "count": 20,
+      "count": 22,
       "audience": "applicant-student",
-      "updated": "2026-12-02",
-      "summary": "Home, Degree Progress, Transfer Evaluation, Student Support (ADA) and Bachelor's to graduate flows, plus the developer build map."
+      "updated": "2026-12-04",
+      "summary": "Home, Degree Progress (with registration holds and a what-if for changing major), Transfer Evaluation, Student Support (ADA) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.3",
+      "date": "2026-12-04",
+      "notes": [
+        "Student Portal screens: the Commencement card is one card for every eligible student. The livestream link goes to everyone, regalia is offered to everyone (optional at home), and a new state shows eligibility in review before regalia and the RSVP open. Nothing to update.",
+        "Student Portal screens: two new Degree Progress screens, a registration hold (what it means, what to do, who to contact) and What if I changed my major?. Degree Progress also shows holds, terms whose schedule isn't published yet, locked last-offering courses and advisor-locked terms, prerequisite warnings, default picks to review, the academic progress review cadence, and the Bachelor's credit rules (4 credits on your own, 5 or 6 with an advisor). Stop outs now say what to consider first. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.2",
       "date": "2026-12-02",
