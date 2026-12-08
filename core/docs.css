@@ -162,3 +162,4 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
 .s-logo-stage.small img { height: 44px; }
 
 .s-brand b, .s-sec > h2, .s-hero h1, .s-comp-h h3 { font-variation-settings: var(--ds-heading-variation, normal); }
+#overview.s-sec { margin-bottom: 40px; }

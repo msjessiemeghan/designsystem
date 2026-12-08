@@ -217,11 +217,19 @@ window.__dsEnhance = (function () {
 }
 // Usability research: records how stakeholders use the designed screens (see core/research/).
 const setId = `${slug}/${path.basename(outRel, ".html")}`;
+// Design notes start hidden in designed screens; the wireframe's own Design notes button shows them.
+// Clicking it once uses each wireframe's own toggle logic, whatever its state is called.
+const notesOff = `
+<script>(function () {
+  function off() { var b = document.getElementById("notesBtn"); if (b && b.getAttribute("aria-pressed") === "true") b.click(); }
+  off(); document.addEventListener("DOMContentLoaded", off);
+})();</script>
+`;
 const research = `
 <script src="${rel(path.join(ROOT, "core", "research", "config.js"))}"></script>
 <script src="${rel(path.join(ROOT, "core", "research", "track.js"))}" data-set="${setId}" defer></script>
 `;
-html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, enhanceBlock + xref + research + "</body>") : html + enhanceBlock + xref + research;
+html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, enhanceBlock + xref + notesOff + research + "</body>") : html + enhanceBlock + xref + notesOff + research;
 
 fs.writeFileSync(outPath, html);
 console.log(`wrote ${path.relative(ROOT, outPath)}`);

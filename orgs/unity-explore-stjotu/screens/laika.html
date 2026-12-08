@@ -415,7 +415,7 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
 </style>
 
 
-<!-- Unity Explore design system v0.1.0: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity Explore design system v0.1.1: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -2391,6 +2391,11 @@ a.xref:hover{text-decoration-style:solid;}
   if (document.readyState === "complete") start(); else window.addEventListener("load", start);
 })();
 </script>
+
+<script>(function () {
+  function off() { var b = document.getElementById("notesBtn"); if (b && b.getAttribute("aria-pressed") === "true") b.click(); }
+  off(); document.addEventListener("DOMContentLoaded", off);
+})();</script>
 
 <script src="../../../core/research/config.js"></script>
 <script src="../../../core/research/track.js" data-set="unity-explore-stjotu/laika" defer></script>

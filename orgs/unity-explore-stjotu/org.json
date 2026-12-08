@@ -3,8 +3,8 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.1.0",
-  "updated": "2026-12-02",
+  "version": "0.1.1",
+  "updated": "2026-12-08",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -72,6 +72,14 @@
   ],
   "changelog": [
     {
+      "version": "0.1.1",
+      "date": "2026-12-08",
+      "notes": [
+        "Screens now come first on this page, right under the introduction.",
+        "Designed screens open with design notes hidden, so the screens read as the product would. Use the Design notes button to show them. Nothing to update."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-02",
       "notes": [
@@ -113,7 +121,7 @@
           "Settings": "settings",
           "Account": "user",
           "Skills and growth": "sprout",
-          "R\u00e9sum\u00e9 and documents": "file-text",
+          "Résumé and documents": "file-text",
           "Levels": "layers"
         }
       },

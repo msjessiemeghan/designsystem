@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.3",
-  "updated": "2026-12-04",
+  "version": "0.8.4",
+  "updated": "2026-12-08",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -60,6 +60,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.4",
+      "date": "2026-12-08",
+      "notes": [
+        "Screens now come first on this page, right under the introduction.",
+        "Designed screens open with design notes hidden, so the screens read as the product would. Use the Design notes button to show them. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.3",
       "date": "2026-12-04",

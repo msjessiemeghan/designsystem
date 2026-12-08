@@ -79,6 +79,7 @@
     return t.replace(/\s+/g, " ").trim().slice(0, 60);
   }
   document.addEventListener("click", function (e) {
+    if (!e.isTrusted) return; // clicks made by the page's own scripts aren't people
     var el = e.target instanceof Element ? e.target : e.target.parentElement;
     if (!el) return;
     var a = area(el);

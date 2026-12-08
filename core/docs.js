@@ -52,7 +52,7 @@
 
     // ---------- shell ----------
     var nav = [
-      ["Start", [["overview", "Overview"], ["start", "Getting started"]].concat(hasScreens ? [["screens", "Screens"]] : []).concat([["downloads", "Downloads and versions"]])],
+      ["Start", [["overview", "Overview"]].concat(hasScreens ? [["screens", "Screens"]] : []).concat([["start", "Getting started"], ["downloads", "Downloads and versions"]])],
       ["Foundations", (org.logos && org.logos.length ? [["brand", "Logos"]] : []).concat([["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]])],
       ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
       ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
@@ -70,13 +70,20 @@
 
     // ---------- overview ----------
     h.push('<section class="s-sec" id="overview"><div class="s-hero"' + (org.docs && org.docs.hero ? ' style="background:' + esc(org.docs.hero) + '"' : "") + '><h1>' + esc(org.fullName || org.name) + '</h1><p>' + esc(org.summary) + '</p><div class="s-meta"><span>Version ' + esc(org.version) + "</span><span>Updated " + esc(org.updated) + "</span><span>" +
-      man.counts.primitives + " primitives &middot; " + man.counts.theme + " theme &middot; " + man.counts.components + " component tokens</span><span>" + comps.length + " components &middot; " + pats.length + " patterns</span></div></div>" +
-      '<div class="s-cards">' +
-      (hasScreens ? '<a class="s-card" href="#screens"><b>Designed screens</b><span>' + org.screens.map(function (s) { return esc(s.title) + " (" + s.count + " screens)"; }).join(", ") + '</span><span class="s-go">Open screens &rarr;</span></a>' : "") +
+      man.counts.primitives + " primitives &middot; " + man.counts.theme + " theme &middot; " + man.counts.components + " component tokens</span><span>" + comps.length + " components &middot; " + pats.length + " patterns</span></div></div></section>");
+    var quick = '<div class="s-sec"><div class="s-cards">' +
       '<a class="s-card" href="#components"><b>Components</b><span>Live examples with copy-ready HTML, tokens used and accessibility notes.</span><span class="s-go">Browse &rarr;</span></a>' +
       '<a class="s-card" href="#downloads"><b>Downloads</b><span>CSS variables, JSON, Tailwind preset, token source files and logos, in one zip.</span><span class="s-go">Get files &rarr;</span></a>' +
       '<a class="s-card" href="#audit"><b>Accessibility checks</b><span>' + (function () { var f = audit.issues.filter(function (i) { return i.area === "Contrast"; }).length, n = audit.contrast.filter(function (r) { return r.need; }).length; return f ? f + " contrast checks failing." : "All " + n + " contrast checks pass in " + themeKeys.map(themeLabel).join(", ") + "."; })() + '</span><span class="s-go">Review &rarr;</span></a>' +
-      "</div></section>");
+      "</div></div>";
+
+    // ---------- screens ----------
+    if (hasScreens) h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens and prototype controls; only the stylesheet changes. Design notes start hidden: use the Design notes button to show them.</p><div class="s-cards">' +
+      org.screens.map(function (s) {
+        return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + (s.audience ? esc(audLabel(s.audience)) + " &middot; " : "") + "updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px"><a class="btn btn--pri btn--sm" href="' + esc(s.file) + '">Open designed</a><a class="btn btn--sm" href="' + esc(s.wireframe) + '">Original wireframe</a></span></div>';
+      }).join("") + "</div></section>");
+
+    h.push(quick);
 
     // ---------- getting started ----------
     var releases = man.releases || [];
@@ -102,12 +109,6 @@
       "<li><div><b>Colors and values</b><span>Click any swatch or token on this page to copy it. Color lists every color with its value in each theme; All tokens has everything else.</span></div></li>" +
       "<li><div><b>Logos, type and screens</b><span>Logos download as SVG from Logos. Fonts are " + esc(org.fonts.display) + " and " + esc(org.fonts.sans) + " (Google Fonts). Screens shows the designed versions of the wireframes.</span></div></li>" +
       "<li><div><b>Everything at once</b><span>The Download button at the top gets the zip: tokens in every format, components, and logos.</span></div></li></ol></section>");
-
-    // ---------- screens ----------
-    if (hasScreens) h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens, prototype controls and design notes; only the stylesheet changes.</p><div class="s-cards">' +
-      org.screens.map(function (s) {
-        return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + (s.audience ? esc(audLabel(s.audience)) + " &middot; " : "") + "updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px"><a class="btn btn--pri btn--sm" href="' + esc(s.file) + '">Open designed</a><a class="btn btn--sm" href="' + esc(s.wireframe) + '">Original wireframe</a></span></div>';
-      }).join("") + "</div></section>");
 
     // ---------- downloads ----------
     var dls = [
