@@ -43,12 +43,11 @@ change a published version; bump `version` in `org.json` instead.
 Designed screens (not the wireframes) record how people use them: screens visited and time on
 each, clicks (including clicks on things that aren't clickable), feedback ratings and comments,
 and task tests. Typed text is never recorded. Data goes to a Supabase project; browsers can only
-add records, and only emails listed in its `ux_admins` table can read them.
+add records, and only accounts listed in its `ux_admins` table can read them.
 
 - Share a screen set with `?p=<code>` (one code per person or group) so sessions are named;
   add `&test=1` to show the task list. `?notrack` turns recording off.
-- Dashboards: `https://msjessiemeghan.github.io/designsystem/research/` (sign in with an email
-  link). One per screen set: screens, paths, click map, feedback, tasks, and people and links.
+- Dashboards: `https://msjessiemeghan.github.io/designsystem/research/` (password-protected). One per screen set: screens, paths, click map, feedback, tasks, and people and links.
 - Code: `core/research/` (`track.js` in the screens, `dashboard.js` for the dashboards,
   `config.js` with the project URL and its public key).
 

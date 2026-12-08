@@ -25,18 +25,9 @@
   }
   function siteUrl(rel) { return new URL("../" + rel, location.href).href; }
 
-  /* ---------- auth (Supabase Auth over plain fetch) ---------- */
-  function readRedirect() {
-    var h = location.hash.slice(1); if (!h) return;
-    var q = new URLSearchParams(h);
-    if (q.get("access_token")) {
-      S = { access_token: q.get("access_token"), refresh_token: q.get("refresh_token"), expires_at: +q.get("expires_at") || (Date.now() / 1000 + (+q.get("expires_in") || 3600)) };
-      store(S); history.replaceState(null, "", location.pathname + location.search);
-    } else if (q.get("error_description")) {
-      history.replaceState(null, "", location.pathname + location.search);
-      return q.get("error_description");
-    }
-  }
+  /* ---------- auth (Supabase Auth over plain fetch) ----------
+     One shared dashboard account with a password; only its email is in ux_admins (with the owner's). */
+  var ACCOUNT = "dashboard@research.example";
   function fresh() {
     if (!S) return Promise.reject(new Error("signed out"));
     if (S.expires_at - Date.now() / 1000 > 60) return Promise.resolve();
@@ -48,21 +39,27 @@
   }
   function signOut(quiet) {
     if (S && !quiet) fetch(CFG.url + "/auth/v1/logout", { method: "POST", headers: { apikey: CFG.key, Authorization: "Bearer " + S.access_token } }).catch(function () {});
-    S = null; store(null); who.innerHTML = ""; signInView(quiet ? "Your sign-in expired. Send yourself a new link." : "");
+    S = null; store(null); who.innerHTML = ""; signInView(quiet ? "Please enter the password again." : "");
   }
   function signInView(msg) {
-    app.innerHTML = '<div class="card signin"><h1>Sign in</h1><p class="muted">Enter your email and we’ll send you a sign-in link. Only approved emails see any data.</p>' +
-      (msg ? '<p class="err">' + esc(msg) + '</p>' : "") +
-      '<form id="si"><label class="f" for="em">Email</label><input id="em" type="email" required autocomplete="email"><button class="pri" type="submit">Email me a link</button></form><p id="sim" class="small muted"></p></div>';
+    app.innerHTML = '<div class="card signin"><h1>Usability research</h1>' + (msg ? '<p class="err">' + esc(msg) + '</p>' : "") +
+      '<form id="si"><input type="text" name="username" autocomplete="username" value="' + ACCOUNT + '" hidden>' +
+      '<label class="f" for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><button class="pri" type="submit">Open dashboards</button></form><p id="sim" class="small muted"></p></div>';
+    var pw = document.getElementById("pw"); pw.focus();
     document.getElementById("si").onsubmit = function (e) {
       e.preventDefault();
-      var b = this.querySelector("button"), m = document.getElementById("sim"); b.disabled = true;
-      fetch(CFG.url + "/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + location.pathname), {
+      var b = this.querySelector("button"), m = document.getElementById("sim"); b.disabled = true; m.textContent = "";
+      fetch(CFG.url + "/auth/v1/token?grant_type=password", {
         method: "POST", headers: { apikey: CFG.key, "Content-Type": "application/json" },
-        body: JSON.stringify({ email: document.getElementById("em").value.trim(), create_user: true })
-      }).then(function (r) {
+        body: JSON.stringify({ email: ACCOUNT, password: pw.value })
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { r: r, j: j }; }); }).then(function (x) {
         b.disabled = false;
-        m.textContent = r.ok ? "Check your email and open the link on this device." : "That didn’t work (" + r.status + "). Wait a minute and try again.";
+        if (x.r.ok && x.j.access_token) {
+          S = { access_token: x.j.access_token, refresh_token: x.j.refresh_token, expires_at: x.j.expires_at || Date.now() / 1000 + x.j.expires_in };
+          store(S); start(); return;
+        }
+        m.textContent = x.r.status === 429 ? "Too many tries. Wait a few minutes." : "That password didn’t work.";
+        pw.select();
       }).catch(function () { b.disabled = false; m.textContent = "Couldn’t reach the server."; });
     };
   }
@@ -94,18 +91,17 @@
 
   /* ---------- views ---------- */
   function start() {
-    var err = readRedirect();
     S = S || load();
-    if (!S) return signInView(err);
+    if (!S) return signInView("");
     fetch(CFG.url + "/auth/v1/user", { headers: { apikey: CFG.key, Authorization: "Bearer " + S.access_token } })
       .then(function (r) { return r.ok ? r.json() : fresh().then(function () { return {}; }); })
       .then(function (u) {
-        who.innerHTML = (u.email ? '<span>' + esc(u.email) + '</span>' : "") + '<button type="button" id="so">Sign out</button>';
+        who.innerHTML = '<button type="button" id="so">Sign out</button>';
         document.getElementById("so").onclick = function () { signOut(); };
         return api("ux_sets?select=*&order=org,title");
       })
       .then(function (sets) {
-        if (!sets.length) { app.innerHTML = '<div class="card"><h1>No access</h1><p>This email isn’t set up to see research data.</p></div>'; return; }
+        if (!sets.length) { app.innerHTML = '<div class="card"><h1>No access</h1><p>This account isn’t set up to see research data.</p></div>'; return; }
         var id = new URLSearchParams(location.search).get("set");
         var set = sets.filter(function (s) { return s.id === id; })[0];
         set ? setView(set, sets) : homeView(sets);

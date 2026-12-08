@@ -161,8 +161,9 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
 Designed screens load `core/research/config.js` and `track.js` (added by `apply-design.mjs`), which
 record visits, clicks, feedback and task tests to the Supabase project `designsystem-research`
 (`config.js` has its URL and publishable key, which is public by design). Dashboards are at
-`research/` and need an email sign-in; Supabase's row rules let browsers only insert, and only
-emails in `ux_admins` read. Never record typed text, and keep org links out of `research/index.html`
+`research/` behind a password: it signs in to the Supabase account `dashboard@research.example`
+(set its password in Supabase; never commit it). Supabase's row rules let browsers only insert,
+and only accounts whose email is in `ux_admins` read. Never record typed text, and keep org links out of `research/index.html`
 (the set list comes from the database after sign-in).
 
 - New screen set: after adding it to `org.json`, insert a `ux_sets` row
