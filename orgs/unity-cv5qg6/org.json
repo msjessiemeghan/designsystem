@@ -46,7 +46,7 @@
       "wireframe": "screens/financial-aid-wireframe.html",
       "count": 48,
       "audience": "applicant-student",
-      "updated": "2026-12-02",
+      "updated": "2026-12-08",
       "summary": "The applicant aid journey, funding sources (private loans, VA, Military TA), verification flags, the Student Portal aid screen, billing and payment plans, three appeal flows (dependency override, income change, higher costs), and the developer build map."
     },
     {

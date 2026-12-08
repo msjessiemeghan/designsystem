@@ -2001,7 +2001,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
    va:{n:"VA education benefits",d:"Post-9/11 GI Bill, Dependents&rsquo; Educational Assistance, or another VA program.",next:"We&rsquo;ll ask for your Certificate of Eligibility once, then certify your enrollment to the VA every term."},
    ta:{n:"Military Tuition Assistance",d:"TA through your branch of service while on active duty.",next:"We&rsquo;ll ask for your TA authorization before each term and bill your branch directly."},
    emp:{n:"My employer helps with tuition",d:"Reimbursement after the term, or billed directly to them.",next:"Which of those two it is changes everything &mdash; with reimbursement you still owe Unity on time and your employer pays you back later.",go:"P8",goLabel:"Sort out which one I have"},
-   other:{n:"Someone else is paying",d:"A family member, a 529 plan, or a sponsoring organization.",next:"We&rsquo;ll set up billing or a sign-in for them, so they can pay without going through you.",go:"P8",goLabel:"See how each one works"},
+   other:{n:"Someone else is paying",d:"A family member, a 529 plan, or a sponsoring organization.",next:"We&rsquo;ll set up billing or a sign-in for them, so they can pay without going through you.",go:"P8",goLabel:"See how each one works",goInline:true},
    sch:{n:"An outside scholarship",d:"Won or applied for, from somewhere other than Unity.",next:"Tell us the amount when you know it, so we can apply it before you borrow more than you need."},
    priv:{n:"A private student loan",d:"From a bank or credit union rather than the federal government.",dg:"From a bank or credit union. Rarely needed: federal loans usually cover enough, and fewer than 1 in 100 Unity graduate students use one.",next:"We&rsquo;ll ask where you are in the process and certify the loan when your lender sends it.",nextg:"Check what your federal loans cover first; they&rsquo;re usually enough. If you still need one, we&rsquo;ll ask where you are in the process and certify the loan when your lender sends it."}
   };
@@ -2047,8 +2047,14 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
       h += '<p>Choose at least one above and we&rsquo;ll show you exactly what each one involves.</p>';
     } else {
       h += picked.map(function(k){
-        var go = SRC[k].go ? '<div class="row" style="margin-top:8px"><button class="btn" data-goto="'+SRC[k].go+'">'+SRC[k].goLabel+'</button></div>' : '';
-        return '<div class="task"><span class="chip us">Step</span><div class="body"><b>'+SRC[k].n+'</b><p>'+(state.level==="grad"&&SRC[k].nextg?SRC[k].nextg:SRC[k].next)+'</p>'+go+'</div></div>';
+        var txt = (state.level==="grad"&&SRC[k].nextg?SRC[k].nextg:SRC[k].next);
+        var go = '';
+        if(SRC[k].go && SRC[k].goInline){
+          txt += ' <button class="btn--link" style="padding:0;font-size:inherit" data-goto="'+SRC[k].go+'">'+SRC[k].goLabel+'</button>';
+        } else if(SRC[k].go){
+          go = '<div class="row" style="margin-top:8px"><button class="btn" data-goto="'+SRC[k].go+'">'+SRC[k].goLabel+'</button></div>';
+        }
+        return '<div class="task"><span class="chip us">Step</span><div class="body"><b>'+SRC[k].n+'</b><p>'+txt+'</p>'+go+'</div></div>';
       }).join("");
       if(a!=="none"){
         h += '<div class="task"><span class="chip">Option</span><div class="body"><b>A payment plan for whatever is left</b>'+
