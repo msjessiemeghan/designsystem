@@ -116,6 +116,7 @@
     ".dsr-rate button{padding:8px 0;border-radius:8px;border:1px solid var(--ds-border-default,#ddd);background:var(--ds-surface-muted,#f4f4f4);color:var(--ds-text-default,#111);font:600 14px var(--ds-font-sans,system-ui);cursor:pointer;}",
     ".dsr-rate button[aria-pressed=true]{background:var(--ds-action-primary,#222);color:var(--ds-action-on-primary,#fff);border-color:transparent;}",
     ".dsr-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ds-text-subtle,#666);}",
+    ".dsr-hint{margin:0;font-size:13px;color:var(--ds-text-subtle,#555);}",
     ".dsr-card textarea{font:14px/1.4 var(--ds-font-sans,system-ui);min-height:72px;resize:vertical;padding:8px 10px;border-radius:8px;border:1px solid var(--ds-border-input,var(--ds-border-strong,#999));background:var(--ds-surface-input,#fff);color:var(--ds-text-default,#111);}",
     ".dsr-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}",
     ".dsr-btn{padding:8px 14px;border-radius:var(--ds-radius-button,8px);border:1px solid var(--ds-border-strong,#ccc);background:transparent;color:var(--ds-text-default,#111);font:600 13px var(--ds-font-sans,system-ui);cursor:pointer;}",
@@ -140,14 +141,22 @@
       '<span class="k">Screen ' + (cur || "") + '</span><h2>How easy is this screen to use?</h2>' +
       '<div class="dsr-rate" role="group" aria-label="Rating, 1 very hard to 5 very easy">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" aria-pressed="false" data-r="' + n + '">' + n + "</button>"; }).join("") + "</div>" +
       '<div class="dsr-scale"><span>Very hard</span><span>Very easy</span></div>' +
-      '<label class="k" for="dsr-c">Anything to add? (optional)</label><textarea id="dsr-c" maxlength="2000"></textarea>' +
-      '<div class="dsr-row"><button type="button" class="dsr-btn" data-x>Cancel</button><button type="button" class="dsr-btn pri" data-send disabled>Send</button></div></div>');
+      '<label class="k" for="dsr-c">Anything to add?</label><textarea id="dsr-c" maxlength="2000"></textarea>' +
+      '<p class="dsr-hint">Rate the screen, add a comment, or both.</p><div class="dsr-row"><button type="button" class="dsr-btn" data-x>Cancel</button><button type="button" class="dsr-btn pri" data-send disabled>Send</button></div></div>');
+    var ta = card.querySelector("textarea"), send = card.querySelector("[data-send]");
+    function ready() { send.disabled = !(rating || ta.value.trim()); }
     card.querySelectorAll("[data-r]").forEach(function (b) {
-      b.onclick = function () { rating = +b.getAttribute("data-r"); card.querySelectorAll("[data-r]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); card.querySelector("[data-send]").disabled = false; };
+      b.onclick = function () {
+        rating = rating === +b.getAttribute("data-r") ? null : +b.getAttribute("data-r");
+        card.querySelectorAll("[data-r]").forEach(function (x) { x.setAttribute("aria-pressed", x === b && rating !== null); });
+        ready();
+      };
     });
+    ta.oninput = ready;
     card.querySelector("[data-x]").onclick = function () { card.remove(); card = null; };
     card.querySelector("[data-send]").onclick = function () {
-      var c = card.querySelector("textarea").value.trim().slice(0, 2000);
+      var c = ta.value.trim().slice(0, 2000);
+      if (!rating && !c) return;
       post("ux_feedback", [{ session_id: SID, set_id: SET, participant: P, screen: cur, rating: rating, comment: c || null }]);
       card.innerHTML = '<h2>Thanks</h2><p>Your feedback on screen ' + (cur || "") + ' was sent.</p>';
       var c2 = card; card = null; setTimeout(function () { c2.remove(); }, 1800);

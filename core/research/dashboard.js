@@ -218,7 +218,7 @@
     var clicks = V.events.filter(function (e) { return e.type === "click"; });
     var titles = {}; scr.forEach(function (e) { if (e.data && e.data.title) titles[e.screen] = e.data.title; });
     var people = count(V.sessions, function (s) { return s.participant || "(no code)"; }).length;
-    var ratings = V.feedback.map(function (f) { return f.rating; });
+    var ratings = V.feedback.map(function (f) { return f.rating; }).filter(function (r) { return r != null; });
     var avg = ratings.length ? (ratings.reduce(function (a, b) { return a + b; }, 0) / ratings.length).toFixed(1) : "–";
     var succ = V.attempts.filter(function (a) { return a.outcome === "success"; }).length;
 
@@ -228,7 +228,7 @@
     scr.forEach(function (e) { var s = st(e.screen); s.n++; s.sess[e.session_id] = 1; if (e.data && e.data.from && e.data.prev_ms != null) st(e.data.from).ms.push(e.data.prev_ms); });
     V.events.forEach(function (e) { if (e.type === "leave" && e.screen) { var s = st(e.screen); s.exits++; if (e.data && e.data.ms_on_screen != null) s.ms.push(e.data.ms_on_screen); } });
     clicks.forEach(function (e) { var s = st(e.screen); s.clicks++; if (e.data && e.data.dead) s.dead++; });
-    V.feedback.forEach(function (f) { if (f.screen) st(f.screen).rate.push(f.rating); });
+    V.feedback.forEach(function (f) { if (f.screen && f.rating != null) st(f.screen).rate.push(f.rating); });
     var srows = Object.keys(stats).map(function (k) { return stats[k]; }).filter(function (s) { return s.id && s.id !== "null"; }).sort(function (a, b) { return b.n - a.n; });
 
     // Transitions between screens, per session in order.
@@ -289,10 +289,10 @@
       "</tbody></table></div></div></section>";
 
     var dist = [5, 4, 3, 2, 1].map(function (n) { return { k: n, n: ratings.filter(function (r) { return r === n; }).length }; });
-    h += '<section class="card" id="feedback"><h2>Feedback</h2><p class="muted small">“How easy is this screen to use?” 1 is very hard, 5 is very easy.</p><div class="two"><div><table><tbody>' +
+    h += '<section class="card" id="feedback"><h2>Feedback</h2><p class="muted small">“How easy is this screen to use?” 1 is very hard, 5 is very easy. The rating is optional, so some comments have none.</p><div class="two"><div><table><tbody>' +
       barRows(dist, function (r) { return '<td class="num">' + r.k + '</td><td class="num">' + r.n + "</td>"; }) + "</tbody></table></div><div>" +
       (V.feedback.length ? V.feedback.map(function (f) {
-        return '<div class="fb"><div class="meta"><span class="rating">' + f.rating + '/5</span> · screen <span class="code">' + esc(f.screen || "?") + "</span> " + esc(titles[f.screen] || "") +
+        return '<div class="fb"><div class="meta">' + (f.rating != null ? '<span class="rating">' + f.rating + '/5</span> · ' : '<span class="muted">No rating</span> · ') + 'screen <span class="code">' + esc(f.screen || "?") + "</span> " + esc(titles[f.screen] || "") +
           " · " + esc(f.participant || "(no code)") + " · " + esc(when(f.at)) + "</div>" + (f.comment ? "<p>" + esc(f.comment) + "</p>" : "") + "</div>";
       }).join("") : '<p class="empty">No feedback yet.</p>') + "</div></div></section>";
 
