@@ -146,7 +146,8 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
    "Student Portal DP4") becomes a link, bare codes for screens in the same file ("see S3") link
    within it, and `#ID` in the address opens that screen. The `title`
    in `org.json` is what's matched, and each file only knows the sets that existed when it was
-   generated.
+   generated. Screen IDs are read from `<section data-screen>` or, for wireframes that draw
+   screens from script, from entries like `["E1","E","Courses"]`.
 4. Optional `enhance` in `org.json` (see Unity Explore) adds, when screens are generated:
    Lucide icons by element label (`icons`: selector, `match` exact|startsWith, `into` "i" or
    prepend, `map` label -> icon name from `core/icons/lucide.json`), photo cards (`photoCards`: card

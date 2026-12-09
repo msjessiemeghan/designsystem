@@ -418,7 +418,7 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
 </style>
 
 
-<!-- Unity Explore design system v0.1.3: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity Explore design system v0.1.4: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -969,7 +969,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
   <p class="lede">Every change is kept with who made it. Nothing is overwritten or deleted. Drag back to see the course as it was.</p>
   <div class="slider">
     <label for="hist" class="muted">Showing the course as of</label>
-    <input type="range" id="hist" min="0" max="7" value="7">
+    <input type="range" id="hist" min="0" max="8" value="8">
     <div class="ticks"><span>1 Sep</span><span>Now</span></div>
   </div>
   <div id="histBanner"></div>
@@ -1219,7 +1219,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     B1:["<b>New in this concept.</b> Penelope has no review step. The reviewer might be a program chair, a curriculum committee, or an academic quality role. Needs a decision from academics.","The \"still to decide\" list is the review agenda. A reviewer can approve with open items (a practice quiz with no rubric may be intended) but has to see them first.","\"Accepted AI suggestions: 2 of 3\" is reported as a fact, not a warning. Reviewers can open the history to see which.","Program outcome coverage (PO1, PO4) is a placeholder for how course outcomes roll up to program outcomes. Penelope has programs but doesn't map outcomes between levels yet."],
     B2:["Penelope's Canvas import asks people to paste three JSON payloads. This is the same import with a picker in front of it. It needs a Canvas API connection, which is an IT dependency (token or LTI). A Canvas export file (.imscc) works too, and it's how EVPC 100 came in.","<b>Drawn from the real EVPC 100 export.</b> Counts on this screen are what the file contains: 5 weekly modules, 10 pages, 5 assignments, 4 discussions, a 3-question quiz and 7 rubrics with 43 rows.","EVPC 100 shows the usual gap: outcomes written on the overview page as text, never set up in Canvas, and no rubric row linked to one. The import keeps the three as drafts and says so, so an empty alignment map reads as the expected starting point, not a failed import.",PN+" Pages now come across as sections built from blocks, so the section builder (M4) can open the imported Week 2 Overview. v4 left pages linked. Files and Kaltura videos stay linked.",PN+" The Weeks 1 and 3 \"Initial Post\" assignments exist only to set the initial-post deadline. They fold into their discussions instead of becoming separate sections.",PN+" Unpublished items (the Instructor Resources module) aren't brought in, and the screen lists them so nothing vanishes silently."],
     B3:["<b>Publishing is one-way, from here to Canvas.</b> This course is the source of truth for design; Canvas is where delivery happens until our own learner side is built out.","<b>\"Changed in Canvas\"</b> is the state most likely to cause trouble. Someone edits a rubric directly in Canvas mid-term. We show what drifted and let the team pull the change back in or overwrite it, rather than silently replacing it.","Canvas supports course outcomes linked to rubric rows through its API, so the alignment survives the trip. Needs a technical check with IT on outcome groups and rubric association."],
-    C1:["<b>Minimal learner side, as agreed for v1:</b> browse, take a course, submit, see progress. No discussions, grading views, or calendar yet.","Credit courses and short courses share one catalog with a filter. This leaves room for the Prospect Portal micro-courses to live here later without a second system.","The image boxes are placeholders."],
+    C1:[PN+" EVPC 100 now also reaches prospects through the Prospect Portal (Prospect Portal E2), which draws the same course in the portal’s own player.","<b>Minimal learner side, as agreed for v1:</b> browse, take a course, submit, see progress. No discussions, grading views, or calendar yet.","Credit courses and short courses share one catalog with a filter. This leaves room for the Prospect Portal micro-courses to live here later without a second system.","The image boxes are placeholders."],
     C2:["<b>Backwards design, shown to the learner.</b> The course page leads with what you'll be able to do, and each goal names the work where it's shown. Most LMS course pages lead with a syllabus file.","That \"shown in\" line comes straight from the alignment map, so it can't drift from the real course structure."],
     C3:["<b>Learners see the rubric before they start, in their own terms.</b> \"What we look for\" is the criteria from A4, written for the student. This is the payoff of Penelope's A6 test: if the rubric carries meaning the instructions don't, students should see it.","Open question: are criteria written once for both audiences, or does each have a staff version and a student version? Two versions doubles the writing; one version may read too technical. I'd start with one, written for students."],
     C4:["Two states only for v1. Use the switcher.","The submitted state answers the questions students actually have: did it go through, what happens next, and when will I hear. Pattern carried over from the Financial Aid work.","Submission storage and grading happen in Canvas for v1, if the course is published there. Needs a decision on whether our learner side submits into Canvas or holds submissions itself."],
@@ -1237,7 +1237,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     A2:[P+" Each section shows where it will publish and flags itself if a course setting rules it out. Change settings at S1 and come back.",P+" The right column now includes the compatibility report in short, so the LD sees it before sending for review."],
     A4:[M+" \"Where this goes\" is the cascade at section level. Override the destination here and watch the course plan and the report change. Reset returns it to the course setting."],
     B1:[M+" The compatibility report sits at the review step, as the meeting asked.",P+" It has three groups: works everywhere, one destination only, and needs a step after publishing. A fourth group, won't publish, appears only when something conflicts."],
-    B3:[M+" Each destination publishes on its own. The Portal has no drift state, because nobody edits Portal courses outside Laika.",M+" Labster and similar tools publish to Canvas as an empty placeholder, ready to attach."]
+    B3:[PN+" <b>EVPC 100 is published to the Prospect Portal</b> as a free, full course. The Portal panel links to it there (Prospect Portal E1, E2, U6, U7). Use Unpublish to see the ready state.",M+" Each destination publishes on its own. The Portal has no drift state, because nobody edits Portal courses outside Laika.",M+" Labster and similar tools publish to Canvas as an empty placeholder, ready to attach."]
   };
 
   var OUT = [
@@ -1259,7 +1259,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
   ];
   // link value: 1 = criterion written, 0 = tick but not written
   var state = {i:0, notesOn:true, links:{"O3|disc1":1,"O2|asg2":1,"O3|asg2":0,"O1|quiz":1,"O2|disc3":1,"O2|caseA":1,"O3|caseA":1,"O3|caseB":0,"O3|gallery":1,"O2|project":1,"O3|project":1}, pts:"set", sug:"ai", test:"brief", pub:"ready", sub:"write", dec:null,
-    dest:"both", mobile:true, ai:true, essayDest:null, ovrPick:false, palWhy:false,
+    dest:"both", mobile:true, ai:true, essayDest:null, ovrPick:false, palWhy:false, portalPub:"done",
     qtype:{q1:"ma",q2:"mc",q3:"ma"}, dean:{1:"approved",2:"pending",3:"approved",4:"approved",5:"approved"}, deanRet:null, deanNote:{}, lineUnit:1, lineMode:{1:"ai",2:"write",3:"mix",4:"write",5:"ai"}};
 
   function readiness(){
@@ -1359,7 +1359,8 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     {t:"8 Sep 09:45",w:"AI draft → accepted by Dr. Jennifer Cartier",d:"Criterion O2 on the Week 2 Assignment, from its rubric row “Part A: Connections between planetary boundaries and environmental problem in Cougar Town”"},
     {t:"8 Sep 09:52",w:"Dr. Jennifer Cartier",d:"Removed the Weeks 1 and 3 “Initial Post” assignments. Reason: they only set the initial-post deadline, which the discussions now carry"},
     {t:"15 Sep 16:03",w:"Chris Malmberg",d:"Kept Practice Using Turnitin at 0 points (practice) and set it to Canvas only"},
-    {t:"29 Sep 09:10",w:"Chris Malmberg",d:"Sent the course for review"}
+    {t:"29 Sep 09:10",w:"Chris Malmberg",d:"Sent the course for review"},
+    {t:"2 Dec 11:30",w:"Chris Malmberg",d:"Published EVPC 100 to the Prospect Portal as a free, full course (Prospect Portal E2)"}
   ];
   function renderHist(){
     var v = +document.getElementById("hist").value;
@@ -1703,8 +1704,11 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     document.querySelector('[data-live="pubLede"]').textContent = "This course publishes to "+destLabel()+". "+(cd.length>1?"Each destination publishes on its own.":"Change destinations in course settings.");
     var left = EL.filter(function(el){ var c = check(el); return c.b!=="no" && c.targets.indexOf("portal")<0; }).map(function(el){ return el.t; });
     var n = EL.filter(function(el){ return check(el).targets.indexOf("portal")>-1 && !check(el).why.length; }).length;
-    document.getElementById("pubPortal").innerHTML = inP ?
-      '<div class="panel"><div class="panel-h"><h4>Ready to publish</h4><span class="chip us">Ready</span></div><div class="panel-b"><p>Publishes '+n+' sections to the EVPC 100 course page. Learners on a phone get the mobile layout.</p>'+(left.length?'<p>Left out of the Portal: '+left.join(", ")+'.</p>':'')+'<div class="row"><button class="btn btn--pri">Publish to the Portal</button></div></div></div>'
+    var pp = state.portalPub==="done";
+    document.getElementById("pubPortal").innerHTML = inP ? (pp ?
+      '<div class="panel"><div class="panel-h"><h4>Published to the Prospect Portal on 2 Dec</h4><span class="chip done">Published</span></div><div class="panel-b"><p>'+n+' sections are live as a free, full five-week course. Prospects find it in Courses, and it opens in the course player week by week.</p>'+(left.length?'<p>Left out of the Portal: '+left.join(", ")+'. The course page says the for-credit course has them.</p>':'')+
+        '<p>See it as prospects do: Prospect Portal E1 (Courses), Prospect Portal E2 (course details), Prospect Portal U6 (a week) and Prospect Portal U7 (the Week 2 Assignment).</p><div class="row"><button class="btn" data-ppub="ready">Unpublish from the Portal</button><span class="muted">Changes here stay a draft until you publish again.</span></div></div></div>'
+      : '<div class="panel"><div class="panel-h"><h4>Ready to publish</h4><span class="chip us">Ready</span></div><div class="panel-b"><p>Publishes '+n+' sections to the EVPC 100 course page. Learners on a phone get the mobile layout.</p>'+(left.length?'<p>Left out of the Portal: '+left.join(", ")+'.</p>':'')+'<div class="row"><button class="btn btn--pri" data-ppub="done">Publish to the Portal</button></div></div></div>')
       : '<div class="panel"><div class="panel-b"><p>This course doesn\'t publish to the Portal.</p><div><button class="btn--link" data-goto="S1" style="padding:0">Change course settings</button></div></div></div>';
     document.getElementById("pubSwitch").hidden = !inC;
     if(!inC) document.getElementById("pubBody").innerHTML = '<div class="panel"><div class="panel-b"><p>This course doesn\'t publish to Canvas.</p><div><button class="btn--link" data-goto="S1" style="padding:0">Change course settings</button></div></div></div>';
@@ -2291,6 +2295,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     var d = e.target.closest("[data-dec]"); if(d){ state.dec = d.dataset.dec==="reset"?null:d.dataset.dec; if(state.dec==="accept"){ state.links["O3|asg2"]=1; renderReady(); } renderSug(); return; }
     var ts = e.target.closest("[data-test]"); if(ts){ state.test=ts.dataset.test; renderTest(); return; }
     var pb = e.target.closest("[data-pub]"); if(pb){ state.pub=pb.dataset.pub; renderPub(); return; }
+    var pp = e.target.closest("[data-ppub]"); if(pp){ state.portalPub=pp.dataset.ppub; renderPortalPub(); return; }
     var sb = e.target.closest("[data-sub]"); if(sb){ state.sub=sb.dataset.sub; renderSub(); return; }
     if(e.target.closest("[data-hnow]")){ document.getElementById("hist").value=HIST.length-1; renderHist(); return; }
     var sw = e.target.closest(".filters button"); if(sw){ sw.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false");}); sw.setAttribute("aria-pressed","true"); return; }
@@ -2394,8 +2399,8 @@ a.xref:hover{text-decoration-style:solid;}
 <script>
 /* Added by scripts/apply-design.mjs: deep links (#ID) and links between screen sets. */
 (function () {
-  var SETS = [{"title":"Laika","href":"","ids":["V5","M1","M2","M3","M4","M5","V4","S1","S2","S3","S4","A8","A9","C6","A1","A2","A3","A4","A5","A6","A7","B1","B2","B3","C1","C2","C3","C4","C5"]}];
-  var re = new RegExp("\\b(Laika)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?|\\b(V5|M1|M2|M3|M4|M5|V4|S1|S2|S3|S4|A8|A9|C6|A1|A2|A3|A4|A5|A6|A7|B1|B2|B3|C1|C2|C3|C4|C5)\\b", "g");
+  var SETS = [{"title":"Prospect Portal","href":"prospect-portal.html","ids":["V1","O1","O2","O3","O4","O5","O6","O7","O8","H1","H2","H3","H4","E1","E2","E3","E4","E5","E6","K1","K2","U1","U2","U3","U4","U5","U6","U7","L1","L2","L3","P1","P2","P3","P4","P5","P6","P7","P8","P9","N1","N2","R1","R2","R3","R4","R5","R6","R7","R8"]},{"title":"Laika","href":"","ids":["V5","M1","M2","M3","M4","M5","V4","S1","S2","S3","S4","A8","A9","C6","A1","A2","A3","A4","A5","A6","A7","B1","B2","B3","C1","C2","C3","C4","C5"]}];
+  var re = new RegExp("\\b(Prospect Portal|Laika)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?|\\b(V5|M1|M2|M3|M4|M5|V4|S1|S2|S3|S4|A8|A9|C6|A1|A2|A3|A4|A5|A6|A7|B1|B2|B3|C1|C2|C3|C4|C5)\\b", "g");
   function code(el) { return ((el.querySelector("code") || el).textContent || "").trim(); }
   function openScreen(id) {
     var b = [].slice.call(document.querySelectorAll(".rail-item")).filter(function (x) { return code(x) === id; })[0];

@@ -3,7 +3,7 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "updated": "2026-12-09",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
@@ -55,9 +55,9 @@
       "title": "Prospect Portal",
       "file": "screens/prospect-portal.html",
       "wireframe": "screens/prospect-portal-wireframe.html",
-      "count": 48,
+      "count": 50,
       "audience": "",
-      "updated": "2026-12-02",
+      "updated": "2026-12-09",
       "summary": "Prospect and learner app, mobile first: onboarding and the personality reveal, Home, Explore (courses, programs, careers), Skill Tree, the course player, The Lab, profile, the Una assistant, and proposed journeys."
     },
     {
@@ -71,6 +71,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.4",
+      "date": "2026-12-09",
+      "notes": [
+        "EVPC 100 Ecoliteracy is now published from Laika to the Prospect Portal as a free, full five-week course. Prospect Portal shows it in Courses with its own course page and player (new screens U6 and U7), and Laika's Publish screen links to it there. Nothing to update."
+      ]
+    },
     {
       "version": "0.1.3",
       "date": "2026-12-09",

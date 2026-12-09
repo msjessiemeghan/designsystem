@@ -71,7 +71,9 @@ html = html.replace(/(<div class="rail-head">[\s\S]*?<\/p>)/, `$1<div class="ds-
 // address opens a screen directly. Only codes that exist in the target file are linked.
 const sets = (org.screens || []).map((sc) => {
   const wf = path.join(orgDir, sc.wireframe);
-  const ids = fs.existsSync(wf) ? [...new Set([...fs.readFileSync(wf, "utf8").matchAll(/<section data-screen="([A-Z0-9]+)"/g)].map((m) => m[1]))] : [];
+  // Screens are <section data-screen="ID"> in most wireframes; script-drawn ones list them as ["ID","G","Title"].
+  const src = fs.existsSync(wf) ? fs.readFileSync(wf, "utf8") : "";
+  const ids = [...new Set([...src.matchAll(/<section data-screen="([A-Z0-9]+)"/g), ...src.matchAll(/\["([A-Z]{1,2}[0-9]{1,2})","[A-Z]{1,2}","/g)].map((m) => m[1]))];
   return { title: sc.title, href: path.basename(sc.file) === path.basename(outRel) ? "" : rel(path.join(orgDir, sc.file)), ids };
 }).filter((x) => x.ids.length).sort((a, b) => b.title.length - a.title.length);
 const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

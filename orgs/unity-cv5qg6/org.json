@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.4",
-  "updated": "2026-12-08",
+  "version": "0.8.5",
+  "updated": "2026-12-09",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.5",
+      "date": "2026-12-09",
+      "notes": [
+        "Links from the Applicant to Student Portal and Financial Aid screens now reach the new Student Portal screens TR1 and TR2. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.4",
       "date": "2026-12-08",

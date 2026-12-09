@@ -272,7 +272,7 @@ const SCREENS=[
  ["H1","H","Home"],["H2","H","Nearby prospect"],["H3","H","Nearby activity"],["H4","H","Leaderboard"],
  ["E1","E","Courses"],["E2","E","Course details"],["E3","E","Programs"],["E4","E","Program details (new)"],["E5","E","Careers"],["E6","E","Career details"],
  ["K1","K","Skill Tree"],["K2","K","Skill details"],
- ["U1","U","Read"],["U2","U","Explore"],["U3","U","Reflect with ALIGN"],["U4","U","Assess"],["U5","U","Course complete"],
+ ["U1","U","Read"],["U2","U","Explore"],["U3","U","Reflect with ALIGN"],["U4","U","Assess"],["U5","U","Course complete"],["U6","U","Ecoliteracy: a week"],["U7","U","Ecoliteracy: an assignment"],
  ["L1","L","The Lab"],["L2","L","Activity overview"],["L3","L","Activity results"],
  ["P1","P","Account gate"],["P2","P","Profile"],["P3","P","Choose avatar"],["P4","P","Share your profile"],["P5","P","Skills and growth"],["P6","P","Career matches"],["P7","P","Personality"],["P8","P","Résumé and documents"],["P9","P","Settings"],
  ["N1","N","Una bubble"],["N2","N","Chat with Una"],
@@ -282,7 +282,7 @@ const S={i:0,notes:true,persona:"eng",dev:"phone",pers:"G",
  q:1,qa:"answered",o8:"empty",o8b:true,hq:"q",map:"active",edu:"asking",toast:false,
  nbp:"JK",nba:0,e1x:0,e2s:"avail",e2f:"courses",e3b:true,e4:0,e6:0,e6c:false,
  kpts:"prog",kacc:0,u4:"q",lact:0,ltoast:false,p5:"none",p7:"values",p8:1,p9:false,
- n1:"preview",n2:"answered",r1:"form",r2:"ask",r4:"form",r5:"pick",r5d:2,r5t:-1,r6:"ready",r7:"form",r8:"form",u2:"partial",u3:2,lr:"done"};
+ n1:"preview",n2:"answered",r1:"form",r2:"ask",r4:"form",r5:"pick",r5d:2,r5t:-1,r6:"ready",r7:"form",r8:"form",u2:"partial",u3:2,lr:"done",u6w:1,u7:"write"};
 
 const PERS={
  G:{n:"Guardian",t:"You protect ecosystems and species",st:"Hands-On",stt:"Learns by doing",sr:"Practical",srt:"Gets things done",prog:"Wildlife Conservation",career:0,course:0,
@@ -309,7 +309,36 @@ const COURSES=[
   sk:{"Environmental & Sustainability Core":["Environmental Policy & Law","Sustainability Frameworks & Strategy"]},sec:["Read","Explore","Reflect","Assess"]},
  {t:"Introduction to GIS",code:"GISC 2010",h:"5",c:"1",cat:"Data & Technology",prog:"Environmental Science",badge:"GIS Fundamentals",locked:"Complete BIOL 340 Forest Ecology first",
   d:"Geographic Information Systems for mapping, spatial analysis and data visualization in conservation work.",
-  sk:{"Data & Technology":["GIS & Geospatial Analysis"],"Leadership & Professional":["Critical & Systems Thinking"]},sec:["Read","Explore","Assess"]}
+  sk:{"Data & Technology":["GIS & Geospatial Analysis"],"Leadership & Professional":["Critical & Systems Thinking"]},sec:["Read","Explore","Assess"]},
+ /* Published from Laika (Laika B3): the whole course, free. Only what Laika publishes to the Portal is here;
+    discussions, the Turnitin practice and the badge are Canvas-only and left out. */
+ {t:"Ecoliteracy",code:"EVPC 100",wk:5,cat:"Environmental Professional Core",prog:"Environmental Professional Core",badge:"Recognize Affected Parties",laika:true,
+  d:"We are living in an era of unprecedented environmental challenges, including water scarcity, climate change and loss of biodiversity. Learn the cycles that sustain life on Earth, and practise two key ecoliteracy skills: empathy and systems thinking. Unity's first course for every new student.",
+  outs:["Describe resource cycling and energy flow in ecosystems.","Use systems thinking to describe the impacts of human activity at local (ecosystem) and global scales.","Demonstrate intellectual empathy for diverse parties impacted by environmental challenges."],
+  sk:{"Environmental & Sustainability Core":["Ecology & Ecosystem Science","Sustainability Frameworks & Strategy"],"Leadership & Professional":["Critical & Systems Thinking","Stakeholder Engagement"]}}
+];
+const EVPC=5;
+const EVPCW=[
+ {q:"How can perspective-taking and empathy help solve environmental problems?",
+  intro:"What do you think of when you first hear the word “empathy”? This week you’ll meet P-22, a cougar living in Griffith Park in Los Angeles, and see how two kinds of empathy helped people tackle a problem with no clear right answer.",
+  obj:["Contrast perspective-taking (sometimes called “intellectual empathy”) and affective empathy, and explain how they are related.","Describe and give examples of how perspective-taking and affective empathy can help solve environmental problems."],
+  items:[["Week 1 Overview","Read · video with transcript"],["Week 1 Learning Materials","Listen to Cougar Town (99% Invisible), then read and watch"]],left:"Introductions and the Week 1 Discussion"},
+ {q:"What environmental problems are the most pressing?",
+  intro:"This week you’ll add two tools to your ecoliteracy toolkit: an ecological perspective, starting with the carbon cycle, and the planetary boundaries framework, nine limits we must not exceed if Earth is to keep sustaining life.",
+  obj:["Identify the fast and slow components of the carbon cycle and describe how carbon moves in each.","Explain how the carbon cycle supports life on Earth.","List the nine planetary boundaries and identify which have been crossed.","Identify connections between planetary boundaries."],
+  items:[["Week 2 Overview","Read · video with transcript"],["Week 2 Learning Materials","Read and watch"],["Connecting a Local Problem to the Planetary Boundaries Framework","Assignment",1],["Week 2 Quiz","Quiz · 3 questions · 2 tries"]],left:""},
+ {q:"How are human activities creating environmental problems?",
+  intro:"You’ll connect planetary boundaries and Earth’s natural cycles to sustainability, from the Brundtland Commission’s 1987 report to Karl-Henrik Robèrt’s scientific definition, and see how specific human activities strain those limits.",
+  obj:["Explain how human activity disrupts Earth’s natural processes in unsustainable ways.","Explain how specific human activities strain planetary boundaries."],
+  items:[["Week 3 Overview","Read · video with transcript"],["Week 3 Learning Materials","Read and watch"]],left:"The Week 3 Discussion"},
+ {q:"How do you tackle wicked environmental problems?",
+  intro:"Wicked problems are hard to define and have no right or wrong solutions. You’ll learn systems thinking, revisit perspective-taking, analyse how people in Morro Bay worked through one, and choose the case for your own project.",
+  obj:["Describe the characteristics of a wicked problem and identify examples.","Describe how perspective shapes the way people address problems and respond to solutions.","Identify credible sources with minimal bias.","Use systems thinking to evaluate solutions to complex problems."],
+  items:[["Week 4 Overview","Read · video with transcript"],["Week 4 Learning Materials","Read and watch"],["Part A: Case Analysis","Assignment"],["Part B: Your Course Project Scenario","Assignment"]],left:""},
+ {q:"How can we use stories to help solve challenging environmental problems?",
+  intro:"Your journey started with the story of P-22. It ends with a story of your own: an Environmental Sustainability Story about how people tackled a water pollution problem, told as a podcast, a narrated slideshow, a news story or an illustrated children’s book.",
+  obj:["Describe how storytelling can help address complicated environmental problems.","Identify effective storytelling strategies used by environmental activists and professionals.","Apply effective strategies to interest readers in, and educate them about, an environmental issue."],
+  items:[["Week 5 Overview","Read · video with transcript"],["Week 5 Learning Materials","Read and watch"],["Course Project: Environmental Sustainability Story and Reflection","Project"]],left:"The Week 5 Gallery Discussion"}
 ];
 const PROGRAMS=[["Wildlife Conservation","BS","Protect ecosystems and endangered species through field research and conservation strategy."],["Marine Biology","BS","Study ocean ecosystems and marine life to manage marine resources sustainably."],["Sustainable Agriculture","BS","Regenerative farming that restores soil health and local food systems."],["Environmental Policy","BA","Environmental law and policy to drive systemic change."],["Ecology & Ecosystem Science","BS","The relationships within natural systems and the human impact on them."]];
 const MATCH=[87,74,68,62,58];
@@ -365,6 +394,7 @@ const LOCKEDB=["GIS Mapping","Environmental Policy","Community Leader","Résumé
 
 const M='<span class="src m">Prototype</span>',P='<span class="src p">Proposed</span>',D='<span class="src d">Decided · 1 Dec</span>',Q='<span class="src q">Open</span>',X='<span class="src x">Defect fixed</span>';
 const pr=n=>'<span class="src m">'+n+'</span>';
+const D9='<span class="src d">Decided · 9 Dec</span>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pers=()=>PERS[S.pers];
 const eng=()=>S.persona==="eng", exp=()=>S.persona==="exp";
@@ -423,18 +453,19 @@ function courseCard(i,feat){
   const c=COURSES[i],lk=c.locked&&!(S.persona==="eng"&&false);
   const label=lk?`<span class="chip">Locked</span>`:c.prog60&&eng()?`<span class="chip you">In progress · 60%</span>`:feat?`<span class="chip us">${eng()?"Recommended":"Matches your style"}</span>`:"";
   const n=Object.values(c.sk).flat().length,b=Object.keys(c.sk).length,open=S.e1x===i&&!lk;
-  return `<div class="panel" style="${lk?"opacity:.75":""}"><div class="panel-b"><div class="row" style="justify-content:space-between"><span class="eyebrow">${c.code}</span>${label}</div>
-  <h4>${c.t}</h4><p class="num" style="font-size:12.5px">${c.h} hrs · ${c.c} credit · Free</p>
+  return `<div class="panel" style="${lk?"opacity:.75":""}"><div class="panel-b"><div class="row" style="justify-content:space-between"><span class="eyebrow">${c.code}</span>${c.wk?`<span class="chip us">Full course</span>`:label}</div>
+  <h4>${c.t}</h4><p class="num" style="font-size:12.5px">${c.wk?`${c.wk} weeks · Free`:`${c.h} hrs · ${c.c} credit · Free`}</p>
   ${lk?`<p style="font-size:12.5px">${c.locked}.</p>`:`<button class="btn--link" data-set="e1x=${open?-1:i}">${b} branches · ${n} skills ${open?"▴":"▾"}</button>`}
   ${open?Object.entries(c.sk).map(e=>`<div><div class="eyebrow">${e[0]}</div><div class="row" style="gap:6px;margin-top:4px">${e[1].map(s=>`<span class="tag">${s}</span>`).join("")}</div></div>`).join(""):""}
   ${c.prog60&&eng()?bar(60):""}
-  <div class="row">${lk?`<button class="btn" data-go="E2" data-set="e2s=locked">See what unlocks it</button>`:`${go("U1",c.prog60&&eng()?"Continue":"Start course","btn btn--pri")}<button class="btn" data-go="E2" data-set="e2s=${c.prog60&&eng()?"progress":i===1?"partial":"avail"}">Details</button>`}</div></div></div>`;
+  <div class="row">${lk?`<button class="btn" data-go="E2" data-set="e2s=locked">See what unlocks it</button>`:c.wk?`<button class="btn btn--pri" data-go="U6" data-set="u6w=1">Start course</button><button class="btn" data-go="E2" data-set="e2s=evpc">Details</button>`:`${go("U1",c.prog60&&eng()?"Continue":"Start course","btn btn--pri")}<button class="btn" data-go="E2" data-set="e2s=${c.prog60&&eng()?"progress":i===1?"partial":"avail"}">Details</button>`}</div></div></div>`;
 }
 const SCR={};
 /* ================= V ================= */
 SCR.V1=()=>({doc:true,html:`<div class="wf">
 <div><span class="eyebrow">Prospect Portal · wireframes v1 · 1 Dec 2026</span><h3>What's here</h3></div>
 <p class="lede">The prospect and learner side of the Prospect Portal, rebuilt from the Figma Make prototype as grey-box wireframes. 150 prototype states collapse to 47 screens; states that only differ by data are now switchers.</p>
+<div class="callout info"><b>Updated 9 Dec</b><p>EVPC 100 Ecoliteracy, published from Laika (Laika B3), is now in Courses (E1, E2) as a free, full five-week course, with its own player screens: a week (U6) and an assignment (U7).</p></div>
 <p>Mobile first. Every portal screen draws in a phone frame by default; use <b>Device</b> above to see the desktop layout. <b>Persona</b> changes every screen at once (Explorer, Onboarded, Engaged). <b>Personality</b> shows the intended personalization, where the prototype hard-coded Guardian everywhere. Screen-level switchers sit above each frame.</p>
 <div class="legend"><span><span class="src m">S##</span>Traces to a prototype state</span><span><span class="src d">Decided · 1 Dec</span>Agreed in this round</span><span><span class="src p">Proposed</span>Claude's proposal, not yet reviewed</span><span><span class="src q">Open</span>Needs a decision</span><span><span class="src x">Defect fixed</span>Prototype bug, drawn as intended</span></div>
 <h4>Decisions this round</h4>
@@ -633,12 +664,12 @@ SCR.E1=()=>({ctl:eng()||S.persona==="onb"?[sw("Expanded card","e1x",[[-1,"None"]
  html:frame({mode:"portal",nav:"E1",body:`<h3>Courses</h3>
 ${exp()?`<div class="callout info"><p>Answer the eight questions to see which courses match how you learn. You can still start any course now.</p>${go("O3","Answer now","btn--link")}</div>`:`<p>Free micro-courses that earn badges, skill points and transferable credit. Ordered for your ${pers().st} learning style.</p>`}
 <div class="switcher"><button aria-pressed="true">All</button><button>In progress</button><button>Completed</button></div>
-<div class="cgrid">${[pers().course,...[0,1,2,3,4].filter(i=>i!==pers().course)].map((i,n)=>courseCard(i,n===0&&!exp())).join("")}</div>`}),
- notes:[`${pr("S34–S37")} Persona drives the framing. Expand a card to see skills by branch.`,`${P} Explorer can open and start unlocked courses. The prototype locked everything for Explorers, which blocks the very thing that converts a browser.`,`${X} In-progress course now shows its 60%; the prototype stored it but didn't display it.`,`${X} Locked courses show their prerequisite and open details. The prototype hid both.`,`${D} Catalog is published from Laika. Course title, hours, credit, badge and skills come from the course record there.`]});
+<div class="cgrid">${[pers().course,...[0,1,2,3,4].filter(i=>i!==pers().course),EVPC].map((i,n)=>courseCard(i,n===0&&!exp())).join("")}</div>`}),
+ notes:[`${pr("S34–S37")} Persona drives the framing. Expand a card to see skills by branch.`,`${P} Explorer can open and start unlocked courses. The prototype locked everything for Explorers, which blocks the very thing that converts a browser.`,`${X} In-progress course now shows its 60%; the prototype stored it but didn't display it.`,`${X} Locked courses show their prerequisite and open details. The prototype hid both.`,`${D} Catalog is published from Laika. Course title, hours, credit, badge and skills come from the course record there.`,`${D9} <b>EVPC 100 Ecoliteracy is the first course published here from Laika</b> (Laika B3), and the only one so far. It’s the whole five-week course, free. Its card says “Full course” and shows weeks, not hours.`,`${Q} Where should a full course sit among micro-courses: in the same list, or on its own shelf? Drawn last in the list.`]});
 
-SCR.E2=()=>{const i=S.e2s==="locked"?3:S.e2s==="progress"?2:S.e2s==="partial"?1:pers().course,c=COURSES[i],lk=S.e2s==="locked",pg=S.e2s==="progress";
+SCR.E2=()=>{if(S.e2s==="evpc")return evpcDetails();const i=S.e2s==="locked"?3:S.e2s==="progress"?2:S.e2s==="partial"?1:pers().course,c=COURSES[i],lk=S.e2s==="locked",pg=S.e2s==="progress";
 const back={courses:["E1","Courses"],career:["E6","Career"],home:["H1","Home"]}[S.e2f];
-return{ctl:[sw("Status","e2s",[["avail","Available"],["partial","Fewer sections"],["progress","In progress"],["locked","Locked"]]),sw("Came from","e2f",[["courses","Courses"],["career","Career"],["home","Home"]])],
+return{ctl:[sw("Status","e2s",[["avail","Available"],["partial","Fewer sections"],["progress","In progress"],["locked","Locked"],["evpc","EVPC 100 (from Laika)"]]),sw("Came from","e2f",[["courses","Courses"],["career","Career"],["home","Home"]])],
  html:frame({mode:"portal",nav:"E1",body:`${go(back[0],"← "+back[1],"btn--link")}
 <div><div class="eyebrow">${c.cat}</div><h3>${c.t}</h3><p class="num">${c.code} · ${c.h} hours · ${c.c} transferable credit · Free</p><p style="font-size:12.5px">Counts toward ${c.prog}</p></div>
 ${pg?`<div class="stack" style="gap:4px"><div class="row" style="justify-content:space-between;font-size:12px"><span>Module 2 of 4 · Explore</span><span>60%</span></div>${bar(60)}</div>`:""}
@@ -727,6 +758,24 @@ ${adv?una("Your "+pers().n+" profile lines up well with this area. Start with a 
 </div></div>`}),
  notes:[`${pr("S54–S56")} One template; the state switcher matches K1's highlighted skill.`,`${X} Course View and Share now go somewhere; they were inert.`,`${P} The lock states its rule ("two Applied skills reach 10") and names the nearest skills. The prototype said only "start with Foundational skills".`,`${Q} Is the lock real or advisory? The prototype let anyone start Advanced content anyway.`]};};
 
+/* EVPC 100, published from Laika */
+function evpcDetails(){const c=COURSES[EVPC];
+return{ctl:[sw("Status","e2s",[["avail","Available"],["partial","Fewer sections"],["progress","In progress"],["locked","Locked"],["evpc","EVPC 100 (from Laika)"]])],
+ html:frame({mode:"portal",nav:"E1",body:`${go("E1","← Courses","btn--link")}
+${img("EVPC 100 course photo",130)}
+<div><div class="eyebrow">${c.cat}</div><h3>${c.t}</h3><p class="num">${c.code} · ${c.wk} weeks · Free · Full course</p><p style="font-size:12.5px">Designed by Dr. Jennifer Cartier and Chris Malmberg</p></div>
+<div class="cols"><div>
+<div class="panel"><div class="panel-h"><h4>About this course</h4></div><div class="panel-b"><p>${c.d}</p></div></div>
+<div class="panel"><div class="panel-h"><h4>By the end, you’ll be able to</h4></div><div class="panel-b">${c.outs.map((o,n)=>`<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="pt">${n+1}</span><p style="font-size:13px">${o}</p></div>`).join("")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Week by week</h4><span class="eyebrow">5 weeks</span></div><div class="panel-b">${EVPCW.map((w,n)=>`<div class="row" style="flex-wrap:nowrap;align-items:flex-start">${img("EVPC week "+(n+1)+" photo",44).replace('style="height:44px"','style="height:44px;width:64px;flex:0 0 auto"')}<div><b style="font-size:13px">Week ${n+1}</b><p style="font-size:12.5px">${w.q}</p></div></div>`).join("")}</div></div>
+</div><div>
+<div class="panel"><div class="panel-h"><h4>Skills you'll build</h4></div><div class="panel-b">${Object.entries(c.sk).map(e=>`<div><div class="eyebrow">${e[0]}</div><div class="row" style="gap:6px;margin-top:4px">${e[1].map(s=>`<button class="tag" data-go="K2" style="cursor:pointer">${s}</button>`).join("")}</div></div>`).join("")}</div></div>
+<div class="panel"><div class="panel-h"><h4>Badge and credit</h4></div><div class="panel-b"><p style="font-size:12.5px"><b>${c.badge}</b> is awarded to students taking the course for credit. In the portal, finishing earns skill points.</p><p style="font-size:12.5px">Whether finishing here counts toward credit when you enroll isn’t decided yet.</p></div></div>
+<div class="panel"><div class="panel-h"><h4>Not in the free version</h4></div><div class="panel-b"><p style="font-size:12.5px">Class discussions happen in the for-credit course, with classmates and an instructor.</p>${go("R4","Talk to admissions about taking it for credit","btn--link")}</div></div>
+</div></div>
+<div class="panel" style="position:sticky;bottom:0"><div class="panel-b" style="flex-direction:row;align-items:center;justify-content:space-between"><span class="num" style="font-size:12.5px">Free · ${c.wk} weeks</span><button class="btn btn--pri" data-go="U6" data-set="u6w=1">Start course</button></div></div>`}),
+ notes:[`${D9} <b>Published from Laika</b> (Laika B3). Title, description, outcomes, weeks and designers come from the Laika course record for EVPC 100.`,`${D9} The whole course is free here. Only sections Laika publishes to the Portal appear: pages, assignments, the quiz and the course project. Discussions, the Turnitin practice and the badge are Canvas-only, as Laika’s compatibility report says.`,`${P} Skills are mapped from the course outcomes: O1 to Ecology & Ecosystem Science, O2 to Critical & Systems Thinking, O3 to Stakeholder Engagement. Laika has no field for portal skills yet.`,`${Q} Does finishing EVPC 100 free in the portal count as credit when a prospect enrolls? If so, how much?`,`${Q} Who reads written work in a free full course? U7 draws a self-check against the rubric.`]};}
+
 /* ================= U ================= */
 function player(step,body,foot){const c=COURSES[pers().course];
  return frame({mode:"flow",head:`${go("E2","← Exit","btn--link")}<span style="font-size:12.5px;font-weight:600;flex:1;text-align:center">${c.t}</span>${go("E2","Save and exit","btn--link").replace('data-go="E2"','data-go="E2" data-set="e2s=progress"')}`,
@@ -767,6 +816,32 @@ ${st!=="q"?`<div class="callout ${st==="correct"?"good":"stop"}"><b>${st==="corr
 st==="q"?`<button class="btn btn--pri btn--block">Check answer</button>`:st==="pass"?go("U5","Finish course","btn btn--pri btn--block"):st==="fail"?`<button class="btn btn--pri btn--block" data-set="u4=q">Retake the check</button>`:`<button class="btn btn--pri btn--block">Next question</button>`),
  notes:[pr("S108–S111")+" Five questions, pass at 4, unlimited retakes.",`${X} The fail screen said "Review your answers below" and showed none. It now lists what was missed with the right answer.`,`${P} Options are a radio group; feedback is announced.`,`${D} Questions come from the Assess section in Laika (multiple choice, multiple answer, matching).`]};};
 
+function evpcHead(){return `${go("E2","← Exit","btn--link").replace('data-go="E2"','data-go="E2" data-set="e2s=evpc"')}<span style="font-size:12.5px;font-weight:600;flex:1;text-align:center">EVPC 100 · Ecoliteracy</span>${go("E2","Save and exit","btn--link").replace('data-go="E2"','data-go="E2" data-set="e2s=evpc"')}`;}
+SCR.U6=()=>{const w=Math.min(5,Math.max(1,+S.u6w||1)),W=EVPCW[w-1];
+return{ctl:[sw("Week","u6w",[[1,"Week 1"],[2,"Week 2"],[3,"Week 3"],[4,"Week 4"],[5,"Week 5"]])],
+ html:frame({mode:"flow",head:evpcHead(),
+ body:`<div class="stepper">${EVPCW.map((x,i)=>`<span class="${i+1<w?"done":i+1===w?"on":""}">${i+1<w?"✓ ":""}Week ${i+1}</span>`).join("")}</div>
+${img("EVPC week "+w+" photo",110)}
+<div class="eyebrow">Week ${w} of 5</div><h3>${W.q}</h3><p class="lede">${W.intro}</p>
+${img("Video · Week "+w+" overview · with transcript",120)}
+<div class="panel"><div class="panel-h"><h4>Weekly objectives</h4></div><div class="panel-b"><ul style="margin:0;padding-left:18px;font-size:13px">${W.obj.map(o=>`<li>${o}</li>`).join("")}</ul></div></div>
+<div class="panel"><div class="panel-h"><h4>This week</h4></div><div class="panel-b">${W.items.map(it=>`<div class="kv"><span>${it[2]?`<button class="btn--link" data-go="U7" style="padding:0;text-align:left">${it[0]}</button>`:`<b style="font-size:13px;font-weight:500">${it[0]}</b>`}<br><span class="k">${it[1]}</span></span></div>`).join("")}</div></div>
+${W.left?`<p style="font-size:12px">${W.left} ${/ and /.test(W.left)?"are":"is"} part of the for-credit course, with classmates and an instructor.</p>`:""}`,
+ foot:w<5?`<button class="btn btn--pri btn--block" data-set="u6w=${w+1}">Continue to Week ${w+1}</button>`:`<button class="btn btn--pri btn--block" data-go="E2" data-set="e2s=evpc">Finish the course</button>`}),
+ notes:[`${D9} The player for a full course published from Laika (Laika B3, Laika M4). Steps are weeks rather than Read, Explore, Reflect, Assess. Each week opens with its overview page, built from Laika’s blocks.`,`${D9} Week text, objectives and items are EVPC 100’s own, as brought in from Canvas. Use the Week switcher above.`,`${P} Sections that only work in Canvas are named in one line under the week, so a prospect knows the for-credit course has more. Nothing is silently missing.`,`${Q} Can a prospect jump ahead to any week, or do weeks open in order?`]};};
+SCR.U7=()=>{const done=S.u7==="done";
+return{ctl:[sw("State","u7",[["write","Writing"],["done","Submitted"]])],
+ html:frame({mode:"flow",head:evpcHead(),
+ body:`<div class="eyebrow">Week 2 · Assignment</div><h3>Connecting a Local Problem to the Planetary Boundaries Framework</h3>
+${done?`<div class="callout good"><b>Saved to your profile</b><p>In the for-credit course an instructor grades this. Here, you checked it yourself against what instructors look for.</p></div>
+<div class="panel"><div class="panel-h"><h4>Skill points</h4><span class="num">+6</span></div><div class="panel-b"><div class="kv"><span>Critical & Systems Thinking</span><span class="num">+3</span></div><div class="kv"><span>Stakeholder Engagement</span><span class="num">+3</span></div></div></div>`
+:`<p style="font-size:13px"><b>Part A.</b> In 3–6 sentences, describe how the P22 problem is connected to two of the planetary boundaries, and how those two boundaries are connected to each other.</p>
+<p style="font-size:13px"><b>Part B.</b> For two parties in the Waukee, Iowa water quality case (a farmer, Kettlestone Developers, or a health food store owner), fill in what they want, what they don’t want, and how they add to the problem and the solution.</p>
+<p style="font-size:13px"><b>Part C.</b> In a paragraph, reflect on how thinking about different parties changed your understanding of the problem.</p>
+<div class="field"><label for="u7t">Your answer</label><textarea id="u7t">Part A. P22 lived in Griffith Park, cut off by the 101 and 405 freeways…</textarea><span class="hint num">164 words · saved as a draft</span></div>
+<div class="panel"><div class="panel-h"><h4>Check your work</h4></div><div class="panel-b">${["You connect P22’s problem to two planetary boundaries","You explain how those boundaries affect each other","Your table shows each party’s point of view","You reflect on how perspectives changed your thinking","You write clearly, in your own words"].map(t=>`<label class="row" style="flex-wrap:nowrap;font-size:13px"><input type="checkbox"> ${t}</label>`).join("")}</div></div>`}`,
+ foot:done?`<button class="btn btn--pri btn--block" data-go="U6" data-set="u6w=2">Back to Week 2</button>`:`<button class="btn btn--pri btn--block" data-set="u7=done">Save my answer</button>`}),
+ notes:[`${D9} The Week 2 Assignment as Laika publishes it to the Portal (Laika A4). The instructions are the course’s own.`,`${P} “Check your work” is the assignment’s five rubric rows, written for the learner. With no instructor in the free course, the learner checks their own answer.`,`${Q} Who reads written work in a free full course, if anyone? And does it carry over if the prospect enrolls?`]};};
 SCR.U5=()=>{const c=COURSES[pers().course];return{html:player(4,`<div style="text-align:center" class="stack">${img("Badge",90).replace('style="height:90px"','style="height:90px;width:90px;margin:0 auto"')}<div class="eyebrow">Badge earned</div><h3>${c.badge}</h3><p>1 Dec 2026</p></div>
 <div class="panel"><div class="panel-b"><div class="row" style="justify-content:space-between"><b>${c.c} transferable credit</b><span class="num">${c.c} of 3</span></div><p style="font-size:12.5px">Counts toward ${c.prog}. 3 credits from portal courses can be applied when you enroll.</p>${bar(8)}</div></div>
 <div class="panel"><div class="panel-h"><h4>Skill points</h4><span class="num">+19</span></div><div class="panel-b">${[["Field Research & Lab Techniques",7],["Wildlife Monitoring",5],["Scientific Documentation",5],["GPS Navigation",2]].map(s=>`<div class="kv"><span>${s[0]}</span><span class="num">+${s[1]}</span></div>`).join("")}${go("K1","View in Skill Tree","btn--link")}</div></div>
