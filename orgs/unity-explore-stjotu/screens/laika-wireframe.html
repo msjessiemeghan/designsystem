@@ -260,6 +260,9 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
 .ccard{border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;background:var(--paper);text-align:left;cursor:pointer;padding:0;}
 .ccard:hover{border-color:var(--line-strong);}
+.img.hero{height:170px;border:1px dashed var(--line-strong);border-radius:var(--r);background:var(--fill);display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--ink-3);}
+.mod-h .img.thumb{flex:0 0 72px;height:44px;border:1px dashed var(--line-strong);border-radius:4px;background:var(--fill);display:grid;place-items:center;font-family:var(--mono);font-size:8px;color:var(--ink-3);overflow:hidden;text-align:center;}
+.mod-h:has(.thumb){justify-content:flex-start;flex-wrap:nowrap;}
 .ccard .img{height:84px;background:var(--fill);border-bottom:1px dashed var(--line-strong);display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--ink-3);}
 .ccard .b{padding:12px;display:flex;flex-direction:column;gap:6px;}
 .ccard b{font-size:13.5px;font-weight:600;}
@@ -1033,7 +1036,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     <button aria-pressed="true">All</button><button aria-pressed="false">For credit</button><button aria-pressed="false">Short courses</button><button aria-pressed="false">Environmental Science</button><button aria-pressed="false">Business</button>
   </div>
   <div class="cards">
-    <button class="ccard" data-goto="C2"><span class="img">IMAGE</span><span class="b"><b>EVPC 100 — Ecoliteracy</b><p>Build the empathy and systems thinking it takes to tackle environmental problems, starting with a cougar in Los Angeles.</p><span class="meta"><span class="chip">For credit</span><span class="chip">5 weeks</span></span></span></button>
+    <button class="ccard" data-goto="C2"><span class="img">EVPC 100 course photo</span><span class="b"><b>EVPC 100 — Ecoliteracy</b><p>Build the empathy and systems thinking it takes to tackle environmental problems, starting with a cougar in Los Angeles.</p><span class="meta"><span class="chip">For credit</span><span class="chip">5 weeks</span></span></span></button>
     <button class="ccard"><span class="img">IMAGE</span><span class="b"><b>BIOL 201 — Ecology</b><p>How populations, communities, and ecosystems interact and change.</p><span class="meta"><span class="chip">3 credits</span><span class="chip">15 weeks</span></span></span></button>
     <button class="ccard"><span class="img">IMAGE</span><span class="b"><b>Budgeting for a Renewable Energy Company</b><p>Build a first-year budget for a small solar installer.</p><span class="meta"><span class="chip">Short course</span><span class="chip">2 hours</span></span></span></button>
     <button class="ccard"><span class="img">IMAGE</span><span class="b"><b>ENVS 110 — Intro to Environmental Science</b><p>The systems behind today's environmental problems.</p><span class="meta"><span class="chip">3 credits</span><span class="chip">15 weeks</span></span></span></button>
@@ -1045,6 +1048,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
 <section data-screen="C2">
 <div class="wf">
   <div class="wf-nav"><span data-goto="C1" style="cursor:pointer">Browse</span><span>My learning</span></div>
+  <span class="img hero">EVPC 100 course photo</span>
   <span class="eyebrow">Environmental Professional Core · 5 weeks · Fall 2026</span>
   <h3>EVPC 100 — Ecoliteracy</h3>
   <p class="lede">We are living in an era of unprecedented environmental challenges, including water scarcity, climate change and loss of biodiversity. In this first course, you’ll learn the cycles that sustain life on Earth and practise two key ecoliteracy skills: empathy and systems thinking.</p>
@@ -1059,11 +1063,11 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
 
   <div class="stack">
     <h4>How the course runs</h4>
-    <div class="mod"><div class="mod-h"><b>Week 1 — How can perspective-taking and empathy help solve environmental problems?</b></div><div class="item"><span class="name">Introductions</span><span class="chip">Complete / incomplete</span></div><div class="item"><span class="name">Discussion: The Role of Empathy in Environmental Problem-Solving</span><span class="chip">30 pts</span></div></div>
-    <div class="mod"><div class="mod-h"><b>Week 2 — What environmental problems are the most pressing?</b></div><div class="item"><span class="name"><button data-goto="C3">Assignment: Connecting a Local Problem to the Planetary Boundaries Framework</button></span><span class="chip">20 pts</span></div><div class="item"><span class="name"><button data-goto="C6">Week 2 Quiz</button></span><span class="chip">25 pts</span></div></div>
-    <div class="mod"><div class="mod-h"><b>Week 3 — How are human activities creating environmental problems?</b></div><div class="item"><span class="name">Discussion: Human Activities and Unsustainability</span><span class="chip">30 pts</span></div><div class="item"><span class="name">Practice Using Turnitin</span><span class="chip">Practice</span></div></div>
-    <div class="mod"><div class="mod-h"><b>Week 4 — How do you tackle wicked environmental problems?</b></div><div class="item"><span class="name">Part A: Case Analysis</span><span class="chip">25 pts</span></div><div class="item"><span class="name">Part B: Your Course Project Scenario</span><span class="chip">25 pts</span></div></div>
-    <div class="mod"><div class="mod-h"><b>Week 5 — How can we use stories to help solve challenging environmental problems?</b></div><div class="item"><span class="name">Gallery Discussion: Learning from Good Environmental Storytellers</span><span class="chip">15 pts</span></div><div class="item"><span class="name">Course Project: Environmental Sustainability Story and Reflection</span><span class="chip">100 pts</span></div></div>
+    <div class="mod"><div class="mod-h"><span class="img thumb">EVPC week 1 photo</span><b>Week 1 — How can perspective-taking and empathy help solve environmental problems?</b></div><div class="item"><span class="name">Introductions</span><span class="chip">Complete / incomplete</span></div><div class="item"><span class="name">Discussion: The Role of Empathy in Environmental Problem-Solving</span><span class="chip">30 pts</span></div></div>
+    <div class="mod"><div class="mod-h"><span class="img thumb">EVPC week 2 photo</span><b>Week 2 — What environmental problems are the most pressing?</b></div><div class="item"><span class="name"><button data-goto="C3">Assignment: Connecting a Local Problem to the Planetary Boundaries Framework</button></span><span class="chip">20 pts</span></div><div class="item"><span class="name"><button data-goto="C6">Week 2 Quiz</button></span><span class="chip">25 pts</span></div></div>
+    <div class="mod"><div class="mod-h"><span class="img thumb">EVPC week 3 photo</span><b>Week 3 — How are human activities creating environmental problems?</b></div><div class="item"><span class="name">Discussion: Human Activities and Unsustainability</span><span class="chip">30 pts</span></div><div class="item"><span class="name">Practice Using Turnitin</span><span class="chip">Practice</span></div></div>
+    <div class="mod"><div class="mod-h"><span class="img thumb">EVPC week 4 photo</span><b>Week 4 — How do you tackle wicked environmental problems?</b></div><div class="item"><span class="name">Part A: Case Analysis</span><span class="chip">25 pts</span></div><div class="item"><span class="name">Part B: Your Course Project Scenario</span><span class="chip">25 pts</span></div></div>
+    <div class="mod"><div class="mod-h"><span class="img thumb">EVPC week 5 photo</span><b>Week 5 — How can we use stories to help solve challenging environmental problems?</b></div><div class="item"><span class="name">Gallery Discussion: Learning from Good Environmental Storytellers</span><span class="chip">15 pts</span></div><div class="item"><span class="name">Course Project: Environmental Sustainability Story and Reflection</span><span class="chip">100 pts</span></div></div>
   </div>
   <div class="callout"><h4>Recognize Affected Parties badge</h4><p>Pass the Week 2 Assignment, the Week 4 Case Analysis and the Course Project to unlock it.</p></div>
 </div>
