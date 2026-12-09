@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.5",
+  "version": "0.8.6",
   "updated": "2026-12-09",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -37,7 +37,7 @@
       "wireframe": "screens/applicant-to-student-wireframe.html",
       "count": 41,
       "audience": "applicant-student",
-      "updated": "2026-12-02",
+      "updated": "2026-12-09",
       "summary": "From the submitted application to the Student Portal reveal: confirming your place (identity verification, transfer credits), Items for Success, commitment and registration, returning students, the Enrollment Records staff queue, and the developer build map."
     },
     {
@@ -46,7 +46,7 @@
       "wireframe": "screens/financial-aid-wireframe.html",
       "count": 48,
       "audience": "applicant-student",
-      "updated": "2026-12-08",
+      "updated": "2026-12-09",
       "summary": "The applicant aid journey, funding sources (private loans, VA, Military TA), verification flags, the Student Portal aid screen, billing and payment plans, three appeal flows (dependency override, income change, higher costs), and the developer build map."
     },
     {
@@ -55,11 +55,20 @@
       "wireframe": "screens/student-portal-wireframe.html",
       "count": 22,
       "audience": "applicant-student",
-      "updated": "2026-12-04",
-      "summary": "Home, Degree Progress (with registration holds and a what-if for changing major), Transfer Evaluation, Student Support (ADA) and Bachelor's to graduate flows, plus the developer build map."
+      "updated": "2026-12-09",
+      "summary": "Home (with a refund tracker), Degree Progress (with registration holds and a what-if for changing major), Transfer Evaluation, Student Support (ADA) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.6",
+      "date": "2026-12-09",
+      "notes": [
+        "Student Portal Home has a refund tracker. From the second week of the term it shows how much is coming back to the student, where it is (aid paid, refund worked out, sent, arrived), and when to expect it by direct deposit or check. It also appears in the notification bell, and it goes away a few days after the refund arrives.",
+        "Financial Aid screens about disbursement and what you owe now point students to the refund tracker. Student Portal says “refund” where Financial Aid says “excess loan funding”; the two need to settle on one term.",
+        "Every build map now lists the messages each trigger sends students: in-app, push, email and SMS. A new All communications view collects them in one table you can filter by channel and copy for tickets. Messages no screen names yet are marked Proposed for review. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.5",
       "date": "2026-12-09",

@@ -1193,7 +1193,7 @@ document.addEventListener("click",function(e){var b;
 });
 var src=document.getElementById("screenSource"),screensEl=document.getElementById("screens"),notesEl=document.getElementById("notes"),railEl=document.getElementById("rail");
 src.querySelectorAll("[data-screen]").forEach(function(n){screensEl.appendChild(n);});src.remove();
-SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<b>Built for the Salesforce developers, 17 Nov.</b> One map per section of this file: a decision tree, then a trigger table that pairs what the student sees with what the system does. Drawn from the design notes on each screen. <i>Source: Jessie, 17 Nov.</i>", "<b>Back-end names are placeholders, on purpose.</b> Dashed boxes mark the objects, fields and processes Andrew needs to name. Nothing here proposes a schema.", "<b>Status column.</b> Decided: settled in a design note or a stakeholder answer. Build requirement: the behaviour is settled and needs building. Open: waiting on the person named under Open before build. Proposal: suggested, not agreed.", "<b>Keep it in step.</b> When a design note changes a branch or a trigger, update this map in the same edit, or it stops being a source of truth.", "<b>Copy for tickets</b> copies the selected section&rsquo;s trigger table and open items as Markdown, ready to paste into a ticket."];
+SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<b>9 Dec: communications.</b> Every trigger now lists the messages it sends the student, by channel: in-app (the portal and its bell), push, email and SMS. <i>All communications</i>, the last section button, collects every message in this file with its trigger, recipient, sender, timing and status, filters by channel, and copies as Markdown for tickets. <i>In the wireframes</i> means a screen or note already says it is sent. <i>Proposed</i> marks a message a flow clearly needs but no screen names yet: approve or strike each one. Push needs a mobile app or browser push, so every push row is a proposal (Financial Aid called push the future state). Keep it in step: when a screen gains or loses a message, change its trigger here in the same edit. <i>Source: Jessie, 9 Dec.</i>", "<b>Built for the Salesforce developers, 17 Nov.</b> One map per section of this file: a decision tree, then a trigger table that pairs what the student sees with what the system does. Drawn from the design notes on each screen. <i>Source: Jessie, 17 Nov.</i>", "<b>Back-end names are placeholders, on purpose.</b> Dashed boxes mark the objects, fields and processes Andrew needs to name. Nothing here proposes a schema.", "<b>Status column.</b> Decided: settled in a design note or a stakeholder answer. Build requirement: the behaviour is settled and needs building. Open: waiting on the person named under Open before build. Proposal: suggested, not agreed.", "<b>Keep it in step.</b> When a design note changes a branch or a trigger, update this map in the same edit, or it stops being a source of truth.", "<b>Copy for tickets</b> copies the selected section&rsquo;s trigger table and open items as Markdown, ready to paste into a ticket."];
 SCREENS.forEach(function(s){var g=railEl.querySelector('[data-group="'+s.g+'"]');var b=document.createElement("button");b.className="rail-item";b.dataset.goto=s.id;b.innerHTML="<code>"+s.id+"</code><span>"+s.t+"</span>";g.appendChild(b);});
 function idx(id){for(var i=0;i<SCREENS.length;i++){if(SCREENS[i].id===id)return i;}return 0;}
 function chip(w){return w==="you"?'<span class="chip you">Waiting on you</span>':w==="us"?'<span class="chip us">Waiting on us</span>':w==="done"?'<span class="chip done">Complete</span>':'<span class="chip no">Needs help</span>';}
@@ -1395,13 +1395,13 @@ window.BMDATA={file:"Applicant to Student Portal wireframes",ids:{"A1": "Applica
     {q:"Has Enrollment Records flagged a mismatch?",br:[["Yes",{seq:[{sys:"Blocking banner on A3, plus email"},{s:"A5",d:"Check your details"}]}],["No",{end:"Stays under review"}]]},
     {q:"Admission decision?",br:[["Admitted",{s:"A4",d:"Confirm your place checklist"}],["Denied, waitlisted, conditional or incomplete",{end:"Not designed yet"}]]}]}]]}]},
  triggers:[
-  {when:"Student presses Submit in the web app",fe:"A1 with the journey ahead and one action: open my portal. Email with the same link.",be:"Run the record match (see Returning). Create the portal login so no applicant is left without a community user.",scr:["A1","R1"],st:"build"},
-  {when:"Student creates a login on A2",fe:"Password rules check off live: 12+ characters, a mix, not their name, not leaked. Sign-in link option.",be:"Create the community user against the personal email. Rules must match the identity provider: {{password policy}}.",scr:["A2"],st:"open"},
-  {when:"A Portico import error or an Enrollment Records flag exists",fe:"Banner at the top of A3, above everything, until fixed. Email opens A5 with the flagged fields.",be:"One open request per student; a second flag adds to it.",scr:["A3","A5","S1"],st:"build"},
-  {when:"Student corrects name, date of birth or SSN on A5",fe:"Ends in Waiting on us, not Done.",be:"Save to Salesforce and notify Enrollment Records (S2). Portico does not resync these; staff update Portico by hand.",scr:["A5","S2"],st:"decided"},
+  {when:"Student presses Submit in the web app",fe:"A1 with the journey ahead and one action: open my portal. Email with the same link.",be:"Run the record match (see Returning). Create the portal login so no applicant is left without a community user.",scr:["A1","R1"],st:"build",cm:[{ch:["email"],m:"Open your portal: the same link as A1",by:"Admissions",w:"Right after submitting",st:"shown",to:"Personal email"}]},
+  {when:"Student creates a login on A2",fe:"Password rules check off live: 12+ characters, a mix, not their name, not leaked. Sign-in link option.",be:"Create the community user against the personal email. Rules must match the identity provider: {{password policy}}.",scr:["A2"],st:"open",cm:[{ch:["email"],m:"Sign-in link, when the student asks for one instead of a password",by:"System",w:"On request",st:"shown",to:"Personal email"}]},
+  {when:"A Portico import error or an Enrollment Records flag exists",fe:"Banner at the top of A3, above everything, until fixed. Email opens A5 with the flagged fields.",be:"One open request per student; a second flag adds to it.",scr:["A3","A5","S1"],st:"build",cm:[{ch:["inapp","email"],m:"Check your details: banner on A3, and an email that opens A5 with the flagged fields",by:"Enrollment Records",w:"When the flag is sent",st:"shown"}]},
+  {when:"Student corrects name, date of birth or SSN on A5",fe:"Ends in Waiting on us, not Done.",be:"Save to Salesforce and notify Enrollment Records (S2). Portico does not resync these; staff update Portico by hand.",scr:["A5","S2"],st:"decided",cm:[{ch:["inapp"],m:"Waiting on us on A5",by:"Enrollment Records",w:"On save",st:"shown"},{ch:["inapp","email"],m:"Your details are updated",by:"Enrollment Records",w:"When staff finish in Portico",st:"proposal"}]},
   {when:"Student corrects the address on A5",fe:"Ends in Done.",be:"Save and resync to Portico automatically.",scr:["A5"],st:"decided"},
   {when:"A name has accents or special characters",fe:"Never shown as an error.",be:"Normalize in the integration before the record reaches Portico.",scr:["A5","B1"],st:"build"},
-  {when:"Admission decision is recorded",fe:"A3 becomes A4; email.",be:"Status change on {{Application.Status}}.",scr:["A3","A4"],st:"decided"},
+  {when:"Admission decision is recorded",fe:"A3 becomes A4; email.",be:"Status change on {{Application.Status}}.",scr:["A3","A4"],st:"decided",cm:[{ch:["inapp","email"],m:"Your application is reviewed: A4, and an email",by:"Admissions",w:"When the decision is recorded",st:"shown",to:"Personal email"}]},
   {when:"Applicant starts optional head-start tasks before a decision",fe:"Plan how you’ll pay and Transfer credits open early from A3.",be:"Their progress carries into A4’s checklist.",scr:["A3","B5","B6"],st:"decided"}],
  open:["Denied, waitlisted, conditionally admitted and incomplete outcomes aren’t mapped. Owner: Admissions / Recruitment.","Password rules and a leaked-password check. Owner: IT.","Whether the last name resyncs to Portico; A5 carries a switch for both answers. Owner: Shawn Plante.","Can students change an SSN themselves before verification, or only with proof?"]},
 
@@ -1413,12 +1413,12 @@ window.BMDATA={file:"Applicant to Student Portal wireframes",ids:{"A1": "Applica
   {s:"B5",d:"Earned credit elsewhere?"},{q:"Answer?",br:[["College, both, or not sure",{end:"Transfer section ([[E1]])"}],["Military",{end:"Transfer section ([[E2]])"}],["No",{s:"B6"}]]},
   {s:"B7",d:"Routes into the Financial Aid file"}]},
  triggers:[
-  {when:"Student leaves any step part-way",fe:"A4 says where they left off and its button opens that exact screen.",be:"Save the last completed screen per step: {{Onboarding step.Last screen}}.",scr:["A4"],st:"build"},
+  {when:"Student leaves any step part-way",fe:"A4 says where they left off and its button opens that exact screen.",be:"Save the last completed screen per step: {{Onboarding step.Last screen}}.",scr:["A4"],st:"build",cm:[{ch:["email"],m:"Pick up where you left off",by:"Admissions",w:"{{3}} days after the last activity, once",st:"proposal",to:"Personal email"}]},
   {when:"Student edits a checked field on B1 before ID verification",fe:"Saves; hint says changes need a document after verification.",be:"Save and notify Enrollment Records, as A5.",scr:["B1"],st:"build"},
   {when:"Student edits a checked field after ID verification",fe:"Routes to a person.",be:"Until document upload exists in the portal.",scr:["B1"],st:"decided"},
-  {when:"Student starts verification",fe:"Veriff opens over the page; no new tab.",be:"Create the session server-side with the student’s record ID and prefilled name. The API key never reaches the browser.",scr:["B3"],st:"build"},
+  {when:"Student starts verification",fe:"Veriff opens over the page; no new tab.",be:"Create the session server-side with the student’s record ID and prefilled name. The API key never reaches the browser.",scr:["B3"],st:"build",cm:[{ch:["sms"],m:"Veriff sends the camera steps to the student’s phone",by:"Veriff",w:"When the student asks for the phone handoff",st:"shown"}]},
   {when:"Veriff reports finished or cancelled",fe:"B4 Checking, or Not finished. Neither is the decision.",be:"Store the session event only.",scr:["B4"],st:"build"},
-  {when:"Veriff decision arrives",fe:"B4 shows the matching state. Try again leads with the plain-language fix for the reason code.",be:"Store the decision and reason: {{Veriff result}}. Compare the extracted name and date of birth with the record; flag differences internally, never to the student for Jake vs Jacob.",scr:["B4"],st:"build"},
+  {when:"Veriff decision arrives",fe:"B4 shows the matching state. Try again leads with the plain-language fix for the reason code.",be:"Store the decision and reason: {{Veriff result}}. Compare the extracted name and date of birth with the record; flag differences internally, never to the student for Jake vs Jacob.",scr:["B4"],st:"build",cm:[{ch:["inapp","email"],m:"Identity verified, or try again, with what to do",by:"Enrollment Records",w:"When Veriff decides",st:"shown",to:"Personal email"}]},
   {when:"Student answers B5",fe:"Routes to E1, E2 or B6.",be:"Save the answer.",scr:["B5"],st:"decided"},
   {when:"Student answers B6 and B7",fe:"Same component as Financial Aid A1/A2.",be:"Save on the academic enrollment record, not the application.",scr:["B6","B7"],st:"build"}],
  open:["Which Veriff results Unity’s plan returns, and whether the desktop-to-phone handoff works inside the embedded flow. Owner: Veriff solutions engineer.","Terminal failure, manual review and fraud states for Veriff.","The exact conditions for a program change to route to an advisor. Owner: Advisors."]},
@@ -1446,13 +1446,13 @@ window.BMDATA={file:"Applicant to Student Portal wireframes",ids:{"A1": "Applica
   {when:"Student tries to register without a verified ID",fe:"Card says the ID is being checked, not a dead button.",be:"Registration requires a verified ID. Financial aid and transfer credits don’t block it.",scr:["D2"],st:"decided"},
   {when:"Student acknowledges the Catalog and Handbook",fe:"Register unlocks.",be:"Store the catalog edition on the student record and link Documents to that frozen version, never the latest.",scr:["D3"],st:"build"},
   {when:"Student registers",fe:"D4: what happens before day one, and the one-hour Unity Account expectation.",be:"Trigger Unity Account setup in IT. Canvas access follows the Unity Account.",scr:["D3","D4"],st:"build"},
-  {when:"Unity Account is ready",fe:"D5 panel moves from Setting up to Ready, then Switched.",be:"Notify the student; {{account status}}.",scr:["D5","D6"],st:"open"},
-  {when:"A balance is due",fe:"Notification at the top of the portal home, above everything.",be:"Read from Billing (Financial Aid P5).",scr:["D5"],st:"decided"},
+  {when:"Unity Account is ready",fe:"D5 panel moves from Setting up to Ready, then Switched.",be:"Notify the student; {{account status}}.",scr:["D5","D6"],st:"open",cm:[{ch:["inapp","email"],m:"Your Unity Account is ready, with how to sign in",by:"IT",w:"When the account is created",st:"shown",to:"Personal email"}]},
+  {when:"A balance is due",fe:"Notification at the top of the portal home, above everything.",be:"Read from Billing (Financial Aid P5).",scr:["D5"],st:"decided",cm:[{ch:["inapp"],m:"Balance due, at the top of the portal home",by:"Bursar’s Office",w:"On sign-in",st:"shown"},{ch:["email","sms"],m:"Payment alert (see the Financial Aid build map: Any payment alert)",by:"Bursar’s Office",w:"When the balance is due",st:"shown"}]},
   {when:"Onboarding left follow-ups",fe:"Computer, payment, aid and writing items carry forward as tasks.",be:"Create tasks from the onboarding answers.",scr:["D5"],st:"build"},
-  {when:"Six days without course activity is approaching",fe:"D7 Inactivity risk state with a countdown.",be:"Read last course activity from {{Canvas}}; administrative withdrawal after six days.",scr:["D7"],st:"open"},
-  {when:"Registration opens, or a term passes without registering",fe:"D7 Registration open or Not registered (the retention screen).",be:"Derive from term registration status.",scr:["D7"],st:"build"},
-  {when:"April–June and next year’s FAFSA isn’t filed",fe:"Seasonal FAFSA warning.",be:"Read FAFSA status for the next aid year.",scr:["D7"],st:"build"},
-  {when:"An appeal is waiting on the student",fe:"Home card, same case state as Financial Aid C8.",be:"Read the case.",scr:["D7"],st:"decided"}],
+  {when:"Six days without course activity is approaching",fe:"D7 Inactivity risk state with a countdown.",be:"Read last course activity from {{Canvas}}; administrative withdrawal after six days.",scr:["D7"],st:"open",cm:[{ch:["inapp"],m:"Days left before administrative withdrawal, on the course card",by:"Advising",w:"Daily from day {{3}}",st:"shown"},{ch:["email","sms"],m:"2 days left to stay enrolled: post or submit something by [date]",by:"Advising",w:"Day {{4}} without activity",st:"proposal"}]},
+  {when:"Registration opens, or a term passes without registering",fe:"D7 Registration open or Not registered (the retention screen).",be:"Derive from term registration status.",scr:["D7"],st:"build",cm:[{ch:["inapp"],m:"Registration task on the portal home",by:"Advising",w:"When registration opens",st:"shown"},{ch:["email"],m:"You’re not registered for [term]: message your advisor",by:"Advising",w:"A term passes without registering",st:"proposal"}]},
+  {when:"April–June and next year’s FAFSA isn’t filed",fe:"Seasonal FAFSA warning.",be:"Read FAFSA status for the next aid year.",scr:["D7"],st:"build",cm:[{ch:["inapp","email"],m:"File your FAFSA for next year",by:"Financial Aid",w:"When the FAFSA opens and before the priority date",st:"shown"}]},
+  {when:"An appeal is waiting on the student",fe:"Home card, same case state as Financial Aid C8.",be:"Read the case.",scr:["D7"],st:"decided",cm:[{ch:["inapp","email"],m:"Your appeal needs something from you",by:"Financial Aid",w:"When the case is waiting on the student",st:"shown"}]}],
  open:["Which date counts as enrolled for choosing the catalog edition: commitment, registration or first day?","Does the personal-email login retire, redirect or stay? Can the two accounts be linked? Owner: IT.","Is Canvas activity fresh enough to drive the countdown? Owner: Percy.","Check “a planned break and not registering are handled differently” with Financial Aid."]},
 
 {k:"E",label:"Transfer credits",scope:"E1–E5",
@@ -1460,9 +1460,9 @@ window.BMDATA={file:"Applicant to Student Portal wireframes",ids:{"A1": "Applica
   {sys:"Provisional evaluation"},{s:"E3",d:"Accepted, maybe, not accepted, with reasons"},{s:"E4",d:"Official transcripts, most valuable first"},{sys:"Official transcripts received; evaluation finalized"},{s:"E5",d:"In Degree Progress"}]},
  triggers:[
   {when:"Student searches for a school",fe:"Search with a manual-entry fallback for foreign or closed schools.",be:"Institution list: {{IPEDS or Clearinghouse}}.",scr:["E1"],st:"open"},
-  {when:"Student uploads an unofficial transcript",fe:"Partial answer quickly, labeled provisional.",be:"Create an evaluation; store the file where Financial Aid F2 can use it too.",scr:["E1","E3"],st:"build"},
-  {when:"A course isn’t accepted",fe:"Shown with its reason, never hidden.",be:"Reason code from the Registrar’s list: {{Course.Rejection reason}}.",scr:["E3","E5"],st:"open"},
-  {when:"Official transcript arrives from the school",fe:"Credit becomes final in Degree Progress.",be:"Finalize the evaluation; post to the degree audit.",scr:["E4","E5"],st:"build"},
+  {when:"Student uploads an unofficial transcript",fe:"Partial answer quickly, labeled provisional.",be:"Create an evaluation; store the file where Financial Aid F2 can use it too.",scr:["E1","E3"],st:"build",cm:[{ch:["inapp","email"],m:"Your transfer estimate is ready",by:"Registrar",w:"When the estimate is done ({{24–48 hours}})",st:"shown"}]},
+  {when:"A course isn’t accepted",fe:"Shown with its reason, never hidden.",be:"Reason code from the Registrar’s list: {{Course.Rejection reason}}.",scr:["E3","E5"],st:"open",cm:[{ch:["inapp","email"],m:"A course didn’t transfer, and why",by:"Registrar",w:"With the evaluation result",st:"proposal"}]},
+  {when:"Official transcript arrives from the school",fe:"Credit becomes final in Degree Progress.",be:"Finalize the evaluation; post to the degree audit.",scr:["E4","E5"],st:"build",cm:[{ch:["inapp","email"],m:"Your official transcript arrived; your credits are applied",by:"Registrar",w:"When the evaluation is complete",st:"shown"}]},
   {when:"Student asks about a decision",fe:"Route to a person, mentioning a syllabus.",be:"Case to the Registrar.",scr:["E5"],st:"open"}],
  open:["Rejection reason codes, ACE credit policy, and the real deadline for official transcripts. Owner: Registrar.","One transcript store shared with Financial Aid F2."]},
 
@@ -1480,12 +1480,12 @@ window.BMDATA={file:"Applicant to Student Portal wireframes",ids:{"A1": "Applica
  triggers:[
   {when:"Student presses Submit or Next in the web app",fe:"A1 says welcome back. Nothing from the record before sign-in.",be:"Match first name, last name, email and phone; date of birth and SSN strongest. Thresholds: {{match thresholds}}.",scr:["R1"],st:"open"},
   {when:"Match is strong",fe:"Sign in to the existing account; A2 skipped.",be:"Create a case in the Returning Students queue with its type from the enrollment status.",scr:["R1","S3"],st:"build"},
-  {when:"Match is possible",fe:"Code to the phone and email on record.",be:"Case type Possible match.",scr:["R1","S3"],st:"build"},
-  {when:"Case status changes",fe:"R3 updates.",be:"Status-driven message to the student, replacing Outlook emails.",scr:["R3"],st:"build"},
+  {when:"Match is possible",fe:"Code to the phone and email on record.",be:"Case type Possible match.",scr:["R1","S3"],st:"build",cm:[{ch:["email","sms"],m:"A one-time code, to the phone and email on record",by:"System",w:"When a possible match is found",st:"shown",to:"Phone and email on record"}]},
+  {when:"Case status changes",fe:"R3 updates.",be:"Status-driven message to the student, replacing Outlook emails.",scr:["R3"],st:"build",cm:[{ch:["inapp","email"],m:"Status update for a returning student (replaces the Outlook emails)",by:"Enrollment Records",w:"Each status change",st:"shown",to:"Personal email"}]},
   {when:"Hold checks run",fe:"One hold at a time, one action each. Additional review never shows its reason.",be:"Automatic checks: match strength, enrollment status, holds, conviction flag, program change.",scr:["R3","S3"],st:"build"},
-  {when:"Case is admitted",fe:"Nothing for the student to do.",be:"Notify IT to reactivate the Unity Account, replacing the shared sheet.",scr:["R3"],st:"build"},
+  {when:"Case is admitted",fe:"Nothing for the student to do.",be:"Notify IT to reactivate the Unity Account, replacing the shared sheet.",scr:["R3"],st:"build",cm:[{ch:["email"],m:"Welcome back, and when the Unity Account is back on",by:"Enrollment Records",w:"When admitted, then when IT reactivates the account",st:"shown",to:"Personal email"}]},
   {when:"Student chooses a return course",fe:"Suggested: the lowest-numbered course in their sequence they haven’t taken. Aid level shown to check.",be:"No auto-registration for returners.",scr:["R5"],st:"decided"},
-  {when:"Any returner continues",fe:"Said up front.",be:"Every returner redoes ID verification, all six Items for Success, and the current catalog and handbook (5 Nov).",scr:["R2","R3"],st:"decided"}],
+  {when:"Any returner continues",fe:"Said up front.",be:"Every returner redoes ID verification, all six Items for Success, and the current catalog and handbook (5 Nov).",scr:["R2","R3"],st:"decided",cm:[{ch:["email"],m:"One reminder when there’s no reply",by:"Enrollment Records",w:"After 14 days without a reply, once",st:"shown",to:"Personal email"}]}],
  open:["Match thresholds. Owner: Shawn Plante.","Is the old Unity Account address reused? Owner: IT.","Prior course history visible before census depends on a fix in progress."]},
 
 {k:"S",label:"Staff",scope:"S1–S3, Enrollment Records",
@@ -1493,9 +1493,9 @@ window.BMDATA={file:"Applicant to Student Portal wireframes",ids:{"A1": "Applica
   {q:"Does the change resync to Portico?",br:[["No: name, date of birth, SSN",{end:"Update Portico by hand, then mark it updated"}],["Yes: address",{end:"Done"}]]},
   {s:"S3",d:"Returning Students queue"}]},
  triggers:[
-  {when:"Staff send a flag on S1",fe:"Student sees the A3 banner and an email that opens A5.",be:"One open request per student; adding a flag joins the open request.",scr:["S1","A5"],st:"build"},
+  {when:"Staff send a flag on S1",fe:"Student sees the A3 banner and an email that opens A5.",be:"One open request per student; adding a flag joins the open request.",scr:["S1","A5"],st:"build",cm:[{ch:["inapp","email"],m:"Check your details: the A3 banner and an email that opens A5",by:"Enrollment Records",w:"When staff send the flag",st:"shown"}]},
   {when:"Student changes a field through A5 or B1",fe:"Shows on S2.",be:"Log the change; name, date of birth and SSN carry Update Portico.",scr:["S2"],st:"build"},
-  {when:"A request goes unopened",fe:"Rises to the top of S2, with a bulk reminder.",be:"Track sent, opened, updated, Portico updated.",scr:["S2"],st:"build"},
+  {when:"A request goes unopened",fe:"Rises to the top of S2, with a bulk reminder.",be:"Track sent, opened, updated, Portico updated.",scr:["S2"],st:"build",cm:[{ch:["email"],m:"Reminder to check your details (bulk, from S2)",by:"Enrollment Records",w:"After 5 days unopened",st:"shown"}]},
   {when:"A returning case arrives",fe:"S3 shows checks already run; staff act on exceptions; self-assign.",be:"One queue, one record type for reapplies and long-term stopouts.",scr:["S3"],st:"build"}],
  open:["Veriff API fields are confirmed pullable but unscheduled. Owner: IT.","Queue name. Owner: Doreen."]},
 
@@ -1506,19 +1506,19 @@ window.BMDATA={file:"Applicant to Student Portal wireframes",ids:{"A1": "Applica
   {s:"A4",d:"Confirm your place; details include program and start term"},{s:"B6",d:"$550 a credit, 15 credits, about $8,250 a year"},{s:"C2",d:"22.5 hours, 10 days, 8-week terms"},
   {s:"D3",d:"First course from the program sequence; program shown"},{s:"D5",d:"Optional second course"},{sys:"Second-course request opens a case for the advisor"}]},
  triggers:[
-  {when:"A graduate application is submitted",fe:"A3 shows Submitted with two tasks: report GPA or send a transcript.",be:"Create the application as {{Submitted}}, not Ready for review. No auto-admit.",scr:["A1","A3"],st:"build"},
+  {when:"A graduate application is submitted",fe:"A3 shows Submitted with two tasks: report GPA or send a transcript.",be:"Create the application as {{Submitted}}, not Ready for review. No auto-admit.",scr:["A1","A3"],st:"build",cm:[{ch:["email"],m:"Application received: what happens next",by:"Graduate Admissions",w:"Right after submitting",st:"proposal",to:"Personal email"},{ch:["inapp","email"],m:"Something needs you (only if it does)",by:"Graduate Admissions",w:"When a task is added",st:"shown"}]},
   {when:"Self-reported GPA is done or a transcript arrives",fe:"A3 changes to Ready for review.",be:"Move the application to Ready for review: {{status rule}}.",scr:["A3"],st:"build"},
   {when:"Graduate applicant views costs",fe:"Only graduate figures: $550 a credit, 15 credits a year, about $8,250; billed every 8 weeks.",be:"Read degree level from the application.",scr:["B6","C3"],st:"decided"},
-  {when:"Graduate applicant picks funding sources",fe:"Federal aid reads “Federal student loans”; private loan says it’s rarely needed.",be:"Optional: automated email when a private loan is picked {{?}}.",scr:["B7"],st:"proposal"},
+  {when:"Graduate applicant picks funding sources",fe:"Federal aid reads “Federal student loans”; private loan says it’s rarely needed.",be:"Optional: automated email when a private loan is picked {{?}}.",scr:["B7"],st:"proposal",cm:[{ch:["email"],m:"Private loans: why they’re rarely needed",by:"Financial Aid",w:"When a private loan is picked",st:"open"}]},
   {when:"Graduate applicant reaches Items for Success",fe:"22.5 hours a week, 10-day inactivity limit, 8-week terms.",be:"Read degree level.",scr:["C2"],st:"decided"},
   {when:"Graduate applicant registers",fe:"Program and start term confirmed; first course is the first in the program sequence.",be:"Auto-register the first course in the learning plan sequence.",scr:["D2","D3"],st:"build"},
-  {when:"Graduate student asks for a second course",fe:"Shows the added time, then sends the request.",be:"Create a case routed to the assigned advisor: {{case type}}.",scr:["D5"],st:"build"}],
+  {when:"Graduate student asks for a second course",fe:"Shows the added time, then sends the request.",be:"Create a case routed to the assigned advisor: {{case type}}.",scr:["D5"],st:"build",cm:[{ch:["inapp","email"],m:"Your advisor confirmed your second course",by:"Advising",w:"When the advisor registers it",st:"proposal"}]}],
  open:["Graduate review time, and whether the transcript is needed before a decision. Owner: Den.","Military training credit for graduate applicants. Owner: Registrar.","Financial aid effect of a second course. Owner: Financial Aid.","Credit for prior learning stays hidden until student status; a profile toggle can show it early for one student. Owner: Den, Andrew."]}
 ]};
 
 </script>
 <script>
-/* ---------- Build map: decision tree and triggers (shared by all three wireframe files) ---------- */
+/* ---------- Build map: decision tree, triggers and communications (shared by all three wireframe files) ---------- */
 (function(){
 "use strict";
 var D = window.BMDATA; if(!D) return;
@@ -1564,6 +1564,15 @@ var CSS = ''+
 '.bm-tbl td{vertical-align:top;}'+
 '.bm-tbl td.be{background:var(--blue-soft);}'+
 '.bm-tbl{min-width:760px;}'+
+'.bm-cm{display:flex;flex-direction:column;gap:6px;min-width:190px;}'+
+'.bm-cmi{display:flex;flex-direction:column;gap:2px;font-size:12px;}'+
+'.bm-chs{display:flex;flex-wrap:wrap;gap:3px;}'+
+'.bm-ch{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line-strong);border-radius:2px;padding:0 4px;color:var(--ink-2);background:var(--paper);white-space:nowrap;}'+
+'.bm-ch.inapp{border-color:var(--ink);color:var(--ink);}.bm-ch.push{border-style:dashed;}.bm-ch.email{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);}.bm-ch.sms{background:var(--amber-soft);border-color:var(--amber);color:var(--ink);}'+
+'.bm-cmi .pr{font-family:var(--mono);font-size:9.5px;color:var(--amber);text-transform:uppercase;letter-spacing:.05em;}'+
+'.bm-tbl td.cm{background:var(--fill);}'+
+'.bm-sec td{background:var(--fill);font-weight:600;font-size:12px;}'+
+'.bm-cnt{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--ink-2);}'+
 '.bm-open{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink-2);}';
 
 function node(n){
@@ -1578,6 +1587,32 @@ function node(n){
   var k = n.s ? '<button class="bm-id" data-goto="'+n.s+'">'+n.s+'</button>' : '<span class="k">'+({sys:"System",you:"Student",end:"Result"})[kind]+'</span>';
   return '<div class="bm-n '+(kind==="scr"?"":kind)+'">'+k+'<span class="t"><b>'+fmt(label)+'</b>'+(n.d?'<span>'+fmt(n.d)+'</span>':'')+'</span></div>';
 }
+/* Communications: each trigger can carry cm:[{ch:[channels], m:message, to:recipient, by:sender, w:timing, st:status}].
+   Channels: inapp (the portal and its notification bell), push, email, sms. One source: the triggers. The All communications view collects them. */
+var CH = {inapp:"In-app", push:"Push", email:"Email", sms:"SMS"};
+var CHL = ["inapp","push","email","sms"];
+var MST = {shown:["done","In the wireframes"], proposal:["you","Proposed"], open:["","Open"], today:["us","Sent today"]};
+var chf = "all";
+function chs(c){ return '<span class="bm-chs">'+(c.ch||[]).map(function(x){ return '<span class="bm-ch '+x+'">'+(CH[x]||x)+'</span>'; }).join("")+'</span>'; }
+function cmCell(t){ if(!t.cm||!t.cm.length) return '<span style="color:var(--ink-3)">None</span>';
+  return '<div class="bm-cm">'+t.cm.map(function(c){ return '<div class="bm-cmi">'+chs(c)+'<span>'+fmt(c.m)+'</span>'+(c.st==="proposal"?'<span class="pr">Proposed</span>':'')+'</div>'; }).join("")+'</div>'; }
+function allCm(){ var out=[]; D.sections.forEach(function(sec){ sec.triggers.forEach(function(t){ (t.cm||[]).forEach(function(c){ out.push({sec:sec,t:t,c:c}); }); }); }); return out; }
+function cmPass(c){ return chf==="all"||(c.ch||[]).indexOf(chf)>=0; }
+function cmView(){
+  var all=allCm(), n={}; CHL.forEach(function(k){ n[k]=all.filter(function(x){ return (x.c.ch||[]).indexOf(k)>=0; }).length; });
+  var pr=all.filter(function(x){ return x.c.st==="proposal"; }).length;
+  var rows="", last=null;
+  all.filter(function(x){ return cmPass(x.c); }).forEach(function(x){
+    if(x.sec!==last){ rows+='<tr class="bm-sec"><td colspan="8">'+esc(x.sec.label)+'</td></tr>'; last=x.sec; }
+    var st=MST[x.c.st]||MST.shown;
+    rows+='<tr><td>'+chs(x.c)+'</td><td>'+fmt(x.c.m)+'</td><td>'+fmt(x.t.when)+'</td><td>'+fmt(x.c.to||"Student")+'</td><td>'+fmt(x.c.by||"{{sender}}")+'</td><td>'+fmt(x.c.w||"When it happens")+'</td><td>'+(x.t.scr||[]).map(function(s){return fmt("[["+s+"]]");}).join(" ")+'</td><td><span class="chip '+st[0]+'">'+st[1]+'</span></td></tr>';
+  });
+  return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>All communications in this file</h4><span class="sub">Every message sent to students, inside and outside the portal, and what triggers it</span></div><button class="btn" data-bmcopy="1">Copy for tickets</button></div><div class="panel-b">'+
+    '<div class="bm-cnt"><span><b>'+all.length+'</b> messages</span>'+CHL.map(function(k){ return '<span><span class="bm-ch '+k+'">'+CH[k]+'</span> '+n[k]+'</span>'; }).join("")+'<span><span class="chip you">Proposed</span> '+pr+' to approve</span></div>'+
+    '<div class="protoctl"><span class="eyebrow">Channel</span><div class="switcher bm-sw">'+[["all","All"]].concat(CHL.map(function(k){return [k,CH[k]];})).map(function(o){ return '<button data-bmch="'+o[0]+'" aria-pressed="'+(chf===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div></div>'+
+    '<p style="font-size:12px;color:var(--ink-2)">In-app means the portal: a card or task on the screen and an item in the notification bell. Push needs a mobile app or browser push, which is future state. Email goes to the student&rsquo;s Unity Account unless it says personal email. Each row also sits on its trigger in the section maps.</p>'+
+    '<div class="scroll-x"><table class="bm-tbl"><thead><tr><th>Channel</th><th>Message</th><th>Trigger</th><th>To</th><th>From</th><th>Timing</th><th>Screens</th><th>Status</th></tr></thead><tbody>'+(rows||'<tr><td colspan="8">No messages on this channel yet.</td></tr>')+'</tbody></table></div></div></div>';
+}
 var STAT = {decided:["done","Decided"],open:["","Open"],proposal:["","Proposal"],build:["us","Build requirement"]};
 
 function render(){
@@ -1585,35 +1620,44 @@ function render(){
   if(!document.getElementById("bmCss")){ var st=document.createElement("style"); st.id="bmCss"; st.textContent=CSS; document.head.appendChild(st); }
   var si = document.getElementById("stageInner");
   if(si && !si.classList.contains("home") && !si.classList.contains("mobile")) si.classList.add("wide");
-  var s = D.sections.filter(function(x){ return x.k===cur; })[0];
+  var s = D.sections.filter(function(x){ return x.k===cur; })[0] || D.sections[0];
   var h = '<div class="wf">'+
     '<div class="eyebrow">For Salesforce developers &middot; not student-facing</div>'+
     '<h3 style="margin-top:6px">Build map: decisions and triggers</h3>'+
-    '<p class="lede">How each section of this file branches, and what has to happen in the front end and the back end at each point. Pick a section. Screen IDs open that screen.</p>'+
-    '<div class="bm-legend"><span><span class="bm-id x">A1</span> Screen</span><span><span class="chip" style="border-width:2px;border-color:var(--ink);color:var(--ink)">?</span> Decision</span><span><span class="chip us">System</span> Back end acts</span><span><span class="chip you">Student</span> Student acts</span><span><span class="ph">Object.Field</span> Name for Andrew to fill in</span></div>'+
-    '<div class="protoctl"><span class="eyebrow">Section</span><div class="switcher bm-sw">'+D.sections.map(function(x){ return '<button data-bms="'+x.k+'" aria-pressed="'+(x.k===cur)+'">'+esc(x.label)+'</button>'; }).join("")+'</div></div>'+
+    '<p class="lede">How each section of this file branches, what has to happen in the front end and the back end at each point, and every message it sends the student. Pick a section, or All communications. Screen IDs open that screen.</p>'+
+    '<div class="bm-legend"><span><span class="bm-id x">A1</span> Screen</span><span><span class="chip" style="border-width:2px;border-color:var(--ink);color:var(--ink)">?</span> Decision</span><span><span class="chip us">System</span> Back end acts</span><span><span class="chip you">Student</span> Student acts</span><span><span class="ph">Object.Field</span> Name for Andrew to fill in</span><span>'+CHL.map(function(k){return '<span class="bm-ch '+k+'">'+CH[k]+'</span>';}).join(" ")+' Message channels</span></div>'+
+    '<div class="protoctl"><span class="eyebrow">Section</span><div class="switcher bm-sw">'+D.sections.map(function(x){ return '<button data-bms="'+x.k+'" aria-pressed="'+(x.k===cur)+'">'+esc(x.label)+'</button>'; }).join("")+'<button data-bms="__cm" aria-pressed="'+(cur==="__cm")+'">All communications</button></div></div>'+
+    (cur==="__cm"?cmView()+'</div>':''+
     '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>'+esc(s.label)+': decision tree</h4><span class="sub">'+fmt(s.scope)+'</span></div></div><div class="panel-b">'+
       (s.intro?'<p style="font-size:12.5px">'+fmt(s.intro)+'</p>':'')+
       '<div class="bm-tree" style="overflow-x:auto">'+node(s.tree)+'</div></div></div>'+
-    '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Triggers</h4><span class="sub">When this happens, the student sees this, and the system does this</span></div><button class="btn" data-bmcopy="1">Copy for tickets</button></div><div class="panel-b">'+
-      '<div class="scroll-x"><table class="bm-tbl"><thead><tr><th>#</th><th>When</th><th>Front end: the student sees</th><th>Back end: the system does</th><th>Screens</th><th>Status</th></tr></thead><tbody>'+
+    '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Triggers</h4><span class="sub">When this happens, the student sees this, the system does this, and these messages go out</span></div><button class="btn" data-bmcopy="1">Copy for tickets</button></div><div class="panel-b">'+
+      '<div class="scroll-x"><table class="bm-tbl"><thead><tr><th>#</th><th>When</th><th>Front end: the student sees</th><th>Back end: the system does</th><th>Communications</th><th>Screens</th><th>Status</th></tr></thead><tbody>'+
       s.triggers.map(function(t,i){ var c=STAT[t.st]||STAT.open;
-        return '<tr><td>'+(i+1)+'</td><td>'+fmt(t.when)+'</td><td>'+fmt(t.fe)+'</td><td class="be">'+fmt(t.be)+'</td><td>'+(t.scr||[]).map(function(x){return fmt("[["+x+"]]");}).join(" ")+'</td><td><span class="chip '+c[0]+'">'+c[1]+'</span></td></tr>'; }).join("")+
+        return '<tr><td>'+(i+1)+'</td><td>'+fmt(t.when)+'</td><td>'+fmt(t.fe)+'</td><td class="be">'+fmt(t.be)+'</td><td class="cm">'+cmCell(t)+'</td><td>'+(t.scr||[]).map(function(x){return fmt("[["+x+"]]");}).join(" ")+'</td><td><span class="chip '+c[0]+'">'+c[1]+'</span></td></tr>'; }).join("")+
       '</tbody></table></div></div></div>'+
     (s.open&&s.open.length?'<div class="callout warn"><h4>Open before build</h4><ul class="bm-open">'+s.open.map(function(o){return '<li>'+fmt(o)+'</li>';}).join("")+'</ul></div>':'')+
-    '</div>';
+    '</div>');
   root.innerHTML = h;
 }
+function cmTxt(t){ return (t.cm||[]).map(function(c){ return (c.ch||[]).map(function(x){return CH[x]||x;}).join("+")+": "+c.m+(c.st==="proposal"?" (proposed)":""); }).join("; ")||"None"; }
 function copyText(){
+  if(cur==="__cm"){
+    var C = ["# "+D.file+": all communications"+(chf==="all"?"":" ("+CH[chf]+")"),"","| Channel | Message | Trigger | To | From | Timing | Screens | Status |","|---|---|---|---|---|---|---|---|"];
+    allCm().filter(function(x){ return cmPass(x.c); }).forEach(function(x){ C.push("| "+[(x.c.ch||[]).map(function(k){return CH[k]||k;}).join(", "),x.c.m,x.t.when,x.c.to||"Student",x.c.by||"{{sender}}",x.c.w||"When it happens",(x.t.scr||[]).join(", "),(MST[x.c.st]||MST.shown)[1]].map(function(v){return plain(v).replace(/\|/g,"/");}).join(" | ")+" |"); });
+    return C.join("\n");
+  }
   var s = D.sections.filter(function(x){ return x.k===cur; })[0];
-  var L = ["# "+D.file+": "+s.label+" ("+plain(s.scope)+")","","| # | When | Front end | Back end | Screens | Status |","|---|---|---|---|---|---|"];
-  s.triggers.forEach(function(t,i){ L.push("| "+(i+1)+" | "+[t.when,t.fe,t.be,(t.scr||[]).join(", "),(STAT[t.st]||STAT.open)[1]].map(function(x){return plain(x).replace(/\|/g,"/");}).join(" | ")+" |"); });
+  var L = ["# "+D.file+": "+s.label+" ("+plain(s.scope)+")","","| # | When | Front end | Back end | Communications | Screens | Status |","|---|---|---|---|---|---|---|"];
+  s.triggers.forEach(function(t,i){ L.push("| "+(i+1)+" | "+[t.when,t.fe,t.be,cmTxt(t),(t.scr||[]).join(", "),(STAT[t.st]||STAT.open)[1]].map(function(x){return plain(x).replace(/\|/g,"/");}).join(" | ")+" |"); });
   if(s.open&&s.open.length){ L.push("","Open before build:"); s.open.forEach(function(o){ L.push("- "+plain(o)); }); }
   return L.join("\n");
 }
 document.addEventListener("click",function(e){
   var b = e.target.closest("[data-bms]");
   if(b){ cur = b.dataset.bms; render(); return; }
+  var bc = e.target.closest("[data-bmch]");
+  if(bc){ chf = bc.dataset.bmch; render(); return; }
   if(e.target.closest("[data-bmcopy]")){
     var txt = copyText(), btn = e.target.closest("[data-bmcopy]");
     var done = function(){ btn.textContent="Copied"; setTimeout(function(){ btn.textContent="Copy for tickets"; },1600); };
