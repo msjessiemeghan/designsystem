@@ -418,7 +418,7 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
 </style>
 
 
-<!-- Unity Explore design system v0.1.5: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity Explore design system v0.1.6: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -491,6 +491,7 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
   <table class="chg">
     <thead><tr><th>Change</th><th>Screens</th><th>Source</th></tr></thead>
     <tbody>
+      <tr><td>Credits are a course setting that authors edit here. The Prospect Portal doesn’t show credits to prospective students.</td><td>S1</td><td><span class="src d">Decided · 9 Dec</span></td></tr>
       <tr><td>Three more courses brought in from Canvas and published to the Prospect Portal: Health Literacy and Promotion for Leaders, Ecological, Sustainable, and Ethical Tourism, and Renewable Energy, which is locked until EVPC 100 is finished. Portal courses are locked or unlocked, never “free”.</td><td>A1 B2 B3</td><td><span class="src d">Decided · 9 Dec</span></td></tr>
       <tr><td>The example course is now EVPC 100 Ecoliteracy, brought in from its Canvas export, in place of GEOL 101. Bring in from Canvas (B2) shows what came across.</td><td>All</td><td><span class="src d">Decided · 9 Dec</span></td></tr>
       <tr><td>Units renamed modules, and elements renamed sections, on every screen except V4</td><td>All</td><td><span class="src d">Decided · 16 Nov</span></td></tr>
@@ -709,6 +710,7 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
       <button data-dest="both" aria-pressed="true">Both</button>
     </div>
   </div>
+  <div class="field"><label for="s1cr">Credits</label><input id="s1cr" value="3" inputmode="numeric" style="max-width:120px"><span class="hint">Published to Canvas. Never shown to prospective students in the Prospect Portal.</span></div>
   <div class="panel"><div class="panel-b" style="gap:0;padding-top:2px;padding-bottom:2px">
     <div class="tog"><div><b>Mobile mode</b><span>Only sections that work on a phone</span></div><button class="sw" role="switch" id="swMobile" data-sw="mobile" aria-checked="true" aria-label="Mobile mode"></button></div>
     <div class="tog"><div><b>AI for learners</b><span>Allow sections where learners talk with AI, like an ALIGN reflection</span></div><button class="sw" role="switch" id="swAi" data-sw="ai" aria-checked="true" aria-label="AI for learners"></button></div>
@@ -1237,7 +1239,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
   };
 
   var NOTES4 = {
-    S1:[M+" Destination, mobile mode, and AI for learners are set once on the course and cascade to modules and sections.",P+" The override works the same way at every level, so people learn it once. It behaves like CSS: the closest setting wins, and you can always see where a value came from.",P+" Changing a setting never deletes anything. Sections that stop fitting are flagged in the plan and listed in the compatibility report. Try switching to Prospect Portal only: EVPC 100's four discussions, its Turnitin practice and its badge all live in Canvas.","Practice Using Turnitin in Module 3 shows a carve-out: Turnitin runs in Canvas, so the section overrides the course to Canvas only.",Q+" Does the AI setting also cover AI drafting for authors (S4, A5)? Drawn here as learner-facing only."],
+    S1:[M+" Destination, mobile mode, and AI for learners are set once on the course and cascade to modules and sections.",PN+" <b>Credits</b> are set here and published to Canvas. The Prospect Portal never shows credits to prospects (Prospect Portal E1, E2).",P+" The override works the same way at every level, so people learn it once. It behaves like CSS: the closest setting wins, and you can always see where a value came from.",P+" Changing a setting never deletes anything. Sections that stop fitting are flagged in the plan and listed in the compatibility report. Try switching to Prospect Portal only: EVPC 100's four discussions, its Turnitin practice and its badge all live in Canvas.","Practice Using Turnitin in Module 3 shows a carve-out: Turnitin runs in Canvas, so the section overrides the course to Canvas only.",Q+" Does the AI setting also cover AI drafting for authors (S4, A5)? Drawn here as learner-facing only."],
     S2:["<b>Anchors were called dots in the meeting notes; connections were lines.</b> Renamed so a dean or SME can read the screen without the meeting's context.",M+" The SME and LD agree on anchor points first, so people and AI fill small, specific gaps instead of generating open-ended content. This is Penelope's idea of constraining what goes into the AI.",D+" The SME and LD set the anchors together, per module. The dean approves them before connections are written.",P+" The four anchor types and the 140-character cap are proposals. Short typed slots are the constraint; which four is open to Hallie's input.",M+" The cheevo is the meeting's optional achievement idea, shown as one annotation. It never blocks anything. Try shortening a key idea.",Q+" Approved modules are locked here. If someone changes an approved anchor, does the module go back to the dean?"],
     S3:[D+" The dean approves anchors, not finished content.",P+" Approval is per module, so one unfinished module doesn't hold up the others. Return with a note reuses the review pattern from B1. Try returning Module 2.",Q+" Is the dean also the course reviewer at B1, or a separate step?"],
     S4:[D+" The LD writes the connections. For each module the LD picks one way: write them, ask AI for a draft, or write bullet points that AI expands.",M+" Editing is the main job here. An AI draft arrives as a suggestion with the same accept, edit, and decline pattern as A5.",P+" Each AI draft sees one module's approved anchors and nothing else, and one person asks for it. Shared AI sessions with several people are where coherence breaks down (the meeting's 3-body point).","Module 2 unlocks here once the dean approves it at S3."],

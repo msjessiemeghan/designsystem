@@ -3,7 +3,7 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "updated": "2026-12-09",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
@@ -71,6 +71,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.6",
+      "date": "2026-12-09",
+      "notes": [
+        "The Prospect Portal no longer shows credits anywhere. Course authors still set a course's credits in Laika's course settings. Nothing to update."
+      ]
+    },
     {
       "version": "0.1.5",
       "date": "2026-12-09",
