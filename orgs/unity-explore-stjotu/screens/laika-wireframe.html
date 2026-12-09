@@ -464,6 +464,7 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
   <table class="chg">
     <thead><tr><th>Change</th><th>Screens</th><th>Source</th></tr></thead>
     <tbody>
+      <tr><td>Three more courses brought in from Canvas and published to the Prospect Portal: Health Literacy and Promotion for Leaders, Ecological, Sustainable, and Ethical Tourism, and Renewable Energy, which is locked until EVPC 100 is finished. Portal courses are locked or unlocked, never “free”.</td><td>A1 B2 B3</td><td><span class="src d">Decided · 9 Dec</span></td></tr>
       <tr><td>The example course is now EVPC 100 Ecoliteracy, brought in from its Canvas export, in place of GEOL 101. Bring in from Canvas (B2) shows what came across.</td><td>All</td><td><span class="src d">Decided · 9 Dec</span></td></tr>
       <tr><td>Units renamed modules, and elements renamed sections, on every screen except V4</td><td>All</td><td><span class="src d">Decided · 16 Nov</span></td></tr>
       <tr><td>A section is any module item: a page, assignment, quiz, discussion, or another v4 type</td><td>All</td><td><span class="src d">Decided · 16 Nov</span></td></tr>
@@ -797,6 +798,15 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
     </div>
   </div>
 
+  <div class="panel">
+    <div class="panel-h"><h4>Brought in from Canvas · 9 Dec</h4><span class="chip done">Published to the Portal</span></div>
+    <div class="panel-b" style="padding:0 14px">
+      <div class="item"><span class="name">EVHW 205 — Health Literacy and Promotion for Leaders</span><span class="chip done">Portal · unlocked</span><span class="muted">5 outcomes from the syllabus</span></div>
+      <div class="item"><span class="name">TOUR 201 — Ecological, Sustainable, and Ethical Tourism</span><span class="chip done">Portal · unlocked</span><span class="muted">4 outcomes</span></div>
+      <div class="item"><span class="name">RNRG 201 — Renewable Energy: Science, Technology, and Management</span><span class="chip">Portal · locked</span><span class="muted">Unlocks after EVPC 100</span></div>
+    </div>
+  </div>
+
   <div class="row"><button class="btn" data-goto="S1">New course</button><button class="btn--link">New program</button><button class="btn--link" data-goto="M1">Open the course map</button></div>
 </div>
 </section>
@@ -942,7 +952,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
   <p class="lede">Every change is kept with who made it. Nothing is overwritten or deleted. Drag back to see the course as it was.</p>
   <div class="slider">
     <label for="hist" class="muted">Showing the course as of</label>
-    <input type="range" id="hist" min="0" max="8" value="8">
+    <input type="range" id="hist" min="0" max="9" value="9">
     <div class="ticks"><span>1 Sep</span><span>Now</span></div>
   </div>
   <div id="histBanner"></div>
@@ -982,7 +992,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
   <div class="wf-nav"><span class="on">Programs</span><span>Review</span><span>Settings</span></div>
   <div><span class="eyebrow">New course</span><h3>Bring in a course from Canvas</h3></div>
   <p class="lede">Start from a course you already teach. We copy it in; the Canvas course isn't changed.</p>
-  <div class="field"><label for="b2c">Canvas course</label><select id="b2c"><option>DEV_EVPC100: Ecoliteracy (development course)</option><option>Upload a Canvas export file (.imscc)</option></select><span class="hint">Showing courses you teach or design in Canvas. An export file works too.</span></div>
+  <div class="field"><label for="b2c">Canvas course</label><select id="b2c"><option>DEV_EVPC100: Ecoliteracy (development course)</option><option>DEV_EVHW205: Health Literacy and Promotion for Leaders</option><option>DEV_TOUR201: Ecological, Sustainable, and Ethical Tourism</option><option>DEV_RNRG201: Renewable Energy: Science, Technology, and Management</option><option>Upload a Canvas export file (.imscc)</option></select><span class="hint">Showing courses you teach or design in Canvas. An export file works too.</span></div>
   <div class="panel"><div class="panel-h"><h4>What comes across</h4><span class="mono">EVPC 100 · 5 weeks</span></div><div class="panel-b" style="gap:0">
     <div class="kv"><span>Modules: Weeks 1–5</span><span class="chip done">5 found</span></div>
     <div class="kv"><span>Course overview module</span><span class="chip done">Becomes the course home page</span></div>
@@ -1210,7 +1220,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     A2:[P+" Each section shows where it will publish and flags itself if a course setting rules it out. Change settings at S1 and come back.",P+" The right column now includes the compatibility report in short, so the LD sees it before sending for review."],
     A4:[M+" \"Where this goes\" is the cascade at section level. Override the destination here and watch the course plan and the report change. Reset returns it to the course setting."],
     B1:[M+" The compatibility report sits at the review step, as the meeting asked.",P+" It has three groups: works everywhere, one destination only, and needs a step after publishing. A fourth group, won't publish, appears only when something conflicts."],
-    B3:[PN+" <b>EVPC 100 is published to the Prospect Portal</b> as a free, full course. The Portal panel links to it there (Prospect Portal E1, E2, U6, U7). Use Unpublish to see the ready state.",M+" Each destination publishes on its own. The Portal has no drift state, because nobody edits Portal courses outside Laika.",M+" Labster and similar tools publish to Canvas as an empty placeholder, ready to attach."]
+    B3:[PN+" <b>EVPC 100 is published to the Prospect Portal</b> as a full course, unlocked. The Portal panel links to it there (Prospect Portal E1, E2, U6, U7). Use Unpublish to see the ready state.",PN+" Courses on the Portal are locked or unlocked, never “free”. A course can be locked behind another: Renewable Energy (RNRG 201) unlocks when a prospect finishes EVPC 100.",M+" Each destination publishes on its own. The Portal has no drift state, because nobody edits Portal courses outside Laika.",M+" Labster and similar tools publish to Canvas as an empty placeholder, ready to attach."]
   };
 
   var OUT = [
@@ -1333,7 +1343,8 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     {t:"8 Sep 09:52",w:"Dr. Jennifer Cartier",d:"Removed the Weeks 1 and 3 “Initial Post” assignments. Reason: they only set the initial-post deadline, which the discussions now carry"},
     {t:"15 Sep 16:03",w:"Chris Malmberg",d:"Kept Practice Using Turnitin at 0 points (practice) and set it to Canvas only"},
     {t:"29 Sep 09:10",w:"Chris Malmberg",d:"Sent the course for review"},
-    {t:"2 Dec 11:30",w:"Chris Malmberg",d:"Published EVPC 100 to the Prospect Portal as a free, full course (Prospect Portal E2)"}
+    {t:"2 Dec 11:30",w:"Chris Malmberg",d:"Published EVPC 100 to the Prospect Portal as a full course, unlocked (Prospect Portal E2)"},
+    {t:"9 Dec 15:40",w:"Chris Malmberg",d:"Set Renewable Energy (RNRG 201) on the Portal to unlock when a prospect finishes EVPC 100"}
   ];
   function renderHist(){
     var v = +document.getElementById("hist").value;
@@ -1679,7 +1690,7 @@ Part C. In a paragraph, reflect on how thinking about different IAPs and their p
     var n = EL.filter(function(el){ return check(el).targets.indexOf("portal")>-1 && !check(el).why.length; }).length;
     var pp = state.portalPub==="done";
     document.getElementById("pubPortal").innerHTML = inP ? (pp ?
-      '<div class="panel"><div class="panel-h"><h4>Published to the Prospect Portal on 2 Dec</h4><span class="chip done">Published</span></div><div class="panel-b"><p>'+n+' sections are live as a free, full five-week course. Prospects find it in Courses, and it opens in the course player week by week.</p>'+(left.length?'<p>Left out of the Portal: '+left.join(", ")+'. The course page says the for-credit course has them.</p>':'')+
+      '<div class="panel"><div class="panel-h"><h4>Published to the Prospect Portal on 2 Dec</h4><span class="chip done">Published</span></div><div class="panel-b"><p>'+n+' sections are live as a full five-week course, unlocked. Prospects find it in Courses, and it opens in the course player week by week. Finishing it unlocks Renewable Energy (RNRG 201) there.</p>'+(left.length?'<p>Left out of the Portal: '+left.join(", ")+'. The course page says the for-credit course has them.</p>':'')+
         '<p>See it as prospects do: Prospect Portal E1 (Courses), Prospect Portal E2 (course details), Prospect Portal U6 (a week) and Prospect Portal U7 (the Week 2 Assignment).</p><div class="row"><button class="btn" data-ppub="ready">Unpublish from the Portal</button><span class="muted">Changes here stay a draft until you publish again.</span></div></div></div>'
       : '<div class="panel"><div class="panel-h"><h4>Ready to publish</h4><span class="chip us">Ready</span></div><div class="panel-b"><p>Publishes '+n+' sections to the EVPC 100 course page. Learners on a phone get the mobile layout.</p>'+(left.length?'<p>Left out of the Portal: '+left.join(", ")+'.</p>':'')+'<div class="row"><button class="btn btn--pri" data-ppub="done">Publish to the Portal</button></div></div></div>')
       : '<div class="panel"><div class="panel-b"><p>This course doesn\'t publish to the Portal.</p><div><button class="btn--link" data-goto="S1" style="padding:0">Change course settings</button></div></div></div>';

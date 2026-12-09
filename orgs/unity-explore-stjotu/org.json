@@ -3,7 +3,7 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "updated": "2026-12-09",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
@@ -71,6 +71,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.5",
+      "date": "2026-12-09",
+      "notes": [
+        "Three more courses are published from Laika to the Prospect Portal: Health Literacy and Promotion for Leaders, Ecological, Sustainable, and Ethical Tourism, and Renewable Energy: Science, Technology, and Management.",
+        "Every Portal course now says whether it's locked or unlocked, and course wording no longer says \"free\". Renewable Energy is locked until Ecoliteracy is finished. Nothing to update."
+      ]
+    },
     {
       "version": "0.1.4",
       "date": "2026-12-09",
@@ -173,7 +181,10 @@
       "evpc-week-2": "assets/evpc-100-week-2.jpg",
       "evpc-week-3": "assets/evpc-100-week-3.jpg",
       "evpc-week-4": "assets/evpc-100-week-4.jpg",
-      "evpc-week-5": "assets/evpc-100-week-5.jpg"
+      "evpc-week-5": "assets/evpc-100-week-5.jpg",
+      "evhw-205-course": "assets/evhw-205-course.jpg",
+      "tour-201-course": "assets/tour-201-course.jpg",
+      "rnrg-201-course": "assets/rnrg-201-course.jpg"
     }
   }
 }
