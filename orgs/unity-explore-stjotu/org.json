@@ -3,8 +3,8 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.1.1",
-  "updated": "2026-12-08",
+  "version": "0.1.2",
+  "updated": "2026-12-09",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -66,11 +66,18 @@
       "wireframe": "screens/laika-wireframe.html",
       "count": 29,
       "audience": "",
-      "updated": "2026-12-02",
-      "summary": "Course design for faculty: course settings and anchors, the course map, building modules and sections, assignments and quizzes, AI suggestions and an AI test student, review and publish, plus the learner views."
+      "updated": "2026-12-09",
+      "summary": "Course design for faculty: course settings and anchors, the course map, building modules and sections, assignments and quizzes, AI suggestions and an AI test student, review and publish, plus the learner views. The example course is EVPC 100 Ecoliteracy, brought in from its Canvas export."
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-09",
+      "notes": [
+        "Laika screens now use a real course as their example: EVPC 100 Ecoliteracy, brought in from Canvas, in place of the made-up geology course. Bring in from Canvas shows what came across. Nothing to update."
+      ]
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-08",
