@@ -211,7 +211,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
 </style>
 
 
-<!-- Unity design system v0.8.9: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.10: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1090,7 +1090,7 @@ NOTES.R1=["<b>No more &ldquo;Have you studied at Unity before?&rdquo;</b> It did
  "<b>Nothing from the record is shown before sign-in.</b> Matching on typed details could reveal someone else&#39;s courses or balance, so A1 only says &ldquo;welcome back&rdquo; and what happens next. Details appear on R2, after sign-in. The sign-in link also goes to the email on record.",
  "<b>They sign in to the account they already have</b>, so A2 (create a login) is skipped. This is what stops the duplicate accounts behind the Veriff &ldquo;black hole&rdquo;.",
  "<b>Possible match</b> (some fields agree, not enough to be sure): a code goes to the phone and email on record, rather than asking about their history. Can&#39;t get the code, or it isn&#39;t them? They carry on as a new applicant and the record goes to staff as a possible match (S3).",
- "<b>Same program, application still open:</b> they choose which to keep before going on. Whichever they keep, Continue opens A1 (Application submitted). A different program or a different CIBU carries on as normal.",
+ "<b>Same program, application still open:</b> they choose which to keep before going on. Whichever they keep, Continue opens A1 (Application submitted). Students who applied for a different program, or a different CIBU, never see this state, so the screen doesn&#39;t mention them.",
  "<b>The &ldquo;Restart your education&rdquo; prompt in the portal</b> can stay as a second way in for former students who sign in first. It would open the web app with their details filled in, so they arrive here the same way."];
 NOTES.R2=["<b>The first screen after sign-in</b>, and the first place the record is shown. Use the switcher for open and closed enrollment.",
  "<b>Open enrollment:</b> confirms they&#39;re returning to their degree. If today&#39;s application names a different program, the credit-loss and Tuition Assistance warnings appear here, with keeping the current program as the easy choice.",
@@ -1154,7 +1154,6 @@ function renderR1(){sw("r1Switch",R1S,st.r1,"data-r1");var h='<div class="eyebro
   '<p class="lede">You applied for <span class="ph">program</span> on <span class="ph">date</span>, and that application is still open. You can only have one per program, so pick the one to keep.</p>'+
   '<div class="stack"><button class="opt" data-pick="rdup" data-val="old"><span class="dot"></span><span><b>Keep my application from <span class="ph">date</span></b><span>Today&#39;s answers update it where they&#39;re different.</span></span></button>'+
   '<button class="opt" data-pick="rdup" data-val="new"><span class="dot"></span><span><b>Use today&#39;s application</b><span>We&#39;ll close the earlier one.</span></span></button></div>'+
-  '<div class="callout info"><p>Applying for a different program? Then there&#39;s nothing to choose, and both carry on separately.</p></div>'+
   '<div class="row"><button class="btn btn--pri" data-goto="A1">Continue</button><button class="btn--link">Talk to someone first</button></div>';
  }else if(st.r1==="maybe"){
   h+='<h3>One more step: confirm it&#39;s you</h3>'+
