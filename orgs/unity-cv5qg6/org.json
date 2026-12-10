@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.7",
+  "version": "0.8.8",
   "updated": "2026-12-10",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.8",
+      "date": "2026-12-10",
+      "notes": [
+        "The Official Grievance Form now uses a 60-day window for submitting a complaint, instead of 45 days, in the form, its warning and its acknowledgment. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.7",
       "date": "2026-12-10",
