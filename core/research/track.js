@@ -171,8 +171,9 @@
     key: "dsr-task-" + SET,
     load: function () {
       if (!TEST) return;
-      fetch(CFG.url + "/rest/v1/ux_tasks?select=id,position,title,details,start_screen,success_screens&active=is.true&set_id=eq." + encodeURIComponent(SET) + "&order=position",
-        { headers: { apikey: CFG.key } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+      // The link's own tasks if it has any (set on the dashboard), otherwise the set's active tasks.
+      fetch(CFG.url + "/rest/v1/rpc/ux_tasks_for", { method: "POST", headers: { apikey: CFG.key, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_set: SET, p_code: P || "" }) }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
         task.list = rows || []; task.i = Math.min(+(store.get(sessionStorage, task.key) || 0), task.list.length); task.render();
       }).catch(function () {});
     },

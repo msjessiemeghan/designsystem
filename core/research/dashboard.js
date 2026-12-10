@@ -110,8 +110,7 @@
   }
 
   function homeView(sets) {
-    app.innerHTML = '<h1>Screen sets</h1><p class="muted">One dashboard per set of designed screens.</p><div class="grid" id="sets"></div>' +
-      '<section class="card" style="margin-top:24px" id="people"></section>';
+    app.innerHTML = '<h1>Screen sets</h1><p class="muted">One dashboard per set of designed screens. Each set’s page has its own links and tasks.</p><div class="grid" id="sets"></div>';
     all("ux_sessions", "select=set_id,participant,started_at").then(function (ss) {
       document.getElementById("sets").innerHTML = sets.map(function (s) {
         var mine = ss.filter(function (x) { return x.set_id === s.id; });
@@ -122,46 +121,85 @@
           (last ? " · last " + esc(when(last)) : "") + "</span></a>";
       }).join("");
     });
-    peopleView(document.getElementById("people"), sets, null);
   }
 
-  /* People and their links. Codes go in the address (?p=code), so each person or group is named. */
-  function peopleView(box, sets, set) {
-    api("ux_participants?select=*&order=code").then(function (ps) {
-      var target = set || sets[0];
-      box.innerHTML = '<h2>People and links</h2><p class="muted small">Give each person or group their own code. Their link records under that name; the test link also shows the task list.' +
-        ' Mention the recording to them yourself: nothing on the screens says it, and typed text is never recorded.</p>' +
-        '<form id="padd" class="filters"><label class="f">Code<input type="text" id="pc" required pattern="[a-z0-9][a-z0-9-]{0,47}" placeholder="aid-office"></label>' +
-        '<label class="f">Name<input type="text" id="pl" placeholder="Financial Aid office"></label><button class="pri" type="submit">Add</button></form>' +
-        (set ? "" : '<div class="filters"><label class="f">Links for<select id="pset">' + sets.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.title) + "</option>"; }).join("") + "</select></label></div>") +
-        '<div class="tw" style="margin-top:12px"><table><thead><tr><th>Code</th><th>Name</th><th>Browse link</th><th>Task test link</th><th></th></tr></thead><tbody id="prows"></tbody></table></div>';
-      function rows() {
-        document.getElementById("prows").innerHTML = ps.length ? ps.map(function (p) {
-          var u = siteUrl(target.url) + "?p=" + encodeURIComponent(p.code);
-          return '<tr><td class="code">' + esc(p.code) + "</td><td>" + esc(p.label || "") + '</td><td class="links"><input readonly value="' + esc(u) + '" aria-label="Browse link for ' + esc(p.code) + '"></td>' +
-            '<td class="links"><input readonly value="' + esc(u + "&test=1") + '" aria-label="Task test link for ' + esc(p.code) + '"></td>' +
-            '<td><button type="button" class="danger" data-del="' + esc(p.code) + '" title="Delete everything recorded under this code, in every set">Delete data</button></td></tr>';
-        }).join("") : '<tr><td colspan="5" class="empty">No people yet.</td></tr>';
-      }
-      rows();
-      box.addEventListener("focusin", function (e) { if (e.target.matches(".links input")) e.target.select(); });
-      var ps2 = document.getElementById("pset"); if (ps2) ps2.onchange = function () { target = sets.filter(function (s) { return s.id === ps2.value; })[0]; rows(); };
-      document.getElementById("padd").onsubmit = function (e) {
-        e.preventDefault();
-        var p = { code: document.getElementById("pc").value.trim().toLowerCase(), label: document.getElementById("pl").value.trim() || document.getElementById("pc").value.trim().toLowerCase() };
-        api("ux_participants", { method: "POST", body: [p] }).then(function () { ps.push(p); ps.sort(function (a, b) { return a.code < b.code ? -1 : 1; }); rows(); e.target.reset(); })
-          .catch(function (x) { alert("Couldn’t add: " + x.message); });
-      };
-      box.addEventListener("click", function (e) {
-        var c = e.target.getAttribute && e.target.getAttribute("data-del"); if (!c) return;
-        if (!confirm("Delete everything recorded under “" + c + "” in every set? This can’t be undone.")) return;
-        var q = "?participant=eq." + encodeURIComponent(c);
-        Promise.all(["ux_events", "ux_feedback", "ux_task_attempts"].map(function (t) { return api(t + q, { method: "DELETE" }); }))
-          .then(function () { return api("ux_sessions" + q, { method: "DELETE" }); })
-          .then(function () { alert("Deleted. Reload to see updated numbers."); })
-          .catch(function (x) { alert("Couldn’t delete: " + x.message); });
-      });
+  /* Links for one screen set. A link is a code (?p=code) on this set; each can have its own tasks. */
+  function linksView(box, set, bank, onBank) {
+    var q = "set_id=eq." + encodeURIComponent(set.id), links = [], lt = [], open = {};
+    function base(code) { return siteUrl(set.url) + "?p=" + encodeURIComponent(code); }
+    function tasksOf(code) { return lt.filter(function (x) { return x.code === code; }).sort(function (a, b) { return a.position - b.position; }); }
+    function byId(id) { return bank.filter(function (t) { return t.id === id; })[0]; }
+    function load() {
+      return Promise.all([api("ux_links?select=code,created_at,ux_participants(label)&" + q + "&order=code"), all("ux_link_tasks", "select=*&" + q)])
+        .then(function (r) { links = r[0]; lt = r[1]; draw(); });
+    }
+    function draw() {
+      var active = bank.filter(function (t) { return t.active; }).length;
+      box.innerHTML = '<h2>Links</h2><p class="muted small">Each link is a code for one person or group on <b>' + esc(set.title) + '</b>. Sessions record under that code. ' +
+        'The task test link shows the link’s own tasks; a link with none shows this set’s active tasks. Mention the recording to people yourself: nothing on the screens says it, and typed text is never recorded.</p>' +
+        '<form id="ladd" class="filters"><label class="f">Code<input type="text" id="lc" required pattern="[a-z0-9][a-z0-9-]{0,47}" placeholder="aid-office"></label>' +
+        '<label class="f">Name<input type="text" id="ll" placeholder="Financial Aid office"></label><button class="pri" type="submit">Add a link</button></form>' +
+        (links.length ? links.map(function (l) {
+          var mine = tasksOf(l.code), u = base(l.code);
+          var chip = mine.length ? mine.length + " task" + (mine.length > 1 ? "s" : "") + " of its own" : "Set’s active tasks (" + active + ")";
+          return '<details class="link"' + (open[l.code] ? " open" : "") + ' data-code="' + esc(l.code) + '"><summary><span class="code">' + esc(l.code) + '</span><span>' + esc((l.ux_participants && l.ux_participants.label) || "") + '</span><span class="pill">' + esc(chip) + '</span></summary>' +
+            '<div class="linkb">' +
+            '<label class="f">Browse link<span class="copyrow"><input readonly class="lnk" value="' + esc(u) + '"><button type="button" data-copy>Copy</button></span></label>' +
+            '<label class="f">Task test link<span class="copyrow"><input readonly class="lnk" value="' + esc(u + "&test=1") + '"><button type="button" data-copy>Copy</button></span></label>' +
+            '<h3>Tasks for this link</h3>' +
+            (mine.length ? '<ol class="ltasks">' + mine.map(function (x, i) { var t = byId(x.task_id); return '<li><span>' + esc(t ? t.title : x.task_id) + (t ? ' <span class="muted small">starts on ' + esc(t.start_screen || "?") + '</span>' : "") + '</span><span class="row"><button type="button" data-mv="-1" data-t="' + esc(x.task_id) + '"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button><button type="button" data-mv="1" data-t="' + esc(x.task_id) + '"' + (i < mine.length - 1 ? "" : " disabled") + ' aria-label="Move down">↓</button><button type="button" class="danger" data-rm="' + esc(x.task_id) + '">Remove</button></span></li>'; }).join("") + "</ol>"
+              : '<p class="muted small">None yet, so this link shows the set’s ' + active + " active task" + (active === 1 ? "" : "s") + ".</p>") +
+            (function () { var free = bank.filter(function (t) { return !mine.some(function (x) { return x.task_id === t.id; }); });
+              return free.length ? '<div class="filters"><label class="f">Add a task<select class="addsel">' + free.map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.title) + "</option>"; }).join("") + '</select></label><button type="button" data-add>Add</button></div>' : ""; })() +
+            '<details class="newt"><summary>Write a new task for this link</summary><div class="filters"><label class="f">Task, as the person reads it<input type="text" class="nt-title"></label><label class="f">Starts on<input type="text" class="nt-start" placeholder="A1" style="width:80px"></label><label class="f">Done when they reach (comma-separated; empty = they say when)<input type="text" class="nt-done"></label><button type="button" data-new>Create and add</button></div></details>' +
+            '<div class="row" style="margin-top:12px;gap:10px"><button type="button" class="danger" data-deldata title="Delete everything recorded under this code on this set">Delete this link’s data</button><button type="button" data-unlink>Remove the link</button></div>' +
+            "</div></details>";
+        }).join("") : '<p class="empty">No links yet.</p>');
+    }
+    function err(x) { alert("Couldn’t save: " + x.message); }
+    box.addEventListener("toggle", function (e) { var d = e.target; if (d.matches && d.matches("details.link")) open[d.getAttribute("data-code")] = d.open; }, true);
+    box.addEventListener("focusin", function (e) { if (e.target.matches(".lnk")) e.target.select(); });
+    box.addEventListener("submit", function (e) {
+      if (e.target.id !== "ladd") return; e.preventDefault();
+      var code = document.getElementById("lc").value.trim().toLowerCase(), label = document.getElementById("ll").value.trim() || code;
+      api("ux_participants?on_conflict=code", { method: "POST", prefer: "resolution=ignore-duplicates,return=minimal", body: [{ code: code, label: label }] })
+        .then(function () { return api("ux_links?on_conflict=set_id,code", { method: "POST", prefer: "resolution=ignore-duplicates,return=minimal", body: [{ set_id: set.id, code: code }] }); })
+        .then(function () { open[code] = true; return load(); }).catch(err);
     });
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var d = b.closest("details.link"); var code = d && d.getAttribute("data-code"); if (!code) return;
+      var mine = tasksOf(code), key = "set_id=eq." + encodeURIComponent(set.id) + "&code=eq." + encodeURIComponent(code);
+      if (b.hasAttribute("data-copy")) { var inp = b.parentNode.querySelector("input"); inp.select(); try { navigator.clipboard.writeText(inp.value); b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1200); } catch (x) { document.execCommand("copy"); } return; }
+      var p;
+      if (b.hasAttribute("data-add")) {
+        var id = d.querySelector(".addsel").value;
+        p = api("ux_link_tasks", { method: "POST", body: [{ set_id: set.id, code: code, task_id: id, position: mine.length + 1 }] });
+      } else if (b.hasAttribute("data-rm")) {
+        p = api("ux_link_tasks?" + key + "&task_id=eq." + encodeURIComponent(b.getAttribute("data-rm")), { method: "DELETE" });
+      } else if (b.hasAttribute("data-mv")) {
+        var i = mine.map(function (x) { return x.task_id; }).indexOf(b.getAttribute("data-t")), j = i + (+b.getAttribute("data-mv"));
+        var order = mine.slice(); var t = order[i]; order[i] = order[j]; order[j] = t;
+        p = Promise.all(order.map(function (x, n) { return api("ux_link_tasks?" + key + "&task_id=eq." + encodeURIComponent(x.task_id), { method: "PATCH", body: { position: n + 1 } }); }));
+      } else if (b.hasAttribute("data-new")) {
+        var title = d.querySelector(".nt-title").value.trim(); if (!title) { alert("Write the task first."); return; }
+        var n = bank.reduce(function (m, t) { var k = +String(t.id).split("#").pop(); return k > m ? k : m; }, 0) + 1;
+        var nt = { id: set.id + "#" + n, set_id: set.id, position: bank.length + 1, title: title, details: null, start_screen: d.querySelector(".nt-start").value.trim(),
+          success_screens: d.querySelector(".nt-done").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean), active: false };
+        p = api("ux_tasks", { method: "POST", body: [nt] }).then(function () { bank.push(nt); if (onBank) onBank(); return api("ux_link_tasks", { method: "POST", body: [{ set_id: set.id, code: code, task_id: nt.id, position: mine.length + 1 }] }); });
+      } else if (b.hasAttribute("data-deldata")) {
+        if (!confirm("Delete everything recorded under “" + code + "” on " + set.title + "? This can’t be undone.")) return;
+        var dq = "?participant=eq." + encodeURIComponent(code) + "&set_id=eq." + encodeURIComponent(set.id);
+        p = Promise.all(["ux_events", "ux_feedback", "ux_task_attempts"].map(function (t) { return api(t + dq, { method: "DELETE" }); }))
+          .then(function () { return api("ux_sessions" + dq, { method: "DELETE" }); }).then(function () { alert("Deleted. Reload to see updated numbers."); });
+      } else if (b.hasAttribute("data-unlink")) {
+        if (!confirm("Remove the link “" + code + "” from " + set.title + "? Its recordings stay; its tasks list is cleared.")) return;
+        p = api("ux_links?" + key, { method: "DELETE" });
+      } else return;
+      open[code] = true;
+      p.then(load).catch(err);
+    });
+    load().catch(function (x) { box.innerHTML = '<p class="err">Couldn’t load links: ' + esc(x.message) + "</p>"; });
   }
 
   function setView(set, sets) {
@@ -187,6 +225,7 @@
       '<div class="filters"><label class="f">Person<select id="fp"><option value="">Everyone</option>' + parts.map(function (p) { return '<option>' + esc(p) + "</option>"; }).join("") + "</select></label>" +
       '<label class="f">Sessions<select id="fm"><option value="">All</option><option value="browse">Browsing</option><option value="test">Task tests</option></select></label>' +
       '<label class="f">When<select id="fd"><option value="">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label></div>' +
+      '<section class="card" id="people" style="margin-top:16px"></section>' +
       '<div id="body"></div>';
     var f = { p: "", m: "", d: "" };
     ["fp", "fm", "fd"].forEach(function (id) { document.getElementById(id).onchange = function () { f[id[1]] = this.value; draw(); }; });
@@ -210,6 +249,7 @@
       body(set, sets, V);
     }
     draw();
+    linksView(document.getElementById("people"), set, D.tasks, draw);
   }
 
   function body(set, sets, V) {
@@ -259,8 +299,8 @@
     h += '<div class="tiles">' +
       tile(V.sessions.length, "sessions") + tile(people, people === 1 ? "person" : "people") + tile(scr.length, "screen views") +
       tile(avg, "average rating (" + ratings.length + ")") + tile(V.attempts.length ? pct(succ, V.attempts.length) : "–", "tasks completed (" + succ + " of " + V.attempts.length + ")") + "</div>";
-    h += '<nav class="jump" aria-label="Sections"><a href="#screens">Screens</a><a href="#paths">Paths</a><a href="#heatmap">Clicks</a><a href="#feedback">Feedback</a><a href="#tasks">Tasks</a><a href="#people">People and links</a></nav>';
-    if (!V.sessions.length) h += '<p class="note">Nothing recorded yet for these filters. Share a link from People and links below.</p>';
+    h += '<nav class="jump" aria-label="Sections"><a href="#screens">Screens</a><a href="#paths">Paths</a><a href="#heatmap">Clicks</a><a href="#feedback">Feedback</a><a href="#tasks">Tasks</a><a href="#people">Links</a></nav>';
+    if (!V.sessions.length) h += '<p class="note">Nothing recorded yet for these filters. Share a link from Links above.</p>';
 
     h += '<section class="card" id="screens"><h2>Screens</h2><p class="muted small">Views, people who saw it, median time spent, how often a visit ended there, clicks on nothing, and ratings.</p><div class="tw"><table><thead><tr><th>Screen</th><th>Title</th><th class="num">Views</th><th class="num">Sessions</th><th class="num">Median time</th><th class="num">Left here</th><th class="num">Dead clicks</th><th class="num">Rating</th><th>Views</th></tr></thead><tbody>' +
       (srows.length ? barRows(srows, function (s) {
@@ -306,11 +346,9 @@
           '</td><td class="num">' + a.filter(function (x) { return x.outcome === "gave_up"; }).length + '</td><td class="num">' + a.filter(function (x) { return x.outcome === "skipped"; }).length +
           '</td><td class="num">' + secs(median(ok.map(function (x) { return x.seconds * 1000; }))) + '</td><td>' + (fc ? esc(fc[0]) + " (" + fc[1] + " of " + first[t.id].length + ")" : "–") + '</td><td class="code">' + (route ? esc(route[0]) + " (" + route[1] + ")" : "–") + "</td></tr>";
       }).join("") : '<tr><td colspan="9" class="empty">No tasks yet.</td></tr>') + '</tbody></table></div><h3>Edit tasks</h3><div id="tedit"></div></section>';
-    h += '<section class="card" id="people"></section>';
     el.innerHTML = h;
 
     taskEditor(document.getElementById("tedit"), set, V.tasks);
-    peopleView(document.getElementById("people"), sets, set);
     if (hs.length) {
       var sel = document.getElementById("hsel");
       sel.onchange = function () { heat(set, sel.value, clicks); };
@@ -346,7 +384,11 @@
           host.appendChild(layer);
           first = first || host;
         });
-        if (first) first.scrollIntoView({ block: "start" });
+        // Scroll only inside the frame; scrollIntoView would also scroll this page down to the map.
+        if (first) { var w = fr.contentWindow, sc = first.parentElement;
+          while (sc && sc !== d.body && !(sc.scrollHeight > sc.clientHeight && /auto|scroll/.test(w.getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+          if (sc && sc !== d.body) sc.scrollTop += first.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8;
+          else w.scrollTo(0, first.getBoundingClientRect().top + w.scrollY - 8); }
       }, 700);
     };
     fr.src = siteUrl(set.url) + "?notrack#" + encodeURIComponent(screen);

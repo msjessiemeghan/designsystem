@@ -169,7 +169,10 @@ and only accounts whose email is in `ux_admins` read. Never record typed text, a
 
 - New screen set: after adding it to `org.json`, insert a `ux_sets` row
   (`id` = `<org-slug>/<file name without .html>`, `org`, `title`, `url` = path from the repo root).
-- Tasks live in `ux_tasks` and only show to people on a `&test=1` link when `active`. With
+- Links: a link is a participant code on one set (`ux_links`), managed on that set's dashboard page.
+  A link can have its own ordered tasks (`ux_link_tasks`); `ux_tasks_for(set, code)` (callable by
+  browsers on purpose) returns those, or the set's active tasks when the link has none.
+- Tasks live in `ux_tasks` and only show to people on a `&test=1` link when `active` (or chosen for that link). With
   `success_screens` set, a task ends when the person reaches one of them; left empty, the person
   presses "I found it" (for sets that only move between screens through the screen list). The
   screen list and Back/Next are hidden while a task runs. Draft new tasks with `active = false`
