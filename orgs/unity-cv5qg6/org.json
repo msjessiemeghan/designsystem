@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.6",
-  "updated": "2026-12-09",
+  "version": "0.8.7",
+  "updated": "2026-12-10",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -35,10 +35,10 @@
       "title": "Applicant to Student Portal",
       "file": "screens/applicant-to-student.html",
       "wireframe": "screens/applicant-to-student-wireframe.html",
-      "count": 41,
+      "count": 42,
       "audience": "applicant-student",
-      "updated": "2026-12-09",
-      "summary": "From the submitted application to the Student Portal reveal: confirming your place (identity verification, transfer credits), Items for Success, commitment and registration, returning students, the Enrollment Records staff queue, and the developer build map."
+      "updated": "2026-12-10",
+      "summary": "From the submitted application (including picking a new start term when the first one passes) to the Student Portal reveal: confirming your place (identity verification, transfer credits), Items for Success, commitment and registration, returning students, the Enrollment Records staff queue, and the developer build map."
     },
     {
       "title": "Financial Aid",
@@ -46,20 +46,32 @@
       "wireframe": "screens/financial-aid-wireframe.html",
       "count": 48,
       "audience": "applicant-student",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "summary": "The applicant aid journey, funding sources (private loans, VA, Military TA), verification flags, the Student Portal aid screen, billing and payment plans, three appeal flows (dependency override, income change, higher costs), and the developer build map."
     },
     {
       "title": "Student Portal",
       "file": "screens/student-portal.html",
       "wireframe": "screens/student-portal-wireframe.html",
-      "count": 22,
+      "count": 27,
       "audience": "applicant-student",
-      "updated": "2026-12-09",
-      "summary": "Home (with a refund tracker), Degree Progress (with registration holds and a what-if for changing major), Transfer Evaluation, Student Support (ADA) and Bachelor's to graduate flows, plus the developer build map."
+      "updated": "2026-12-10",
+      "summary": "Home (with a refund tracker and Commencement), Degree Progress (with registration holds and a what-if for changing major), Transfer Evaluation (with a check of the courses Una read), Student Support (ADA and the Official Grievance Form) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.7",
+      "date": "2026-12-10",
+      "notes": [
+        "Student Portal has an Official Grievance Form: Student Support links to it with the grievance policy, and four new screens cover who you are and what the concern is, what happened, review and sign with a typed name, and the case status with messages, a determination and the appeal window.",
+        "Transfer Evaluation has a new step where students check the courses Una read from their transcript, fix or add any, and confirm with their typed name. My evaluations also lists earlier estimates.",
+        "Commencement on Student Portal Home now says “participate in person”, offers 4 tickets (you and 3 guests) with a waitlist for more, gives at-home students watching instructions and a digital swag bag, and shows what happens if a student is removed from eligibility. Apply to graduate by 30 March to be named in the program.",
+        "The refund tracker shows when aid can't be paid until Financial Aid has the student's documents. “Refund” stays on Student Portal and “excess loan funding” stays in Financial Aid literacy content; both are settled.",
+        "Applicant to Student: Google Drive is gone as an upload option, students can give a permanent address separate from their mailing address, and a new screen asks students whose start term has passed to pick a new one within 30 days.",
+        "Across the Unity wireframes, buttons with a screen behind them now open it, including links between the Student Portal, Applicant to Student and Financial Aid files. Buttons not drawn yet are marked for later. The All communications view tags each message transactional or marketing and flags ones that could move to push later. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.6",
       "date": "2026-12-09",

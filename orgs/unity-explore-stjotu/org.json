@@ -3,8 +3,8 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.1.6",
-  "updated": "2026-12-09",
+  "version": "0.1.7",
+  "updated": "2026-12-10",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -57,7 +57,7 @@
       "wireframe": "screens/prospect-portal-wireframe.html",
       "count": 50,
       "audience": "",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "summary": "Prospect and learner app, mobile first: onboarding and the personality reveal, Home, Explore (courses, programs, careers), Skill Tree, the course player, The Lab, profile, the Una assistant, and proposed journeys."
     },
     {
@@ -71,6 +71,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.7",
+      "date": "2026-12-10",
+      "notes": [
+        "On the Prospect Portal's Courses screen, courses with a photo now appear at the top of the list instead of the bottom. Nothing to update."
+      ]
+    },
     {
       "version": "0.1.6",
       "date": "2026-12-09",
