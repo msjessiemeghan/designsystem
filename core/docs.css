@@ -163,3 +163,7 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
 
 .s-brand b, .s-sec > h2, .s-hero h1, .s-comp-h h3 { font-variation-settings: var(--ds-heading-variation, normal); }
 #overview.s-sec { margin-bottom: 40px; }
+
+/* Screen-set buttons open in a new tab */
+.s-ext { width: 14px; height: 14px; margin-left: 6px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; }
+.s-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
