@@ -125,13 +125,14 @@
 
   /* Links for one screen set. A link is a code (?p=code) on this set; each can have its own tasks. */
   function linksView(box, set, bank, onBank) {
-    var q = "set_id=eq." + encodeURIComponent(set.id), links = [], lt = [], open = {};
+    var q = "set_id=eq." + encodeURIComponent(set.id), links = [], lt = [], open = {}, scr = null;
+    wirePickers(box, function () { return scr; });
     function base(code) { return siteUrl(set.url) + "?p=" + encodeURIComponent(code); }
     function tasksOf(code) { return lt.filter(function (x) { return x.code === code; }).sort(function (a, b) { return a.position - b.position; }); }
     function byId(id) { return bank.filter(function (t) { return t.id === id; })[0]; }
     function load() {
       return Promise.all([api("ux_links?select=code,created_at,ux_participants(label)&" + q + "&order=code"), all("ux_link_tasks", "select=*&" + q)])
-        .then(function (r) { links = r[0]; lt = r[1]; draw(); });
+        .then(function (r) { links = r[0]; lt = r[1]; return screensOf(set); }).then(function (list) { scr = list; draw(); });
     }
     function draw() {
       var active = bank.filter(function (t) { return t.active; }).length;
@@ -151,7 +152,7 @@
               : '<p class="muted small">None yet, so this link shows the set’s ' + active + " active task" + (active === 1 ? "" : "s") + ".</p>") +
             (function () { var free = bank.filter(function (t) { return !mine.some(function (x) { return x.task_id === t.id; }); });
               return free.length ? '<div class="filters"><label class="f">Add a task<select class="addsel">' + free.map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.title) + "</option>"; }).join("") + '</select></label><button type="button" data-add>Add</button></div>' : ""; })() +
-            '<details class="newt"><summary>Write a new task for this link</summary><div class="filters"><label class="f">Task, as the person reads it<input type="text" class="nt-title"></label><label class="f">Starts on<input type="text" class="nt-start" placeholder="A1" style="width:80px"></label><label class="f">Done when they reach (comma-separated; empty = they say when)<input type="text" class="nt-done"></label><button type="button" data-new>Create and add</button></div></details>' +
+            '<details class="newt"><summary>Write a new task for this link</summary><div class="filters"><label class="f">Task, as the person reads it<input type="text" class="nt-title"></label></div><div class="row2">' + pickerHtml(scr, "", []) + '</div><div class="filters"><button type="button" data-new>Create and add</button></div></details>' +
             '<div class="row" style="margin-top:12px;gap:10px"><button type="button" class="danger" data-deldata title="Delete everything recorded under this code on this set">Delete this link’s data</button><button type="button" data-unlink>Remove the link</button></div>' +
             "</div></details>";
         }).join("") : '<p class="empty">No links yet.</p>');
@@ -184,8 +185,8 @@
       } else if (b.hasAttribute("data-new")) {
         var title = d.querySelector(".nt-title").value.trim(); if (!title) { alert("Write the task first."); return; }
         var n = bank.reduce(function (m, t) { var k = +String(t.id).split("#").pop(); return k > m ? k : m; }, 0) + 1;
-        var nt = { id: set.id + "#" + n, set_id: set.id, position: bank.length + 1, title: title, details: null, start_screen: d.querySelector(".nt-start").value.trim(),
-          success_screens: d.querySelector(".nt-done").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean), active: false };
+        var nt = { id: set.id + "#" + n, set_id: set.id, position: bank.length + 1, title: title, details: null, start_screen: d.querySelector(".newt [name=start_screen]").value.trim(),
+          success_screens: d.querySelector(".newt [name=success_screens]").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean), active: false };
         p = api("ux_tasks", { method: "POST", body: [nt] }).then(function () { bank.push(nt); if (onBank) onBank(); return api("ux_link_tasks", { method: "POST", body: [{ set_id: set.id, code: code, task_id: nt.id, position: mine.length + 1 }] }); });
       } else if (b.hasAttribute("data-deldata")) {
         if (!confirm("Delete everything recorded under “" + code + "” on " + set.title + "? This can’t be undone.")) return;
@@ -395,18 +396,84 @@
   }
 
   /* Tasks are written here (or drafted by Claude) and stay off until switched on. */
+  /* Screen list for a set, read from its designed screens (a hidden, unrecorded frame). Cached per set. */
+  var SCREENS = {};
+  function screensOf(set) {
+    if (SCREENS[set.id]) return SCREENS[set.id];
+    SCREENS[set.id] = new Promise(function (resolve) {
+      try { var c = JSON.parse(sessionStorage.getItem("dsr-scr-" + set.id)); if (c && c.length) return resolve(c); } catch (e) {}
+      var fr = document.createElement("iframe"), done = false;
+      fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
+      fr.style.cssText = "position:absolute;left:-10000px;top:0;width:1200px;height:800px;border:0;visibility:hidden";
+      function finish(list) { if (done) return; done = true; fr.remove(); if (list.length) { try { sessionStorage.setItem("dsr-scr-" + set.id, JSON.stringify(list)); } catch (e) {} } resolve(list); }
+      fr.onload = function () { setTimeout(function () {
+        var list = []; try {
+          [].forEach.call(fr.contentDocument.querySelectorAll(".rail-item"), function (b) {
+            var c = b.querySelector("code"), id = (c ? c.textContent : b.getAttribute("data-go") || b.getAttribute("data-goto") || "").trim();
+            var t = ((b.querySelector("span") || b).textContent || "").replace(/\s+/g, " ").trim();
+            if (id && !list.some(function (x) { return x.id === id; })) list.push({ id: id, t: t });
+          });
+        } catch (e) {}
+        finish(list);
+      }, 600); };
+      setTimeout(function () { finish([]); }, 15000);
+      fr.src = siteUrl(set.url) + "?notrack";
+      document.body.appendChild(fr);
+    });
+    return SCREENS[set.id];
+  }
+  /* "Starts on" and "Done when they reach" as drop-downs. Done is a list of screens, picked one at a time
+     once a start is chosen; none picked means the person presses "I found it". Falls back to text if the
+     screen list can't be read. */
+  function pickerHtml(screens, start, done) {
+    done = done || [];
+    if (!screens || !screens.length) return '<label class="f">Starts on<input type="text" name="start_screen" value="' + esc(start || "") + '"></label>' +
+      '<label class="f">Done when they reach (comma-separated; empty = they say when)<input type="text" name="success_screens" value="' + esc(done.join(", ")) + '"></label>';
+    function name(id) { var x = screens.filter(function (s) { return s.id === id; })[0]; return id + (x ? " · " + x.t : " (not in the screens)"); }
+    var opts = screens.map(function (s) { return s.id; }); if (start && opts.indexOf(start) < 0) opts.unshift(start);
+    var left = screens.filter(function (s) { return s.id !== start && done.indexOf(s.id) < 0; });
+    return '<div class="pick">' +
+      '<label class="f">Starts on<select name="start_screen" data-pick="start"><option value="">Choose a screen</option>' + opts.map(function (id) { return '<option value="' + esc(id) + '"' + (id === start ? " selected" : "") + ">" + esc(name(id)) + "</option>"; }).join("") + "</select></label>" +
+      '<div class="f"><span>Done when they reach</span><input type="hidden" name="success_screens" value="' + esc(done.join(",")) + '">' +
+      '<span class="chips">' + (done.length ? done.map(function (id) { return '<span class="pill chip">' + esc(name(id)) + ' <button type="button" data-pick="rm" data-s="' + esc(id) + '" aria-label="Remove ' + esc(id) + '">×</button></span>'; }).join("") : '<span class="muted small">' + (start ? "No screen yet: the person presses “I found it”." : "Choose where it starts first.") + "</span>") + "</span>" +
+      '<select data-pick="add"' + (start ? "" : " disabled") + ' aria-label="Add a screen where the task is done"><option value="">' + (start ? "Add a screen…" : "Choose “Starts on” first") + "</option>" + left.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.id + " · " + s.t) + "</option>"; }).join("") + "</select></div></div>";
+  }
+  // One listener per container keeps the pickers working after they're redrawn.
+  function wirePickers(root, getScreens) {
+    if (root.__picks) return; root.__picks = true;
+    function redraw(pick, start, done, focus) {
+      var holder = document.createElement("div"); holder.innerHTML = pickerHtml(getScreens(), start, done);
+      var fresh = holder.firstChild; pick.parentNode.replaceChild(fresh, pick);
+      var f = fresh.querySelector(focus); if (f) f.focus();
+    }
+    function state(pick) { return { start: pick.querySelector("[name=start_screen]").value, done: pick.querySelector("[name=success_screens]").value.split(",").filter(Boolean) }; }
+    root.addEventListener("change", function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute("data-pick"); if (!k) return;
+      var pick = e.target.closest(".pick"), st = state(pick);
+      if (k === "start") redraw(pick, e.target.value, st.done.filter(function (x) { return x !== e.target.value; }), '[data-pick="start"]');
+      if (k === "add" && e.target.value) redraw(pick, st.start, st.done.concat(e.target.value), '[data-pick="add"]');
+    });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest('[data-pick="rm"]'); if (!b) return;
+      var pick = b.closest(".pick"), st = state(pick);
+      redraw(pick, st.start, st.done.filter(function (x) { return x !== b.getAttribute("data-s"); }), '[data-pick="add"]');
+    });
+  }
+
   function taskEditor(box, set, tasks) {
     function row(t) {
       return '<div class="task" data-id="' + esc(t.id) + '"><div class="row">' +
         '<label class="f">Order<input type="text" name="position" value="' + esc(t.position) + '" inputmode="numeric"></label>' +
         '<label class="f">Task, as the person reads it<input type="text" name="title" value="' + esc(t.title) + '"></label>' +
-        '<label class="f">Starts on<input type="text" name="start_screen" value="' + esc(t.start_screen) + '"></label>' +
-        '<label class="f">Done when they reach (comma-separated; empty = they say when)<input type="text" name="success_screens" value="' + esc((t.success_screens || []).join(", ")) + '"></label>' +
         '<label class="f"><span>Active</span><input type="checkbox" name="active"' + (t.active ? " checked" : "") + "></label></div>" +
+        '<div class="row2">' + pickerHtml(scr, t.start_screen, t.success_screens) + "</div>" +
         '<label class="f">Context shown under the task (optional)<textarea name="details">' + esc(t.details || "") + "</textarea></label>" +
         '<div><button type="button" class="pri" data-act="save">Save</button> <button type="button" class="danger" data-act="del">Delete</button> <span class="small muted" data-msg></span></div></div>';
     }
-    box.innerHTML = tasks.map(row).join("") + '<button type="button" id="tadd">Add a task</button>';
+    var scr = null;
+    wirePickers(box, function () { return scr; });
+    box.innerHTML = '<p class="muted small">Loading the screen list…</p>';
+    screensOf(set).then(function (list) { scr = list; box.innerHTML = tasks.map(row).join("") + '<button type="button" id="tadd">Add a task</button>'; wireAdd(); });
     function read(card) {
       var g = function (n) { return card.querySelector("[name=" + n + "]"); };
       return {
@@ -423,12 +490,12 @@
       msg.textContent = "Saving…";
       p.then(function () { if (act === "del") card.remove(); else msg.textContent = "Saved."; }).catch(function (x) { msg.textContent = "Couldn’t save: " + x.message; });
     };
-    document.getElementById("tadd").onclick = function () {
+    function wireAdd() { document.getElementById("tadd").onclick = function () {
       var n = tasks.reduce(function (m, t) { var k = +String(t.id).split("#").pop(); return k > m ? k : m; }, 0) + 1;
       var t = { id: set.id + "#" + n, set_id: set.id, position: tasks.length + 1, title: "New task", details: null, start_screen: "", success_screens: [], active: false };
       api("ux_tasks", { method: "POST", body: [t] }).then(function () { tasks.push(t); this.insertAdjacentHTML("beforebegin", row(t)); }.bind(this))
         .catch(function (x) { alert("Couldn’t add: " + x.message); });
-    };
+    }; }
   }
 
   start();
