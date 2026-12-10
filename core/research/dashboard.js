@@ -26,7 +26,9 @@
   function siteUrl(rel) { return new URL("../" + rel, location.href).href; }
 
   /* ---------- auth (Supabase Auth over plain fetch) ----------
-     One shared dashboard account with a password; only its email is in ux_admins (with the owner's). */
+     People sign in with their own email and password, or with the shared dashboard password (email left
+     blank). Only emails in ux_admins see data. A new account made with a one-time password carries
+     user_metadata.must_change, so its first sign-in asks for a password of the person's own. */
   var ACCOUNT = "dashboard@research.example";
   function fresh() {
     if (!S) return Promise.reject(new Error("signed out"));
@@ -43,22 +45,22 @@
   }
   function signInView(msg) {
     app.innerHTML = '<div class="card signin"><h1>Usability research</h1>' + (msg ? '<p class="err">' + esc(msg) + '</p>' : "") +
-      '<form id="si"><input type="text" name="username" autocomplete="username" value="' + ACCOUNT + '" hidden>' +
+      '<form id="si"><label class="f" for="em">Email <span class="muted">(leave blank for the shared password)</span></label><input id="em" type="email" autocomplete="username">' +
       '<label class="f" for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><button class="pri" type="submit">Open dashboards</button></form><p id="sim" class="small muted"></p></div>';
-    var pw = document.getElementById("pw"); pw.focus();
+    var pw = document.getElementById("pw"), em = document.getElementById("em"); em.focus();
     document.getElementById("si").onsubmit = function (e) {
       e.preventDefault();
       var b = this.querySelector("button"), m = document.getElementById("sim"); b.disabled = true; m.textContent = "";
       fetch(CFG.url + "/auth/v1/token?grant_type=password", {
         method: "POST", headers: { apikey: CFG.key, "Content-Type": "application/json" },
-        body: JSON.stringify({ email: ACCOUNT, password: pw.value })
+        body: JSON.stringify({ email: em.value.trim().toLowerCase() || ACCOUNT, password: pw.value })
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { r: r, j: j }; }); }).then(function (x) {
         b.disabled = false;
         if (x.r.ok && x.j.access_token) {
           S = { access_token: x.j.access_token, refresh_token: x.j.refresh_token, expires_at: x.j.expires_at || Date.now() / 1000 + x.j.expires_in };
           store(S); start(); return;
         }
-        m.textContent = x.r.status === 429 ? "Too many tries. Wait a few minutes." : "That password didn’t work.";
+        m.textContent = x.r.status === 429 ? "Too many tries. Wait a few minutes." : em.value.trim() ? "That email and password didn’t work." : "That password didn’t work.";
         pw.select();
       }).catch(function () { b.disabled = false; m.textContent = "Couldn’t reach the server."; });
     };
@@ -93,20 +95,50 @@
   function start() {
     S = S || load();
     if (!S) return signInView("");
-    fetch(CFG.url + "/auth/v1/user", { headers: { apikey: CFG.key, Authorization: "Bearer " + S.access_token } })
-      .then(function (r) { return r.ok ? r.json() : fresh().then(function () { return {}; }); })
+    function getUser(retry) {
+      return fetch(CFG.url + "/auth/v1/user", { headers: { apikey: CFG.key, Authorization: "Bearer " + S.access_token } })
+        .then(function (r) { if (r.ok) return r.json(); if (retry) throw new Error("signed out"); S.expires_at = 0; return fresh().then(function () { return getUser(true); }); });
+    }
+    getUser(false)
       .then(function (u) {
-        who.innerHTML = '<button type="button" id="so">Sign out</button>';
+        var shared = (u.email || "") === ACCOUNT;
+        who.innerHTML = (shared ? "" : '<span>' + esc(u.email || "") + '</span>') + '<button type="button" id="cpw">' + (shared ? "Change the shared password" : "Change password") + '</button><button type="button" id="so">Sign out</button>';
         document.getElementById("so").onclick = function () { signOut(); };
+        document.getElementById("cpw").onclick = function () { passwordView(false, shared); };
+        if (u.user_metadata && u.user_metadata.must_change) { passwordView(true, false); return null; }
         return api("ux_sets?select=*&order=org,title");
       })
       .then(function (sets) {
+        if (sets === null) return;
         if (!sets.length) { app.innerHTML = '<div class="card"><h1>No access</h1><p>This account isn’t set up to see research data.</p></div>'; return; }
         var id = new URLSearchParams(location.search).get("set");
         var set = sets.filter(function (s) { return s.id === id; })[0];
         set ? setView(set, sets) : homeView(sets);
       })
       .catch(function (e) { if (S) app.innerHTML = '<p class="err">Couldn’t load: ' + esc(e.message) + '</p>'; });
+  }
+
+  /* Choose a new password. Forced on a first sign-in with a one-time password. */
+  function passwordView(forced, shared) {
+    app.innerHTML = '<div class="card signin"><h1>' + (forced ? "Choose your password" : shared ? "Change the shared password" : "Change your password") + '</h1>' +
+      '<p class="muted">' + (forced ? "You signed in with a one-time password. Choose one of your own to continue." : shared ? "Everyone who uses the shared password will need the new one." : "") + '</p>' +
+      '<form id="npf"><label class="f" for="np1">New password <span class="muted">(at least 12 characters)</span></label><input id="np1" type="password" required minlength="12" autocomplete="new-password">' +
+      '<label class="f" for="np2">Type it again</label><input id="np2" type="password" required minlength="12" autocomplete="new-password">' +
+      '<button class="pri" type="submit">Save password</button>' + (forced ? "" : ' <button type="button" id="npc">Cancel</button>') + '</form><p id="npm" class="small muted"></p></div>';
+    document.getElementById("np1").focus();
+    var c = document.getElementById("npc"); if (c) c.onclick = function () { start(); };
+    document.getElementById("npf").onsubmit = function (e) {
+      e.preventDefault();
+      var a = document.getElementById("np1").value, b = document.getElementById("np2").value, m = document.getElementById("npm");
+      if (a !== b) { m.textContent = "The two passwords don’t match."; return; }
+      fresh().then(function () {
+        return fetch(CFG.url + "/auth/v1/user", { method: "PUT", headers: { apikey: CFG.key, Authorization: "Bearer " + S.access_token, "Content-Type": "application/json" },
+          body: JSON.stringify({ password: a, data: { must_change: false } }) });
+      }).then(function (r) {
+        if (r.ok) { m.textContent = "Saved."; start(); return; }
+        return r.json().catch(function () { return {}; }).then(function (j) { m.textContent = "Couldn’t save: " + (j.msg || j.message || j.error_description || r.status); });
+      }).catch(function () { m.textContent = "Couldn’t reach the server."; });
+    };
   }
 
   function homeView(sets) {

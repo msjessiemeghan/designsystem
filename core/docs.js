@@ -80,12 +80,14 @@
     // ---------- screens ----------
     // Lucide "external-link" (ISC). Each screen-set button opens in a new tab.
     var EXT = '<svg class="s-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>';
+    // The research button shows only in a browser signed in to the research dashboard (same site, so it can see that sign-in).
+    var researcher = false; try { var rs = JSON.parse(localStorage.getItem("dsr-admin-session")); researcher = !!(rs && rs.refresh_token); } catch (e) {}
     function newTab(href, label, cls) { return '<a class="' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + EXT + '<span class="s-sr"> (opens in a new tab)</span></a>'; }
     if (hasScreens) h.push('<section class="s-sec" id="screens"><h2>Screens</h2><p class="s-lede">Wireframes shown in this design system. The designed version keeps the wireframe\'s screens and prototype controls; only the stylesheet changes. Design notes start hidden: use the Design notes button to show them.</p><div class="s-cards">' +
       org.screens.map(function (s) {
         return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + (s.audience ? esc(audLabel(s.audience)) + " &middot; " : "") + "updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px;flex-wrap:wrap">' +
           newTab(s.file, "Open designed", "btn btn--pri btn--sm") + newTab(s.wireframe, "Original wireframe", "btn btn--sm") +
-          newTab(BASE + "research/?set=" + encodeURIComponent(org.slug + "/" + s.file.split("/").pop().replace(/\.html$/, "")), "Usability research", "btn btn--sm") + "</span></div>";
+          (researcher ? newTab(BASE + "research/?set=" + encodeURIComponent(org.slug + "/" + s.file.split("/").pop().replace(/\.html$/, "")), "Usability research", "btn btn--sm") : "") + "</span></div>";
       }).join("") + "</div></section>");
 
     h.push(quick);
