@@ -196,20 +196,33 @@
         '<div class="dsr-row">' + (running ? (selfDone ? '<button type="button" class="dsr-btn pri" data-done>I found it</button>' : "") + '<button type="button" class="dsr-btn" data-give>I\'m stuck, skip it</button>'
           : '<button type="button" class="dsr-btn pri" data-start>Start task</button><button type="button" class="dsr-btn" data-skip>Skip</button>') + "</div></div>");
       task.panel.querySelector("h2").textContent = t.title;
-      task.panel.querySelector("p").textContent = running ? (selfDone ? "Look around this screen. Press I found it when you have the answer." : "Use the screens as you normally would. This moves on by itself when you get there.") : (t.details || "");
+      task.panel.querySelector("p").textContent = running ? (selfDone ? "Look around this screen. Press I found it when you have the answer." : "Use the screens as you normally would. This moves on by itself when you get there.")
+        : (t.details ? t.details + " " : "") + (task.i ? "You’re on the screen where it starts. Press Start task, or just begin." : "");
       var s = task.panel.querySelector("[data-start]"), g = task.panel.querySelector("[data-give]"), k = task.panel.querySelector("[data-skip]");
-      if (s) s.onclick = function () {
-        task.started = Date.now(); task.path = []; document.documentElement.classList.add("dsr-tasking");
-        ev("task_start", { task: t.id });
-        location.hash = t.start_screen; task.render();
-      };
+      if (s) s.onclick = function () { task.begin(t, false); task.go(t.start_screen); task.render(); };
       if (g) g.onclick = function () { task.finish("gave_up"); };
       var d = task.panel.querySelector("[data-done]"); if (d) d.onclick = function () { task.finish("success"); };
       if (k) k.onclick = function () { task.started = Date.now(); task.finish("skipped"); };
       document.body.appendChild(task.panel);
+      task.ready = !running;
+    },
+    begin: function (t, implicit) {
+      task.started = Date.now(); task.path = []; task.ready = false; document.documentElement.classList.add("dsr-tasking");
+      ev("task_start", implicit ? { task: t.id, implicit: true } : { task: t.id });
+    },
+    // Open a screen through the address (#ID), even when the address already names it.
+    go: function (id) {
+      if (!id || id === cur) return;
+      if (location.hash.slice(1) === id) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+      location.hash = id;
     },
     onScreen: function (id) {
-      if (task.started === null) return;
+      // Moving on from a waiting task's start screen starts it, so the person doesn't have to press Start first.
+      if (task.started === null) {
+        var w = task.list[task.i];
+        if (!task.ready || !w || id === w.start_screen) return;
+        task.begin(w, true); task.render();
+      }
       task.path.push(id);
       var t = task.list[task.i];
       if (t && t.success_screens.indexOf(id) >= 0 && id !== t.start_screen) task.finish("success");
@@ -221,10 +234,16 @@
       post("ux_task_attempts", [{ session_id: SID, set_id: SET, participant: P, task_id: t.id, outcome: outcome, seconds: +secs.toFixed(1), path: task.path.slice(0, 200) }]);
       ev("task_end", { task: t.id, outcome: outcome, seconds: +secs.toFixed(1) });
       task.started = null; task.i++; document.documentElement.classList.remove("dsr-tasking"); store.set(sessionStorage, task.key, String(task.i));
+      task.ready = false;
       if (outcome === "success" && task.panel) {
         task.panel.innerHTML = '<span class="k">Task ' + task.i + ' of ' + task.list.length + '</span><p class="dsr-ok">Done. Nice work.</p>';
-        setTimeout(task.render, 1400);
-      } else task.render();
+        setTimeout(task.next, 1400);
+      } else task.next();
+    },
+    // Show the next task and take the person to its start screen.
+    next: function () {
+      task.render();
+      var n = task.list[task.i]; if (n) task.go(n.start_screen);
     }
   };
 
