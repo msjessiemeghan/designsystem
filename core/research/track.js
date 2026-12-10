@@ -182,7 +182,13 @@
       if (task.panel) task.panel.remove();
       if (!task.list.length) return;
       var t = task.list[task.i];
-      if (!t) { task.panel = h('<div class="dsr-ui dsr-task" role="region" aria-label="Tasks"><span class="k">All tasks done</span><p>Thank you. You can keep exploring, or close this tab.</p></div>'); document.body.appendChild(task.panel); return; }
+      if (!t) {
+        task.panel = h('<div class="dsr-ui dsr-task" role="region" aria-label="Tasks"><span class="k">All tasks done</span><p>Thank you. You can keep exploring, or close this tab.</p>' +
+          '<div class="dsr-row"><button type="button" class="dsr-btn" data-restart>Start over</button></div></div>');
+        // Start over runs the same tasks again from the first one; earlier attempts stay recorded.
+        task.panel.querySelector("[data-restart]").onclick = function () { task.i = 0; task.started = null; store.set(sessionStorage, task.key, "0"); task.render(); var b = task.panel && task.panel.querySelector("[data-start]"); if (b) b.focus(); };
+        document.body.appendChild(task.panel); return;
+      }
       var running = task.started !== null;
       // No success screen: the answer is on the start screen, so the person says when they've found it.
       var selfDone = !(t.success_screens || []).length;
