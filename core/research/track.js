@@ -111,6 +111,7 @@
     ".dsr-card{position:fixed;right:20px;bottom:136px;z-index:61;width:min(340px,calc(100vw - 40px));padding:16px;border-radius:var(--ds-radius-container,12px);background:var(--ds-surface-raised,#fff);border:1px solid var(--ds-border-default,#ddd);box-shadow:var(--ds-shadow-overlay,0 12px 32px rgba(0,0,0,.2));display:flex;flex-direction:column;gap:10px;font-size:14px;}",
     ".dsr-ui h2{margin:0;font:600 15px/1.3 var(--ds-font-sans,system-ui);color:var(--ds-text-default,#111);}",
     ".dsr-task h2{white-space:pre-line;max-height:40vh;overflow:auto;}",
+    ".dsr-task .dsr-hint{font-size:12.5px;line-height:1.45;padding:6px 10px;border-left:3px solid var(--ds-accent-base,var(--ds-border-focus,#333));background:var(--ds-surface-sunken,#f3f3f3);border-radius:4px;white-space:pre-line;}",
     ".dsr-ui p{margin:0;color:var(--ds-text-body,#333);font-size:13px;line-height:1.45;}",
     ".dsr-ui .k{font:600 11px var(--ds-font-sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ds-text-subtle,#666);}",
     ".dsr-rate{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}",
@@ -187,17 +188,19 @@
           '<div class="dsr-row"><button type="button" class="dsr-btn" data-restart>Start over</button></div></div>');
         // Start over runs the same tasks again from the first one; earlier attempts stay recorded.
         task.panel.querySelector("[data-restart]").onclick = function () { task.i = 0; task.started = null; store.set(sessionStorage, task.key, "0"); task.render(); var b = task.panel && task.panel.querySelector("[data-start]"); if (b) b.focus(); };
-        document.body.appendChild(task.panel); return;
+        document.body.appendChild(task.panel); task.pad(); return;
       }
       var running = task.started !== null;
       // No success screen: the answer is on the start screen, so the person says when they've found it.
       var selfDone = !(t.success_screens || []).length;
-      task.panel = h('<div class="dsr-ui dsr-task" role="region" aria-label="Task"><span class="k">Task ' + (task.i + 1) + " of " + task.list.length + "</span><h2></h2><p></p>" +
+      task.panel = h('<div class="dsr-ui dsr-task" role="region" aria-label="Task"><span class="k">Task ' + (task.i + 1) + " of " + task.list.length + "</span><h2></h2><p></p><p class=\"dsr-hint\"></p>" +
         '<div class="dsr-row">' + (running ? (selfDone ? '<button type="button" class="dsr-btn pri" data-done>I found it</button>' : "") + '<button type="button" class="dsr-btn" data-give>I\'m stuck, skip it</button>'
           : '<button type="button" class="dsr-btn pri" data-start>Start task</button><button type="button" class="dsr-btn" data-skip>Skip</button>') + "</div></div>");
       task.panel.querySelector("h2").textContent = t.title;
       task.panel.querySelector("p").textContent = running ? (selfDone ? "Look around this screen. Press I found it when you have the answer." : "Use the screens as you normally would. This moves on by itself when you get there.")
-        : (t.details ? t.details + " " : "") + (task.i ? "You’re on the screen where it starts. Press Start task, or just begin." : "");
+        : (task.i ? "You’re on the screen where it starts. Press Start task, or just begin." : "");
+      // The task's own context (for example how to get there) stays visible while it runs.
+      var hint = task.panel.querySelector(".dsr-hint"); if (t.details) hint.textContent = t.details; else hint.remove();
       var s = task.panel.querySelector("[data-start]"), g = task.panel.querySelector("[data-give]"), k = task.panel.querySelector("[data-skip]");
       if (s) s.onclick = function () { task.begin(t, false); task.go(t.start_screen); task.render(); };
       if (g) g.onclick = function () { task.finish("gave_up"); };
@@ -205,6 +208,16 @@
       if (k) k.onclick = function () { task.started = Date.now(); task.finish("skipped"); };
       document.body.appendChild(task.panel);
       task.ready = !running;
+      task.pad();
+    },
+    // Extra room at the bottom of the screens, so the task panel never covers the last buttons on a screen.
+    pad: function () {
+      var h = task.panel && task.panel.isConnected ? task.panel.offsetHeight + 110 : 0;
+      var els = [].slice.call(document.querySelectorAll(".stage, #stage")); if (!els.length) els = [document.body];
+      els.forEach(function (el) {
+        if (el.getAttribute("data-dsr-pad0") === null) el.setAttribute("data-dsr-pad0", getComputedStyle(el).paddingBottom || "0px");
+        el.style.paddingBottom = h ? "calc(" + el.getAttribute("data-dsr-pad0") + " + " + h + "px)" : "";
+      });
     },
     begin: function (t, implicit) {
       task.started = Date.now(); task.path = []; task.ready = false; document.documentElement.classList.add("dsr-tasking");

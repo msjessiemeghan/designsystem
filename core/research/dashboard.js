@@ -499,7 +499,7 @@
         '<label class="f">Task, as the person reads it<textarea name="title" rows="3" maxlength="1000">' + esc(t.title) + '</textarea></label>' +
         '<label class="f"><span>Active</span><input type="checkbox" name="active"' + (t.active ? " checked" : "") + "></label></div>" +
         '<div class="row2">' + pickerHtml(scr, t.start_screen, t.success_screens) + "</div>" +
-        '<label class="f">Context shown under the task (optional)<textarea name="details">' + esc(t.details || "") + "</textarea></label>" +
+        '<label class="f">Hint shown under the task while it runs, such as how to get there (optional)<textarea name="details">' + esc(t.details || "") + "</textarea></label>" +
         '<div><button type="button" class="pri" data-act="save">Save</button> <button type="button" class="danger" data-act="del">Delete</button> <span class="small muted" data-msg></span></div></div>';
     }
     var scr = null;
