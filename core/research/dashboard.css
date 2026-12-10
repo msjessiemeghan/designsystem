@@ -103,3 +103,6 @@ div.f { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
 .pick .f select, .pick select { width: 100%; }
 .newt .filters { align-items: start; }
 .newt .filters > label.f { flex: 1; } .newt .nt-title { width: 100%; }
+/* Task text can run over several lines; keep the person's line breaks. */
+#tasks td:nth-child(2), .ltasks li > span:first-child, .task textarea[name=title], .nt-title { white-space: pre-line; }
+.task textarea[name=title], .nt-title { min-height: 64px; resize: vertical; width: 100%; }

@@ -151,8 +151,8 @@
             (mine.length ? '<ol class="ltasks">' + mine.map(function (x, i) { var t = byId(x.task_id); return '<li><span>' + esc(t ? t.title : x.task_id) + (t ? ' <span class="muted small">starts on ' + esc(t.start_screen || "?") + '</span>' : "") + '</span><span class="row"><button type="button" data-mv="-1" data-t="' + esc(x.task_id) + '"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button><button type="button" data-mv="1" data-t="' + esc(x.task_id) + '"' + (i < mine.length - 1 ? "" : " disabled") + ' aria-label="Move down">↓</button><button type="button" class="danger" data-rm="' + esc(x.task_id) + '">Remove</button></span></li>'; }).join("") + "</ol>"
               : '<p class="muted small">None yet, so this link shows the set’s ' + active + " active task" + (active === 1 ? "" : "s") + ".</p>") +
             (function () { var free = bank.filter(function (t) { return !mine.some(function (x) { return x.task_id === t.id; }); });
-              return free.length ? '<div class="filters"><label class="f">Add a task<select class="addsel">' + free.map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.title) + "</option>"; }).join("") + '</select></label><button type="button" data-add>Add</button></div>' : ""; })() +
-            '<details class="newt"><summary>Write a new task for this link</summary><div class="filters"><label class="f">Task, as the person reads it<input type="text" class="nt-title"></label></div><div class="row2">' + pickerHtml(scr, "", []) + '</div><div class="filters"><button type="button" data-new>Create and add</button></div></details>' +
+              return free.length ? '<div class="filters"><label class="f">Add a task<select class="addsel">' + free.map(function (t) { var one = t.title.replace(/\s+/g, " "); return '<option value="' + esc(t.id) + '">' + esc(one.length > 90 ? one.slice(0, 88) + "…" : one) + "</option>"; }).join("") + '</select></label><button type="button" data-add>Add</button></div>' : ""; })() +
+            '<details class="newt"><summary>Write a new task for this link</summary><div class="filters"><label class="f">Task, as the person reads it<textarea class="nt-title" rows="3" maxlength="1000"></textarea></label></div><div class="row2">' + pickerHtml(scr, "", []) + '</div><div class="filters"><button type="button" data-new>Create and add</button></div></details>' +
             '<div class="row" style="margin-top:12px;gap:10px"><button type="button" class="danger" data-deldata title="Delete everything recorded under this code on this set">Delete this link’s data</button><button type="button" data-unlink>Remove the link</button></div>' +
             "</div></details>";
         }).join("") : '<p class="empty">No links yet.</p>');
@@ -464,7 +464,7 @@
     function row(t) {
       return '<div class="task" data-id="' + esc(t.id) + '"><div class="row">' +
         '<label class="f">Order<input type="text" name="position" value="' + esc(t.position) + '" inputmode="numeric"></label>' +
-        '<label class="f">Task, as the person reads it<input type="text" name="title" value="' + esc(t.title) + '"></label>' +
+        '<label class="f">Task, as the person reads it<textarea name="title" rows="3" maxlength="1000">' + esc(t.title) + '</textarea></label>' +
         '<label class="f"><span>Active</span><input type="checkbox" name="active"' + (t.active ? " checked" : "") + "></label></div>" +
         '<div class="row2">' + pickerHtml(scr, t.start_screen, t.success_screens) + "</div>" +
         '<label class="f">Context shown under the task (optional)<textarea name="details">' + esc(t.details || "") + "</textarea></label>" +

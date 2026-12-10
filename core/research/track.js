@@ -110,6 +110,7 @@
     ".dsr-fab:hover{border-color:var(--ds-border-focus,#333);}",
     ".dsr-card{position:fixed;right:20px;bottom:136px;z-index:61;width:min(340px,calc(100vw - 40px));padding:16px;border-radius:var(--ds-radius-container,12px);background:var(--ds-surface-raised,#fff);border:1px solid var(--ds-border-default,#ddd);box-shadow:var(--ds-shadow-overlay,0 12px 32px rgba(0,0,0,.2));display:flex;flex-direction:column;gap:10px;font-size:14px;}",
     ".dsr-ui h2{margin:0;font:600 15px/1.3 var(--ds-font-sans,system-ui);color:var(--ds-text-default,#111);}",
+    ".dsr-task h2{white-space:pre-line;max-height:40vh;overflow:auto;}",
     ".dsr-ui p{margin:0;color:var(--ds-text-body,#333);font-size:13px;line-height:1.45;}",
     ".dsr-ui .k{font:600 11px var(--ds-font-sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ds-text-subtle,#666);}",
     ".dsr-rate{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}",
