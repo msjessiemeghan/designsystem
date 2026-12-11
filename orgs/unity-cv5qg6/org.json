@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.20",
+  "version": "0.8.21",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.21",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: selecting a term no longer scrolls the page, whether you click the term, a course in it, \"+N more terms\", or a choice in the sidebar. Picking a shorter term no longer pulls the page up either. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.20",
       "date": "2026-12-11",

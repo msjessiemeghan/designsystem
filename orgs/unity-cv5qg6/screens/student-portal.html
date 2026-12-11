@@ -662,7 +662,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.20: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.21: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1818,6 +1818,8 @@ function dpRender(id,scroll){var host=document.getElementById(id.toLowerCase());
  if(id==="DP8")h=dpFrame(ctlBox([progSw(),sw2("State","s8",[["pv","Previewing"],["applied","Applied"],["left","Left without applying"]]),stdSw(),sw2("Terms at this pace","newStu",[["no","3 or more"],["yes","Fewer than 3 (new student)"]])]),planView(),ds.modal==="stop"?stopModal(P):ds.modal==="add"?addModal(P):'');
  var ob=host.querySelector('.dbox'),oTop=ob?ob.getBoundingClientRect().top:null;
  var st=ds.steady;ds.steady=0;var oa=host.querySelector('.tlw'),oR=oa?oa.getBoundingClientRect():null,otl=host.querySelector('.tl'),oL=otl?otl.scrollLeft:0;if(oR&&!oR.height)oR=null;
+ /* Choosing a shorter term would make the page shorter and the browser would scroll up; hold the height while the student is working in place. */
+ if(st&&oR)host.style.minHeight=host.offsetHeight+'px';else host.style.minHeight='';
  host.innerHTML=h;
  var tl=host.querySelector('.tl'),sc=tl&&tl.querySelector('.tc.sel'),fl=tl&&tl.querySelector('.tc.flag');
  if(st&&tl)tl.scrollLeft=oL;
@@ -1882,11 +1884,11 @@ document.addEventListener("click",function(e){var b,id=dpCur();
  if(e.target.closest("[data-dpvx]")){ds.steady=1;ds.pvLost=false;dpRender(id);return;}
  if(e.target.closest("[data-dpaceopen]")){ds.steady=1;ds.paceOpen=!ds.paceOpen;dpRender(id);var t=document.querySelector('#'+id.toLowerCase()+' [data-dpaceopen], #'+id.toLowerCase()+' .pace button');if(t)t.focus({preventScroll:true});return;}
  if(e.target.closest("[data-dpfx]")){ds.steady=1;ds.paceFlash=null;dpRender(id);return;}
- if(b=e.target.closest("[data-dchip]")){var r=b.dataset.dchip,sv2=b.dataset.dsel;ds.hl=(ds.hl===r&&String(ds.sel)===sv2)?null:r;ds.sel=isNaN(+sv2)?sv2:+sv2;if(ds.hl)ds.open[ds.prog+P.reqs[r].g]=true;dpRender(id);return;}
+ if(b=e.target.closest("[data-dchip]")){var r=b.dataset.dchip,sv2=b.dataset.dsel;ds.hl=(ds.hl===r&&String(ds.sel)===sv2)?null:r;ds.sel=isNaN(+sv2)?sv2:+sv2;if(ds.hl)ds.open[ds.prog+P.reqs[r].g]=true;ds.steady=1;dpRender(id);return;}
  if(b=e.target.closest("[data-dsel]")){var s=b.dataset.dsel;ds.sel=isNaN(+s)?s:+s;ds.flash=null;ds.steady=1;dpRender(id);return;}
- if(b=e.target.closest("[data-dhl]")){var r2=b.dataset.dhl;ds.hl=ds.hl===r2?null:r2;if(ds.hl){var B=build(ds.prog),t=termOfReq(B,r2);if(t)ds.sel=t.i;}dpRender(id);return;}
+ if(b=e.target.closest("[data-dhl]")){var r2=b.dataset.dhl;ds.hl=ds.hl===r2?null:r2;if(ds.hl){var B=build(ds.prog),t=termOfReq(B,r2);if(t)ds.sel=t.i;}ds.steady=1;dpRender(id);return;}
  if(b=e.target.closest("[data-dgrp]")){var g=ds.prog+b.dataset.dgrp;ds.open[g]=!ds.open[g];if(!ds.open[g]&&ds.hl&&(ds.hl===b.dataset.dgrp||(P.reqs[ds.hl]&&P.reqs[ds.hl].g===b.dataset.dgrp)))ds.hl=null;dpRender(id);return;}
- if(e.target.closest("[data-dproj]")){ds.projAll=true;dpRender(id);return;}
+ if(e.target.closest("[data-dproj]")){ds.projAll=true;ds.steady=1;dpRender(id);return;}
  if(e.target.closest("[data-dreqmob]")){ds.reqMob=!ds.reqMob;dpRender(id);return;}
  if(b=e.target.closest("[data-dhold]")){ps.hold=b.dataset.dhold;dpRender(id);return;}
  if(b=e.target.closest("[data-daf]")){ds.af=b.dataset.daf;ds.steady=1;dpRender(id);return;}
