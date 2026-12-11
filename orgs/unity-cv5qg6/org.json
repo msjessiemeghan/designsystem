@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.17",
+  "version": "0.8.18",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,17 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.18",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: a new Program progress bar for the whole degree, in separate segments: Unity courses, transfer credit and Credit for Prior Learning (each with its maximum), in progress and registered, planned, and still to plan. Pending transfer credit (unofficial estimate) and CPL under review show under the bar and aren't counted yet.",
+        "Degree Progress: the Credit from other learning boxes in the sidebar and at the bottom are gone, since the bar now shows that.",
+        "New DP11 Degree audit: the drill-down from \"See my degree audit\" and the Registrar's official document. Requirements are listed in sequence order, each with its type, credits complete and every course's status, term and grade. You can filter by All, Still to do or Complete.",
+        "Degree audit snapshot: an Official mark with the date and time. Download saves a timestamped copy to My Documents, Share gives a link to that snapshot, and earlier snapshots are listed.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.17",
       "date": "2026-12-11",

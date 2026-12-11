@@ -383,6 +383,30 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .dpgrid{display:grid;grid-template-columns:minmax(240px,290px) minmax(0,1fr);gap:16px;align-items:start;}
 /* The selected term sits right under the timeline, beside the requirements panel. */
 .dpmain{display:flex;flex-direction:column;gap:16px;min-width:0;}
+/* Program progress (11 Dec, Percy): one bar for the whole degree, no buckets. */
+.pgb{border:1px solid var(--line-strong);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--paper);}
+.pgb-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;}
+.pgb-h .big{font-size:15px;margin-top:2px;}.pgb-h .big b{font-size:20px;}
+.seg.pg{height:16px;}
+.pu{background:var(--ink);}.pt{background:color-mix(in srgb,var(--ink) 58%,var(--paper));}.pc{background:color-mix(in srgb,var(--ink) 30%,var(--paper));}
+.pgb-pend{position:relative;height:8px;margin-top:-6px;}
+.pgb-pend span{position:absolute;top:0;height:8px;border:1px dashed var(--ink-2);border-top:0;border-radius:0 0 3px 3px;}
+.pgb-lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2);}
+.pgb-lg span{display:inline-flex;align-items:center;gap:6px;}.pgb-lg i{width:12px;height:12px;border:1px solid var(--line-strong);border-radius:2px;display:inline-block;}.pgb-lg b{color:var(--ink);}
+.pgb-lg i.pend{border:1px dashed var(--ink-2);background:none;}
+/* Degree audit (DP11) */
+.snap{border:2px solid var(--ink);border-radius:var(--r);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;}
+.snap .who{display:flex;flex-direction:column;gap:2px;}.snap .ts{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);}
+.akv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;}
+.akv .k{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;}.akv b{font-size:13.5px;}
+.areq{border:1px solid var(--line-strong);border-radius:var(--r);}
+.areq-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+.areq-h .seq{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);}
+.areq table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed;min-width:560px;}
+.areq th:nth-child(1){width:44%;}.areq th:nth-child(2){width:10%;}.areq th:nth-child(3){width:18%;}.areq th:nth-child(4){width:16%;}
+.areq th{text-align:left;font-weight:500;color:var(--ink-3);font-size:11px;padding:6px 14px;border-bottom:1px solid var(--line);}
+.areq td{padding:8px 14px;border-bottom:1px solid var(--line);vertical-align:top;}.areq tr:last-child td{border-bottom:0;}
+.areq td.st-open{color:var(--ink-3);}
 .seg{display:flex;height:10px;border:1px solid var(--line-strong);border-radius:2px;overflow:hidden;width:100%;background:var(--paper);}
 .seg i{display:block;height:100%;flex:0 0 auto;}
 .seg.thin{height:6px;}
@@ -623,7 +647,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.17: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.18: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -688,6 +712,7 @@ select[multiple] option{padding:5px 8px;}
           <section data-screen="DP8" hidden><div id="dp8"></div></section>
           <section data-screen="DP9" hidden><div id="dp9"></div></section>
           <section data-screen="DP10" hidden><div id="dp10"></div></section>
+          <section data-screen="DP11" hidden><div id="dp11"></div></section>
           <section data-screen="TE1" hidden><div id="te1"></div></section>
           <section data-screen="TE2" hidden><div id="te2"></div></section>
           <section data-screen="TE4" hidden><div id="te4"></div></section>
@@ -913,7 +938,7 @@ function sAdv(){
   '<button class="btn btn--pri">Schedule a meeting</button><button class="btn">Send a message</button></div>';
 }
 function sDocs(){
- var docs=[["PDF","Academic Catalog 2025&ndash;26","Your edition &middot; pinned"],["PDF","Student Handbook","Pinned"],["PDF","Transfer credit evaluation","From the Registrar &middot; 14 Oct"],["PDF","Payment plan agreement","From Billing &middot; 2 Oct"],["DOCX","Resume_Alex_Sterling","You uploaded &middot; 28 Sep"]];
+ var docs=[["PDF","Academic Catalog 2025&ndash;26","Your edition &middot; pinned"],["PDF","Student Handbook","Pinned"]].concat(typeof ds!=="undefined"&&ds.audDl?[["PDF","Degree audit","You saved &middot; as of 4 Nov, 2:41 PM"]]:[]).concat([["PDF","Transfer credit evaluation","From the Registrar &middot; 14 Oct"],["PDF","Payment plan agreement","From Billing &middot; 2 Oct"],["DOCX","Resume_Alex_Sterling","You uploaded &middot; 28 Sep"]]);
  return '<div class="sbox" id="sec-docs"><div class="sbox-h"><h4>My documents</h4><button class="btn--link" style="padding:0">View all</button></div>'+
   '<div>'+docs.map(function(d){return '<div class="doc"><span class="ftype">'+d[0]+'</span><span class="t"><b>'+d[1]+'</b><span>'+d[2]+'</span></span></div>';}).join("")+'</div>'+
   '<span style="font-size:11.5px;color:var(--ink-3)">'+PH("2.4 GB of 5 GB used")+'</span><button class="btn">Upload a document</button></div>';
@@ -976,7 +1001,8 @@ SCREENS.push(
  {id:"DP7",g:"DP",t:"Add a course to a term"},
  {id:"DP8",g:"DP",t:"Pace: live preview"},
  {id:"DP9",g:"DP",t:"Registration hold: what it means and what to do"},
- {id:"DP10",g:"DP",t:"What if I changed my major?"});
+ {id:"DP10",g:"DP",t:"What if I changed my major?"},
+ {id:"DP11",g:"DP",t:"Degree audit: official snapshot"});
 var IC={
  outdoor:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22v-6"/><path d="M12 2l6 9h-4l4 6H6l4-6H6z"/></svg>',
  lab:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>',
@@ -1106,7 +1132,7 @@ var P0={
   past:[[["ENGL201","GEF","A-"]],[["SOC101","GEF","B+"]],[["PSYC101","PCF","A"]],[["GEO101","GEF","B"]],[["SPAN101","LANG","A"]],[["PSYC203","PCF","A"]],[["MATH201","GEF","B+"]],[["LEAD210","PCF","A-"]],[["ETHC201","GEF","A"]],[["SUST201","EPF","B+"]],[["PSYC220","PCF","A"]],[["ARTS210","EL","A"]],[["ECON201","EL","B"]],[["PSYC230","PCF","A-"]],[["EVPC210","EV","A"],["OUTR101","EL","Pass"]],[["ENV210","EPF","B+"]]],
   cur:["ENV301","EPF"],lock:["ENV305","EPF"],
   order:["PSYC310:PCF",{req:"EV"},"COMM301:EPF",{req:"HUM"},"ENV405:EPF","E","LEAD320:PCF","E","PSYC330:PCF","E","LEAD340:PCF","E","LEAD410:PCF","E*","PSYC490:PCF"],
-  cx:{trMax:90,cplMax:30,pend:7},rules:["lvl300","unity30","gpa2","max"]},
+  cx:{trMax:90,cplMax:30,pend:7,cplPend:3},rules:["lvl300","unity30","gpa2","max"]},
  ce:{key:"ce",name:"[Career Edge program]",plan:"[plan code]",short:"Career Edge",total:90,paces:[3,4,6,7],tpys:[8,6,4],regAll:false,gpa:"3.40",ch:"HUM",el:"EL",
   groups:[["GE","General Education"],["PC","Career Core"],["EL","General Electives"]],
   reqs:{
@@ -1370,7 +1396,7 @@ function reqPanel(P,B){var GS=groupStats(P,B),hlG=ds.hl&&P.reqs[ds.hl]?P.reqs[ds
    if(R.ty==="several")act='<button class="btn--link" data-dlist="'+r+'">'+(R.list.filter(function(x){return !isTaken(P,x[0]);}).length?'Edit my elective list':'Start my elective list')+'</button>';
    h+='<div class="rr'+(ds.hl===r?' hl':'')+'"><button class="rr-b" data-dhl="'+r+'" aria-pressed="'+(ds.hl===r)+'"><b>'+R.n+'</b><span class="ty">'+typeLabel(P,B,r)+'</span></button>'+act+'</div>';});}
   h+='</div>';});
- return h+otherLearning(P)+rules(P,B)+'</div></div>';}
+ return h+rules(P,B)+'</div></div>';}
 
 // ---- timeline (when), with pace attached at the end
 function tchip(it,T,P){var R=P.reqs[it.req],need=it.slot&&T.k==="open"&&T.stop!=="approved",fl=!it.slot&&cardFlag(it.c,T);
@@ -1497,7 +1523,7 @@ function planView(o){o=o||{};var P=PG(),base=build(ds.prog,{so:ds.so[ds.prog]}),
  h+=stdBanner()+statusLine(P,ds.pv?base:B)+pqCallout(ds.pv?base:B);
  if(SCREENS[cur]&&SCREENS[cur].id==="DP1")h+=gradDP();
  h+='<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h3 style="font-size:20px;margin:0">Degree Progress</h3><p style="margin-top:2px;font-size:12.5px">'+P.name+' &middot; <span style="font-family:var(--mono);font-size:11px">'+P.plan+'</span></p></div>'+'</div>';
- h+=dlegend()+'<div class="dpgrid">'+reqPanel(P,B)+'<div class="dpmain">'+timeline(P,B,base)+termPanel(P,B)+'</div></div>';
+ h+=progBar(P,B)+dlegend()+'<div class="dpgrid">'+reqPanel(P,B)+'<div class="dpmain">'+timeline(P,B,base)+termPanel(P,B)+'</div></div>';
  if(SCREENS[cur]&&SCREENS[cur].id==="DP1")h+=creditCtas();
  return h;}
 function creditCtas(){return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px">'+
@@ -1578,6 +1604,60 @@ function cardOption(x,o){var c=C[x],P=o.P||PG(),R=o.R||P.reqs[o.rid],taken=o.tak
   '<div class="row" style="justify-content:space-between;font-size:12.5px"><span class="icobtn">'+IC.book+' '+matSummary(c)+'</span>'+(matOf(c).k==="list"?'<button class="btn--link" style="padding:0;font-size:12px" data-danat="'+x+'">See list</button>':'')+'</div>'+act+'</div>';}
 function kfOk(x,kf){return kf==="any"||C[x].k.indexOf(kf)<0;}
 function kfSel(id,v){return '<select id="'+id+'">'+[["any","Show all"],["outdoor","No outdoor work"],["lab","No lab materials"],["collab","No collaboration"]].map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select>';}
+/* 11 Dec (Percy): program progress is one bar for the whole degree, in separate segments: Unity courses, transfer credit, Credit for Prior Learning,
+   in progress and registered, planned, still to plan. Pending credit (an unofficial transfer estimate, CPL under review) sits under the bar: shown, not counted. */
+function progParts(P,B){var d=doneItems(P);function s(f){return d.filter(f).reduce(function(a,x){return a+x.cr;},0);}
+ var u=s(function(x){return x.src==="u";}),t=s(function(x){return x.src==="t";}),c=s(function(x){return x.src==="c";}),reg=inProg(P).reduce(function(a,x){return a+x.cr;},0),proj=0;
+ B.terms.forEach(function(T){T.items.forEach(function(it){if(it.slot)return;if(T.k==="open")reg+=it.cr;else proj+=it.cr;});});
+ return {u:u,t:t,c:c,reg:reg,proj:proj,left:Math.max(0,P.total-u-t-c-reg-proj),tot:P.total,earned:u+t+c};}
+function progBar(P,B,o){o=o||{};var q=progParts(P,B),cx=P.cx||{},pt=cx.pend||0,pc=cx.cplPend||0;
+ function w(n){return (n/q.tot*100).toFixed(2)+'%';}function mx(n){return n==null?'':' of '+n+' max';}
+ var segs=[["pu","Unity courses",q.u,""],["pt","Transfer credit",q.t,mx(cx.trMax)],["pc","Credit for Prior Learning",q.c,mx(cx.cplMax)],["f-reg","In progress and registered",q.reg,""],["f-proj","Planned",q.proj,""],["f-open","Still to plan",q.left,""]];
+ var h='<div class="pgb"><div class="pgb-h"><div><span class="eyebrow">Program progress</span><div class="big"><b>'+q.earned+'</b> of '+q.tot+' credits earned &middot; '+(q.tot-q.earned)+' to go</div></div>'+(o.audit===false?'':'<button class="btn--link" style="padding:0" data-goto="DP11">See my degree audit &rsaquo;</button>')+'</div>';
+ h+='<span class="seg pg" role="img" aria-label="'+segs.filter(function(x){return x[2];}).map(function(x){return x[2]+' '+x[1];}).join(', ')+', of '+q.tot+' credits">'+segs.filter(function(x){return x[2];}).map(function(x){return '<i class="'+x[0]+'" style="width:'+w(x[2])+'"></i>';}).join('')+'</span>';
+ if(pt||pc)h+='<div class="pgb-pend" aria-hidden="true"><span style="left:'+w(q.earned)+';width:'+w(pt+pc)+'"></span></div>';
+ h+='<div class="pgb-lg">'+segs.filter(function(x){return x[2]||x[0]==="pt"||x[0]==="pc";}).map(function(x){return '<span><i class="'+x[0]+'"></i>'+x[1]+' <b>'+x[2]+'</b>'+x[3]+'</span>';}).join('')+
+  (pt||pc?'<span><i class="pend"></i>Pending, not counted yet <b>'+(pt+pc)+'</b></span>':'')+'</div>';
+ if(pt||pc){var P2=JSON.parse(JSON.stringify(P));P2.reqs[P.el].need=Math.max(0,P2.reqs[P.el].need-Math.floor((pt+pc)/3)*3);var B2=build(P.key,{P:P2});
+  h+='<p style="font-size:12px;color:var(--ink-2)">'+[pt?'<b style="color:var(--ink)">+'+pt+' transfer credits</b> in an unofficial estimate':'',pc?'<b style="color:var(--ink)">+'+pc+' Credit for Prior Learning credits</b> under review':''].filter(Boolean).join(' and ')+'. They count once they&rsquo;re official'+(B2.grad.getTime()!==B.grad.getTime()?', which could move graduation to <b style="color:var(--ink)">'+dmy(B2.grad)+'</b>':'')+'.</p>';}
+ if(q.earned>=90&&o.audit!==false)h+='<div class="callout info"><p><b style="color:var(--ink)">You&rsquo;re close.</b> Check your degree audit to see exactly what&rsquo;s left before you graduate.</p></div>';
+ return h+'</div>';}
+
+/* 11 Dec (Percy): the degree audit is the drill-down under program progress, and the Registrar's official document.
+   Requirements are the unit, in the order of the student's learner program sequence; electives come last. No core buckets. */
+function auditData(P,B){var rows={},order=[],np=P.past.length;function add(rid,x){if(!rows[rid]){rows[rid]=[];order.push(rid);}rows[rid].push(x);}
+ function past(ti){return dmy(addD(CURT.s,-(np-ti)*tLen()));}
+ doneItems(P).forEach(function(x){if(x.src!=="u")add(x.req,{c:x.c,cr:x.cr,st:x.src==="t"?"tr":"cpl"});});
+ P.past.forEach(function(t,ti){t.forEach(function(x){add(x[1],{c:x[0],cr:C[x[0]].cr,st:"done",gr:x[2],when:past(ti)});});});
+ inProg(P).forEach(function(x){add(x.req,{c:x.c,cr:x.cr,st:x.k==="cur"?"cur":"reg",when:x.k==="cur"?dmy(CURT.s):dmy(LOCKT.s)});});
+ B.terms.forEach(function(T){T.items.forEach(function(it){add(it.req,it.slot?{slot:1,cr:it.cr,st:"open",when:dmy(T.s)}:{c:it.c,cr:it.cr,st:T.k==="open"?"reg":"plan",when:dmy(T.s)});});});
+ Object.keys(P.reqs).forEach(function(r){if(!rows[r]){rows[r]=[];order.push(r);}});
+ order=order.filter(function(r){return r!==P.el;}).concat([P.el]);
+ return {rows:rows,order:order};}
+var AST={done:"Completed",tr:"Transfer credit",cpl:"Credit for Prior Learning",cur:"In progress",reg:"Registered",plan:"Planned",open:"Not picked yet"};
+function aType(P,r){var R=P.reqs[r];return r===P.el?'Electives &middot; running total':R.ty==="fixed"?'Required courses':R.ty==="one"?'Choose 1':'Choose courses for '+R.need+' credits';}
+function dp11(){var P=PG(),B=build(ds.prog,{so:ds.so[ds.prog]}),A=auditData(P,B),f=ds.af||"all",stamp=PH("Wed, Nov 4, 2026 &middot; 2:41 PM ET");
+ var h=dpCrumb("DEGREE AUDIT")+'<div><h3 style="font-size:20px;margin:4px 0 0">Degree audit</h3><p style="margin-top:4px;font-size:12.5px">Every requirement in your program and how each one is met, in the order you take them.</p></div>';
+ h+='<div class="snap"><div class="who"><span class="row" style="gap:8px">'+chip("done","Official")+'<b>Office of the Registrar</b></span><span class="ts">As of '+stamp+'</span></div><div class="row"><button class="btn btn--pri" data-dauditdl>Download PDF</button><button class="btn" data-dauditshare aria-expanded="'+!!ds.audSh+'">Share</button></div>'+
+  '<p style="font-size:12px;color:var(--ink-3);flex-basis:100%">Each download is saved to My Documents with its date and time, so you always have a copy of what your audit said that day.</p></div>';
+ if(ds.audDl)h+='<div class="callout good"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>Saved to My Documents</h4><button class="btn--link" style="padding:0" data-dauditx>Dismiss</button></div><p>Degree audit, as of '+stamp+'. It&rsquo;s also downloading now.</p></div>';
+ if(ds.audSh)h+='<div class="callout info"><h4>Share this audit</h4><p>Anyone with the link sees this snapshot, as of its date and time, not later changes. The link works for 30 days. '+PH("Link length and how others verify it: Registrar")+'</p><div class="row"><button class="btn">Copy link</button><button class="btn">Email a copy</button></div></div>';
+ var S={good:"Good standing",warning:"Academic progress warning",probation:"Academic probation",low:"GPA below 2.0"};
+ h+='<div class="akv">'+[["Program",P.name],["Plan",'<span style="font-family:var(--mono);font-size:12px">'+P.plan+'</span>'],["Catalog edition",PH("2025&ndash;26")],["GPA",P.gpa],["Academic standing",S[ps.std]||S.good],["Expected graduation",dmy(B.grad)]].map(function(x){return '<div><div class="k">'+x[0]+'</div><b>'+x[1]+'</b></div>';}).join('')+'</div>';
+ h+=progBar(P,B,{audit:false});
+ h+=rules(P,B);
+ var cnt={all:A.order.length,todo:0,done:0};
+ function st(r){var R=P.reqs[r],got=A.rows[r].filter(function(x){return x.st==="done"||x.st==="tr"||x.st==="cpl";}).reduce(function(a,x){return a+x.cr;},0);return {got:got,need:R.need,done:got>=R.need};}
+ A.order.forEach(function(r){cnt[st(r).done?"done":"todo"]++;});
+ h+='<div class="row" style="justify-content:space-between;align-items:center"><h4 style="margin:0">Requirements</h4><span class="switcher" role="group" aria-label="Show">'+[["all","All ("+cnt.all+")"],["todo","Still to do ("+cnt.todo+")"],["done","Complete ("+cnt.done+")"]].map(function(o){return '<button data-daf="'+o[0]+'" aria-pressed="'+(f===o[0])+'">'+o[1]+'</button>';}).join('')+'</span></div>';
+ var n=0;A.order.forEach(function(r){n++;var R=P.reqs[r],k=st(r);if(f==="todo"&&k.done||f==="done"&&!k.done)return;
+  var any=A.rows[r].some(function(x){return x.st!=="open";}),ch=k.done?chip("done","Complete"):A.rows[r].some(function(x){return x.st==="cur"||x.st==="reg";})?chip("","In progress"):any?chip("","Planned"):chip("you","Not started");
+  h+='<div class="areq"><div class="areq-h"><div><span class="seq">'+(r===P.el?'LAST':'SEQ '+n)+' &middot; '+aType(P,r)+'</span><h4 style="margin:2px 0 0">'+R.n+'</h4></div><span class="row" style="gap:10px"><span style="font-size:12.5px"><b>'+Math.min(k.got,k.need)+'</b> of '+k.need+' credits complete</span>'+ch+'</span></div>'+
+   (A.rows[r].length?'<div class="scroll-x"><table><thead><tr><th>Course</th><th>Credits</th><th>Status</th><th>Term</th><th>Grade</th></tr></thead><tbody>'+A.rows[r].map(function(x){
+    return '<tr><td>'+(x.slot?'<span style="color:var(--ink-3)">Not picked yet</span>':'<b>'+cd(x.c)+'</b> '+(C[x.c]&&!C[x.c].lbl?C[x.c].t:''))+'</td><td>'+x.cr+'</td><td class="'+(x.st==="open"?'st-open':'')+'">'+AST[x.st]+'</td><td>'+(x.when||'&ndash;')+'</td><td>'+(x.gr||(x.st==="tr"?'T':x.st==="cpl"?'CPL':'&ndash;'))+'</td></tr>';}).join('')+'</tbody></table></div>':'<p style="padding:10px 14px;font-size:12.5px;color:var(--ink-3)">Nothing planned yet.</p>')+'</div>';});
+ h+='<div class="sbox"><div class="sbox-h"><h4>Earlier snapshots</h4><span style="font-size:12px;color:var(--ink-3)">In My Documents</span></div>'+[[PH("Sep 2, 2026 &middot; 10:15 AM ET")],[PH("May 12, 2026 &middot; 4:03 PM ET")]].map(function(x){return '<div class="doc"><span class="ftype">PDF</span><span class="t"><b>Degree audit</b><span>As of '+x[0]+'</span></span></div>';}).join('')+'</div>';
+ h+='<p style="font-size:12px;color:var(--ink-3)">This is your official degree audit. The Registrar uses it to confirm you&rsquo;ve met your degree requirements. If something looks wrong, contact the Registrar: '+PH("registrar@unity.edu &middot; phone")+'. '+PH("Official styling to review with the Registrar")+'</p>';
+ return h;}
 function dpCrumb(t){return '<div class="eyebrow"><button class="btn--link" style="padding:0;font-size:10px;letter-spacing:.1em" data-goto="DP1">DEGREE PROGRESS</button> &rsaquo; '+t+'</div>';}
 
 function gradFlex(){return '<div class="callout info"><h4>Graduate programs follow a set sequence</h4><p>There are only a few choices to make, and most of your courses come in a fixed order. Your advisor can talk through any change with you.</p><p style="font-size:12px">'+PH("How much flexibility graduate students get: to confirm with Doreen before this is final")+'</p></div>';}
@@ -1682,6 +1762,7 @@ function dpRender(id,scroll){var host=document.getElementById(id.toLowerCase());
   h=dpFrame(ctlBox([progSw(),sw2("Term","t7",ot.map(function(T){return [T.i,dmd(T.s)];})),sw2("Step","s7",[["before","Before adding"],["after","Added"]])]),planView(ds.modal==="add"?{B:build(ds.prog,{added:addOne(ds.t7)})}:{}),ds.modal==="add"?addModal(P):ds.modal==="stop"?stopModal(P):'');}
  if(id==="DP9")h=dpFrame(ctlBox(['<span class="lbl">Hold</span><span class="switcher">'+[["payment","Payment"],["suspension","Suspension"],["judicial","Conduct"],["security","Suspicious activity"]].map(function(o){return '<button data-dhold="'+o[0]+'" aria-pressed="'+(ps.hold===o[0])+'">'+o[1]+'</button>';}).join("")+'</span>',ps.hold==="suspension"?appealSw():'']),dp9(),'');
  if(id==="DP10")h=dpFrame('',dp10(),'');
+ if(id==="DP11")h=dpFrame(ctlBox([progSw()]),dp11(),'');
  if(id==="DP8")h=dpFrame(ctlBox([progSw(),sw2("State","s8",[["pv","Previewing"],["applied","Applied"],["left","Left without applying"]]),stdSw(),sw2("Terms at this pace","newStu",[["no","3 or more"],["yes","Fewer than 3 (new student)"]])]),planView(),ds.modal==="stop"?stopModal(P):ds.modal==="add"?addModal(P):'');
  var ob=host.querySelector('.dbox'),oTop=ob?ob.getBoundingClientRect().top:null;
  var st=ds.steady;ds.steady=0;var oa=host.querySelector('.tlw'),oR=oa?oa.getBoundingClientRect():null,otl=host.querySelector('.tl'),oL=otl?otl.scrollLeft:0;if(oR&&!oR.height)oR=null;
@@ -1756,6 +1837,10 @@ document.addEventListener("click",function(e){var b,id=dpCur();
  if(e.target.closest("[data-dproj]")){ds.projAll=true;dpRender(id);return;}
  if(e.target.closest("[data-dreqmob]")){ds.reqMob=!ds.reqMob;dpRender(id);return;}
  if(b=e.target.closest("[data-dhold]")){ps.hold=b.dataset.dhold;dpRender(id);return;}
+ if(b=e.target.closest("[data-daf]")){ds.af=b.dataset.daf;ds.steady=1;dpRender(id);return;}
+ if(e.target.closest("[data-dauditdl]")){ds.audDl=true;ds.audSh=false;dpRender(id);return;}
+ if(e.target.closest("[data-dauditx]")){ds.audDl=false;dpRender(id);return;}
+ if(e.target.closest("[data-dauditshare]")){ds.audSh=!ds.audSh;dpRender(id);return;}
  if(b=e.target.closest("[data-dappeal]")){ps.appeal=b.dataset.dappeal;dpRender(id);return;}
  if(b=e.target.closest("[data-dstd]")){ps.std=b.dataset.dstd;dpRender(id);return;}
  if(b=e.target.closest("[data-dkeep]")){var rk=b.dataset.dkeep;P.reqs[rk].by="you";if(ds.st==="dflt")ds.st="none";if(id==="DP5")ds.saved5=P.reqs[rk].pick;else ds.flash='<div class="callout good"><h4>Kept. '+cd(P.reqs[rk].pick)+' is your pick.</h4><p>You can still change it until its term locks.</p></div>';dpRender(id);return;}
@@ -1923,11 +2008,7 @@ function teCrumb(t){return '<div class="eyebrow"><button class="btn--link" style
 function legend(items){return '<div class="lg">'+items.map(function(i){return '<span class="'+i[0]+'">'+i[1]+'</span>';}).join("")+'</div>';}
 // shared with the Degree Progress landing screen
 function creditCtas(){
- return '<div class="sbox" style="gap:12px"><div class="sbox-h"><h4>Credit from other learning</h4><span style="font-size:12.5px"><b>40 of 90</b> max credits</span></div>'+
-  '<div class="cbar" role="img" aria-label="15 transfer credits and 25 Credit for Prior Learning credits, 40 of a 90-credit maximum"><i class="a" style="width:16.7%"></i><i class="b" style="width:27.8%"></i></div>'+
-  legend([["a","Transfer credits <b>15</b> of 90 max"],["b","Credit for Prior Learning <b>25</b> of 30 max"],["c","<b>50</b> more allowed"]])+
-  '<p style="font-size:12px">Already counted in your 66 credits. '+PH("Limits to confirm with the Registrar")+'</p></div>'+
-  '<div class="ctas">'+
+ return '<div class="ctas" style="margin-top:16px">'+
   '<div class="cta"><div class="row" style="justify-content:space-between"><h4>Transfer Evaluation</h4>'+chip("you","1 estimate ready")+'</div><p style="font-size:12.5px">See which courses from other colleges count toward your degree. Get a free estimate first, then request an official evaluation to apply the credits.</p><div class="row"><button class="btn btn--pri" data-goto="TE1">Transfer evaluation</button></div></div>'+
   '<div class="cta"><div class="row" style="justify-content:space-between"><h4>Credit for Prior Learning</h4><span class="ph">Not wireframed yet</span></div><p style="font-size:12.5px">Earn credit for work experience, internships and training by submitting a portfolio. See the Course Catalog for eligible courses.</p><div class="row"><button class="btn">Credit for Prior Learning</button></div></div>'+
   majorCard()+'</div>';}
@@ -2740,6 +2821,8 @@ NOTES.SS1=["<b>11 Dec: withdrawing.</b> A new panel above Concerns and complaint
 NOTES.DP1=["<b>11 Dec (Doreen, Percy): small changes.</b> Probation copy: <i>a B or better</i> for graduate programs, <i>a C or better</i> otherwise, and it applies <i>until you&rsquo;re back in good standing</i>, not every term. GPA below 2.0 now says <i>so you can get back on track</i>. Academic progress review markers sit every 4 terms for bachelor&rsquo;s and Career Edge, twice a year (every 3 terms) for graduate programs; they&rsquo;re information, not buttons. A Conduct hold joins the Registration hold control. The page-level <i>What if I changed my major?</i> button is now a <i>Thinking about a different major?</i> card beside Transfer Evaluation and CPL; its text follows the likely reason (a course that didn&rsquo;t go well or a low GPA, 70+ credits, or general).","<b>11 Dec: open for redesign, not changed here.</b> Course sequencing, switching courses, the Requirements sidebar and program progress are being redesigned from Percy&rsquo;s requirements model (four requirement types, the learner program sequence) and the degree audit drill-down."].concat(NOTES.DP1||[]);
 NOTES.DP4=["<b>11 Dec (Doreen): stop out copy and form.</b> The dialog no longer says a term&rsquo;s courses move to the next term; it says later terms may shift to make room, and the timeline shows the new plan. The form now asks <i>Are you planning to enroll next term?</i> (Yes, No, Not sure yet), required with the reason. Stopping out of a term your advisor locked is allowed; the dialog says your advisor is told."].concat(NOTES.DP4||[]);
 NOTES.DP9=["<b>11 Dec (Doreen): appeal states and the Conduct hold.</b> Use the <i>Appeal</i> control with Suspension. <i>Start appeal</i> shows only when no appeal exists. In progress, denied, and approved-but-sitting-out-a-term each get their own message and button. The appeal form itself is still to draw. The Conduct hold (academic integrity, code of conduct) works like the others; office name and contact are placeholders."].concat(NOTES.DP9||[]);
+NOTES.DP11=["<b>New 11 Dec (Percy): the degree audit.</b> The drill-down under Program progress, and the Registrar&rsquo;s official document, designed student-first. Requirements are the unit, in the order of the learner program sequence (LPPR); electives come last. Each requirement shows its type (Required courses, Choose 1, Choose courses for N credits, Electives running total), credits complete and every course with status, term and grade. Filter: All, Still to do, Complete.","<b>Snapshot.</b> Official mark, Office of the Registrar, and an <i>As of</i> date and time. Download PDF saves a timestamped copy to My Documents (Home shows it) as well as downloading; Share gives a link to that snapshot, not later changes. Earlier snapshots are listed. Styling to review with the Registrar.","<b>Data needed.</b> A requirement type field on each learner program requirement in Salesforce (Percy), clean sequence numbers (electives and 99-coded requirements today), and pending transfer and CPL credit for the progress bar."];
+NOTES.DP1=["<b>11 Dec (Percy): Program progress bar.</b> One bar for the whole degree replaces the core buckets as the headline: Unity courses, transfer credit, Credit for Prior Learning (each with its maximum), in progress and registered, planned, still to plan. Pending credit (an unofficial transfer estimate, CPL under review) shows as a dashed bracket under the bar and in the key, not counted. <i>See my degree audit</i> opens DP11; from 90 credits a note points there too. The Credit from other learning boxes in the sidebar and at the bottom are gone, since the bar carries them. The Requirements sidebar itself is next in the redesign."].concat(NOTES.DP1||[]);
 var BMNEW=["<b>10 Dec: loose links.</b> Buttons and links with a screen behind them now open it. Header Financial Aid and Billing, See degree progress, Pay or set up a plan and the Financial Aid page link now open their screens (Billing opens Financial Aid file P5). Everything else is marked <i>not drawn yet</i>: hover shows a dashed outline, and clicking says it&rsquo;s marked for later. Nothing was removed. Adding #ID to the address opens a screen directly.","<b>10 Dec: communication tags.</b> All communications now tags each message <i>Transactional</i> or <i>Marketing</i>, and flags urgent transactional ones as <i>Could be push later</i> (anything that goes by text, plus a few picked by hand). Filter by type above the table; the tag also goes into Copy for tickets. This is a first pass: please check the marketing ones, which need an opt-out.","<b>9 Dec: communications.</b> Every trigger now lists the messages it sends the student, by channel: in-app (the portal and its bell), push, email and SMS. <i>All communications</i>, the last section button, collects every message in this file with its trigger, recipient, sender, timing and status, filters by channel, and copies as Markdown for tickets. <i>In the wireframes</i> means a screen or note already says it is sent. <i>Proposed</i> marks a message a flow clearly needs but no screen names yet: approve or strike each one. Push needs a mobile app or browser push, so every push row is a proposal (Financial Aid called push the future state). Keep it in step: when a screen gains or loses a message, change its trigger here in the same edit. <i>Source: Jessie, 9 Dec.</i> The refund tracker&rsquo;s triggers and messages are at the end of the Home map.", "<b>4 Dec:</b> the Home and Degree Progress maps gain the triggers from the commencement and degree progress reviews: automatic commencement eligibility, the livestream for everyone, holds, schedule pending, credit rules, locks, the prerequisite sweep and default picks."].concat(NOTES.BM||[]);
 
 var cur=0, notesEl=document.getElementById("notes"), railEl=document.getElementById("rail");
@@ -2812,7 +2895,7 @@ window.addEventListener("load",function(){var h=location.hash.slice(1);if(h&&SCR
 })();
 </script>
 <script>
-window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and returning students", "DP1": "Degree Progress: terms and registration", "DP2": "Course card: search vs. enrolled", "DP3": "Course trailer: watch and share", "DP4": "Stop out, and leaving this term", "DP5": "Choose a course (pick one)", "DP6": "Elective list (pick several)", "DP7": "Add a course to a term", "DP8": "Pace: live preview", "DP9": "Registration hold", "DP10": "What if I changed my major?", "TE1": "Transfer Evaluation: my evaluations", "TE2": "Transfer Evaluation: request an evaluation", "TE3": "Transfer Evaluation: estimate to official", "SS1": "Student Support: Accessibility and ADA Services", "SS2": "ADA: before you begin", "SS3": "ADA step 1: request details", "SS4": "ADA step 2: healthcare practitioner", "SS5": "ADA step 3: meeting with an ADA coordinator", "SS6": "ADA step 4: outcome and agreement", "GR1": "Explore grad programs", "GR2": "Start a grad application", "BM": "Build map: decisions and triggers"},sections:[
+window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and returning students", "DP1": "Degree Progress: terms and registration", "DP2": "Course card: search vs. enrolled", "DP3": "Course trailer: watch and share", "DP4": "Stop out, and leaving this term", "DP5": "Choose a course (pick one)", "DP6": "Elective list (pick several)", "DP7": "Add a course to a term", "DP8": "Pace: live preview", "DP9": "Registration hold", "DP10": "What if I changed my major?", "DP11": "Degree audit: official snapshot", "TE1": "Transfer Evaluation: my evaluations", "TE2": "Transfer Evaluation: request an evaluation", "TE3": "Transfer Evaluation: estimate to official", "SS1": "Student Support: Accessibility and ADA Services", "SS2": "ADA: before you begin", "SS3": "ADA step 1: request details", "SS4": "ADA step 2: healthcare practitioner", "SS5": "ADA step 3: meeting with an ADA coordinator", "SS6": "ADA step 4: outcome and agreement", "GR1": "Explore grad programs", "GR2": "Start a grad application", "BM": "Build map: decisions and triggers"},sections:[
 {k:"GR",label:"Bachelor’s to graduate",scope:"H1, DP1, GR1, GR2 (and Financial Aid file B1)",
  tree:{seq:[{s:"H1",d:"Near graduation"},{q:"Nudge shown. What does the student do?",br:[["Not now",{end:"Quieter card in the sidebar"}],["Explore",{s:"GR1"}],["Start an application",{seq:[{s:"GR2",d:"Prefilled from the student record"},{sys:"Grad application created",d:"Home gets the application panel"},{s:"H1",d:"Your grad application panel, minimized; student can expand it"},
    {q:"Stage",br:[["Before conferral",{end:"All set; head start optional (commitment, FAFSA if a different year)"}],["Admitted after conferral",{you:"About 2 business days: commitment, and FAFSA if a different year"}],["Committed",{sys:"First grad course registered from the program sequence"}]]},
@@ -3122,8 +3205,8 @@ a.xref:hover{text-decoration-style:solid;}
 <script>
 /* Added by scripts/apply-design.mjs: deep links (#ID) and links between screen sets. */
 (function () {
-  var SETS = [{"title":"Applicant to Student Portal","href":"applicant-to-student.html","ids":["BM","A1","A2","A3","A4","A5","A6","B1","B2","B3","B4","B5","B6","B7","C1","C2","C3","C4","C5","C6","C7","C8","D1","D2","D3","D4","D5","D6","D7","E1","E2","E3","E4","E5","S1","S2","R1","R2","R3","R4","R5","S3"]},{"title":"Student Portal","href":"","ids":["H1","DP1","DP2","DP3","DP4","DP5","DP6","DP7","DP8","DP9","DP10","TE1","TE2","TE4","TE3","SS1","SS2","SS3","SS4","SS5","SS6","SS7","SS8","SS9","SS10","GR1","GR2","BM","TR1","TR2"]},{"title":"Financial Aid","href":"financial-aid.html","ids":["BM","A1","A2","A3","A4","A5","A6","P1","P2","P3","P4","F1","F2","F3","B1","B2","B3","P5","P6","P7","P8","P9","P10","P11","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","SA1","SA2","SA3","SA4","SA5","SA6","SA7","CA1","CA2","CA3","CA4","CA5","CA6","CA7"]}];
-  var re = new RegExp("\\b(Applicant to Student Portal|Student Portal|Financial Aid)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?|\\b(DP10|SS10|DP1|DP2|DP3|DP4|DP5|DP6|DP7|DP8|DP9|TE1|TE2|TE4|TE3|SS1|SS2|SS3|SS4|SS5|SS6|SS7|SS8|SS9|GR1|GR2|TR1|TR2|H1|BM)\\b", "g");
+  var SETS = [{"title":"Applicant to Student Portal","href":"applicant-to-student.html","ids":["BM","A1","A2","A3","A4","A5","A6","B1","B2","B3","B4","B5","B6","B7","C1","C2","C3","C4","C5","C6","C7","C8","D1","D2","D3","D4","D5","D6","D7","E1","E2","E3","E4","E5","S1","S2","R1","R2","R3","R4","R5","S3"]},{"title":"Student Portal","href":"","ids":["H1","DP1","DP2","DP3","DP4","DP5","DP6","DP7","DP8","DP9","DP10","DP11","TE1","TE2","TE4","TE3","SS1","SS2","SS3","SS4","SS5","SS6","SS7","SS8","SS9","SS10","GR1","GR2","BM","TR1","TR2"]},{"title":"Financial Aid","href":"financial-aid.html","ids":["BM","A1","A2","A3","A4","A5","A6","P1","P2","P3","P4","F1","F2","F3","B1","B2","B3","P5","P6","P7","P8","P9","P10","P11","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","SA1","SA2","SA3","SA4","SA5","SA6","SA7","CA1","CA2","CA3","CA4","CA5","CA6","CA7"]}];
+  var re = new RegExp("\\b(Applicant to Student Portal|Student Portal|Financial Aid)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?|\\b(DP10|DP11|SS10|DP1|DP2|DP3|DP4|DP5|DP6|DP7|DP8|DP9|TE1|TE2|TE4|TE3|SS1|SS2|SS3|SS4|SS5|SS6|SS7|SS8|SS9|GR1|GR2|TR1|TR2|H1|BM)\\b", "g");
   function code(el) { return ((el.querySelector("code") || el).textContent || "").trim(); }
   function openScreen(id) {
     var b = [].slice.call(document.querySelectorAll(".rail-item")).filter(function (x) { return code(x) === id; })[0];
