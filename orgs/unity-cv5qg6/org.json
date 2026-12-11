@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.12",
+  "version": "0.8.13",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.13",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: the selected term, where students pick courses, now sits right under the terms timeline, beside the requirements panel, instead of below both. On narrow screens it still stacks under the timeline. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.12",
       "date": "2026-12-11",

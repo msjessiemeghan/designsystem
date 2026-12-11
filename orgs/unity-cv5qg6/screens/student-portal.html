@@ -379,6 +379,8 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .dstat .big{font-size:16px;font-weight:600;color:var(--ink);line-height:1.35;}
 .dstat .sub{font-size:12.5px;color:var(--ink-2);}
 .dpgrid{display:grid;grid-template-columns:minmax(240px,290px) minmax(0,1fr);gap:16px;align-items:start;}
+/* The selected term sits right under the timeline, beside the requirements panel. */
+.dpmain{display:flex;flex-direction:column;gap:16px;min-width:0;}
 .seg{display:flex;height:10px;border:1px solid var(--line-strong);border-radius:2px;overflow:hidden;width:100%;background:var(--paper);}
 .seg i{display:block;height:100%;flex:0 0 auto;}
 .seg.thin{height:6px;}
@@ -603,7 +605,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.12: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.13: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1447,7 +1449,7 @@ function planView(o){o=o||{};var P=PG(),base=build(ds.prog,{so:ds.so[ds.prog]}),
  h+=stdBanner()+statusLine(P,ds.pv?base:B)+pqCallout(ds.pv?base:B);
  if(SCREENS[cur]&&SCREENS[cur].id==="DP1")h+=gradDP();
  h+='<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h3 style="font-size:20px;margin:0">Degree Progress</h3><p style="margin-top:2px;font-size:12.5px">'+P.name+' &middot; <span style="font-family:var(--mono);font-size:11px">'+P.plan+'</span></p></div>'+'<span class="row">'+(openTerms(B).length?'<button class="btn" data-dstop="'+openTerms(B)[0].i+'">Stop out of a term</button>':'')+(ds.prog==="bacc"?'<button class="btn" data-goto="DP10">What if I changed my major?</button>':'')+'</span></div>';
- h+=dlegend()+'<div class="dpgrid">'+reqPanel(P,B)+timeline(P,B,base)+'</div>'+termPanel(P,B);
+ h+=dlegend()+'<div class="dpgrid">'+reqPanel(P,B)+'<div class="dpmain">'+timeline(P,B,base)+termPanel(P,B)+'</div></div>';
  if(SCREENS[cur]&&SCREENS[cur].id==="DP1")h+=creditCtas();
  return h;}
 function creditCtas(){return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px">'+
