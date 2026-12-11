@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.10",
-  "updated": "2026-12-10",
+  "version": "0.8.11",
+  "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -55,11 +55,22 @@
       "wireframe": "screens/student-portal-wireframe.html",
       "count": 27,
       "audience": "applicant-student",
-      "updated": "2026-12-10",
-      "summary": "Home (with a refund tracker and Commencement), Degree Progress (with registration holds and a what-if for changing major), Transfer Evaluation (with a check of the courses Una read), Student Support (ADA and the Official Grievance Form) and Bachelor's to graduate flows, plus the developer build map."
+      "updated": "2026-12-11",
+      "summary": "Home (with a refund tracker and Commencement), Degree Progress (choosing courses, stop-outs and leaving a term, academic standing, registration holds, pace, and a what-if for changing major), Transfer Evaluation (with a check of the courses Una read), Student Support (ADA, withdrawing, and the Official Grievance Form) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.11",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: stop-outs no longer need approval. Students can stop out of a term themselves up to 3 times; the 4th is set up with their advisor. The dialog shows the limit (7 terms in a row, 5 for graduate programs), and a stop-out can be undone until the term locks. There's a Stop out of a term button on the page itself.",
+        "Degree Progress: the current term explains how to leave it. Before add/drop ends, it's a stop-out in the portal; after, it's a withdrawal through the advisor. Student Support has a new Withdrawing panel above Concerns and complaints.",
+        "Degree Progress shows academic standing: warning, probation (also in the Home notifications) and GPA below 2.0, each with Book a meeting. The timeline has a thin academic progress review card. A suspension hold's button now reads Start appeal.",
+        "Pace: students on warning or probation, or below a 2.0 GPA, can preview a new pace but not apply it, and their advisor is notified. New students can speed up after 3 terms at their current pace. Advisor-locked terms only offer Book a meeting.",
+        "Choosing courses: buttons say where they go (Choose a course, Edit my elective list), and when several choices are waiting, Make my choices takes the student through them one at a time and back to their term. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.10",
       "date": "2026-12-10",
