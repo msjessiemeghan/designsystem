@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.16",
+  "version": "0.8.17",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,20 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.17",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress (from the 11 Dec reviews with Doreen and Percy):",
+        "Probation copy: a B or better for graduate programs, a C or better otherwise, until you're back in good standing. GPA below 2.0 now says \"so you can get back on track\".",
+        "Academic progress review markers on the timeline: every 4 terms for bachelor's and Career Edge, twice a year for graduate programs. They're information, not buttons.",
+        "New Conduct hold (academic integrity, code of conduct). It works like the other holds.",
+        "Suspension appeal states: Start appeal shows only before an appeal exists. In review, not approved, and approved but sitting out a term each have their own message.",
+        "Stop out: no longer says a term's courses move to the next term. The form asks whether you plan to enroll next term. You can stop out of a term your advisor locked, and your advisor is told.",
+        "\"What if I changed my major?\" is now a card next to Transfer Evaluation and Credit for Prior Learning, worded for why a student might be looking.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.16",
       "date": "2026-12-11",
