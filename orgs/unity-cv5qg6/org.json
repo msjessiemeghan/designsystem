@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.21",
+  "version": "0.8.22",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.22",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress, “What if I changed my major?”: students can now search Unity’s bachelor’s programs by name or subject and tick a checkbox to compare up to 3 side by side with their current major. The list sorts by most credits that count or A–Z, and each compared program has a Remove link and a Request this change button. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.21",
       "date": "2026-12-11",

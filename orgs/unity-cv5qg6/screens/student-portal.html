@@ -444,6 +444,18 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .chn{font-size:12px;color:var(--ink-3);}
 .chact{border-top:1px dashed var(--line-strong);padding-top:10px;display:flex;flex-direction:column;gap:8px;}
 .nowant{padding:0;font-size:12px;color:var(--ink-3);}
+.wi-s{display:flex;flex-direction:column;gap:10px;}
+.wi-s input[type=search]{width:100%;}
+.wi-l{border:1px solid var(--line-strong);border-radius:var(--r);max-height:340px;overflow-y:auto;}
+.wi-r{display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer;}
+.wi-r:first-child{border-top:0;}.wi-r.on{background:var(--fill);}
+.wi-r input{width:16px;height:16px;flex:none;}.wi-cb{width:16px;flex:none;}
+.wi-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;font-size:13px;}.wi-t span{font-size:12px;color:var(--ink-2);}
+.wi-c{font-size:12px;color:var(--ink-3);}
+.wi-cmp{width:100%;border-collapse:collapse;font-size:12.5px;}
+.wi-cmp th,.wi-cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+.wi-cmp thead th{font-weight:600;color:var(--ink);font-size:12.5px;}
+.wi-cmp td.k{color:var(--ink-3);white-space:nowrap;}
 .chdone{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;}
 .chdone .olr{font-size:12.5px;}
 .chfoot{padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;}
@@ -662,7 +674,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.21: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.22: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1278,7 +1290,7 @@ function stopFyi(){return '<div class="callout info"><h4>Before you stop out, he
 var ds={prog:"bacc",st:"none",P:null,pace:{bacc:[3,8],ce:[3,8],grad:[3,5]},pv:null,pvFrom:null,pvLost:false,s8:"pv",sel:0,hl:null,open:{},reqMob:false,
  modal:null,flash:null,nav:false,added:{bacc:{},ce:{},grad:{}},so:{bacc:{},ce:{},grad:{}},soI:1,son:1,reason:"",soStep:"form",soOut:"form",ad:"open",curStop:false,newStu:"no",
  share:"desk",live:false,trc:"EVPC211",anat:"EVPC211",cardIn:"one",mat:null,got:{},
- r5:null,p5:null,saved5:null,kf5:"any",lv5:"any",r6:"EL",st6:"partial",q6:"",sub6:"any",lv6:"any",kf6:"any",drag:null,projAll:false,t7:1,s7:"before",sch:"may",lock:"none",pq:"none",enSt:"auto",wi:"env"};
+ r5:null,p5:null,saved5:null,kf5:"any",lv5:"any",r6:"EL",st6:"partial",q6:"",sub6:"any",lv6:"any",kf6:"any",drag:null,projAll:false,t7:1,s7:"before",sch:"may",lock:"none",pq:"none",enSt:"auto",wi:"env",wiq:"",wiSel:["env","apbd"],wiSort:"fit"};
 ds.P=mkP();
 function PG(k){return ds.P[k||ds.prog];}
 function applySt(){["bacc","ce","grad"].forEach(function(k){var P=ds.P[k];P.reqs[P.ch].pick=(ds.st==="choice"||ds.st==="multi")?null:ds.st==="dflt"?DFLT[k]:P0[k].reqs[P0[k].ch].pick;P.reqs[P.ch].by=ds.st==="dflt"?"dflt":"you";
@@ -1893,6 +1905,9 @@ document.addEventListener("click",function(e){var b,id=dpCur();
  if(b=e.target.closest("[data-dhold]")){ps.hold=b.dataset.dhold;dpRender(id);return;}
  if(b=e.target.closest("[data-daf]")){ds.af=b.dataset.daf;ds.steady=1;dpRender(id);return;}
  if(e.target.closest("[data-dauditdl]")){ds.audDl=true;ds.audSh=false;dpRender(id);return;}
+  if(b=e.target.closest("[data-dwisort]")){ds.wiSort=b.dataset.dwisort;dpRender(id);return;}
+ if(e.target.closest("[data-dwiclr]")){ds.wiSel=[];dpRender(id);return;}
+ if(b=e.target.closest("button[data-dwisel]")){var k0=b.dataset.dwisel;ds.wiSel=(ds.wiSel||[]).filter(function(x){return x!==k0;});dpRender(id);return;}
  if(b=e.target.closest("[data-dnowant]")){var nw=b.dataset.dnowant;ds.nowant=ds.nowant===nw?null:nw;ds.steady=1;dpRender(id);return;}
  if(e.target.closest("[data-dauditx]")){ds.audDl=false;dpRender(id);return;}
  if(e.target.closest("[data-dauditshare]")){ds.audSh=!ds.audSh;dpRender(id);return;}
@@ -1941,6 +1956,9 @@ document.addEventListener("dragstart",function(e){var r=e.target.closest&&e.targ
 document.addEventListener("dragover",function(e){if(ds.drag==null)return;var r=e.target.closest&&e.target.closest("[data-wi]");if(r){e.preventDefault();document.querySelectorAll(".wrow.over").forEach(function(x){x.classList.remove("over");});r.classList.add("over");}});
 document.addEventListener("drop",function(e){if(ds.drag==null)return;var r=e.target.closest&&e.target.closest("[data-wi]");if(r){e.preventDefault();var P=PG(),R=P.reqs[ds.r6]&&P.reqs[ds.r6].ty==="several"?P.reqs[ds.r6]:P.reqs[P.el],L=R.list,from=ds.drag,to=+r.dataset.wi;var it=L.splice(from,1)[0];it[1]="you";L.splice(to,0,it);}ds.drag=null;dpRender(dpCur());});
 document.addEventListener("dragend",function(){if(ds.drag!=null){ds.drag=null;dpRender(dpCur());}});
+document.addEventListener("input",function(e){if(e.target.id==="wiq"){ds.wiq=e.target.value;var l=document.getElementById("wilist");if(l)l.innerHTML=wiList();return;}});
+document.addEventListener("change",function(e){var t=e.target;if(t.matches&&t.matches("input[data-dwisel]")){var k=t.dataset.dwisel,a=(ds.wiSel||[]).slice(),ix=a.indexOf(k);if(t.checked&&ix<0&&a.length<3)a.push(k);if(!t.checked&&ix>=0)a.splice(ix,1);ds.wiSel=a;
+ var y=document.getElementById("wilist"),sy=y?y.scrollTop:0;dpRender(dpCur());var y2=document.getElementById("wilist");if(y2)y2.scrollTop=sy;}});
 document.addEventListener("input",function(e){if(e.target.id==="d6q"){ds.q6=e.target.value;var pos=e.target.selectionStart;dpRender(dpCur());var f=document.getElementById("d6q");if(f){f.focus();f.setSelectionRange(pos,pos);}}});
 document.addEventListener("change",function(e){var m={d5k:"kf5",d5l:"lv5",d6s:"sub6",d6l:"lv6",d6k:"kf6"}[e.target.id];if(m){ds[m]=e.target.value;dpRender(dpCur());}});
 NOTES.DP1=[
@@ -2735,23 +2753,57 @@ function dp9(){var H=HOLD()||HOLDS.payment,sus=ps.hold==="suspension",B=build(ds
  h+='<p style="font-size:12px;color:var(--ink-3)">When the hold lifts, registration opens again and we&rsquo;ll let you know. '+PH("Hold names, wording and contacts from each office")+'</p>';
  return h;}
 // ---- DP10 what if I changed my major? (4 Dec). Bachelor's to bachelor's only; Career Edge gets a notice, not a comparison.
-var WI={env:{n:"BS in Environmental Studies",keepEP:true,el:30},wild:{n:"BS in Wildlife and Fisheries Biology",keepEP:false,el:21},ce:{n:"Career Edge",ce:true}};
-function dp10(){var P=PG("bacc"),W=WI[ds.wi]||WI.env;setCal("bacc");
- var pick='<div class="field"><label>Compare my credits with</label><span class="switcher" style="flex-wrap:wrap">'+[["env",WI.env.n],["wild",WI.wild.n],["ce","Career Edge"]].map(function(o){return '<button data-dset="wi" data-v="'+o[0]+'" aria-pressed="'+(ds.wi===o[0])+'">'+o[1]+'</button>';}).join("")+'</span><span class="hint">Bachelor&rsquo;s programs. '+PH("Program list from the catalog")+'</span></div>';
- var h=dpCrumb("WHAT IF")+'<div><h3 style="font-size:20px;margin:4px 0 0">What if I changed my major?</h3><p style="margin-top:4px;font-size:12.5px">See how the credits you have would count in another program. Nothing changes unless you ask to change your major. You&rsquo;re in '+P.name+'.</p></div>'+pick;
- if(W.ce)return h+'<div class="callout warn"><h4>This is more than a change of major</h4><p>Career Edge is a different kind of program. Moving to it means your financial aid is set up again, course equivalencies are different, and your transfer credit is reviewed again, so a quick comparison here would be misleading. Your advisor can walk you through it.</p><div class="row"><button class="btn btn--pri">Talk with my advisor</button></div></div>';
- var rows=[],el=0,cnt=0;
+/* 11 Dec: What if I changed my major? Search bachelor's programs, tick up to 3 to compare side by side with the current program.
+   Prototype rules for how credits carry over: General Education always counts; the Environmental Professional and Program cores count where a
+   program shares them (keepEP, keepPC); anything else moves to General Electives up to that program's elective room (el), and the rest wouldn't count. */
+var WI={
+ apbd:{n:"BS in Applied Psychology and Biophilic Design",k:"psychology design people wellbeing",keepEP:true,keepPC:true,el:24},
+ env:{n:"BS in Environmental Studies",k:"environment policy society",keepEP:true,el:30},
+ envsci:{n:"BS in Environmental Science",k:"science field research ecology",keepEP:true,el:24},
+ sbiz:{n:"BS in Sustainable Business Management",k:"business management leadership",keepEP:true,el:27},
+ food:{n:"BS in Sustainable Food Systems",k:"food agriculture farming",keepEP:true,el:27},
+ wild:{n:"BS in Wildlife and Fisheries Biology",k:"wildlife fish biology animals",keepEP:false,el:21},
+ marine:{n:"BS in Marine Biology",k:"ocean marine biology",keepEP:false,el:15},
+ law:{n:"BS in Conservation Law Enforcement",k:"law enforcement conservation officer",keepEP:false,el:18},
+ ce:{n:"Career Edge programs",k:"career edge certificate associate",ce:true}};
+function wiCalc(W){var P=PG("bacc"),rows=[],el=0,cnt=0;
  doneItems(P).concat(inProg(P)).forEach(function(x){var g=P.reqs[x.req].g,r;
-  if(g==="GE")r="same";else if(g==="EP"&&W.keepEP)r="same";else if(el+x.cr<=W.el){el+=x.cr;r="move";}else r="no";
+  if(g==="GE")r="same";else if(g==="EP"&&W.keepEP)r="same";else if(g==="PC"&&W.keepPC)r="same";else if(el+x.cr<=W.el){el+=x.cr;r="move";}else r="no";
   if(r!=="no")cnt+=x.cr;rows.push([x,r]);});
- var have=earned(P)+inProg(P).reduce(function(a,x){return a+x.cr;},0),left=120-cnt,gd=addD(calStart(Math.ceil(left/3)-1),tLen());
- var n={same:0,move:0,no:0};rows.forEach(function(r){n[r[1]]+=r[0].cr;});
- h+=wc([["Credits that count",have,cnt],["Still to take",120-have,left],["Graduation, 1 course a term",dpGradLabel("bacc"),dmy(gd)]],['<p style="font-size:12px;color:var(--ink-3)">'+n.same+' credits count where they are now &middot; '+n.move+' move to General Electives &middot; '+n.no+' wouldn&rsquo;t count. '+PH("Program requirements and course titles are illustrative")+'</p>']);
- var lab={same:"Still counts",move:"Moves to General Electives",no:"<b>Wouldn&rsquo;t count</b>"};
- rows.sort(function(a,b){var o={no:0,move:1,same:2};return o[a[1]]-o[b[1]];});
- h+='<div class="scroll-x"><table><thead><tr><th>Course</th><th>Credits</th><th>Counts toward now</th><th>In '+W.n+'</th></tr></thead><tbody>'+rows.map(function(r){var x=r[0],g=P.reqs[x.req].g,now=P.groups.filter(function(q){return q[0]===g;})[0][1];return '<tr><td>'+(C[x.c].lbl?C[x.c].t+' ('+C[x.c].lbl+')':cd(x.c)+' '+C[x.c].t)+'</td><td>'+x.cr+'</td><td>'+now+'</td><td>'+(r[1]==="same"?'Still counts &middot; '+now:lab[r[1]])+'</td></tr>';}).join("")+'</tbody></table></div>';
- h+='<p style="font-size:12px;color:var(--ink-3)">Transfer and credit for prior learning are checked again for a new program. '+PH("How transfer credit is re-evaluated: Registrar")+'</p>';
- h+='<div class="row"><button class="btn btn--pri">Talk with my advisor</button><button class="btn">Request a change of major</button></div><p style="font-size:12px">'+PH("Request a change of major opens the current Change My Major form")+'</p>';
+ var left=120-cnt,gd=addD(calStart(Math.ceil(left/3)-1),tLen()),n={same:0,move:0,no:0};rows.forEach(function(r){n[r[1]]+=r[0].cr;});
+ return {rows:rows,cnt:cnt,left:left,gd:gd,n:n};}
+function wiHits(){var q=(ds.wiq||"").trim().toLowerCase();var ks=Object.keys(WI).filter(function(k){var W=WI[k];return !q||(W.n+" "+W.k).toLowerCase().indexOf(q)>=0;});
+ if(ds.wiSort!=="az")ks.sort(function(a,b){if(WI[a].ce)return 1;if(WI[b].ce)return -1;return wiCalc(WI[b]).cnt-wiCalc(WI[a]).cnt;});else ks.sort(function(a,b){return WI[a].n<WI[b].n?-1:1;});
+ return ks;}
+function wiList(){var sel=ds.wiSel||[],full=sel.length>=3,ks=wiHits();
+ if(!ks.length)return '<p style="font-size:12.5px;color:var(--ink-3);padding:10px 0">No programs match &ldquo;'+ds.wiq+'&rdquo;. Try a subject, like biology or business.</p>';
+ return ks.map(function(k){var W=WI[k],on=sel.indexOf(k)>=0;
+  if(W.ce)return '<div class="wi-r"><span class="wi-cb" aria-hidden="true"></span><div class="wi-t"><b>'+W.n+'</b><span>A different kind of program: financial aid, course equivalencies and transfer credit are set up again, so it can&rsquo;t be compared here.</span></div><button class="btn--link" style="padding:0">Talk with my advisor</button></div>';
+  var c=wiCalc(W);
+  return '<label class="wi-r'+(on?' on':'')+'"><input type="checkbox" data-dwisel="'+k+'"'+(on?' checked':'')+(full&&!on?' disabled':'')+'><div class="wi-t"><b>'+W.n+'</b><span><b style="color:var(--ink)">'+c.cnt+'</b> of your credits would count &middot; graduate about '+dmy(c.gd)+'</span></div><span class="wi-c">'+(on?'Comparing':'Compare')+'</span></label>';}).join('');}
+function dp10(){var P=PG("bacc");setCal("bacc");var sel=(ds.wiSel||[]).filter(function(k){return WI[k]&&!WI[k].ce;});
+ var h=dpCrumb("WHAT IF")+'<div><h3 style="font-size:20px;margin:4px 0 0">What if I changed my major?</h3><p style="margin-top:4px;font-size:12.5px">Search Unity&rsquo;s bachelor&rsquo;s programs and compare up to 3 with '+P.name+'. Nothing changes unless you ask to change your major.</p></div>';
+ h+='<div class="wi-s"><div class="field" style="margin:0"><label for="wiq">Search programs</label><input id="wiq" type="search" placeholder="Program name or subject, like biology" value="'+(ds.wiq||"").replace(/"/g,"&quot;")+'" autocomplete="off"></div>'+
+  '<div class="row" style="justify-content:space-between;align-items:center"><span style="font-size:12px;color:var(--ink-3)">'+(sel.length?sel.length+' of 3 picked to compare':'Tick up to 3 to compare')+(sel.length?' &middot; <button class="btn--link" style="padding:0;font-size:12px" data-dwiclr>Clear</button>':'')+'</span><span class="switcher" role="group" aria-label="Sort">'+[["fit","Most credits that count"],["az","A&ndash;Z"]].map(function(o){return '<button data-dwisort="'+o[0]+'" aria-pressed="'+((ds.wiSort||"fit")===o[0])+'">'+o[1]+'</button>';}).join('')+'</span></div>'+
+  '<div id="wilist" class="wi-l">'+wiList()+'</div><span class="hint">'+PH("Program list and requirements from the catalog")+'</span></div>';
+ if(!sel.length)return h+'<div class="callout"><p>Tick <b style="color:var(--ink)">Compare</b> on a program to see how your '+(earned(P)+inProg(P).reduce(function(a,x){return a+x.cr;},0))+' credits would count there.</p></div>';
+ var have=earned(P)+inProg(P).reduce(function(a,x){return a+x.cr;},0),Cs=sel.map(function(k){return wiCalc(WI[k]);});
+ var cols='<th>Now: '+P.name.replace(/^BS in /,'')+'</th>'+sel.map(function(k){return '<th>'+WI[k].n.replace(/^BS in /,'')+' <button class="btn--link" style="padding:0;font-size:11px" data-dwisel="'+k+'">Remove</button></th>';}).join('');
+ function rw(l,now,f){return '<tr><td class="k">'+l+'</td><td>'+now+'</td>'+Cs.map(f).join('')+'</tr>';}
+ var best=Math.max.apply(null,Cs.map(function(c){return c.cnt;}));
+ h+='<div class="scroll-x"><table class="wi-cmp"><thead><tr><th></th>'+cols+'</tr></thead><tbody>'+
+  rw("Credits that count",'<b>'+have+'</b>',function(c){return '<td><b>'+c.cnt+'</b>'+(Cs.length>1&&c.cnt===best?' '+chip("done","Most"):'')+'</td>';})+
+  rw("Still to take",120-have,function(c){return '<td>'+c.left+'</td>';})+
+  rw("Graduation, 1 course a term",dpGradLabel("bacc"),function(c){return '<td>'+dmy(c.gd)+'</td>';})+
+  rw("Count where they are",'&ndash;',function(c){return '<td>'+c.n.same+'</td>';})+
+  rw("Move to General Electives",'&ndash;',function(c){return '<td>'+c.n.move+'</td>';})+
+  rw("Wouldn&rsquo;t count",'&ndash;',function(c){return '<td>'+(c.n.no?'<b>'+c.n.no+'</b>':'0')+'</td>';})+
+  '<tr><td></td><td></td>'+sel.map(function(){return '<td><button class="btn">Request this change</button></td>';}).join('')+'</tr></tbody></table></div>';
+ var lab={same:"Counts",move:"Elective",no:"<b>Won&rsquo;t count</b>"},P0r=Cs[0].rows;
+ h+='<details class="more"><summary>Course by course</summary><div class="scroll-x"><table class="wi-cmp"><thead><tr><th>Course</th><th>Credits</th><th>Counts toward now</th>'+sel.map(function(k){return '<th>'+WI[k].n.replace(/^BS in /,'')+'</th>';}).join('')+'</tr></thead><tbody>'+
+  P0r.map(function(r,ri){var x=r[0],g=P.reqs[x.req].g,now=P.groups.filter(function(q){return q[0]===g;})[0][1];return '<tr><td>'+(C[x.c].lbl?C[x.c].t+' ('+C[x.c].lbl+')':cd(x.c)+' '+C[x.c].t)+'</td><td>'+x.cr+'</td><td>'+now+'</td>'+Cs.map(function(c){return '<td>'+lab[c.rows[ri][1]]+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div></details>';
+ h+='<p style="font-size:12px;color:var(--ink-3)">Transfer and credit for prior learning are checked again for a new program. '+PH("How transfer credit is re-evaluated: Registrar")+' '+PH("Program requirements and course titles are illustrative")+'</p>';
+ h+='<div class="row"><button class="btn btn--pri">Talk with my advisor</button></div><p style="font-size:12px">'+PH("Request this change opens the current Change My Major form, filled in with the program")+'</p>';
  return h;}
 function gradQuiet(){
  if(ps.app!=="dismissed") return '';
@@ -2881,6 +2933,7 @@ NOTES.DP11=["<b>New 11 Dec (Percy): the degree audit.</b> The drill-down under P
 NOTES.DP1=["<b>11 Dec (Percy): Program progress bar.</b> One bar for the whole degree replaces the core buckets as the headline: Unity courses, transfer credit, Credit for Prior Learning (each with its maximum), in progress and registered, planned, still to plan. Pending credit (an unofficial transfer estimate, CPL under review) shows as a dashed bracket under the bar and in the key, not counted. <i>See my degree audit</i> opens DP11; from 90 credits a note points there too. The Credit from other learning boxes in the sidebar and at the bottom are gone, since the bar carries them. The Requirements sidebar itself is next in the redesign."].concat(NOTES.DP1||[]);
 NOTES.DP1=["<b>11 Dec (Percy): Choices in your plan.</b> The Requirements sidebar with its core buckets is gone. Required courses are set and placed for the student, so they live in the timeline and the degree audit, not here. The sidebar lists only requirements with a choice: <i>Choose 1</i> (shows your pick, or Picked for you with Review my pick, or Needs your choice), <i>Choose courses for N credits</i> (credits picked and the list), and <i>General electives</i> as a running total (done, planned, to choose). Anything that needs the student comes first with an amber edge; finished choices fold into Done. Clicking a choice still highlights it in the timeline. The footer links to the degree audit, then program rules."].concat(NOTES.DP1||[]);
 NOTES.DP1=["<b>11 Dec (Percy): switching by requirement type.</b> <i>Choose 1</i> and <i>Choose for N credits</i> courses end with a Your choice strip: how many options, until when it can change, and one button (Choose a different course, or Swap from my list). Swaps stay within the same requirement, and prerequisites are checked first. A course we picked keeps its Keep this pick / Choose a different course callout. <i>Required</i> courses have no swap control, only a quiet <i>What if I don&rsquo;t want this course?</i> that explains it&rsquo;s required and offers the advisor (substitutions), Compare another major (bachelor&rsquo;s) and stopping out. Locked, last-offering, held and added courses behave as before."].concat(NOTES.DP1||[]);
+NOTES.DP10=["<b>11 Dec: search and compare.</b> Search Unity&rsquo;s bachelor&rsquo;s programs by name or subject (try biology or business). Each result shows how many of your credits would count and roughly when you&rsquo;d graduate; sort by Most credits that count (the default, for students past ~70 credits) or A&ndash;Z. Tick up to 3 to compare side by side with your current program: credits that count (Most marked), still to take, graduation, and how many count in place, move to electives or wouldn&rsquo;t count. Course by course opens the full table. Career Edge is listed but can&rsquo;t be compared; it points to the advisor. Each column has Request this change."].concat(NOTES.DP10||[]);
 var BMNEW=["<b>10 Dec: loose links.</b> Buttons and links with a screen behind them now open it. Header Financial Aid and Billing, See degree progress, Pay or set up a plan and the Financial Aid page link now open their screens (Billing opens Financial Aid file P5). Everything else is marked <i>not drawn yet</i>: hover shows a dashed outline, and clicking says it&rsquo;s marked for later. Nothing was removed. Adding #ID to the address opens a screen directly.","<b>10 Dec: communication tags.</b> All communications now tags each message <i>Transactional</i> or <i>Marketing</i>, and flags urgent transactional ones as <i>Could be push later</i> (anything that goes by text, plus a few picked by hand). Filter by type above the table; the tag also goes into Copy for tickets. This is a first pass: please check the marketing ones, which need an opt-out.","<b>9 Dec: communications.</b> Every trigger now lists the messages it sends the student, by channel: in-app (the portal and its bell), push, email and SMS. <i>All communications</i>, the last section button, collects every message in this file with its trigger, recipient, sender, timing and status, filters by channel, and copies as Markdown for tickets. <i>In the wireframes</i> means a screen or note already says it is sent. <i>Proposed</i> marks a message a flow clearly needs but no screen names yet: approve or strike each one. Push needs a mobile app or browser push, so every push row is a proposal (Financial Aid called push the future state). Keep it in step: when a screen gains or loses a message, change its trigger here in the same edit. <i>Source: Jessie, 9 Dec.</i> The refund tracker&rsquo;s triggers and messages are at the end of the Home map.", "<b>4 Dec:</b> the Home and Degree Progress maps gain the triggers from the commencement and degree progress reviews: automatic commencement eligibility, the livestream for everyone, holds, schedule pending, credit rules, locks, the prerequisite sweep and default picks."].concat(NOTES.BM||[]);
 
 var cur=0, notesEl=document.getElementById("notes"), railEl=document.getElementById("rail");
