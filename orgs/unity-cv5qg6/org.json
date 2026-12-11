@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.9",
+  "version": "0.8.10",
   "updated": "2026-12-10",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.10",
+      "date": "2026-12-10",
+      "notes": [
+        "Applicant to Student: the screen for a returning applicant with an open application for the same program no longer has the note about applying for a different program, since those students never see it. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.9",
       "date": "2026-12-10",
