@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.19",
+  "version": "0.8.20",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.20",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: course switching now depends on the requirement type.",
+        "Courses the student chooses (Choose 1, Choose for N credits, electives) end with a \"Your choice\" strip: how many options, until when it can change, and one button (Choose a different course, or Swap from my list). Swaps stay within the same requirement, and prerequisites are checked first.",
+        "Required courses have no swap button, only a quiet \"What if I don't want this course?\". It explains the course is required and offers a meeting with an advisor (for substitutions), Compare another major (bachelor's) and stopping out.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.19",
       "date": "2026-12-11",
