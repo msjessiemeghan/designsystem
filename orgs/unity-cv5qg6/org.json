@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.22",
+  "version": "0.8.23",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.23",
+      "date": "2026-12-11",
+      "notes": [
+        "Student Portal: Credit for Prior Learning is now wireframed, using the copy from the designed flow (CP1–CP6 under Degree Progress). Students see their portfolios sorted by what needs them first, with plain status names: Payment needed, More information needed, Waiting for a reviewer, In review, Credit awarded, Not awarded and Expired. Before you begin explains limits, cost and review. Three steps follow: choose a course, add responses and evidence, then review and agree to the honor code. A submitted screen offers pay now or pay later. Students can answer the Dean's request for more information and send the portfolio back. Open questions are marked on the screens and in the build map. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.22",
       "date": "2026-12-11",
