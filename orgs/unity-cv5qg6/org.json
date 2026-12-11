@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.13",
+  "version": "0.8.14",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,18 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.14",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: the requirements panel stays in view while you scroll.",
+        "Degree Progress: the term details show credits and time together, like \"3 credits / about 27 hours a week\". The credit bar is gone.",
+        "Degree Progress: choosing a term no longer scrolls the page. The selected term and its details are linked: a caret under the term, a notch on the details, and matching borders.",
+        "Degree Progress: the \"Stop out of a term\" button above the timeline is gone. Each term still has its own stop out link.",
+        "Degree Progress: previewing a new pace opens right under the pace picker and pushes the term details down, without scrolling the page. Applying it shrinks the preview to the confirmation, which you can dismiss.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.13",
       "date": "2026-12-11",

@@ -210,6 +210,8 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .stage-inner.home{max-width:1180px;}
 .stage-inner.mobile{max-width:390px;}
 .portal{container-type:inline-size;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r);position:relative;overflow:hidden;}
+/* Clip, not hidden, so sticky panels inside the portal still stick. */
+.portal{overflow:clip;}
 .p-head{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);position:relative;}
 .p-logo{font-family:var(--mono);font-size:11px;letter-spacing:.1em;border:1px dashed var(--line-strong);padding:5px 9px;color:var(--ink-2);flex:0 0 auto;}
 .p-nav{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;}
@@ -356,7 +358,7 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .sheet .apps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;font-size:10.5px;color:var(--ink-2);}
 .sheet .apps span::before{content:"";display:block;width:40px;height:40px;margin:0 auto 4px;border-radius:10px;border:1px dashed var(--line-strong);background:var(--paper);}
 .anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start;}
-@container (max-width:760px){.dterm{padding:12px;}.ccards{grid-template-columns:1fr;}}
+@container (max-width:760px){.dterm{padding:12px;}.dterm.lnk{padding:11px;}.ccards{grid-template-columns:1fr;}}
 </style>
 <style>
 /* ---------- degree progress: auto-registration (19 Nov) ---------- */
@@ -385,6 +387,8 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .seg i{display:block;height:100%;flex:0 0 auto;}
 .seg.thin{height:6px;}
 .rp{border:1px solid var(--line-strong);border-radius:var(--r);background:var(--paper);}
+/* Requirements stay in view while the student works through the timeline and the term. */
+.dpgrid>.rp{position:sticky;top:16px;max-height:calc(100vh - 150px);overflow-y:auto;}
 .reqtog{display:none;}
 .rp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);}
 .rp-h .sub{font-size:12px;color:var(--ink-3);}
@@ -409,7 +413,7 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .rules summary{cursor:pointer;display:flex;gap:6px;align-items:center;}
 .rules-b{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
 .tlw{display:flex;flex-direction:column;gap:8px;min-width:0;}
-.tl{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;align-items:stretch;}
+.tl{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 13px;align-items:stretch;}
 .tc{flex:0 0 116px;border:1px solid var(--line-strong);border-radius:var(--r);padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--paper);}
 .tc.proj{border-style:dashed;background:transparent;}
 .tc.past{flex-basis:96px;background:var(--fill);}
@@ -422,7 +426,13 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .tc.sap{flex:0 0 100px;overflow-wrap:anywhere;border:1px dashed var(--line-strong);background:transparent;font-size:11px;gap:2px;justify-content:center;color:var(--ink-2);}
 .tc.sap .k{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);}
 .tc.sap b{font-size:11.5px;font-weight:500;color:var(--ink);}
-.tc.sel{border:2px solid var(--ink);padding:7px;}
+.tc.sel{border:2px solid var(--ink);padding:7px;position:relative;background:var(--fill);}
+/* The selected column and the term details point at each other: a caret under the column, a notch on the panel, and the same border. */
+.tc.sel::after{content:"";position:absolute;left:50%;bottom:-8px;width:10px;height:10px;background:var(--fill);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg);}
+.dterm.lnk{border:2px solid var(--ink);padding:17px;}
+.dterm .notch{position:absolute;top:-9px;left:var(--nx,40px);width:16px;height:16px;background:var(--paper);border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:translateX(-50%) rotate(45deg);pointer-events:none;}
+.tcred{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;}.tcred b{color:var(--ink);}
+.pacex{display:flex;flex-direction:column;gap:10px;margin-top:-2px;}
 .tc-h{background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:1px;}
 .tc .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);}
 .tc .d{font-size:12px;font-weight:500;}
@@ -478,6 +488,7 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 @container (max-width:760px){
  .dpbody{padding:14px;}
  .dpgrid,.wl{grid-template-columns:1fr;}
+ .dpgrid>.rp{position:static;max-height:none;overflow:visible;}
  .reqtog{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;background:none;border:0;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;font-size:13px;}
  .rp:not(.mopen) .rp-body{display:none;}
  .rp.mopen .reqtog{border-bottom:1px solid var(--line);}
@@ -487,6 +498,7 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
  .tc .cum{grid-column:1;border-top:0;padding-top:0;}
  .tc.flag{position:static;box-shadow:none;} .tc.flag>*{grid-column:2;} .tc.flag .k{grid-column:1;}
  .pace{justify-content:flex-start;}
+ .tc.sel::after{display:none;}
  .wcr{grid-template-columns:1fr;gap:2px;}
 }
 </style>
@@ -605,7 +617,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.13: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.14: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1013,6 +1025,13 @@ function trailerModal(){var code=ds.trc&&C[ds.trc]?ds.trc:"EVPC211",c=C[code],mo
    :'<div class="field"><label for="dpost">Your message</label><textarea id="dpost">'+post+'</textarea><span class="hint">Edit it however you like. Only the course name and trailer are shared, nothing from your record.</span></div><div class="sharerow"><button class="btn">Copy link</button><button class="btn">Facebook</button><button class="btn">X</button><button class="btn">LinkedIn</button><button class="btn">Email</button></div>')+
   '</div></div></div>';}
 
+function scrollPar(el){var sp=el.parentElement;while(sp&&sp!==document.body&&!(sp.scrollHeight>sp.clientHeight&&/(auto|scroll)/.test(getComputedStyle(sp).overflowY)))sp=sp.parentElement;return sp&&sp!==document.body?sp:window;}
+/* Points the term panel's notch at the selected column; hidden when that column is scrolled out of view. */
+function dNotch(host){var d=(host||document).querySelector('#dterm'),n=d&&d.querySelector('.notch');if(!n)return;var s=host.querySelector('.tc.sel'),tl=host.querySelector('.tl');if(!s||!tl){n.hidden=true;return;}
+ var a=s.getBoundingClientRect(),r=d.getBoundingClientRect(),t=tl.getBoundingClientRect(),cx=a.left+a.width/2;
+ var ok=a.width>0&&cx>t.left+8&&cx<t.right-8&&cx-r.left>18&&r.right-cx>18&&a.bottom<r.top;n.hidden=!ok;if(ok)d.style.setProperty('--nx',(cx-r.left)+'px');}
+document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('tl')){var h=t.closest('section')||document;dNotch(h);}},true);
+window.addEventListener('resize',function(){document.querySelectorAll('section:not([hidden])').forEach(dNotch);});
 /* Keeps a dialog next to what opened it after every re-render (choosing a reason re-renders too), and scrolls to it only when asked. */
 function placeModal(host,noScroll){var b=(host||document).querySelector(".dbox");if(!b)return;var p=b.closest(".portal")||document.getElementById("dportal"),anchor=p&&p.querySelector("#dterm");var top=anchor?anchor.offsetTop:80;if(dpCurSafe()==="DP4"){var db=p&&p.querySelector(".dpbody");top=(db?db.offsetTop:56)+32;}b.style.top=Math.max(12,top-20)+"px";
  if(p){var need=b.offsetTop+b.offsetHeight+32;if(p.offsetHeight<need)p.style.minHeight=need+"px";}
@@ -1357,7 +1376,13 @@ function timeline(P,B,base){var h='<div class="tlw"><div class="tl'+(ds.hl?' hlo
   if(++nt===2)h+=sapCard();});
  var moved=base&&base.grad.getTime()!==B.grad.getTime();
  h+='<div class="tc flag" role="listitem"><span class="k">Graduation</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-3 4 3 4H5"/></svg><b>'+dmy(B.grad)+'</b>'+(moved?'<span class="was">was '+dmy(base.grad)+'</span>':'')+'<span class="cum">'+P.total+' cr</span></div>';
- h+='</div>'+paceCtl(P)+'</div>';return h;}
+ h+='</div>'+paceCtl(P)+paceEx(P,B,base)+'</div>';return h;}
+/* Opens under the pace picker, as part of it: the preview while choosing, then just the notice once applied. It pushes the term details down. */
+function paceEx(P,B,base){var x='';
+ if(ds.pv)x+=pvBar(P,base,B);
+ else if(ds.paceFlash)x+=ds.paceFlash;
+ else if(ds.pvLost)x+='<div class="callout"><div class="row" style="justify-content:space-between"><p>Your pace preview wasn&rsquo;t applied, so nothing changed.</p><button class="btn--link" style="padding:0" data-dpvx>Dismiss</button></div></div>';
+ return x?'<div class="pacex">'+x+'</div>':'';}
 function paceCtl(P){var p=ds.pv||ds.pace[ds.prog],dis=HOLD()?' disabled':'',sv=ds.pace[ds.prog][0],nw=ds.newStu==="yes";
  return '<div class="pace"><span class="eyebrow">Your pace</span><span class="row" style="gap:6px"><span class="switcher" role="group" aria-label="Credits a term">'+paceOpts(P).map(function(c){return '<button data-dpace="0" data-v="'+c+'" aria-pressed="'+(p[0]===c)+'"'+(dis||(nw&&c>sv?' disabled title="After 3 terms at your current pace"':''))+'>'+c+'</button>';}).join("")+'</span><span>credits a term</span></span>'+
   '<span class="row" style="gap:6px"><span class="switcher" role="group" aria-label="Terms a year">'+P.tpys.map(function(c){return '<button data-dpace="1" data-v="'+c+'" aria-pressed="'+(p[1]===c)+'"'+dis+'>'+c+'</button>';}).join("")+'</span><span>terms a year</span></span>'+
@@ -1405,17 +1430,19 @@ function pastPanel(P){var rows=[],np=P.past.length;
  P.xc.forEach(function(x){rows.push([x[2]==="t"?"Transfer credit":"Credit for Prior Learning",(C[x[0]].lbl?C[x[0]].t:cd(x[0])+' '+C[x[0]].t),x[2]==="t"?"T":"CPL",C[x[0]].cr,P.reqs[x[1]].n]);});
  return '<div class="dterm-h"><div><div class="eyebrow">Past &middot; '+np+' terms at Unity</div><h3 style="margin-top:4px">Your record</h3></div><b style="font-size:12.5px">'+earned(P)+' credits earned</b></div>'+
   '<div class="scroll-x"><table><thead><tr><th>Term</th><th>Course</th><th>Grade</th><th>Credits</th><th>Requirement filled</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>';}).join("")+'</tbody></table></div>';}
-function termPanel(P,B){var sel=ds.sel,h='<div class="dterm" id="dterm">',ip=inProg(P);
+/* Credits in the term and the time they take, on one line: "3 credits / about 27 hours a week". */
+function credLine(n){return '<span class="tcred"><b>'+n+' credit'+(n===1?'':'s')+'</b> / about '+hrs(n)+' hours a week</span>';}
+function termPanel(P,B){var sel=ds.sel,h='<div class="dterm lnk" id="dterm"><span class="notch" aria-hidden="true"></span>',ip=inProg(P);
  if(ds.flash)h+=ds.flash;
  if(sel==="past")return h+pastPanel(P)+'</div>';
  if(sel==="cur"){var c=C[ip[0].c];return h+'<div class="dterm-h"><div><div class="eyebrow">Now &middot; '+tcode(CURT.s)+'</div><h3 style="margin-top:4px">'+rng(CURT)+', 2026</h3></div></div><div class="crd en"><div class="row" style="justify-content:space-between"><span class="code">'+cd(ip[0].c)+' &middot; '+c.cr+' credits</span>'+chip("done","In progress")+'</div><h4>'+c.t+'</h4><div class="countdown"><span class="big">'+(CALK==="grad"?'Week 4 of 8':'Week 5 of 5')+'</span><span style="font-size:12.5px;color:var(--ink-2)">'+(CALK==="grad"?'Assignment due Mon Nov 9':'Final project due Mon Nov 9')+'</span></div><div class="row"><button class="btn btn--pri">Open in Canvas</button></div><div style="font-size:12px;color:var(--ink-3)"><span class="req">'+gsq(P.reqs[ip[0].req].g)+'Fulfills '+P.reqs[ip[0].req].n+'</span></div></div>'+curLeave()+'</div>';}
- if(sel==="lock")return h+'<div class="dterm-h"><div><div class="eyebrow">Locked &middot; '+tcode(LOCKT.s)+'</div><h3 style="margin-top:4px">'+rng(LOCKT)+', 2026</h3></div><span class="row" style="gap:8px">'+meter(ip[1].cr)+'<b style="font-size:12.5px">'+ip[1].cr+' of 7 credits</b></span></div>'+
+ if(sel==="lock")return h+'<div class="dterm-h"><div><div class="eyebrow">Locked &middot; '+tcode(LOCKT.s)+'</div><h3 style="margin-top:4px">'+rng(LOCKT)+', 2026</h3></div>'+credLine(ip[1].cr)+'</div>'+
   '<div class="callout"><p>Registration for this term closed on '+LOCKT.closed+'. Registered courses in locked terms won&rsquo;t move. To change your course, <button class="btn--link" style="padding:0;font-size:12.5px">talk with your advisor</button>.</p></div><div class="ccards">'+cardEnrolled(ip[1].c,LOCKT,{req:ip[1].req})+'</div></div>';
  var T=findT(B,+sel)||B.terms[0];if(!T)return h+'<p>Nothing left to schedule.</p></div>';
  var so=T.stop,open=T.k==="open",gone=so==="approved"||so==="preview";
  var al=open&&T.i===advLockI(B),H=HOLD();
  h+='<div class="dterm-h"><div><div class="eyebrow">'+(open?'Registered':T.k==="sched"?MONL[T.s.getMonth()]+' schedule pending':'Projected')+' &middot; '+tcode(T.s)+'</div><h3 style="margin-top:4px">'+rng(T)+', '+T.s.getFullYear()+'</h3></div>';
- if(!gone)h+='<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="row" style="gap:8px">'+meter(T.cr,maxCr(T))+'<b style="font-size:12.5px;font-variant-numeric:tabular-nums">'+T.cr+' of '+maxCr(T)+' credits</b></span><span style="font-size:12px;color:var(--ink-3)">About '+hrs(T.cr)+' hours a week</span></div>';
+ if(!gone)h+=credLine(T.cr);
  h+='</div>';
  if(so==="pending")h+='<div class="callout info"><h4>Stop out requested &middot; waiting for approval</h4><p>Your courses stay in place until it&rsquo;s approved. We&rsquo;ll email you by '+PH("date")+'.</p><div class="row"><button class="btn" data-dsoundo>Cancel my request</button></div></div>';
  if(so==="declined")h+='<div class="callout stop"><h4>Your stop out wasn&rsquo;t approved</h4><p>'+PH("Reason from the approver")+' Your courses for this term are still in place.</p><div class="row"><button class="btn btn--pri">Talk with your advisor</button></div></div>';
@@ -1444,11 +1471,9 @@ function addOne(i){var a={},o=ds.added[ds.prog];for(var k in o)a[k]=o[k];a[i]=(a
 // ---- the plan view (DP1, and behind the DP3, DP4, DP7, DP8 states)
 function planView(o){o=o||{};var P=PG(),base=build(ds.prog,{so:ds.so[ds.prog]}),B=o.B||(ds.pv?build(ds.prog,{pace:ds.pv}):build(ds.prog));
  var h='';
- if(ds.pvLost)h+='<div class="callout"><div class="row" style="justify-content:space-between"><p>Your pace preview wasn&rsquo;t applied, so nothing changed.</p><button class="btn--link" style="padding:0" data-dpvx>Dismiss</button></div></div>';
- if(ds.pv)h+=pvBar(P,base,B);
  h+=stdBanner()+statusLine(P,ds.pv?base:B)+pqCallout(ds.pv?base:B);
  if(SCREENS[cur]&&SCREENS[cur].id==="DP1")h+=gradDP();
- h+='<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h3 style="font-size:20px;margin:0">Degree Progress</h3><p style="margin-top:2px;font-size:12.5px">'+P.name+' &middot; <span style="font-family:var(--mono);font-size:11px">'+P.plan+'</span></p></div>'+'<span class="row">'+(openTerms(B).length?'<button class="btn" data-dstop="'+openTerms(B)[0].i+'">Stop out of a term</button>':'')+(ds.prog==="bacc"?'<button class="btn" data-goto="DP10">What if I changed my major?</button>':'')+'</span></div>';
+ h+='<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h3 style="font-size:20px;margin:0">Degree Progress</h3><p style="margin-top:2px;font-size:12.5px">'+P.name+' &middot; <span style="font-family:var(--mono);font-size:11px">'+P.plan+'</span></p></div>'+'<span class="row">'+(ds.prog==="bacc"?'<button class="btn" data-goto="DP10">What if I changed my major?</button>':'')+'</span></div>';
  h+=dlegend()+'<div class="dpgrid">'+reqPanel(P,B)+'<div class="dpmain">'+timeline(P,B,base)+termPanel(P,B)+'</div></div>';
  if(SCREENS[cur]&&SCREENS[cur].id==="DP1")h+=creditCtas();
  return h;}
@@ -1631,9 +1656,13 @@ function dpRender(id,scroll){var host=document.getElementById(id.toLowerCase());
  if(id==="DP10")h=dpFrame('',dp10(),'');
  if(id==="DP8")h=dpFrame(ctlBox([progSw(),sw2("State","s8",[["pv","Previewing"],["applied","Applied"],["left","Left without applying"]]),stdSw(),sw2("Terms at this pace","newStu",[["no","3 or more"],["yes","Fewer than 3 (new student)"]])]),planView(),ds.modal==="stop"?stopModal(P):ds.modal==="add"?addModal(P):'');
  var ob=host.querySelector('.dbox'),oTop=ob?ob.getBoundingClientRect().top:null;
+ var st=ds.steady;ds.steady=0;var oa=host.querySelector('.tlw'),oR=oa?oa.getBoundingClientRect():null,otl=host.querySelector('.tl'),oL=otl?otl.scrollLeft:0;if(oR&&!oR.height)oR=null;
  host.innerHTML=h;
  var tl=host.querySelector('.tl'),sc=tl&&tl.querySelector('.tc.sel'),fl=tl&&tl.querySelector('.tc.flag');
- if(tl&&sc&&fl&&getComputedStyle(fl).position==='sticky'){var room=tl.clientWidth-fl.offsetWidth-12;if(sc.offsetLeft-tl.offsetLeft+sc.offsetWidth>room)tl.scrollLeft=sc.offsetLeft-tl.offsetLeft+sc.offsetWidth-room;}
+ if(st&&tl)tl.scrollLeft=oL;
+ if(st&&oR){var na=host.querySelector('.tlw');if(na){var d0=na.getBoundingClientRect().top-oR.top;if(Math.abs(d0)>1)scrollPar(na).scrollBy(0,d0);}}
+ if(tl&&sc&&fl&&getComputedStyle(fl).position==='sticky'&&!(st&&sc.offsetLeft-tl.offsetLeft>=tl.scrollLeft)){var room=tl.clientWidth-fl.offsetWidth-12;if(sc.offsetLeft-tl.offsetLeft+sc.offsetWidth>room)tl.scrollLeft=sc.offsetLeft-tl.offsetLeft+sc.offsetWidth-room;}
+ dNotch(host);
  placeModal(host,!scroll);
  var nb=host.querySelector('.dbox');if(!scroll&&nb&&oTop!=null){var dy=nb.getBoundingClientRect().top-oTop;if(Math.abs(dy)>2){var sp=nb.parentElement;while(sp&&sp!==document.body&&!(sp.scrollHeight>sp.clientHeight&&/(auto|scroll)/.test(getComputedStyle(sp).overflowY)))sp=sp.parentElement;(sp&&sp!==document.body?sp:window).scrollBy(0,dy);}}}
 function stopNowModal(P){var ip=inProg(P),c=C[ip[0].c];
@@ -1646,15 +1675,15 @@ function presetDP4(){var k=ds.prog,fm=ds.soOut==="form";ds.soI=1;ds.soStep="form
 function presetDP7(){var k=ds.prog,ot=openTerms(build(k));if(!ot.some(function(T){return T.i===ds.t7;}))ds.t7=ot[0]?ot[0].i:0;ds.sel=ds.t7;
  if(ds.s7==="after"){ds.added[k][ds.t7]=1;ds.modal=null;ds.flash=null;}else{delete ds.added[k][ds.t7];ds.modal="add";}}
 function presetDP8(){var k=ds.prog,P=PG();ds.pvFrom="DP8";ds.flash=null;
- if(ds.s8==="pv"){ds.pace[k]=[3,8];ds.pv=[6,8];ds.pvLost=false;}
+ if(ds.s8==="pv"){ds.pace[k]=[3,8];ds.pv=[6,8];ds.pvLost=false;ds.paceFlash=null;}
  if(ds.s8==="applied"){ds.pace[k]=[3,8];ds.pv=[6,8];applyPace();}
- if(ds.s8==="left"){ds.pace[k]=[3,8];ds.pv=null;ds.pvLost=true;}}
+ if(ds.s8==="left"){ds.pace[k]=[3,8];ds.pv=null;ds.pvLost=true;ds.paceFlash=null;}}
 function applyPace(){var k=ds.prog,base=build(k,{so:ds.so[k]}),pv=build(k,{pace:ds.pv});ds.pace[k]=ds.pv;ds.pv=null;ds.pvLost=false;
- ds.flash='<div class="callout good"><h4>Your new pace is applied: '+paceTxt(ds.pace[k])+'.</h4><p>We updated your registrations in your '+(PG().regAll?'program':'next 4 terms')+'. Graduation moved from '+dmy(base.grad)+' to '+dmy(pv.grad)+'. '+(CR()&&ds.pace[k][0]<=4?'No advisor conversation needed at '+ds.pace[k][0]+' credits a term.':'We opened a case for your advisor, who will reach out about the change.')+'</p></div>';}
+ ds.paceFlash='<div class="callout good"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>Your new pace is applied: '+paceTxt(ds.pace[k])+'.</h4><p>We updated your registrations in your '+(PG().regAll?'program':'next 4 terms')+'. Graduation moved from '+dmy(base.grad)+' to '+dmy(pv.grad)+'. '+(CR()&&ds.pace[k][0]<=4?'No advisor conversation needed at '+ds.pace[k][0]+' credits a term.':'We opened a case for your advisor, who will reach out about the change.')+'</p></div>';ds.paceFlash=ds.paceFlash.replace('</h4>','</h4><button class="btn--link" style="padding:0" data-dpfx>Dismiss</button></div>');}
 function dpShow(id,keep){
  if(!keep&&!ds.nav){
   if(ds.pv&&ds.pvFrom&&ds.pvFrom!==id){ds.pv=null;ds.pvLost=true;}
-  ds.modal=null;ds.flash=null;ds.hl=null;ds.p5=null;ds.saved5=null;
+  ds.modal=null;ds.flash=null;ds.paceFlash=null;ds.hl=null;ds.p5=null;ds.saved5=null;
   if(id==="DP3"){var t=termOf(build(ds.prog),"EVPC211");ds.sel=t?t.i:0;ds.modal="trailer";ds.trc="EVPC211";ds.live=false;}
   if(id==="DP4")presetDP4();
   if(id==="DP5")ds.r5=null;
@@ -1674,9 +1703,9 @@ document.addEventListener("click",function(e){var b,id=dpCur();
  if(id.indexOf("DP")!==0)return;
  var P=PG();
  if(b=e.target.closest("[data-dset]")){var k=b.dataset.dset,v=b.dataset.v;
-  if(k==="pc"){ds.pace[ds.prog]=[+v,ds.pace[ds.prog][1]];ds.pv=null;dpRender(id);return;}
+  if(k==="pc"){ds.pace[ds.prog]=[+v,ds.pace[ds.prog][1]];ds.pv=null;ds.paceFlash=null;dpRender(id);return;}
   ds[k]=(k==="son"||k==="t7")?+v:v;
-  if(k==="prog"){ds.q=null;ds.sel=0;ds.hl=null;ds.pv=null;ds.flash=null;ds.p5=null;ds.saved5=null;ds.r5=null;ds.r6=PG().el;if(id==="DP4")presetDP4();if(id==="DP7")presetDP7();if(id==="DP8")presetDP8();if(id==="DP6")setList6();}
+  if(k==="prog"){ds.q=null;ds.paceFlash=null;ds.sel=0;ds.hl=null;ds.pv=null;ds.flash=null;ds.p5=null;ds.saved5=null;ds.r5=null;ds.r6=PG().el;if(id==="DP4")presetDP4();if(id==="DP7")presetDP7();if(id==="DP8")presetDP8();if(id==="DP6")setList6();}
   if(k==="st"){applySt();ds.p5=null;ds.saved5=null;ds.q=null;if(ds.st==="multi"&&id==="DP5"){var Bm=build(ds.prog),nm=needItem(Bm);ds.q=choiceQ(Bm);ds.qFrom=nm?nm.T.i:1;if(ds.q[0])ds.r5=ds.q[0];}if(ds.st==="choice"||ds.st==="multi"){var nd=needItem(build(ds.prog));if(nd)ds.sel=nd.T.i;}if(ds.st==="stop")ds.sel=1;}
   if(k==="st6")setList6();
   if(k==="anat")ds.got={};
@@ -1686,12 +1715,13 @@ document.addEventListener("click",function(e){var b,id=dpCur();
   if(k==="s8")presetDP8();
   if(k==="newStu"&&v==="yes"&&ds.pv&&ds.pv[0]>ds.pace[ds.prog][0])ds.pv=null;
   dpRender(id,!!ds.modal);return;}
- if(b=e.target.closest("[data-dpace]")){var p=(ds.pv||ds.pace[ds.prog]).slice();p[+b.dataset.dpace]=+b.dataset.v;var sv=ds.pace[ds.prog];ds.pv=(p[0]===sv[0]&&p[1]===sv[1])?null:p;ds.pvFrom=id;ds.pvLost=false;ds.flash=null;if(id==="DP8")ds.s8=ds.pv?"pv":ds.s8;dpRender(id);return;}
- if(e.target.closest("[data-dapply]")){applyPace();if(id==="DP8")ds.s8="applied";dpRender(id);return;}
- if(e.target.closest("[data-dreset]")){ds.pv=null;dpRender(id);return;}
- if(e.target.closest("[data-dpvx]")){ds.pvLost=false;dpRender(id);return;}
+ if(b=e.target.closest("[data-dpace]")){var p=(ds.pv||ds.pace[ds.prog]).slice();p[+b.dataset.dpace]=+b.dataset.v;var sv=ds.pace[ds.prog];ds.pv=(p[0]===sv[0]&&p[1]===sv[1])?null:p;ds.pvFrom=id;ds.pvLost=false;ds.flash=null;ds.paceFlash=null;ds.steady=1;if(id==="DP8")ds.s8=ds.pv?"pv":ds.s8;dpRender(id);return;}
+ if(e.target.closest("[data-dapply]")){ds.steady=1;applyPace();if(id==="DP8")ds.s8="applied";dpRender(id);return;}
+ if(e.target.closest("[data-dreset]")){ds.steady=1;ds.pv=null;dpRender(id);return;}
+ if(e.target.closest("[data-dpvx]")){ds.steady=1;ds.pvLost=false;dpRender(id);return;}
+ if(e.target.closest("[data-dpfx]")){ds.steady=1;ds.paceFlash=null;dpRender(id);return;}
  if(b=e.target.closest("[data-dchip]")){var r=b.dataset.dchip,sv2=b.dataset.dsel;ds.hl=(ds.hl===r&&String(ds.sel)===sv2)?null:r;ds.sel=isNaN(+sv2)?sv2:+sv2;if(ds.hl)ds.open[ds.prog+P.reqs[r].g]=true;dpRender(id);return;}
- if(b=e.target.closest("[data-dsel]")){var s=b.dataset.dsel;ds.sel=isNaN(+s)?s:+s;ds.flash=null;dpRender(id);var dt=document.getElementById("dterm");if(dt&&dpCur()!=="DP4")dt.scrollIntoView({block:"nearest"});return;}
+ if(b=e.target.closest("[data-dsel]")){var s=b.dataset.dsel;ds.sel=isNaN(+s)?s:+s;ds.flash=null;ds.steady=1;dpRender(id);return;}
  if(b=e.target.closest("[data-dhl]")){var r2=b.dataset.dhl;ds.hl=ds.hl===r2?null:r2;if(ds.hl){var B=build(ds.prog),t=termOfReq(B,r2);if(t)ds.sel=t.i;}dpRender(id);return;}
  if(b=e.target.closest("[data-dgrp]")){var g=ds.prog+b.dataset.dgrp;ds.open[g]=!ds.open[g];if(!ds.open[g]&&ds.hl&&(ds.hl===b.dataset.dgrp||(P.reqs[ds.hl]&&P.reqs[ds.hl].g===b.dataset.dgrp)))ds.hl=null;dpRender(id);return;}
  if(e.target.closest("[data-dproj]")){ds.projAll=true;dpRender(id);return;}
@@ -2802,7 +2832,7 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
    ["The elective list",{seq:[{s:"DP6",d:"Ordered list with backups"},{end:"Each new slot takes the first offered course"}]}],
    ["Adds a course",{seq:[{s:"DP7",d:"Pulls the next requirement earlier; preview"},{end:"Registered in the open term. Bachelor’s: 4 credits or fewer on your own, 5–6 opens an advisor case, over 6 needs the dean"}]}],
    ["Pace",{seq:[{s:"DP8",d:"Live preview"},{q:"Apply?",br:[["Apply to my plan",{end:"Open-term registrations added or removed"}],["Reset, or leave",{end:"Preview discarded"}]]}]}],
-   ["Stops out",{seq:[{s:"DP4",d:"Stop out of a term: from the page, or the term"},{q:"Which request?",br:[["1st to 3rd",{seq:[{you:"Picks a reason and submits"},{end:"Stopped out right away; no approval; undo until the term locks"}]}],["4th or later",{end:"Book a meeting with the advisor; they set it up"}]]}]}],
+   ["Stops out",{seq:[{s:"DP4",d:"Stop out of a term: from the term&rsquo;s own link"},{q:"Which request?",br:[["1st to 3rd",{seq:[{you:"Picks a reason and submits"},{end:"Stopped out right away; no approval; undo until the term locks"}]}],["4th or later",{end:"Book a meeting with the advisor; they set it up"}]]}]}],
    ["Leaves the current term",{q:"Has add/drop ended?",br:[["No",{end:"Stop out of this term in the portal"}],["Yes",{end:"Withdrawal, through the advisor; links on Student Support"}]]}]]},
   {you:"Transfer Evaluation from the requirements panel",d:"[[TE1]]"},{q:"Which evaluation?",br:[["Free estimate",{seq:[{s:"TE2"},{sys:"Estimate ready"},{s:"TE3",d:"One click to official"}]}],["Official",{seq:[{s:"TE2"},{sys:"Official transcript received; evaluation complete"}]}]]}]},
  triggers:[
@@ -2818,7 +2848,7 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
   {when:"New student (fewer than 3 terms at their pace) looks at pace",fe:"Faster options are off, with when they open.",be:"Unlock faster paces after 3 terms at the current load.",scr:["DP8"],st:"build"},
   {when:"Graduate student requests a second course",fe:"Dialog shows 22.5 → 45 hours; term shows the request as with the advisor.",be:"Create a case routed to the assigned advisor; the advisor registers the course.",scr:["DP7"],st:"build"},
   {when:"A course is failed or withdrawn",fe:"{{To decide}}",be:"Re-register in the next term and push later courses back? {{Registrar 8}}",scr:["DP1"],st:"open"},
-  {when:"Student stops out (1st to 3rd request)",fe:"Stop out of a term from the page or the term; the dialog shows credits going to 0, graduation before → after, what moves and prerequisites. A reason is required. No approval: the term shows Stopped out with Undo until it locks.",be:"Apply the stop out on submit and notify the advisor. Count requests per student: {{field}}. No approval step (Emerson, 10 Dec).",scr:["DP1", "DP4"],st:"build",cm:[{"ch": ["inapp", "email"], "m": "You’re stopped out for [term], and what changed", "by": "System", "w": "On submit", "st": "proposal"}, {"ch": ["inapp"], "m": "[Student] stopped out for [term]", "by": "System", "w": "On submit", "st": "proposal", "to": "Advisor"}]},
+  {when:"Student stops out (1st to 3rd request)",fe:"Stop out of a term from the term&rsquo;s own link; the dialog shows credits going to 0, graduation before → after, what moves and prerequisites. A reason is required. No approval: the term shows Stopped out with Undo until it locks.",be:"Apply the stop out on submit and notify the advisor. Count requests per student: {{field}}. No approval step (Emerson, 10 Dec).",scr:["DP1", "DP4"],st:"build",cm:[{"ch": ["inapp", "email"], "m": "You’re stopped out for [term], and what changed", "by": "System", "w": "On submit", "st": "proposal"}, {"ch": ["inapp"], "m": "[Student] stopped out for [term]", "by": "System", "w": "On submit", "st": "proposal", "to": "Advisor"}]},
   {when:"Student requests a 4th stop out",fe:"Same summary, but no submit: Book a meeting with my advisor.",be:"Self-service allows 3 requests; from the 4th the advisor sets it up.",scr:["DP4"],st:"build"},
   {when:"Student leaves the current term",fe:"Before add/drop ends: Stop out of this term, in the portal, with Undo until add/drop ends. After: the wording changes to withdrawal and the student talks with their advisor.",be:"Use the add/drop date per term: {{field}}. Withdrawal stays an advisor-led process.",scr:["DP1", "DP4", "SS1"],st:"build"},
   {when:"A stop out takes effect",fe:"Stopped out on the term; later courses move back one term.",be:"Update the term. Remove that term’s planned charge and stop its disbursements; Financial Aid B1 and P5 show the result. Recalculate aid: {{Pell and loan rule for a skipped payment period}}.",scr:["DP4"],st:"open"},
