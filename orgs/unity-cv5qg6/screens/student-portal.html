@@ -603,7 +603,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.11: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.12: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1011,8 +1011,10 @@ function trailerModal(){var code=ds.trc&&C[ds.trc]?ds.trc:"EVPC211",c=C[code],mo
    :'<div class="field"><label for="dpost">Your message</label><textarea id="dpost">'+post+'</textarea><span class="hint">Edit it however you like. Only the course name and trailer are shared, nothing from your record.</span></div><div class="sharerow"><button class="btn">Copy link</button><button class="btn">Facebook</button><button class="btn">X</button><button class="btn">LinkedIn</button><button class="btn">Email</button></div>')+
   '</div></div></div>';}
 
-function placeModal(){var b=document.querySelector(".dbox");if(!b)return;var p=document.getElementById("dportal"),anchor=document.getElementById("dterm");var top=anchor?anchor.offsetTop:80;if(dpCurSafe()==="DP4"){var db=p&&p.querySelector(".dpbody");top=(db?db.offsetTop:56)+32;}b.style.top=Math.max(12,top-20)+"px";
- b.style.scrollMarginTop="16px";b.scrollIntoView({block:"start"});}
+/* Keeps a dialog next to what opened it after every re-render (choosing a reason re-renders too), and scrolls to it only when asked. */
+function placeModal(host,noScroll){var b=(host||document).querySelector(".dbox");if(!b)return;var p=b.closest(".portal")||document.getElementById("dportal"),anchor=p&&p.querySelector("#dterm");var top=anchor?anchor.offsetTop:80;if(dpCurSafe()==="DP4"){var db=p&&p.querySelector(".dpbody");top=(db?db.offsetTop:56)+32;}b.style.top=Math.max(12,top-20)+"px";
+ if(p){var need=b.offsetTop+b.offsetHeight+32;if(p.offsetHeight<need)p.style.minHeight=need+"px";}
+ if(noScroll)return;b.style.scrollMarginTop="16px";b.scrollIntoView({block:"start"});}
 function sw2(lbl,key,opts){return '<span class="lbl">'+lbl+'</span><span class="switcher">'+opts.map(function(o){return '<button data-dset="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(String(ds[key])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</span>';}
 
 // ---- catalog additions. Titles are illustrative except PSYC 203, COMM 301 and the EVPC modules (from the plan in Salesforce).
@@ -1626,10 +1628,12 @@ function dpRender(id,scroll){var host=document.getElementById(id.toLowerCase());
  if(id==="DP9")h=dpFrame(ctlBox(['<span class="lbl">Hold</span><span class="switcher">'+[["payment","Payment"],["suspension","Suspension"],["security","Suspicious activity"]].map(function(o){return '<button data-dhold="'+o[0]+'" aria-pressed="'+(ps.hold===o[0])+'">'+o[1]+'</button>';}).join("")+'</span>']),dp9(),'');
  if(id==="DP10")h=dpFrame('',dp10(),'');
  if(id==="DP8")h=dpFrame(ctlBox([progSw(),sw2("State","s8",[["pv","Previewing"],["applied","Applied"],["left","Left without applying"]]),stdSw(),sw2("Terms at this pace","newStu",[["no","3 or more"],["yes","Fewer than 3 (new student)"]])]),planView(),ds.modal==="stop"?stopModal(P):ds.modal==="add"?addModal(P):'');
+ var ob=host.querySelector('.dbox'),oTop=ob?ob.getBoundingClientRect().top:null;
  host.innerHTML=h;
  var tl=host.querySelector('.tl'),sc=tl&&tl.querySelector('.tc.sel'),fl=tl&&tl.querySelector('.tc.flag');
  if(tl&&sc&&fl&&getComputedStyle(fl).position==='sticky'){var room=tl.clientWidth-fl.offsetWidth-12;if(sc.offsetLeft-tl.offsetLeft+sc.offsetWidth>room)tl.scrollLeft=sc.offsetLeft-tl.offsetLeft+sc.offsetWidth-room;}
- if(scroll)placeModal();}
+ placeModal(host,!scroll);
+ var nb=host.querySelector('.dbox');if(!scroll&&nb&&oTop!=null){var dy=nb.getBoundingClientRect().top-oTop;if(Math.abs(dy)>2){var sp=nb.parentElement;while(sp&&sp!==document.body&&!(sp.scrollHeight>sp.clientHeight&&/(auto|scroll)/.test(getComputedStyle(sp).overflowY)))sp=sp.parentElement;(sp&&sp!==document.body?sp:window).scrollBy(0,dy);}}}
 function stopNowModal(P){var ip=inProg(P),c=C[ip[0].c];
  return '<div class="dbox" role="dialog" aria-label="Stop out of this term"><div class="dbox-h"><h4>Stop out of this term ('+rng(CURT)+')</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+stopFyi()+
   wc([["Credits this term",c.cr,0],["Your course",cd(ip[0].c)+' is dropped with no grade, and moves to a later term.'],["Graduation",PH("current date"),PH("new date")],["When it starts","As soon as you submit. Add/drop ends "+PH("date")+"; until then you can undo it."]])+

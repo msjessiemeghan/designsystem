@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.11",
+  "version": "0.8.12",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.12",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: the stop out dialog (and the other Degree Progress dialogs) no longer slip below the page after you pick an option; the page grows so you can always scroll to the buttons. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.11",
       "date": "2026-12-11",
