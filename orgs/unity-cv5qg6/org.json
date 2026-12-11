@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.18",
+  "version": "0.8.19",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.19",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: the Requirements sidebar is now \"Choices in your plan\". The core buckets are gone.",
+        "Required courses are set and placed for students, so they're in the timeline and the degree audit rather than the sidebar. The sidebar lists only requirements with a choice: Choose 1 (your pick, Picked for you with Review my pick, or Needs your choice), Choose courses for N credits (credits picked and your list), and General electives as a running total (done, planned, to choose).",
+        "Anything that needs the student comes first, with a count at the top. Finished choices fold into a Done list. The footer links to the degree audit.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.18",
       "date": "2026-12-11",

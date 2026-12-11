@@ -433,6 +433,18 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .rr .ty{font-size:11.5px;color:var(--ink-3);}
 .rr .btn--link{padding:0;font-size:12px;white-space:nowrap;}
 .needs{color:var(--amber);font-weight:600;}
+/* Choices in your plan */
+.ch{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;}
+.ch.need{box-shadow:inset 3px 0 0 var(--amber);}
+.ch.hl{background:var(--fill);}
+.ch-b{background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:var(--ink);display:flex;gap:8px;align-items:flex-start;}
+.ch-b>span:last-child{display:flex;flex-direction:column;gap:2px;font-size:13px;}.ch-b b{font-weight:500;}
+.ch .ty{font-size:11.5px;color:var(--ink-3);}
+.ch-s{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-2);}.chv b{color:var(--ink);}
+.chn{font-size:12px;color:var(--ink-3);}
+.chdone{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;}
+.chdone .olr{font-size:12.5px;}
+.chfoot{padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;}
 .ol{padding:12px 14px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);font-size:12.5px;}
 .ol-h,.olr{display:flex;justify-content:space-between;gap:8px;}
 .olr{font-size:12px;color:var(--ink-2);}
@@ -648,7 +660,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.18: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.19: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1386,17 +1398,40 @@ function rules(P,B){var L=[];
  return '<details class="rules"'+(bad?' open':'')+'><summary>'+(bad?chip("you",bad+" needs a look")+' Program rules':'&check; Program rules &middot; all on track')+'</summary><div class="rules-b">'+
   L.map(function(x){return '<div class="olr'+(x[2]?'':' bad')+'"><span>'+(x[2]?'&check; ':'! ')+x[0]+'</span><span>'+x[1]+'</span></div>';}).join("")+
   (P.key==="ce"?'<p class="pend">'+PH("Career Edge program rules to confirm")+'</p>':'')+'</div></details>';}
-function reqPanel(P,B){var GS=groupStats(P,B),hlG=ds.hl&&P.reqs[ds.hl]?P.reqs[ds.hl].g:ds.hl;
- var h='<div class="rp'+(ds.reqMob?' mopen':'')+'"><button class="reqtog" data-dreqmob aria-expanded="'+ds.reqMob+'"><b>Requirements</b><span>'+earned(P)+' of '+P.total+' credits</span><span class="btn--link" style="padding:0">'+(ds.reqMob?'Hide':'Show')+'</span></button><div class="rp-body">'+
-  '<div class="rp-h"><h4>Requirements</h4><span class="sub">'+earned(P)+' of '+P.total+' credits</span></div>';
- P.groups.forEach(function(g){var s=GS[g[0]],op=!!ds.open[ds.prog+g[0]]||hlG===g[0];
-  h+='<div class="rg'+(hlG===g[0]?' hl':'')+'"><button class="rg-b" data-dgrp="'+g[0]+'" aria-expanded="'+op+'"><span class="t"><span class="row" style="gap:8px;flex-wrap:nowrap">'+gsq(g[0])+'<span>'+g[1]+'</span></span><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="num">'+s.done+' / '+s.need+'</span><svg class="rg-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>'+segBar(s)+'</button>';
-  if(op){Object.keys(P.reqs).filter(function(r){return P.reqs[r].g===g[0];}).forEach(function(r){var R=P.reqs[r],act='';
-   var rT=termOfReq(B,r),rLock=rT&&rT.i===advLockI(B);
-   if(R.ty==="one"&&reqTaken(P,r)<R.need)act=rLock?'<span style="font-size:12px;color:var(--ink-3)">Locked by your advisor</span>':isSun(R.pick)?'<span style="font-size:12px;color:var(--ink-3)">Locked &middot; last offering</span>':'<button class="btn--link" data-dpick="'+r+'"'+(HOLD()?' disabled':'')+'>'+(R.pick?'Choose a different course':'Choose a course')+'</button>';
-   if(R.ty==="several")act='<button class="btn--link" data-dlist="'+r+'">'+(R.list.filter(function(x){return !isTaken(P,x[0]);}).length?'Edit my elective list':'Start my elective list')+'</button>';
-   h+='<div class="rr'+(ds.hl===r?' hl':'')+'"><button class="rr-b" data-dhl="'+r+'" aria-pressed="'+(ds.hl===r)+'"><b>'+R.n+'</b><span class="ty">'+typeLabel(P,B,r)+'</span></button>'+act+'</div>';});}
-  h+='</div>';});
+/* 11 Dec (Percy): the sidebar is "Choices in your plan". Required courses are set and placed for the student, so they aren't listed here;
+   they're in the timeline and the degree audit. Only requirements with a choice show: pick one, pick several to a credit total, and the
+   general electives running total. Anything that needs the student comes first. Done choices fold into a short list at the bottom. */
+function choiceInfo(P,B,r){var R=P.reqs[r],T=termOfReq(B,r),open=T&&T.k==="open",lock=T&&T.i===advLockI(B),got=reqTaken(P,r),pk=reqPicked(P,B,r);
+ var o={r:r,R:R,T:T,done:got>=R.need,needs:false,el:r===P.el,lock:lock};
+ if(R.ty==="one"){o.needs=!o.done&&((!R.pick&&open)||R.by==="dflt"&&!!R.pick);}
+ else o.needs=!o.done&&!o.el&&pk<R.need&&!!open;
+ return o;}
+function choiceRow(P,B,o){var R=o.R,r=o.r,H=HOLD(),dis=H?' disabled':'',h,st='',act='';
+ var when=o.T?' &middot; '+dmd(o.T.s):'';
+ if(R.ty==="one"){
+  if(o.lock)act='<span class="chn">Locked by your advisor</span>';else if(isSun(R.pick))act='<span class="chn">Locked &middot; last offering</span>';
+  if(R.pick&&R.by==="dflt"){st=chip("you","Picked for you")+' <span class="chv"><b>'+cd(R.pick)+'</b>'+when+'</span>';act=act||'<button class="btn btn--pri" data-dpick="'+r+'"'+dis+'>Review my pick</button>';}
+  else if(R.pick){st='<span class="chv">Your pick: <b>'+cd(R.pick)+'</b>'+when+'</span>';act=act||'<button class="btn--link" style="padding:0" data-dpick="'+r+'"'+dis+'>Choose a different course</button>';}
+  else if(o.needs){st=chip("you","Needs your choice")+(o.T?' <span class="chv">for the term starting '+dmd(o.T.s)+'</span>':'');act=act||'<button class="btn btn--pri" data-dpick="'+r+'"'+dis+'>Choose a course</button>';}
+  else{st='<span class="chv">Not picked yet'+(o.T?'. Nothing needed until the term starting '+dmd(o.T.s):'')+'</span>';act=act||'<button class="btn--link" style="padding:0" data-dpick="'+r+'"'+dis+'>Choose a course</button>';}
+  return '<div class="ch'+(o.needs?' need':'')+(ds.hl===r?' hl':'')+'"><button class="ch-b" data-dhl="'+r+'" aria-pressed="'+(ds.hl===r)+'">'+gsq(R.g)+'<span><b>'+R.n+'</b><span class="ty">Choose 1 of '+R.opts.length+'</span></span></button><div class="ch-s">'+st+'</div><div class="row">'+act+'</div></div>';}
+ var pk=reqPicked(P,B,r),got=reqTaken(P,r),list=(R.list||[]).filter(function(x){return !isTaken(P,x[0]);});
+ if(o.el){var dn=doneItems(P).filter(function(x){return x.req===r;}).reduce(function(a,x){return a+x.cr;},0),pl=pk-dn,left=Math.max(0,R.need-pk);
+  function w(n){return (n/R.need*100).toFixed(1)+'%';}
+  return '<div class="ch'+(ds.hl===r?' hl':'')+'"><button class="ch-b" data-dhl="'+r+'" aria-pressed="'+(ds.hl===r)+'">'+gsq(R.g)+'<span><b>General electives</b><span class="ty">Running total &middot; '+R.need+' credits, any courses you like</span></span></button>'+
+   '<span class="seg" role="img" aria-label="'+dn+' done, '+pl+' planned, '+left+' to choose, of '+R.need+'"><i class="f-done" style="width:'+w(dn)+'"></i><i class="f-reg" style="width:'+w(pl)+'"></i><i class="f-open" style="width:'+w(left)+'"></i></span>'+
+   '<div class="ch-s"><span class="chv"><b>'+dn+'</b> done &middot; <b>'+pl+'</b> planned &middot; <b>'+left+'</b> to choose</span></div><div class="row"><button class="btn--link" style="padding:0" data-dlist="'+r+'">'+(list.length?'Edit my elective list':'Start my elective list')+'</button>'+(list.length?'<span class="chn">'+list.length+' on your list</span>':'')+'</div></div>';}
+ st='<span class="chv"><b>'+Math.min(pk,R.need)+'</b> of '+R.need+' credits picked'+((R.list||[]).length?': '+(R.list||[]).slice(0,3).map(function(x){return cd(x[0])+(isTaken(P,x[0])?' &check;':'');}).join(', ')+((R.list||[]).length>3?' +'+((R.list||[]).length-3):''):'')+'</span>';
+ if(o.needs)st=chip("you","Needs your choice")+' '+st;
+ return '<div class="ch'+(o.needs?' need':'')+(ds.hl===r?' hl':'')+'"><button class="ch-b" data-dhl="'+r+'" aria-pressed="'+(ds.hl===r)+'">'+gsq(R.g)+'<span><b>'+R.n+'</b><span class="ty">Choose courses for '+R.need+' credits</span></span></button><div class="ch-s">'+st+'</div><div class="row"><button class="'+(o.needs?'btn btn--pri':'btn--link')+'"'+(o.needs?'':' style="padding:0"')+' data-dlist="'+r+'"'+dis+'>'+(list.length?'Edit my list':'Start my list')+'</button></div></div>';}
+function reqPanel(P,B){var L=Object.keys(P.reqs).filter(function(r){return P.reqs[r].ty!=="fixed";}).map(function(r){return choiceInfo(P,B,r);});
+ function rank(o){return o.needs?0:o.el?3:o.R.ty==="one"?1:2;}
+ var live=L.filter(function(o){return !o.done;}).sort(function(a,b){return rank(a)-rank(b);}),done=L.filter(function(o){return o.done;}),nn=live.filter(function(o){return o.needs;}).length;
+ var h='<div class="rp'+(ds.reqMob?' mopen':'')+'"><button class="reqtog" data-dreqmob aria-expanded="'+ds.reqMob+'"><b>Choices in your plan</b><span>'+(nn?nn+' need'+(nn>1?'':'s')+' you':'All set')+'</span><span class="btn--link" style="padding:0">'+(ds.reqMob?'Hide':'Show')+'</span></button><div class="rp-body">'+
+  '<div class="rp-h" style="flex-direction:column;align-items:stretch;gap:4px"><div class="row" style="justify-content:space-between"><h4>Choices in your plan</h4>'+(nn?chip("you",nn+' need'+(nn>1?'':'s')+' you'):'<span class="sub">All set</span>')+'</div><span class="sub">Your required courses are set and placed in your terms for you. These are the ones you choose.</span></div>';
+ h+=live.map(function(o){return choiceRow(P,B,o);}).join('');
+ if(done.length)h+='<div class="chdone"><span class="eyebrow">Done</span>'+done.map(function(o){var d=doneItems(P).concat(inProg(P)).filter(function(x){return x.req===o.r;});return '<div class="olr"><span>&check; '+o.R.n+'</span><span>'+d.map(function(x){return cd(x.c);}).join(', ')+'</span></div>';}).join('')+'</div>';
+ h+='<div class="chfoot"><button class="btn--link" style="padding:0" data-goto="DP11">See every requirement in your degree audit &rsaquo;</button></div>';
  return h+rules(P,B)+'</div></div>';}
 
 // ---- timeline (when), with pace attached at the end
@@ -2825,6 +2860,7 @@ NOTES.DP9=["<b>11 Dec (Doreen): appeal states and the Conduct hold.</b> Use the 
 NOTES.DP1=["<b>11 Dec: layout.</b> The terms timeline (with Change pace) spans the full width. Under it, Requirements takes 25% and the selected term&rsquo;s details 75%. The caret and notch still connect the selected term to its details; the notch hides when the selected term sits above the Requirements column."].concat(NOTES.DP1||[]);
 NOTES.DP11=["<b>New 11 Dec (Percy): the degree audit.</b> The drill-down under Program progress, and the Registrar&rsquo;s official document, designed student-first. Requirements are the unit, in the order of the learner program sequence (LPPR); electives come last. Each requirement shows its type (Required courses, Choose 1, Choose courses for N credits, Electives running total), credits complete and every course with status, term and grade. Filter: All, Still to do, Complete.","<b>Snapshot.</b> Official mark, Office of the Registrar, and an <i>As of</i> date and time. Download PDF saves a timestamped copy to My Documents (Home shows it) as well as downloading; Share gives a link to that snapshot, not later changes. Earlier snapshots are listed. Styling to review with the Registrar.","<b>Data needed.</b> A requirement type field on each learner program requirement in Salesforce (Percy), clean sequence numbers (electives and 99-coded requirements today), and pending transfer and CPL credit for the progress bar."];
 NOTES.DP1=["<b>11 Dec (Percy): Program progress bar.</b> One bar for the whole degree replaces the core buckets as the headline: Unity courses, transfer credit, Credit for Prior Learning (each with its maximum), in progress and registered, planned, still to plan. Pending credit (an unofficial transfer estimate, CPL under review) shows as a dashed bracket under the bar and in the key, not counted. <i>See my degree audit</i> opens DP11; from 90 credits a note points there too. The Credit from other learning boxes in the sidebar and at the bottom are gone, since the bar carries them. The Requirements sidebar itself is next in the redesign."].concat(NOTES.DP1||[]);
+NOTES.DP1=["<b>11 Dec (Percy): Choices in your plan.</b> The Requirements sidebar with its core buckets is gone. Required courses are set and placed for the student, so they live in the timeline and the degree audit, not here. The sidebar lists only requirements with a choice: <i>Choose 1</i> (shows your pick, or Picked for you with Review my pick, or Needs your choice), <i>Choose courses for N credits</i> (credits picked and the list), and <i>General electives</i> as a running total (done, planned, to choose). Anything that needs the student comes first with an amber edge; finished choices fold into Done. Clicking a choice still highlights it in the timeline. The footer links to the degree audit, then program rules."].concat(NOTES.DP1||[]);
 var BMNEW=["<b>10 Dec: loose links.</b> Buttons and links with a screen behind them now open it. Header Financial Aid and Billing, See degree progress, Pay or set up a plan and the Financial Aid page link now open their screens (Billing opens Financial Aid file P5). Everything else is marked <i>not drawn yet</i>: hover shows a dashed outline, and clicking says it&rsquo;s marked for later. Nothing was removed. Adding #ID to the address opens a screen directly.","<b>10 Dec: communication tags.</b> All communications now tags each message <i>Transactional</i> or <i>Marketing</i>, and flags urgent transactional ones as <i>Could be push later</i> (anything that goes by text, plus a few picked by hand). Filter by type above the table; the tag also goes into Copy for tickets. This is a first pass: please check the marketing ones, which need an opt-out.","<b>9 Dec: communications.</b> Every trigger now lists the messages it sends the student, by channel: in-app (the portal and its bell), push, email and SMS. <i>All communications</i>, the last section button, collects every message in this file with its trigger, recipient, sender, timing and status, filters by channel, and copies as Markdown for tickets. <i>In the wireframes</i> means a screen or note already says it is sent. <i>Proposed</i> marks a message a flow clearly needs but no screen names yet: approve or strike each one. Push needs a mobile app or browser push, so every push row is a proposal (Financial Aid called push the future state). Keep it in step: when a screen gains or loses a message, change its trigger here in the same edit. <i>Source: Jessie, 9 Dec.</i> The refund tracker&rsquo;s triggers and messages are at the end of the Home map.", "<b>4 Dec:</b> the Home and Degree Progress maps gain the triggers from the commencement and degree progress reviews: automatic commencement eligibility, the livestream for everyone, holds, schedule pending, credit rules, locks, the prerequisite sweep and default picks."].concat(NOTES.BM||[]);
 
 var cur=0, notesEl=document.getElementById("notes"), railEl=document.getElementById("rail");
