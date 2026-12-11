@@ -458,6 +458,8 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .pace{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:flex-end;font-size:12px;border-top:1px dashed var(--line-strong);padding-top:8px;color:var(--ink-2);}
 .pace .switcher button{min-width:30px;}
 .pace-t{color:var(--ink);}
+.pacetog{padding:0;font-size:12.5px;}.pacetog .chev{display:inline-block;transition:transform .15s;}.pacetog[aria-expanded="true"] .chev{transform:rotate(90deg);}
+.pace:not(.open){justify-content:flex-end;}
 .pvbar{border:2px dashed var(--ink);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
 .wc{display:flex;flex-direction:column;gap:8px;}
 .wc-rows{border:1px solid var(--line);border-radius:var(--r);}
@@ -497,7 +499,7 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
  .tc,.tc.past,.tc.flag{flex-basis:auto;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;align-items:start;}
  .tc .cum{grid-column:1;border-top:0;padding-top:0;}
  .tc.flag{position:static;box-shadow:none;} .tc.flag>*{grid-column:2;} .tc.flag .k{grid-column:1;}
- .pace{justify-content:flex-start;}
+ .pace.open{justify-content:flex-start;}
  .tc.sel::after{display:none;}
  .wcr{grid-template-columns:1fr;gap:2px;}
 }
@@ -617,7 +619,7 @@ select[multiple] option{padding:5px 8px;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.14: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.15: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1156,6 +1158,9 @@ function rng(T){return dmd(T.s)+" &ndash; "+dmd(T.e);}
 function until(T){return dmd(addD(T.s,-14));}
 function daysTo(T){return Math.round((T.s-TODAY)/864e5);}
 function paceTxt(p){return ({3:"1 course a term",4:"a course and a lab a term",6:"2 courses a term",7:"2 courses and a lab a term"})[p[0]]+", "+({8:"year-round",6:"6 terms a year",4:"4 terms a year",5:"5 terms a year, year-round"})[p[1]];}
+/* Paces that need a 1-credit course every term (4 and 7 credits) are averages: there aren't enough 1-credit courses, so some terms carry an extra 3-credit course instead. */
+function avgPace(c){if(c%3===0)return '';var n=Math.floor(c/3)+1,w=['','one','two','three','four'][n];
+ return '<div class="callout warn"><p><b style="color:var(--ink)">'+c+' credits a term is an average.</b> 1-credit courses like labs are limited, so not every term can have one. Some terms will have '+w+' 3-credit courses ('+(n*3)+' credits) instead, and others fewer, so your credits even out to about '+c+' a term. The terms on your timeline show the actual credits for each one.</p></div>';}
 function hrs(cr){return CALK==="grad"?cr*7.5:cr*9;}
 
 // ---- 4 Dec (degree progress review with Hannah and Emerson): holds, schedule, locks, prerequisites, credit rules
@@ -1383,10 +1388,13 @@ function paceEx(P,B,base){var x='';
  else if(ds.paceFlash)x+=ds.paceFlash;
  else if(ds.pvLost)x+='<div class="callout"><div class="row" style="justify-content:space-between"><p>Your pace preview wasn&rsquo;t applied, so nothing changed.</p><button class="btn--link" style="padding:0" data-dpvx>Dismiss</button></div></div>';
  return x?'<div class="pacex">'+x+'</div>':'';}
-function paceCtl(P){var p=ds.pv||ds.pace[ds.prog],dis=HOLD()?' disabled':'',sv=ds.pace[ds.prog][0],nw=ds.newStu==="yes";
- return '<div class="pace"><span class="eyebrow">Your pace</span><span class="row" style="gap:6px"><span class="switcher" role="group" aria-label="Credits a term">'+paceOpts(P).map(function(c){return '<button data-dpace="0" data-v="'+c+'" aria-pressed="'+(p[0]===c)+'"'+(dis||(nw&&c>sv?' disabled title="After 3 terms at your current pace"':''))+'>'+c+'</button>';}).join("")+'</span><span>credits a term</span></span>'+
+/* Collapsed to one link on the right until the student asks to change pace; a preview keeps it open. */
+function paceTog(op){return '<button class="btn--link pacetog" data-dpaceopen aria-expanded="'+op+'">'+(op?'Hide pace':'Change pace')+' <span class="chev" aria-hidden="true">&rsaquo;</span></button>';}
+function paceCtl(P){var p=ds.pv||ds.pace[ds.prog],dis=HOLD()?' disabled':'',sv=ds.pace[ds.prog][0],nw=ds.newStu==="yes",op=!!(ds.paceOpen||ds.pv);
+ if(!op)return '<div class="pace">'+paceTog(false)+'</div>';
+ return '<div class="pace open"><span class="eyebrow">Your pace</span><span class="row" style="gap:6px"><span class="switcher" role="group" aria-label="Credits a term">'+paceOpts(P).map(function(c){return '<button data-dpace="0" data-v="'+c+'" aria-pressed="'+(p[0]===c)+'"'+(dis||(nw&&c>sv?' disabled title="After 3 terms at your current pace"':''))+'>'+c+'</button>';}).join("")+'</span><span>credits a term</span></span>'+
   '<span class="row" style="gap:6px"><span class="switcher" role="group" aria-label="Terms a year">'+P.tpys.map(function(c){return '<button data-dpace="1" data-v="'+c+'" aria-pressed="'+(p[1]===c)+'"'+dis+'>'+c+'</button>';}).join("")+'</span><span>terms a year</span></span>'+
-  '<span class="pace-t">'+paceTxt(p)+(ds.pv?' &middot; <b>preview</b>':'')+'</span>'+(nw?'<span style="font-size:12px;color:var(--ink-3)">New students can take more credits a term after 3 terms at their current pace, from '+PH("term")+'.</span>':'')+'</div>';}
+  (ds.pv?'<span class="pace-t"><b>Preview</b></span>':'')+(ds.pv?'':paceTog(true))+(nw?'<span style="font-size:12px;color:var(--ink-3)">New students can take more credits a term after 3 terms at their current pace, from '+PH("term")+'.</span>':'')+'</div>';}
 
 // ---- status line: one sentence, written as a service
 function statusLine(P,B){var o=openTerms(B),last=o.length?o[o.length-1]:null,nd=needItem(B),pend=null;
@@ -1486,11 +1494,12 @@ function pvBar(P,base,pv){var bo=openTerms(base),po=openTerms(pv);
  function fmt(l,m){return l.slice(0,5).map(function(x){return x+' ('+m[x]+')';}).join(", ")+(l.length>5?' and '+(l.length-5)+' more':'');}
  var chg=[];if(add.length)chg.push('Adds '+fmt(add,Z)+'.');if(rem.length)chg.push('Removes '+fmt(rem,A)+'.');if(mv.length)chg.push(mv.length+' registered course'+(mv.length>1?'s move':' moves')+' to a different term.');
  var up=pv.pace[0]>base.pace[0];
- var rows=[["Credits a term",base.pace[0],pv.pace[0]],["Weekly workload","about "+hrs(base.pace[0])+" hours","about "+hrs(pv.pace[0])+" hours"],["Terms a year",base.pace[1],pv.pace[1]],["Graduation",dmy(base.grad),dmy(pv.grad)],
+ var rows=[["Each term",paceTxt(base.pace),paceTxt(pv.pace)+(avgPace(pv.pace[0])?', on average':'')],["Credits a term",base.pace[0],pv.pace[0]],["Weekly workload","about "+hrs(base.pace[0])+" hours","about "+hrs(pv.pace[0])+" hours"],["Terms a year",base.pace[1],pv.pace[1]],["Graduation",dmy(base.grad),dmy(pv.grad)],
   ["Your next "+(P.regAll?"terms":"4 terms"),chg.length?chg.join(" "):'Registrations stay as they are.'],prqRow(pv)];
  var notes=[];if(up)notes.push(aidNote());else if(pv.pace[0]<base.pace[0])notes.push(aidNote("Fewer credits a term can change your enrollment status, for example to half-time, and your aid."));
  if(CR()&&pv.pace[0]>4)notes.push('<div class="callout info"><p><b style="color:var(--ink)">More than 4 credits a term opens a case for your advisor</b>, who checks in with you about the workload.</p></div>');
  if(atRisk())notes.unshift('<div class="callout warn"><p><b style="color:var(--ink)">You can look, but your advisor makes pace changes with you</b> while you have '+stdShort()+'. We&rsquo;ve let your advisor know you&rsquo;re looking at a new pace, so they can reach out.</p><div class="row"><button class="btn btn--pri">Book a meeting with my advisor</button></div></div>');
+ var av=avgPace(pv.pace[0]);if(av)notes.unshift(av);
  notes.push('<p style="font-size:12px;color:var(--ink-3)">Registered courses in locked terms won&rsquo;t move. Nothing changes until you apply.</p>');
  return '<div class="pvbar" role="status"><div class="row" style="justify-content:space-between;gap:10px"><b>Previewing a new pace: graduation '+dmy(base.grad)+' &rarr; '+dmy(pv.grad)+'</b><span class="row"><button class="btn btn--pri" data-dapply'+(HOLD()||atRisk()?' disabled':'')+'>Apply to my plan</button><button class="btn" data-dreset>Reset</button></span></div>'+wc(rows,notes)+'</div>';}
 
@@ -1674,16 +1683,16 @@ function presetDP4(){var k=ds.prog,fm=ds.soOut==="form";ds.soI=1;ds.soStep="form
  ds.sel=1;ds.modal=fm?"stop":null;if(fm)delete ds.so[k][1];else ds.so[k][1]="approved";}
 function presetDP7(){var k=ds.prog,ot=openTerms(build(k));if(!ot.some(function(T){return T.i===ds.t7;}))ds.t7=ot[0]?ot[0].i:0;ds.sel=ds.t7;
  if(ds.s7==="after"){ds.added[k][ds.t7]=1;ds.modal=null;ds.flash=null;}else{delete ds.added[k][ds.t7];ds.modal="add";}}
-function presetDP8(){var k=ds.prog,P=PG();ds.pvFrom="DP8";ds.flash=null;
+function presetDP8(){var k=ds.prog,P=PG();ds.pvFrom="DP8";ds.flash=null;ds.paceOpen=true;
  if(ds.s8==="pv"){ds.pace[k]=[3,8];ds.pv=[6,8];ds.pvLost=false;ds.paceFlash=null;}
  if(ds.s8==="applied"){ds.pace[k]=[3,8];ds.pv=[6,8];applyPace();}
  if(ds.s8==="left"){ds.pace[k]=[3,8];ds.pv=null;ds.pvLost=true;ds.paceFlash=null;}}
 function applyPace(){var k=ds.prog,base=build(k,{so:ds.so[k]}),pv=build(k,{pace:ds.pv});ds.pace[k]=ds.pv;ds.pv=null;ds.pvLost=false;
- ds.paceFlash='<div class="callout good"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>Your new pace is applied: '+paceTxt(ds.pace[k])+'.</h4><p>We updated your registrations in your '+(PG().regAll?'program':'next 4 terms')+'. Graduation moved from '+dmy(base.grad)+' to '+dmy(pv.grad)+'. '+(CR()&&ds.pace[k][0]<=4?'No advisor conversation needed at '+ds.pace[k][0]+' credits a term.':'We opened a case for your advisor, who will reach out about the change.')+'</p></div>';ds.paceFlash=ds.paceFlash.replace('</h4>','</h4><button class="btn--link" style="padding:0" data-dpfx>Dismiss</button></div>');}
+ ds.paceFlash='<div class="callout good"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>Your new pace is applied: '+paceTxt(ds.pace[k])+(ds.pace[k][0]%3?', on average':'')+'.</h4><p>We updated your registrations in your '+(PG().regAll?'program':'next 4 terms')+'. Graduation moved from '+dmy(base.grad)+' to '+dmy(pv.grad)+'. '+(CR()&&ds.pace[k][0]<=4?'No advisor conversation needed at '+ds.pace[k][0]+' credits a term.':'We opened a case for your advisor, who will reach out about the change.')+'</p></div>';ds.paceFlash=ds.paceFlash.replace('</h4>','</h4><button class="btn--link" style="padding:0" data-dpfx>Dismiss</button></div>');}
 function dpShow(id,keep){
  if(!keep&&!ds.nav){
   if(ds.pv&&ds.pvFrom&&ds.pvFrom!==id){ds.pv=null;ds.pvLost=true;}
-  ds.modal=null;ds.flash=null;ds.paceFlash=null;ds.hl=null;ds.p5=null;ds.saved5=null;
+  ds.modal=null;ds.flash=null;ds.paceFlash=null;ds.paceOpen=false;ds.hl=null;ds.p5=null;ds.saved5=null;
   if(id==="DP3"){var t=termOf(build(ds.prog),"EVPC211");ds.sel=t?t.i:0;ds.modal="trailer";ds.trc="EVPC211";ds.live=false;}
   if(id==="DP4")presetDP4();
   if(id==="DP5")ds.r5=null;
@@ -1716,9 +1725,10 @@ document.addEventListener("click",function(e){var b,id=dpCur();
   if(k==="newStu"&&v==="yes"&&ds.pv&&ds.pv[0]>ds.pace[ds.prog][0])ds.pv=null;
   dpRender(id,!!ds.modal);return;}
  if(b=e.target.closest("[data-dpace]")){var p=(ds.pv||ds.pace[ds.prog]).slice();p[+b.dataset.dpace]=+b.dataset.v;var sv=ds.pace[ds.prog];ds.pv=(p[0]===sv[0]&&p[1]===sv[1])?null:p;ds.pvFrom=id;ds.pvLost=false;ds.flash=null;ds.paceFlash=null;ds.steady=1;if(id==="DP8")ds.s8=ds.pv?"pv":ds.s8;dpRender(id);return;}
- if(e.target.closest("[data-dapply]")){ds.steady=1;applyPace();if(id==="DP8")ds.s8="applied";dpRender(id);return;}
+ if(e.target.closest("[data-dapply]")){ds.steady=1;ds.paceOpen=true;applyPace();if(id==="DP8")ds.s8="applied";dpRender(id);return;}
  if(e.target.closest("[data-dreset]")){ds.steady=1;ds.pv=null;dpRender(id);return;}
  if(e.target.closest("[data-dpvx]")){ds.steady=1;ds.pvLost=false;dpRender(id);return;}
+ if(e.target.closest("[data-dpaceopen]")){ds.steady=1;ds.paceOpen=!ds.paceOpen;dpRender(id);var t=document.querySelector('#'+id.toLowerCase()+' [data-dpaceopen], #'+id.toLowerCase()+' .pace button');if(t)t.focus({preventScroll:true});return;}
  if(e.target.closest("[data-dpfx]")){ds.steady=1;ds.paceFlash=null;dpRender(id);return;}
  if(b=e.target.closest("[data-dchip]")){var r=b.dataset.dchip,sv2=b.dataset.dsel;ds.hl=(ds.hl===r&&String(ds.sel)===sv2)?null:r;ds.sel=isNaN(+sv2)?sv2:+sv2;if(ds.hl)ds.open[ds.prog+P.reqs[r].g]=true;dpRender(id);return;}
  if(b=e.target.closest("[data-dsel]")){var s=b.dataset.dsel;ds.sel=isNaN(+s)?s:+s;ds.flash=null;ds.steady=1;dpRender(id);return;}

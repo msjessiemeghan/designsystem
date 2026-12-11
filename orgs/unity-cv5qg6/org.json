@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.14",
+  "version": "0.8.15",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.15",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: the pace bar is now a \"Change pace\" link on the right. Clicking it opens the pace picker; it stays open while you preview, and on the Pace screen (DP8).",
+        "Degree Progress: the term description, like \"a course and a lab a term, year-round\", moved from the bar into the preview as \"Each term\".",
+        "Degree Progress: at 4 (or 7) credits a term the preview says it's an average. 1-credit courses are limited, so some terms have two 3-credit courses instead.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.14",
       "date": "2026-12-11",
