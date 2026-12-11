@@ -396,6 +396,10 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .rg.hl{box-shadow:inset 3px 0 0 var(--ink);}
 .rg-b{width:100%;background:none;border:0;padding:10px 14px;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);}
 .rg-b .t{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:500;}
+/* Chevron tells students each group opens; it flips when open. */
+.rg-chev{flex:none;color:var(--ink-3);transition:transform .15s;}
+.rg-b[aria-expanded="true"] .rg-chev{transform:rotate(180deg);color:var(--ink);}
+.rg-b:hover{background:var(--fill);}.rg-b:hover .rg-chev{color:var(--ink);}
 .rg-b .num,.ol .num{font-variant-numeric:tabular-nums;font-size:12.5px;white-space:nowrap;}
 .rr{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:8px 14px 8px 30px;border-top:1px dashed var(--line);}
 .rr.hl{background:var(--fill);}
@@ -1322,7 +1326,7 @@ function reqPanel(P,B){var GS=groupStats(P,B),hlG=ds.hl&&P.reqs[ds.hl]?P.reqs[ds
  var h='<div class="rp'+(ds.reqMob?' mopen':'')+'"><button class="reqtog" data-dreqmob aria-expanded="'+ds.reqMob+'"><b>Requirements</b><span>'+earned(P)+' of '+P.total+' credits</span><span class="btn--link" style="padding:0">'+(ds.reqMob?'Hide':'Show')+'</span></button><div class="rp-body">'+
   '<div class="rp-h"><h4>Requirements</h4><span class="sub">'+earned(P)+' of '+P.total+' credits</span></div>';
  P.groups.forEach(function(g){var s=GS[g[0]],op=!!ds.open[ds.prog+g[0]]||hlG===g[0];
-  h+='<div class="rg'+(hlG===g[0]?' hl':'')+'"><button class="rg-b" data-dgrp="'+g[0]+'" aria-expanded="'+op+'"><span class="t"><span class="row" style="gap:8px;flex-wrap:nowrap">'+gsq(g[0])+'<span>'+g[1]+'</span></span><span class="num">'+s.done+' / '+s.need+'</span></span>'+segBar(s)+'</button>';
+  h+='<div class="rg'+(hlG===g[0]?' hl':'')+'"><button class="rg-b" data-dgrp="'+g[0]+'" aria-expanded="'+op+'"><span class="t"><span class="row" style="gap:8px;flex-wrap:nowrap">'+gsq(g[0])+'<span>'+g[1]+'</span></span><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="num">'+s.done+' / '+s.need+'</span><svg class="rg-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>'+segBar(s)+'</button>';
   if(op){Object.keys(P.reqs).filter(function(r){return P.reqs[r].g===g[0];}).forEach(function(r){var R=P.reqs[r],act='';
    var rT=termOfReq(B,r),rLock=rT&&rT.i===advLockI(B);
    if(R.ty==="one"&&reqTaken(P,r)<R.need)act=rLock?'<span style="font-size:12px;color:var(--ink-3)">Locked by your advisor</span>':isSun(R.pick)?'<span style="font-size:12px;color:var(--ink-3)">Locked &middot; last offering</span>':'<button class="btn--link" data-dpick="'+r+'"'+(HOLD()?' disabled':'')+'>'+(R.pick?'Choose a different course':'Choose a course')+'</button>';

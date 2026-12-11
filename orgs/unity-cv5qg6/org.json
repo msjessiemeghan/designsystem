@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.15",
+  "version": "0.8.16",
   "updated": "2026-12-11",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.16",
+      "date": "2026-12-11",
+      "notes": [
+        "Degree Progress: each group in the Requirements panel (the cores and General Electives) has a chevron next to its count, so it's clear it opens. The chevron flips when the group is open, and the row highlights on hover. Nothing to update."
+      ]
+    },
     {
       "version": "0.8.15",
       "date": "2026-12-11",
