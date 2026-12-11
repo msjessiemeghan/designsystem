@@ -68,6 +68,7 @@
         "Degree Progress: the Credit from other learning boxes in the sidebar and at the bottom are gone, since the bar now shows that.",
         "New DP11 Degree audit: the drill-down from \"See my degree audit\" and the Registrar's official document. Requirements are listed in sequence order, each with its type, credits complete and every course's status, term and grade. You can filter by All, Still to do or Complete.",
         "Degree audit snapshot: an Official mark with the date and time. Download saves a timestamped copy to My Documents, Share gives a link to that snapshot, and earlier snapshots are listed.",
+        "Degree Progress layout: the terms timeline now spans the full width. Under it, Requirements (25%) sits beside the selected term's details (75%).",
         "Nothing to update."
       ]
     },
