@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.28",
+  "version": "0.8.29",
   "updated": "2026-12-14",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.29",
+      "date": "2026-12-14",
+      "notes": [
+        "Student Portal build map: All communications now includes university news and events (the announcement banner, a weekly events roundup and event reminders by text with consent) and research surveys (the Home survey strip and an optional email invitation). The bell’s Notification settings link opens Preferences.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.28",
       "date": "2026-12-14",
