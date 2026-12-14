@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.24",
+  "version": "0.8.25",
   "updated": "2026-12-14",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.25",
+      "date": "2026-12-14",
+      "notes": [
+        "Build maps: All communications now matches the Application Email Strategy. The new first emails, texts, acceptance-letter button and reminders are listed as proposed, each tagged Phase 1, 2 or 3 from the rollout, with a Phase filter and the phase in Copy for tickets.",
+        "Applicant to Student: one reminder sequence counted from submission (day 1 to 14, stopping at registration) replaces the single pick-up-where-you-left-off email. Graduate applicants who earned their bachelor’s at Unity are auto-admitted.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.24",
       "date": "2026-12-14",
