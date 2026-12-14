@@ -65,6 +65,7 @@
       "date": "2026-12-14",
       "notes": [
         "Build maps: every message in All communications now shows its preference type, the row on the Student Portal Preferences page that decides how it is sent, with a filter by type and a Preference type column in Copy for tickets. Applicant messages use a new Application and getting started type.",
+        "Four financial aid and document messages that were portal-only now also go by email (confirm your loans, aid paid to your bill, refund being processed, document accepted), so every message of a type that requires email sends one.",
         "Nothing to update."
       ]
     },
