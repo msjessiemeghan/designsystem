@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.26",
+  "version": "0.8.27",
   "updated": "2026-12-14",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -53,13 +53,21 @@
       "title": "Student Portal",
       "file": "screens/student-portal.html",
       "wireframe": "screens/student-portal-wireframe.html",
-      "count": 29,
+      "count": 31,
       "audience": "applicant-student",
       "updated": "2026-12-14",
       "summary": "Home (with a refund tracker and Commencement), Degree Progress (choosing courses, stop-outs and leaving a term, academic standing, registration holds, pace, and a what-if for changing major), Transfer Evaluation (with a check of the courses Una read), Student Support (ADA, withdrawing, and the Official Grievance Form) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.27",
+      "date": "2026-12-14",
+      "notes": [
+        "Student Portal: new Account screen (Unity Account, password, two-step verification, the old applicant login, and where you are signed in, with sign out everywhere else) and Settings screen (time zone, week start, a calendar subscription link, language, theme, text size and accessibility options). Both open from the account menu and the tabs on Profile and Preferences.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.26",
       "date": "2026-12-14",

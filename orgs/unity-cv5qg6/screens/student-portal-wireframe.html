@@ -752,7 +752,7 @@ textarea.cp-in{min-height:58px;resize:vertical;}
     <div class="rail-group" data-group="DP"><h2>Degree Progress</h2><p class="rail-flow">Flow: Degree Progress &rarr; choose a course (DP5) or edit the elective list (DP6), one at a time or as a queue of choices &rarr; add a course (DP7) &rarr; pace preview (DP8) &rarr; stop out (DP4). Also: registration hold (DP9) and what if I changed my major (DP10).</p></div>
     <div class="rail-group" data-group="SS"><h2>Student Support</h2><p class="rail-flow">Grievance: Student Support (SS1) &rarr; form (SS7&ndash;SS9) &rarr; case status (SS10)</p></div>
     <div class="rail-group" data-group="GR"><h2>Bachelor&rsquo;s to graduate</h2><p class="rail-flow">Flow: Home nudge (H1) &rarr; Explore (GR1) &rarr; Start (GR2) &rarr; Home: application panel (H1) &rarr; Financial Aid (Financial Aid file, B1) and Degree Progress (DP1) &rarr; Register &rarr; Home, Graduate (H1). Use the Application control on H1.</p></div>
-    <div class="rail-group" data-group="PR"><h2>Profile and preferences</h2><p class="rail-flow">Account menu (the initials in the header) &rarr; Profile (PR1) or Preferences (PR2)</p></div>
+    <div class="rail-group" data-group="PR"><h2>Profile and preferences</h2><p class="rail-flow">Account menu (the initials in the header) &rarr; Profile (PR1), Account (PR3), Preferences (PR2) or Settings (PR4)</p></div>
     <div class="rail-group" data-group="X"><h2>For developers</h2></div>
     <div class="rail-foot">Built screen by screen. Financial Aid and Billing link to their existing wireframes until their current- and returning-student states are drawn here.</div>
   </nav>
@@ -806,7 +806,9 @@ textarea.cp-in{min-height:58px;resize:vertical;}
           <section data-screen="GR1" hidden><div id="gr1"></div></section>
           <section data-screen="GR2" hidden><div id="gr2"></div></section>
           <section data-screen="PR1" hidden><div id="pr1"></div></section>
+          <section data-screen="PR3" hidden><div id="pr3"></div></section>
           <section data-screen="PR2" hidden><div id="pr2"></div></section>
+          <section data-screen="PR4" hidden><div id="pr4"></div></section>
           <section data-screen="BM" hidden><div id="bmRoot"></div></section>
         </div>
         <div class="notes" id="notes"></div>
@@ -881,7 +883,7 @@ function header(active){active=active||"Home";var GO={"Home":"H1","Degree Progre
    '<button class="icob p-mob" data-pdrawer="profile" aria-label="My profile, calendar, advisor and documents">'+PERSON+'</button>'+
    '<button class="icob acct" data-pacct aria-label="Account menu" aria-haspopup="menu" aria-expanded="'+!!ps.acct+'">AS</button>'+
   '</div></div>';
- if(ps.menu) h+='<div class="navsheet">'+NV.map(function(n){return '<button class="'+(n===active?"on":"")+'"'+(GO[n]?' data-goto="'+GO[n]+'"':XF[n]?' data-xfile="'+XF[n]+'"':'')+'>'+n+(n==="Billing"&&billDue?' &middot; payment due':'')+'</button>';}).join("")+'<button data-goto="PR1">Profile</button><button>Account</button><button data-goto="PR2">Preferences</button><button>Settings</button></div>';
+ if(ps.menu) h+='<div class="navsheet">'+NV.map(function(n){return '<button class="'+(n===active?"on":"")+'"'+(GO[n]?' data-goto="'+GO[n]+'"':XF[n]?' data-xfile="'+XF[n]+'"':'')+'>'+n+(n==="Billing"&&billDue?' &middot; payment due':'')+'</button>';}).join("")+'<button data-goto="PR1">Profile</button><button data-goto="PR3">Account</button><button data-goto="PR2">Preferences</button><button data-goto="PR4">Settings</button></div>';
  if(ps.acct) h+=acctMenu();
  return h;
 }
@@ -3187,7 +3189,9 @@ NOTES.CP6=["<b>Submitted.</b> Pay Now opens the design&rsquo;s card form (all fo
 // ---------- Profile (PR1) and Communication preferences (PR2), 14 Dec ----------
 SCREENS.push(
  {id:"PR1",g:"PR",t:"Profile: view and edit, with name pronunciation"},
- {id:"PR2",g:"PR",t:"Preferences: communications"});
+ {id:"PR3",g:"PR",t:"Account: sign-in and security"},
+ {id:"PR2",g:"PR",t:"Preferences: communications"},
+ {id:"PR4",g:"PR",t:"Settings: time, display and accessibility"});
 var pr={edit:null,pron:"added",legal:"none",saved:null,app:"no",mob:"verified",quiet:true,copy:false,digest:false,flash:null,
  c:{}, rec:false};
 /* Communication types. req: channels that can't be turned off. def: on by default. mk: marketing (needs consent; off by default for text). */
@@ -3212,7 +3216,7 @@ function prFrame(inner,ctl){
  '<div class="portal">'+header(" ")+(ps.bell?bellPanel():'')+
  '<div class="p-body" style="grid-template-columns:minmax(0,1fr)"><div class="p-main" style="max-width:900px">'+inner+'</div></div></div>';}
 function prCrumb(t){return '<div class="eyebrow">Profile &rsaquo; '+t+'</div>';}
-function prTabs(on){return '<div class="switcher pr-tabs" role="navigation" aria-label="Profile pages">'+[["PR1","Profile"],["","Account"],["PR2","Preferences"],["","Settings"]].map(function(t){return t[0]?'<button data-goto="'+t[0]+'" aria-pressed="'+(t[0]===on)+'">'+t[1]+'</button>':'<button aria-pressed="false">'+t[1]+'</button>';}).join("")+'</div>';}
+function prTabs(on){return '<div class="switcher pr-tabs" role="navigation" aria-label="Profile pages">'+[["PR1","Profile"],["PR3","Account"],["PR2","Preferences"],["PR4","Settings"]].map(function(t){return t[0]?'<button data-goto="'+t[0]+'" aria-pressed="'+(t[0]===on)+'">'+t[1]+'</button>':'<button aria-pressed="false">'+t[1]+'</button>';}).join("")+'</div>';}
 function prToast(){if(!pr.flash)return '';var t=pr.flash;pr.flash=null;return '<div class="toastwrap"><span class="eyebrow">Toast</span><div class="toast"><span>&check;</span><span><b>'+t[0]+'</b>'+t[1]+'</span></div></div>';}
 function prRow(k,v,act){return '<div class="kv"><div><div class="k">'+k+'</div><div>'+v+'</div></div>'+(act||'')+'</div>';}
 function prPanel(key,title,sub,view,form){
@@ -3283,10 +3287,12 @@ function pr2(){
 }
 function acctMenu(){return '<div class="pop pr-menu" role="menu" aria-label="Account menu"><div class="pop-b" style="padding:6px">'+
  '<div style="padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px"><b>Alex Sterling</b><div style="font-size:12px;color:var(--ink-3)">'+PH("asterling@unity.edu")+'</div></div>'+
- [["PR1","Profile"],["","Account"],["PR2","Preferences"],["","Settings"]].map(function(x){return '<button role="menuitem" class="pr-mi"'+(x[0]?' data-goto="'+x[0]+'"':'')+'>'+x[1]+'</button>';}).join("")+
+ [["PR1","Profile"],["PR3","Account"],["PR2","Preferences"],["PR4","Settings"]].map(function(x){return '<button role="menuitem" class="pr-mi"'+(x[0]?' data-goto="'+x[0]+'"':'')+'>'+x[1]+'</button>';}).join("")+
  '<button role="menuitem" class="pr-mi" style="border-top:1px solid var(--line);margin-top:4px">Sign out</button></div></div>';}
 function renderPR(id){var host=document.getElementById(id.toLowerCase());if(!host)return;
  if(id==="PR1")host.innerHTML=prFrame(pr1(),prSw("Pronunciation","pron",[["added","Added"],["none","Not added"]])+prSw("Legal name","legal",[["none","No request"],["pending","Change requested"]])+prSw("Editing","edit",[["","None"],["name","Name"],["pron","Pronunciation"],["cont","Contact"]]));
+ else if(id==="PR3")host.innerHTML=prFrame(pr3(),prSw("Two-step verification","tfa",[["on","On"],["off","Not set up"]])+prSw("Applicant login","plog",[["retired","Retired"],["linked","Still linked"]]));
+ else if(id==="PR4")host.innerHTML=prFrame(pr4(),prSw("Time zone","tz",[["auto","Device"],["pt","Picked a different one"]]));
  else host.innerHTML=prFrame(pr2(),prSw("Unity app","app",[["no","Not installed"],["yes","Installed"]])+prSw("Mobile number","mob",[["verified","Verified"],["none","Not added"]]));}
 document.addEventListener("click",function(e){var id=SCREENS[cur].id,b;if(id.indexOf("PR")!==0)return;if(e.target.closest("[data-goto]"))return;
  if(b=e.target.closest("[data-prset]")){var v=b.dataset.v;pr[b.dataset.prset]=v;if(b.dataset.prset==="legal"&&v==="pending")pr.flash=["Legal name change requested","Upload your document in the email we sent. Enrollment Records will check it."];pr.rec=false;renderPR(id);return;}
@@ -3300,7 +3306,64 @@ document.addEventListener("click",function(e){var id=SCREENS[cur].id,b;if(id.ind
 document.addEventListener("change",function(e){var id=SCREENS[cur].id;if(id!=="PR2")return;var t=e.target;
  if(t.dataset.prc){pr.c[t.dataset.prc]=t.checked;pr.flash=["Preferences saved",""];renderPR(id);}
  else if(t.hasAttribute("data-prmk")){pr.c.mkConsent=t.checked;pr.flash=["Preferences saved",""];renderPR(id);}});
-NOTES.PR1=["<b>14 Dec: Profile.</b> Opens from the account menu (the initials in the header: Profile, Account, Preferences, Settings, Sign out); the same four pages are tabs at the top. Account and Settings are <i>not drawn yet</i>. Each panel shows read-only details with an Edit button that turns it into a form with Save and Cancel. Use Editing in the prototype controls to open a form.",
+// ---------- Account (PR3) and Settings (PR4), 14 Dec ----------
+pr.tfa="on";pr.plog="retired";pr.pw=false;pr.tz="auto";pr.theme="device";pr.size="default";pr.motion=false;pr.uline=false;pr.contrast=false;pr.week="sun";pr.cal=false;
+function prBtn(attr,t){return '<button class="btn--link" style="padding:0" '+attr+'>'+t+'</button>';}
+function prSeg(key,opts,lbl){return '<span class="switcher" role="group" aria-label="'+lbl+'">'+opts.map(function(o){return '<button data-prpick="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(String(pr[key])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</span>';}
+function prTog(key,lbl){return '<label class="pr-tg"><input type="checkbox" data-prtg="'+key+'"'+(pr[key]?' checked':'')+' aria-label="'+lbl+'"><span class="pr-sl" aria-hidden="true"></span></label>';}
+function prBox(title,sub,body,act){return '<div class="panel pr-panel"><div class="panel-h"><div class="ph-t"><h4>'+title+'</h4>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</div>'+(act||'')+'</div><div class="panel-b">'+body+'</div></div>';}
+function pr3(){
+ var ua=prRow("Unity Account",PH("asterling@unity.edu")+' '+chip("done","Active")+'<div class="hint">One sign-in for the portal, Canvas, Unity email and Microsoft 365.</div>');
+ var pw=pr.pw?'<div class="grid2"><div class="field"><label for="prPw0">Current password</label><input id="prPw0" type="password"></div><div class="field"><label for="prPw1">New password</label><input id="prPw1" type="password"><span class="hint">12 or more characters, not your name, not a password that has leaked elsewhere.</span></div></div><div class="row" style="margin-top:12px"><button class="btn btn--pri" data-prpwsave>Change password</button><button class="btn" data-prpw>Cancel</button></div>'
+  :prRow("Password","Last changed "+PH("12 Sep 2026"),prBtn("data-prpw","Change password"))+prRow("Forgot it?","Reset it with a code sent to your phone or personal email.",prBtn("","Reset password"));
+ var tfa=pr.tfa==="on"?prRow("Authenticator app",PH("Microsoft Authenticator")+' '+chip("done","Default"),prBtn("","Remove"))+prRow("Text message",PH("(207) 555-0142"),prBtn("","Remove"))+'<div class="row" style="margin-top:8px">'+prBtn("","Add a method")+prBtn("","Get backup codes")+'</div>'
+  :'<div class="callout warn" style="margin:0 0 10px"><h4>Two-Step Verification Isn&rsquo;t Set Up</h4><p>It keeps your aid, grades and refund details safe if someone learns your password. It takes about 2 minutes.</p></div><button class="btn btn--pri" data-prpick="tfa" data-v="on">Set up two-step verification</button>';
+ var plog=pr.plog==="retired"?prRow("Applicant portal login",PH("alex.s@example.com")+' '+chip("no","Retired")+'<div class="hint">You used this before you were registered. Sign in with your Unity Account now; this address still gets a copy of messages if you turn that on in Preferences.</div>',prBtn('data-goto="PR2"',"Preferences"))
+  :prRow("Applicant portal login",PH("alex.s@example.com")+' '+chip("us","Linked")+'<div class="hint">You can still sign in with your personal email. Both open the same portal.</div>',prBtn("","Unlink"));
+ var devs=[["This browser","Chrome on Windows &middot; Portland, ME","Now"],["Unity app","iPhone &middot; Portland, ME","Yesterday, 8:14 pm"],["Firefox on Mac",PH("Boston, MA"),"3 Dec"]];
+ var sess=devs.map(function(d,i){return prRow(d[0],d[1]+'<div class="hint">'+d[2]+'</div>',i?prBtn("","Sign out"):chip("done","Current"));}).join("")+'<div class="row" style="margin-top:8px">'+prBtn("data-prall","Sign out everywhere else")+'<span class="hint" style="font-size:12px;color:var(--ink-3)">Don&rsquo;t recognize one? Change your password, then sign out everywhere.</span></div>';
+ return prCrumb("Account")+prTabs("PR3")+prToast()+'<h3 style="margin-top:12px">Account</h3><p style="max-width:68ch;margin:4px 0 12px">How you sign in and keep your account safe.</p>'+
+  prBox("Unity Account","",ua+'<p style="font-size:12px;color:var(--ink-3);margin-top:8px">Your Unity Account is managed by IT. Locked out? '+PH("IT Service Desk contact")+'.</p>')+
+  prBox("Password","",pw)+
+  prBox("Two-Step Verification",pr.tfa==="on"?"On":"Not set up",tfa)+
+  prBox("Other Ways You Sign In","",plog)+
+  prBox("Where You&rsquo;re Signed In","",sess);
+}
+function pr4(){
+ var tz=prRow("Time zone",(pr.tz==="auto"?"Eastern Time (detected from this device)":"Pacific Time")+'<div class="hint">Course deadlines, the calendar and quiet hours for texts use this time zone.</div>','<select data-prsel="tz" aria-label="Time zone"><option value="auto"'+(pr.tz==="auto"?" selected":"")+'>Use my device&rsquo;s time zone</option><option value="pt"'+(pr.tz==="pt"?" selected":"")+'>Pacific Time</option><option>Mountain Time</option><option>Central Time</option><option>Eastern Time</option><option>Alaska</option><option>Hawaii</option><option>Other&hellip;</option></select>')+
+  (pr.tz!=="auto"?'<div class="callout info" style="margin-top:10px"><h4>Your Device Is in a Different Time Zone</h4><p>Deadlines show in Pacific Time, as you chose. Your Thursday first post is due 11:59 pm Pacific.</p></div>':'')+
+  prRow("Week starts on",prSeg("week",[["sun","Sunday"],["mon","Monday"]],"Week starts on"))+
+  prRow("Add Unity dates to my calendar",(pr.cal?"Subscribed":"Your term, add/drop and due dates in Google, Outlook or Apple Calendar. It updates itself."),pr.cal?prBtn('data-prpick="cal" data-v="false"',"Stop"):prBtn('data-prpick="cal" data-v="true"',"Copy calendar link"));
+ var lang=prRow("Portal language","English",'<select aria-label="Portal language" disabled><option>English</option></select>')+'<p style="font-size:12px;color:var(--ink-3);margin-top:6px">'+PH("More languages later; Spanish first?")+' Official notices stay in English.</p>';
+ var disp=prRow("Theme",prSeg("theme",[["device","Match my device"],["light","Light"],["dark","Dark"]],"Theme"))+
+  prRow("Text size",prSeg("size",[["default","Default"],["large","Large"],["larger","Larger"]],"Text size")+'<div class="hint" style="margin-top:6px">Preview: <span style="font-size:'+({default:14,large:16,larger:18})[pr.size]+'px">Your Thursday first post is due 11:59 pm.</span></div>');
+ var acc=prRow("Reduce motion","Turn off animations and moving backgrounds.",prTog("motion","Reduce motion"))+
+  prRow("Underline all links","Easier to spot links without relying on color.",prTog("uline","Underline all links"))+
+  prRow("Higher contrast","Stronger text and borders.",prTog("contrast","Higher contrast"))+
+  '<p style="font-size:12.5px;margin-top:10px">Need accommodations in your courses? <button class="btn--link" style="padding:0" data-goto="SS1">Accessibility and ADA Services</button></p>';
+ return prCrumb("Settings")+prTabs("PR4")+prToast()+'<h3 style="margin-top:12px">Settings</h3><p style="max-width:68ch;margin:4px 0 12px">How the portal looks and works for you. Changes save as you go and follow you to the Unity app.</p>'+
+  prBox("Time and Calendar","",tz)+prBox("Language","",lang)+prBox("Display","",disp)+prBox("Accessibility","",acc)+
+  '<div class="row" style="justify-content:flex-end">'+prBtn("data-prdef","Reset to defaults")+'</div>';
+}
+document.addEventListener("click",function(e){var id=SCREENS[cur].id,b;if(id!=="PR3"&&id!=="PR4")return;if(e.target.closest("[data-goto]"))return;
+ if(b=e.target.closest("[data-prpick]")){var v=b.dataset.v;v=v==="true"?true:v==="false"?false:v;pr[b.dataset.prpick]=v;
+  pr.flash=b.dataset.prpick==="tfa"?["Two-step verification is on","We&rsquo;ll ask for a code when you sign in on a new device."]:b.dataset.prpick==="cal"&&v?["Calendar link copied","Paste it into your calendar app as a subscription."]:["Settings saved",""];renderPR(id);return;}
+ if(e.target.closest("[data-prpw]")){pr.pw=!pr.pw;renderPR(id);return;}
+ if(e.target.closest("[data-prpwsave]")){pr.pw=false;pr.flash=["Password changed","We emailed your Unity and personal addresses to let you know."];renderPR(id);return;}
+ if(e.target.closest("[data-prall]")){pr.flash=["Signed out everywhere else","Other browsers and devices need to sign in again."];renderPR(id);return;}
+ if(e.target.closest("[data-prdef]")){pr.tz="auto";pr.theme="device";pr.size="default";pr.motion=false;pr.uline=false;pr.contrast=false;pr.week="sun";pr.flash=["Settings reset",""];renderPR(id);return;}
+});
+document.addEventListener("change",function(e){var id=SCREENS[cur].id,t=e.target;if(id!=="PR4")return;
+ if(t.dataset.prtg){pr[t.dataset.prtg]=t.checked;pr.flash=["Settings saved",""];renderPR(id);}
+ else if(t.dataset.prsel){pr[t.dataset.prsel]=t.value==="auto"?"auto":"pt";pr.flash=["Time zone saved","Deadlines now show in this time zone."];renderPR(id);}});
+NOTES.PR3=["<b>14 Dec: Account.</b> How the student signs in and keeps the account safe: the Unity Account (one sign-in for the portal, Canvas, email and Microsoft 365), password, two-step verification, the applicant portal login, and where they&rsquo;re signed in with Sign out everywhere else. Use the prototype controls for two-step Not set up and for a still-linked applicant login.",
+ "<b>The Unity Account is IT&rsquo;s.</b> If Microsoft handles the password and two-step verification, these panels link out to Microsoft&rsquo;s pages rather than changing anything in the portal. <span class=\"ph\">IT: which identity provider, whether the portal can list sign-ins and sign out other sessions, and the IT Service Desk contact.</span>",
+ "<b>Applicant portal login.</b> Shown as Retired, the recommendation: one account after registration, with the personal email kept for copies of messages. <span class=\"ph\">Still open from the Applicant file D map: does the personal-email login retire, redirect or stay?</span> Linked shows the alternative.",
+ "<b>Security messages can&rsquo;t be turned off</b> (Preferences): a changed password, a new method or a new sign-in emails both the Unity and personal addresses."];
+NOTES.PR4=["<b>14 Dec: Settings.</b> Time zone (deadlines, the calendar and text quiet hours follow it; defaults to the device, with a warning when the student picks a different one), week start, a calendar subscription link, portal language, theme, text size, and accessibility switches (reduce motion, underline links, higher contrast), with a link to ADA Services for course accommodations. Changes save as you go, and follow the student to the Unity app.",
+ "<b>Recommendation: time zone matters most.</b> Five-week terms run on Thursday and Monday deadlines, and students live across time zones. Every date the portal shows should use this setting. <span class=\"ph\">Confirm Canvas shows the same time zone, or the two will disagree.</span>",
+ "<b>Language:</b> English only for now, marked for later. <span class=\"ph\">Which languages, and whether official notices stay in English.</span>"];
+NOTES.PR1=["<b>14 Dec: Profile.</b> Opens from the account menu (the initials in the header: Profile, Account, Preferences, Settings, Sign out); the same four pages are tabs at the top. Account (PR3) and Settings (PR4) were drawn later the same day. Each panel shows read-only details with an Edit button that turns it into a form with Save and Cancel. Use Editing in the prototype controls to open a form.",
  "<b>How to say your name.</b> A phonetic spelling for the first and last name, an optional recording (up to 10 seconds), or both. It shows next to the name for instructors and advisors, plays from the profile header, and goes to the Commencement reader. <span class=\"ph\">Open: whether Canvas can show it (a NameCoach-style integration or a custom field), and whether the Commencement name reader list can pull it.</span>",
  "<b>Who changes what.</b> Preferred name, pronouns, pronunciation, personal email, phone, addresses and emergency contact are self-serve. A new email or phone is confirmed by link or code before it&rsquo;s used. Legal name, date of birth and SSN go through Enrollment Records with a document (as in the Applicant file A5 and B1), and a requested legal name change shows its status here. Program changes go through the advisor (DP10).",
  "<b>Recommendation: preferred name everywhere except legal documents</b> (transcript, diploma, financial aid, 1098-T). Pronouns are optional with a visibility choice. <span class=\"ph\">Confirm with Enrollment Records and IT that the Unity email display name can follow the preferred name.</span>",
@@ -3383,7 +3446,7 @@ window.addEventListener("load",function(){var h=location.hash.slice(1);if(h&&SCR
 })();
 </script>
 <script>
-window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and returning students", "DP1": "Degree Progress: terms and registration", "DP2": "Course card: search vs. enrolled", "DP3": "Course trailer: watch and share", "DP4": "Stop out, and leaving this term", "DP5": "Choose a course (pick one)", "DP6": "Elective list (pick several)", "DP7": "Add a course to a term", "DP8": "Pace: live preview", "DP9": "Registration hold", "DP10": "What if I changed my major?", "DP11": "Degree audit: official snapshot", "TE1": "Transfer Evaluation: my evaluations", "TE2": "Transfer Evaluation: request an evaluation", "TE3": "Transfer Evaluation: estimate to official", "CP1": "Credit for Prior Learning: my portfolios", "CP2": "CPL: before you begin", "CP3": "CPL step 1: choose a course", "CP4": "CPL step 2: upload portfolio documents", "CP5": "CPL step 3: review and submit", "CP6": "CPL: submitted, then pay", "SS1": "Student Support: Accessibility and ADA Services", "SS2": "ADA: before you begin", "SS3": "ADA step 1: request details", "SS4": "ADA step 2: healthcare practitioner", "SS5": "ADA step 3: meeting with an ADA coordinator", "SS6": "ADA step 4: outcome and agreement", "GR1": "Explore grad programs", "GR2": "Start a grad application", "PR1": "Profile: view and edit, with name pronunciation", "PR2": "Preferences: communications", "BM": "Build map: decisions and triggers"},sections:[
+window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and returning students", "DP1": "Degree Progress: terms and registration", "DP2": "Course card: search vs. enrolled", "DP3": "Course trailer: watch and share", "DP4": "Stop out, and leaving this term", "DP5": "Choose a course (pick one)", "DP6": "Elective list (pick several)", "DP7": "Add a course to a term", "DP8": "Pace: live preview", "DP9": "Registration hold", "DP10": "What if I changed my major?", "DP11": "Degree audit: official snapshot", "TE1": "Transfer Evaluation: my evaluations", "TE2": "Transfer Evaluation: request an evaluation", "TE3": "Transfer Evaluation: estimate to official", "CP1": "Credit for Prior Learning: my portfolios", "CP2": "CPL: before you begin", "CP3": "CPL step 1: choose a course", "CP4": "CPL step 2: upload portfolio documents", "CP5": "CPL step 3: review and submit", "CP6": "CPL: submitted, then pay", "SS1": "Student Support: Accessibility and ADA Services", "SS2": "ADA: before you begin", "SS3": "ADA step 1: request details", "SS4": "ADA step 2: healthcare practitioner", "SS5": "ADA step 3: meeting with an ADA coordinator", "SS6": "ADA step 4: outcome and agreement", "GR1": "Explore grad programs", "GR2": "Start a grad application", "PR1": "Profile: view and edit, with name pronunciation", "PR2": "Preferences: communications", "PR3": "Account: sign-in and security", "PR4": "Settings: time, display and accessibility", "BM": "Build map: decisions and triggers"},sections:[
 {k:"GR",label:"Bachelor’s to graduate",scope:"H1, DP1, GR1, GR2 (and Financial Aid file B1)",
  tree:{seq:[{s:"H1",d:"Near graduation"},{q:"Nudge shown. What does the student do?",br:[["Not now",{end:"Quieter card in the sidebar"}],["Explore",{s:"GR1"}],["Start an application",{seq:[{s:"GR2",d:"Prefilled from the student record"},{sys:"Grad application created",d:"Home gets the application panel"},{s:"H1",d:"Your grad application panel, minimized; student can expand it"},
    {q:"Stage",br:[["Before conferral",{end:"All set; head start optional (commitment, FAFSA if a different year)"}],["Admitted after conferral",{you:"About 2 business days: commitment, and FAFSA if a different year"}],["Committed",{sys:"First grad course registered from the program sequence"}]]},
@@ -3516,8 +3579,8 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
   {when:"Practitioner needs more before a decision",fe:"Awaiting further documentation.",be:"New status, post-launch.",scr:["SS5"],st:"proposal"}],
  open:["Is the SS2 gate deployed, or did step 1’s checkboxes replace it?","How the decision letter reaches the student at launch. Owner: Doreen, Hannah.","Keep the practitioner Specialty field? Owner: Hannah, Doreen."]},
 
-{k:"PR",label:"Profile and preferences",scope:"PR1–PR2, account menu",
- intro:"The account menu (the initials in the header) holds Profile, Account, Preferences, Settings and Sign out. Account and Settings aren&rsquo;t drawn yet.",
+{k:"PR",label:"Profile and preferences",scope:"PR1–PR4, account menu",
+ intro:"The account menu (the initials in the header) holds Profile, Account, Preferences, Settings and Sign out.",
  tree:{seq:[{you:"Opens the account menu"},{q:"Which Page?",br:[
   ["Profile",{seq:[{s:"PR1",d:"Read-only panels, each with Edit"},{q:"What Is Changing?",br:[
     ["Preferred name, pronouns, pronunciation, emergency contact",{end:"Saves at once"}],
@@ -3525,7 +3588,7 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
     ["Legal name, date of birth, SSN",{end:"Request to Enrollment Records with a document"}],
     ["Program",{end:"Advisor ([[DP10]])"}]]}]}],
   ["Preferences",{seq:[{s:"PR2",d:"Type by channel; saves as you go"},{sys:"Every message checks the student&rsquo;s choice and the required rules before it sends"}]}],
-  ["Account or Settings",{end:"Not drawn yet"}]]}]},
+  ["Account",{seq:[{s:"PR3",d:"Unity Account, password, two-step, sign-ins"},{end:"Password and two-step at the identity provider"}]}],["Settings",{seq:[{s:"PR4",d:"Time zone, calendar, language, display, accessibility"},{end:"Saved per student; follows them to the app"}]}]]}]},
  triggers:[
   {when:"Student saves a profile panel",fe:"Toast; the panel returns to read-only.",be:"Write to the Contact: {{Contact.Preferred name}}, {{Contact.Pronouns}}, {{Contact.Pronoun visibility}}, emergency contact fields. Preferred name flows to the portal, Canvas and the Unity email display name; legal name stays on transcript, diploma and aid.",scr:["PR1"],st:"proposal",cm:[{ch:["inapp"],m:"Profile updated (toast)",by:"System",w:"On save",st:"shown"}]},
   {when:"Student adds or changes how to say their name",fe:"Phonetic spelling for first and last name, an optional recording up to 10 seconds, played from the profile header.",be:"Store {{Contact.Name pronunciation}} (text) and the audio file. Show next to the name for instructors and advisors, and include it in the Commencement name reader list.",scr:["PR1"],st:"proposal",cm:[{ch:["inapp"],m:"Pronunciation saved (toast)",by:"System",w:"On save",st:"shown"}]},
@@ -3534,8 +3597,12 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
   {when:"Student changes a communication preference",fe:"Switch moves; toast Preferences saved. Required switches are locked and say Required.",be:"Store one record per student, type and channel: {{Communication preference}}. Defaults apply until the student changes one.",scr:["PR2"],st:"proposal",cm:[{ch:["inapp"],m:"Preferences saved (toast)",by:"System",w:"On change",st:"shown"}]},
   {when:"Any message is about to send",fe:"Nothing.",be:"Look up the message&rsquo;s type (every row in All communications needs one: case, documents, financial aid, billing, course, registration, graduation, security, news, programs, surveys). Send on the channels the student chose, plus the required ones. Email is always the floor: text or push for a type only goes if email for that type is on. in-portal always; email for case, documents, financial aid, billing, course and security; push for financial aid once the app is installed; security on every channel. Hold texts and push during quiet hours except security codes.",scr:["PR2"],st:"proposal"},
   {when:"Student agrees to optional texts",fe:"Consent checkbox under Text messages.",be:"Store the consent with time and wording, separate from transactional texts. STOP to any text turns off all texts except security codes, and shows here.",scr:["PR2"],st:"proposal",cm:[{ch:["sms"],ty:"marketing",m:"You&rsquo;re signed up for optional texts from Unity. Reply STOP to stop.",by:"System",w:"On consent",st:"proposal"}]},
+  {when:"Student changes their password or two-step verification",fe:"Toast; panel updates.",be:"Handled by the identity provider: {{IdP}}. The portal links to it or calls its API.",scr:["PR3"],st:"open",cm:[{ch:["email"],m:"Your password was changed (or a sign-in method was added or removed): if this wasn&rsquo;t you, reset it now",to:"Unity and personal email",by:"IT",w:"At once",st:"proposal"}]},
+  {when:"Student signs in on a new device, or presses Sign out everywhere else",fe:"New device appears under Where you&rsquo;re signed in.",be:"Read sessions from {{IdP}}; revoke all but the current one on request.",scr:["PR3"],st:"open",cm:[{ch:["email","push"],m:"New sign-in to your Unity Account, with the device and place",to:"Unity and personal email",by:"IT",w:"At once",st:"proposal"}]},
+  {when:"Student changes a setting",fe:"Saves as you go; toast Settings saved.",be:"Store per student: {{Contact.Time zone}}, week start, theme, text size, accessibility switches. The time zone drives every date shown, deadlines and text quiet hours; default to the device&rsquo;s time zone.",scr:["PR4"],st:"proposal",cm:[{ch:["inapp"],m:"Settings saved (toast)",by:"System",w:"On change",st:"shown"}]},
+  {when:"Student copies the calendar link",fe:"Toast with how to subscribe.",be:"A private, per-student calendar feed (iCal) of their term dates, add/drop and due dates.",scr:["PR4"],st:"proposal"},
   {when:"Student installs the Unity app and signs in",fe:"The App push column turns on; financial aid push is locked on.",be:"Register the device for push; turn on required push types.",scr:["PR2"],st:"open"}],
- open:["Decided 14 Dec (Jessie): email is required for case updates, documents needed, financial aid, billing, course activity and security; email is always the floor for texts and push; quiet hours and the optional-text consent stand, pending compliance wording.","Draw the Account and Settings pages (agreed: Account = sign-in, password, two-step verification, linked personal login, Unity Account; Settings = time zone, language, display and accessibility). Owner: Jessie.","Whether Canvas and the Commencement reader list can show the pronunciation. Owner: IT, events team.","Whether the Unity email display name can follow the preferred name. Owner: IT, Enrollment Records.","Quiet hours and the optional-text consent wording. Owner: compliance (Jordan).","Every message in All communications needs a preference type. Owner: Andrew."]},
+ open:["Decided 14 Dec (Jessie): email is required for case updates, documents needed, financial aid, billing, course activity and security; email is always the floor for texts and push; quiet hours and the optional-text consent stand, pending compliance wording.","Account: which identity provider runs the Unity Account, whether the portal can list sign-ins and sign out other sessions, and whether the applicant login retires. Owner: IT.","Settings: whether Canvas follows the portal time zone, and which languages come next. Owner: IT, Academic Affairs.","Whether Canvas and the Commencement reader list can show the pronunciation. Owner: IT, events team.","Whether the Unity email display name can follow the preferred name. Owner: IT, Enrollment Records.","Quiet hours and the optional-text consent wording. Owner: compliance (Jordan).","Every message in All communications needs a preference type. Owner: Andrew."]},
 {k:"GV",label:"Grievance",scope:"SS1, SS7–SS10",
  tree:{"seq": [{"you": "Opens Student Support"}, {"s": "SS1", "d": "Concerns and complaints: the three levels, 60 days, policy link"}, {"s": "SS7", "d": "Sections 1–2: prefilled details, incident date, category and issue"}, {"q": "Incident more than 60 days ago?", "br": [["Yes", {"end": "Soft warning; can still send"}], ["No", {"end": "Continue"}]]}, {"s": "SS8", "d": "Sections 3–6: description (300 words), previous efforts (200), outcome (100), documents"}, {"q": "Discrimination, harassment or retaliation?", "br": [["Yes", {"end": "Levels I and II not required; outcome optional"}], ["No", {"end": "Levels I and II asked"}]]}, {"s": "SS9", "d": "Section 7: review, 8 acknowledgments, typed-name signature"}, {"sys": "Case created in the Student Success Deans queue; copy emailed"}, {"s": "SS10", "d": "Case status and messages"}, {"q": "Outcome?", "br": [["Needs more", {"end": "Student replies here, with files"}], ["Determination", {"end": "Written determination; 7-day procedural appeal"}], ["Separate procedure", {"end": "Referred to the right official"}]]}]},
  triggers:[
