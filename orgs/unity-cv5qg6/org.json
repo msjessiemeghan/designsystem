@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.25",
+  "version": "0.8.26",
   "updated": "2026-12-14",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -53,13 +53,22 @@
       "title": "Student Portal",
       "file": "screens/student-portal.html",
       "wireframe": "screens/student-portal-wireframe.html",
-      "count": 27,
+      "count": 29,
       "audience": "applicant-student",
       "updated": "2026-12-14",
       "summary": "Home (with a refund tracker and Commencement), Degree Progress (choosing courses, stop-outs and leaving a term, academic standing, registration holds, pace, and a what-if for changing major), Transfer Evaluation (with a check of the courses Una read), Student Support (ADA, withdrawing, and the Official Grievance Form) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.26",
+      "date": "2026-12-14",
+      "notes": [
+        "Student Portal: the initials in the header open an account menu (Profile, Account, Preferences, Settings, Sign out). New Profile screen: view and edit name, pronouns, contact details and emergency contact, plus a way to add how to say your first and last name (a phonetic spelling, a short recording, or both).",
+        "Student Portal: new Communication Preferences screen. Students choose, for each type of message, whether it comes in the portal, by email, by text or by app push. In-portal notifications and toasts are always on, and financial aid always comes by email (and by push once the student has the app).",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.25",
       "date": "2026-12-14",

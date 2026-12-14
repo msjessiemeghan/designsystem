@@ -203,6 +203,29 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .kv:last-child{border-bottom:0;}
 .kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);}
 .qr{width:72px;height:72px;border:1px dashed var(--line-strong);background:var(--fill);display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--ink-3);flex:0 0 auto;}
+/* Profile and preferences (PR1, PR2) */
+.pr-tabs{margin-top:10px}
+.pr-hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0 14px;background:var(--paper)}
+.pr-say{display:inline-flex;gap:5px;align-items:baseline;margin-right:8px}.pr-say span{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.pr-panel{margin-bottom:12px}.pr-panel .hint,.pr-tbl .hint{font-size:12px;color:var(--ink-3);font-weight:400}
+.pr-rec{gap:10px;align-items:center}
+.pr-tbl{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
+.pr-tbl th,.pr-tbl td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+.pr-tbl thead th{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.pr-tbl .pr-ch,.pr-tbl .pr-c{text-align:center;width:92px}
+.pr-tbl tbody th{font-weight:400;font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);background:none}.pr-d{font-size:12px;color:var(--ink-2);margin-top:2px;max-width:46ch}.pr-ex{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.pr-tg{display:inline-flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative}
+.pr-tg input{position:absolute;opacity:0;width:36px;height:20px;margin:0;cursor:pointer}
+.pr-sl{width:36px;height:20px;border-radius:10px;background:var(--line-strong);position:relative;transition:background .15s}
+.pr-sl::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--paper);transition:left .15s}
+.pr-tg input:checked+.pr-sl{background:var(--ink)}.pr-tg input:checked+.pr-sl::after{left:18px}
+.pr-tg input:focus-visible+.pr-sl{outline:2px solid var(--ink);outline-offset:2px}
+.pr-tg.req{cursor:not-allowed}.pr-tg.req .pr-sl{opacity:.55}.pr-tg.req input{cursor:not-allowed}
+.pr-lock{font-family:var(--mono);font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.pr-na{color:var(--ink-3)}
+.pr-menu{width:min(240px,calc(100% - 24px))}
+.pr-mi{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;border-radius:var(--r)}
+.pr-mi:hover{background:var(--fill)}
 </style>
 
 <style>
@@ -720,7 +743,7 @@ textarea.cp-in{min-height:58px;resize:vertical;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.8.25: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.8.26: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -756,6 +779,7 @@ textarea.cp-in{min-height:58px;resize:vertical;}
     <div class="rail-group" data-group="DP"><h2>Degree Progress</h2><p class="rail-flow">Flow: Degree Progress &rarr; choose a course (DP5) or edit the elective list (DP6), one at a time or as a queue of choices &rarr; add a course (DP7) &rarr; pace preview (DP8) &rarr; stop out (DP4). Also: registration hold (DP9) and what if I changed my major (DP10).</p></div>
     <div class="rail-group" data-group="SS"><h2>Student Support</h2><p class="rail-flow">Grievance: Student Support (SS1) &rarr; form (SS7&ndash;SS9) &rarr; case status (SS10)</p></div>
     <div class="rail-group" data-group="GR"><h2>Bachelor&rsquo;s to graduate</h2><p class="rail-flow">Flow: Home nudge (H1) &rarr; Explore (GR1) &rarr; Start (GR2) &rarr; Home: application panel (H1) &rarr; Financial Aid (Financial Aid file, B1) and Degree Progress (DP1) &rarr; Register &rarr; Home, Graduate (H1). Use the Application control on H1.</p></div>
+    <div class="rail-group" data-group="PR"><h2>Profile and preferences</h2><p class="rail-flow">Account menu (the initials in the header) &rarr; Profile (PR1) or Preferences (PR2)</p></div>
     <div class="rail-group" data-group="X"><h2>For developers</h2></div>
     <div class="rail-foot">Built screen by screen. Financial Aid and Billing link to their existing wireframes until their current- and returning-student states are drawn here.</div>
   </nav>
@@ -808,6 +832,8 @@ textarea.cp-in{min-height:58px;resize:vertical;}
           <section data-screen="SS10" hidden><div id="ss10"></div></section>
           <section data-screen="GR1" hidden><div id="gr1"></div></section>
           <section data-screen="GR2" hidden><div id="gr2"></div></section>
+          <section data-screen="PR1" hidden><div id="pr1"></div></section>
+          <section data-screen="PR2" hidden><div id="pr2"></div></section>
           <section data-screen="BM" hidden><div id="bmRoot"></div></section>
         </div>
         <div class="notes" id="notes"></div>
@@ -880,9 +906,10 @@ function header(active){active=active||"Home";var GO={"Home":"H1","Degree Progre
   '<div class="p-icons">'+
    '<button class="icob" data-pbell aria-label="Notifications, '+(billDue?5:2)+' unread" aria-expanded="'+ps.bell+'">'+BELL+'<span class="badge">'+(billDue?5:2)+'</span></button>'+
    '<button class="icob p-mob" data-pdrawer="profile" aria-label="My profile, calendar, advisor and documents">'+PERSON+'</button>'+
-   '<button class="icob acct" aria-label="Account menu">AS</button>'+
+   '<button class="icob acct" data-pacct aria-label="Account menu" aria-haspopup="menu" aria-expanded="'+!!ps.acct+'">AS</button>'+
   '</div></div>';
- if(ps.menu) h+='<div class="navsheet">'+NV.map(function(n){return '<button class="'+(n===active?"on":"")+'"'+(GO[n]?' data-goto="'+GO[n]+'"':XF[n]?' data-xfile="'+XF[n]+'"':'')+'>'+n+(n==="Billing"&&billDue?' &middot; payment due':'')+'</button>';}).join("")+'<button>Account and settings</button></div>';
+ if(ps.menu) h+='<div class="navsheet">'+NV.map(function(n){return '<button class="'+(n===active?"on":"")+'"'+(GO[n]?' data-goto="'+GO[n]+'"':XF[n]?' data-xfile="'+XF[n]+'"':'')+'>'+n+(n==="Billing"&&billDue?' &middot; payment due':'')+'</button>';}).join("")+'<button data-goto="PR1">Profile</button><button>Account</button><button data-goto="PR2">Preferences</button><button>Settings</button></div>';
+ if(ps.acct) h+=acctMenu();
  return h;
 }
 
@@ -994,7 +1021,7 @@ function sProfile(){
   '<div class="kv"><div><div class="k">Cumulative GPA</div><div>3.85</div></div></div>'+
   '<div class="kv"><div><div class="k">Academic progress (SAP)</div><div>'+(ps.hold==="suspension"?'<b>Suspended</b>':PH("Satisfactory"))+'<div style="font-size:11.5px;color:var(--ink-3)">Reviewed every 4 terms &middot; next after '+PH("term")+'</div></div></div></div></div>'+
   '<div style="display:flex;flex-direction:column;gap:5px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Credits toward your degree</span><b style="font-variant-numeric:tabular-nums">'+(ps.lvl==="near"?'111 / 120':ps.lvl==="grad"?'12 / '+PH("30"):'66 / 120')+'</b></div><div class="bar-track"><div class="bar-fill" style="width:'+(ps.lvl==="near"?92:ps.lvl==="grad"?40:55)+'%"></div></div><span style="font-size:12px;color:var(--ink-3)">'+(ps.lvl==="near"?'9 to go &middot; expected graduation May 2027':ps.lvl==="grad"?PH("credits to go and expected graduation"):'54 to go &middot; expected graduation '+dpGradLabel("bacc"))+'</span></div>'+
-  '<div class="row"><button class="btn--link" style="padding:0" data-goto="DP1">See degree progress</button><button class="btn--link" style="padding:0">Edit profile</button></div></div>';
+  '<div class="row"><button class="btn--link" style="padding:0" data-goto="DP1">See degree progress</button><button class="btn--link" style="padding:0" data-goto="PR1">Edit profile</button></div></div>';
 }
 function sCal(){
  var ev={3:"today",8:"Term ends",9:"Syllabus opens",16:"Next term starts",22:"Add/drop ends",26:"Offices closed",27:"Offices closed"};
@@ -1035,8 +1062,8 @@ function sSettings(){
  var cats=[["Billing and financial aid","Email, text, portal"],["Courses and deadlines","Email, portal"],["Announcements","Portal"],["Research surveys","Off"]];
  var mine=[["Preferred first name","Add one"],["Mobile phone",PH("phone")],["Personal email",PH("email")],["Mailing address",PH("address")]];
  return '<div class="sbox" id="sec-set"><div class="sbox-h"><h4>Settings</h4></div>'+
-  '<details class="more"><summary>Notification preferences</summary><div style="margin-top:8px;display:flex;flex-direction:column">'+cats.map(function(c){return '<div class="kv"><div><div class="k">'+c[0]+'</div><div>'+c[1]+'</div></div><button class="btn--link" style="padding:0">Change</button></div>';}).join("")+'</div></details>'+
-  '<details class="more"><summary>Details you can change</summary><div style="margin-top:8px;display:flex;flex-direction:column">'+mine.map(function(c){return '<div class="kv"><div><div class="k">'+c[0]+'</div><div>'+c[1]+'</div></div><button class="btn--link" style="padding:0">Edit</button></div>';}).join("")+'<p style="font-size:12px;margin-top:6px">Your legal name, date of birth and Social Security number are checked by Financial Aid, so changes to those go through them.</p></div></details></div>';
+  '<details class="more"><summary>Notification preferences</summary><div style="margin-top:8px;display:flex;flex-direction:column">'+cats.map(function(c){return '<div class="kv"><div><div class="k">'+c[0]+'</div><div>'+c[1]+'</div></div><button class="btn--link" style="padding:0" data-goto="PR2">Change</button></div>';}).join("")+'</div></details>'+
+  '<details class="more"><summary>Details you can change</summary><div style="margin-top:8px;display:flex;flex-direction:column">'+mine.map(function(c){return '<div class="kv"><div><div class="k">'+c[0]+'</div><div>'+c[1]+'</div></div><button class="btn--link" style="padding:0" data-goto="PR1">Edit</button></div>';}).join("")+'<p style="font-size:12px;margin-top:6px">Your legal name, date of birth and Social Security number are checked by Financial Aid, so changes to those go through them.</p></div></details></div>';
 }
 function strip(){
  var b=[["profile","ME","Profile"],["cal","CAL","Calendar"],["adv","ADV","Advisor"],["docs","DOC","Docs"]];
@@ -1046,7 +1073,7 @@ function strip(){
 function siderail(){return '<aside class="p-side" aria-label="My info">'+(ps.side==="min" ? strip() : '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-pside="min" style="padding:0;font-size:12px">Minimize sidebar &raquo;</button></div>'+sideAll())+'</aside>';}
 function drawerHtml(){return ps.drawer?'<div class="dscrim" data-pclose></div><div class="drawer" role="dialog" aria-label="My info"><div class="row" style="justify-content:space-between"><h4>My Profile</h4><button class="btn--link" data-pclose style="padding:0">Close</button></div>'+sProfile()+sPast()+sAdv()+sDocs()+sSettings()+sCal()+sSurvey()+'</div>':'';}
 function drawerScroll(){if(ps.drawer){var t=document.querySelector("section:not([hidden]) #sec-"+ps.drawer)||document.getElementById("sec-"+ps.drawer); var dr=document.querySelector("section:not([hidden]) .drawer"); if(t&&dr) dr.scrollTop=t.offsetTop-dr.offsetTop-12;}}
-function rerender(){var cid=SCREENS[cur].id;if(cid.indexOf("GR")===0){renderGR(cid);return;}if(cid==="H1")render();else if(cid.indexOf("SS")===0)renderSS(cid);else if(cid.indexOf("TE")===0)renderTE(cid);else if(cid.indexOf("CP")===0)renderCP(cid);else dpShow(cid,true);}
+function rerender(){var cid=SCREENS[cur].id;if(cid.indexOf("GR")===0){renderGR(cid);return;}if(cid==="H1")render();else if(cid.indexOf("PR")===0)renderPR(cid);else if(cid.indexOf("SS")===0)renderSS(cid);else if(cid.indexOf("TE")===0)renderTE(cid);else if(cid.indexOf("CP")===0)renderCP(cid);else dpShow(cid,true);}
 function render(){
  controls();setCal(ps.lvl==="grad"?"grad":"bacc");
  var h='<div class="portal">'+header();
@@ -3184,6 +3211,131 @@ NOTES.CP4=["<b>Step 2.</b> Rubrics and learning outcomes (shown by default), fil
 NOTES.CP5=["<b>Step 3.</b> Review, then Review Honor Code &amp; Code of Conduct opens the honor code; Next records agreement and the button becomes Submit Portfolio. Program (Baccalaureate / Graduate / Career Edge) changes only the full policy link, as in the design."];
 NOTES.CP6=["<b>Submitted.</b> Pay Now opens the design&rsquo;s card form (all four fields required, with its error toast); Pay Later explains the hold. Use Payment to jump between states. <b>Fixed:</b> after paying, the design still said Payment Hold; the status line now follows the state.",
 "<b>Decided 12 Dec:</b> step 3 names the President and the President of the Enterprise (the journey map&rsquo;s Executive Vice President of Distance Education was an example, not intended). Step 4 now says 30 days, matching Before You Begin; 60 days is only the unpaid expiry. <b>To change:</b> step 1 always names the Distance Education Dean of Baccalaureate Studies; graduate and Career Edge need their own reviewing dean."];
+// ---------- Profile (PR1) and Communication preferences (PR2), 14 Dec ----------
+SCREENS.push(
+ {id:"PR1",g:"PR",t:"Profile: view and edit, with name pronunciation"},
+ {id:"PR2",g:"PR",t:"Preferences: communications"});
+var pr={edit:null,pron:"added",legal:"none",saved:null,app:"no",mob:"verified",quiet:true,copy:false,digest:false,flash:null,
+ c:{}, rec:false};
+/* Communication types. req: channels that can't be turned off. def: on by default. mk: marketing (needs consent; off by default for text). */
+var PRT=[
+ {k:"case",t:"Case and request updates",d:"Anything that opens a case: ADA requests, Credit for Prior Learning, transfer evaluations, appeals, grievances, stop outs. Status changes and replies.",req:["email"],def:["email"],ex:"Your Credit for Prior Learning portfolio is in review"},
+ {k:"docs",t:"Documents needed",d:"When an office needs a form, a document or a signature from you to keep something moving.",req:["email"],def:["email","sms"],ex:"Financial Aid needs your 2025 tax transcript"},
+ {k:"fa",t:"Financial aid updates",d:"Your aid offer, changes to your aid, verification, disbursement and refunds.",req:["email","push"],def:["email","push"],ex:"Your aid was paid to your bill"},
+ {k:"bill",t:"Billing and payments",d:"Balances due, payment plan reminders and receipts.",req:["email"],def:["email","sms"],ex:"Balance due: $236 for your next term"},
+ {k:"course",t:"Course activity and deadlines",d:"No course activity warnings before administrative withdrawal, and upcoming due dates.",req:["email"],def:["email","sms","push"],ex:"ENV 301: no course activity for 4 days"},
+ {k:"reg",t:"Registration and degree progress",d:"Registration opening, schedule changes, holds and your degree audit.",req:[],def:["email"],ex:"Registration for Spring Term 2 is open"},
+ {k:"grad",t:"Graduation and Commencement",d:"Applying to graduate, regalia, RSVP and the livestream.",req:[],def:["email"],ex:"RSVP for Commencement by 4 April"},
+ {k:"sec",t:"Account and security",d:"Sign-in codes, password changes and new sign-ins. These always come to you.",req:["email","sms"],def:["email","sms"],lockAll:true,ex:"Your one-time code is 482 913"},
+ {k:"news",t:"University news and events",d:"Announcements, webinars and community events.",req:[],def:["email"],mk:true,ex:"Join the Earth Week webinar"},
+ {k:"opp",t:"Programs and opportunities",d:"Graduate programs, certificates and other offers for you.",req:[],def:["email"],mk:true,ex:"Explore Unity&rsquo;s master&rsquo;s programs"},
+ {k:"svy",t:"Research surveys",d:"Short surveys that help improve the portal and your courses.",req:[],def:[],mk:true,ex:"Two questions, about a minute"}];
+var PRCH=[["inapp","In the portal"],["email","Email"],["sms","Text"],["push","App push"]];
+function prOn(r,ch){if(ch==="inapp")return true;var k=r.k+"."+ch;if(k in pr.c)return pr.c[k];return r.def.indexOf(ch)>=0;}
+function prReq(r,ch){return ch==="inapp"||r.req.indexOf(ch)>=0;}
+function prSw(lbl,key,opts){return '<span class="lbl">'+lbl+'</span><span class="switcher">'+opts.map(function(o){return '<button data-prset="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(String(pr[key])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</span>';}
+function prFrame(inner,ctl){
+ return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+(ctl||'')+'</div>'+
+ '<div class="portal">'+header(" ")+(ps.bell?bellPanel():'')+
+ '<div class="p-body" style="grid-template-columns:minmax(0,1fr)"><div class="p-main" style="max-width:900px">'+inner+'</div></div></div>';}
+function prCrumb(t){return '<div class="eyebrow">Profile &rsaquo; '+t+'</div>';}
+function prTabs(on){return '<div class="switcher pr-tabs" role="navigation" aria-label="Profile pages">'+[["PR1","Profile"],["","Account"],["PR2","Preferences"],["","Settings"]].map(function(t){return t[0]?'<button data-goto="'+t[0]+'" aria-pressed="'+(t[0]===on)+'">'+t[1]+'</button>':'<button aria-pressed="false">'+t[1]+'</button>';}).join("")+'</div>';}
+function prToast(){if(!pr.flash)return '';var t=pr.flash;pr.flash=null;return '<div class="toastwrap"><span class="eyebrow">Toast</span><div class="toast"><span>&check;</span><span><b>'+t[0]+'</b>'+t[1]+'</span></div></div>';}
+function prRow(k,v,act){return '<div class="kv"><div><div class="k">'+k+'</div><div>'+v+'</div></div>'+(act||'')+'</div>';}
+function prPanel(key,title,sub,view,form){
+ var ed=pr.edit===key;
+ return '<div class="panel pr-panel"><div class="panel-h"><div class="ph-t"><h4>'+title+'</h4>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</div>'+(form&&!ed?'<button class="btn" data-predit="'+key+'">Edit</button>':'')+'</div><div class="panel-b">'+
+  (ed?form+'<div class="row" style="margin-top:12px"><button class="btn btn--pri" data-prsave="'+key+'">Save</button><button class="btn" data-predit="">Cancel</button></div>':view)+'</div></div>';}
+function prSay(){return pr.pron==="added"?'<span class="pr-say"><b>Alex</b> <span>AL-iks</span></span> <span class="pr-say"><b>Sterling</b> <span>STUR-ling</span></span>':'<span style="color:var(--ink-3)">Not added yet</span>';}
+function pr1(){
+ var name='<div class="pr-hero"><div class="avatar" style="width:64px;height:64px">photo</div><div style="min-width:0"><h3 style="margin:0">Alex Sterling</h3>'+
+  '<div style="font-size:13px;color:var(--ink-2)">'+PH("they/them")+' &middot; Student ID '+PH("0012345")+'</div>'+
+  '<div style="font-size:13px;margin-top:4px">'+prSay()+(pr.pron==="added"?' <button class="btn--link pr-play" style="padding:0" aria-label="Play my recording of my name">&#9654; Play</button>':'')+'</div></div>'+
+  '<div class="row" style="margin-left:auto"><button class="btn">Change photo</button></div></div>';
+ var nameV=prRow("Legal name","Alexandra Sterling"+(pr.legal==="pending"?' '+chip("us","Change requested"):''),(pr.legal==="pending"?'':'<button class="btn--link" style="padding:0" data-prset="legal" data-v="pending">Request a change</button>'))+
+  prRow("Preferred first name","Alex")+prRow("Pronouns",PH("they/them"))+
+  '<p style="font-size:12px;color:var(--ink-3);margin-top:8px">Your preferred name shows in the portal, Canvas, your Unity email display name and class lists. Your legal name stays on your transcript, diploma and financial aid.</p>'+
+  (pr.legal==="pending"?'<div class="callout info" style="margin-top:10px"><h4>Legal Name Change Requested</h4><p>Enrollment Records is checking the document you sent. We&rsquo;ll email you when it&rsquo;s done, usually within '+PH("5 business days")+'. Your preferred name doesn&rsquo;t change.</p></div>':'');
+ var nameF='<div class="grid2"><div class="field"><label>Legal name</label><input value="Alexandra Sterling" disabled><span class="hint">Changes need a document. <button class="btn--link" style="padding:0" data-prset="legal" data-v="pending">Request a change</button></span></div>'+
+  '<div class="field"><label for="prPref">Preferred first name</label><input id="prPref" value="Alex"><span class="hint">Leave blank to use your legal first name.</span></div>'+
+  '<div class="field"><label for="prPro">Pronouns (optional)</label><select id="prPro"><option>they/them</option><option>she/her</option><option>he/him</option><option>Use my name only</option><option>Let me type my own</option><option>Prefer not to say</option></select></div>'+
+  '<div class="field"><label>Who sees your pronouns</label><select><option>Instructors, advisors and classmates</option><option>Instructors and advisors only</option><option>No one</option></select></div></div>';
+ var pronV=pr.pron==="added"?prRow("First name","AL-iks",'<button class="btn--link pr-play" style="padding:0">&#9654; Play</button>')+prRow("Last name","STUR-ling")+prRow("Recording","Recorded 10 Dec &middot; 3 seconds")+
+   '<p style="font-size:12px;color:var(--ink-3);margin-top:8px">Shown next to your name to your instructors and advisor, and read from when your name is called at Commencement.</p>'
+  :'<p style="font-size:13px">Help instructors, advisors and the Commencement reader say your name the way you do. Spell it the way it sounds, record it, or both.</p><button class="btn" data-predit="pron">Add pronunciation</button>';
+ var pronF='<div class="grid2"><div class="field"><label for="prPf">First name sounds like</label><input id="prPf" value="'+(pr.pron==="added"?"AL-iks":"")+'" placeholder="AL-iks"><span class="hint">Capitals for the stressed part, hyphens between syllables.</span></div>'+
+  '<div class="field"><label for="prPl">Last name sounds like</label><input id="prPl" value="'+(pr.pron==="added"?"STUR-ling":"")+'" placeholder="STUR-ling"></div></div>'+
+  '<div class="field" style="margin-top:10px"><label>Record your name (optional)</label><div class="row pr-rec"><button class="btn" data-prrec>'+(pr.rec?'&#9632; Stop':'&#9679; Record')+'</button>'+(pr.rec?'<span style="font-size:12.5px;color:var(--stop)">Recording&hellip; 0:02 of 0:10</span>':(pr.pron==="added"?'<button class="btn--link pr-play" style="padding:0">&#9654; Play</button><button class="btn--link" style="padding:0">Delete recording</button>':'<span class="hint">Up to 10 seconds. Say your first and last name.</span>'))+'</div></div>'+
+  '<div class="field" style="margin-top:10px"><label>Example: how it shows</label><div>'+prSay()+'</div></div>';
+ var contV=prRow("Unity email",PH("asterling@unity.edu")+'<div class="hint">Official messages always go here.</div>')+prRow("Personal email",PH("alex.s@example.com"))+
+  prRow("Mobile phone",PH("(207) 555-0142")+' '+(pr.mob==="verified"?chip("done","Verified"):chip("you","Not verified")))+prRow("Mailing address",PH("12 Elm St, Portland, ME 04101"))+prRow("Permanent address","Same as mailing address");
+ var contF='<div class="grid2"><div class="field"><label>Unity email</label><input value="asterling@unity.edu" disabled></div><div class="field"><label for="prPe">Personal email</label><input id="prPe" value="alex.s@example.com"><span class="hint">We&rsquo;ll send a link to confirm a new address.</span></div>'+
+  '<div class="field"><label for="prMp">Mobile phone</label><input id="prMp" value="(207) 555-0142"><span class="hint">We&rsquo;ll text a code to confirm a new number.</span></div><div class="field"><label for="prMa">Mailing address</label><input id="prMa" value="12 Elm St, Portland, ME 04101"></div></div>'+
+  '<label class="ack" style="margin-top:10px"><input type="checkbox" checked> <span style="font-size:13px">My permanent address is the same as my mailing address</span></label>';
+ var emV=prRow("Name",PH("Jordan Sterling"))+prRow("Relationship","Parent")+prRow("Phone",PH("(207) 555-0199"))+'<p style="font-size:12px;color:var(--ink-3);margin-top:8px">Only used in an emergency. Being your emergency contact doesn&rsquo;t give anyone access to your records.</p>';
+ var emF='<div class="grid2"><div class="field"><label>Name</label><input value="Jordan Sterling"></div><div class="field"><label>Relationship</label><select><option>Parent</option><option>Spouse or partner</option><option>Sibling</option><option>Friend</option><option>Other</option></select></div><div class="field"><label>Phone</label><input value="(207) 555-0199"></div><div class="field"><label>Email (optional)</label><input></div></div>';
+ var acadV=prRow("Program",(ps.lvl==="grad"?GPROG:"BS in Applied Positive Psychology and Leadership"),'<button class="btn--link" style="padding:0" data-goto="DP10">What if I changed my major?</button>')+prRow("Advisor",PH("Advisor name"))+prRow("Date of birth","&bull;&bull;/&bull;&bull;/1994")+
+  '<p style="font-size:12px;color:var(--ink-3);margin-top:8px">To change your program, talk to your advisor. Date of birth and Social Security number changes go through Enrollment Records with a document.</p>';
+ var privV='<p style="font-size:13px">Choose who else can see your account, such as a parent or sponsor, and whether Unity can share your directory information.</p><div class="row"><button class="btn" data-xfile="financial-aid-wireframe.html#B3">Who can see your account</button><button class="btn">Directory information</button></div>';
+ return prCrumb("Profile")+prTabs("PR1")+prToast()+'<h3 style="margin-top:12px">Profile</h3>'+name+
+  prPanel("name","Name and Pronouns","How Unity addresses you",nameV,nameF)+
+  prPanel("pron","How to Say Your Name","Optional",pronV,pronF)+
+  prPanel("cont","Contact Information","",contV,contF)+
+  prPanel("em","Emergency Contact","",emV,emF)+
+  prPanel("acad","Academic Details","Read-only",acadV,null)+
+  prPanel("priv","Privacy and Sharing","",privV,null);
+}
+function pr2(){
+ var appOn=pr.app==="yes", hasMob=pr.mob==="verified";
+ var head='<tr><th scope="col">Type</th>'+PRCH.map(function(c){return '<th scope="col" class="pr-ch">'+c[1]+(c[0]==="push"&&!appOn?'<div class="hint">No app yet</div>':'')+(c[0]==="sms"&&!hasMob?'<div class="hint">Add a number</div>':'')+'</th>';}).join("")+'</tr>';
+ var rows=PRT.map(function(r){return '<tr><th scope="row"><b>'+r.t+'</b>'+(r.mk?' <span class="bm-tg mk" style="font-family:var(--mono);font-size:9.5px;text-transform:uppercase">Optional</span>':'')+'<div class="pr-d">'+r.d+'</div><div class="pr-ex">e.g. &ldquo;'+r.ex+'&rdquo;</div></th>'+
+  PRCH.map(function(c){var ch=c[0],req=prReq(r,ch),dis=(ch==="push"&&!appOn)||(ch==="sms"&&!hasMob);
+   if(dis)return '<td class="pr-c"><span class="pr-na" title="'+(ch==="push"?"Get the Unity app to turn on push":"Add a mobile number to get texts")+'">&mdash;</span></td>';
+   var on=req||prOn(r,ch);
+   return '<td class="pr-c"><label class="pr-tg'+(req?' req':'')+'"><input type="checkbox" data-prc="'+r.k+'.'+ch+'"'+(on?' checked':'')+(req?' disabled':'')+' aria-label="'+r.t+': '+c[1]+(req?', required':'')+'"><span class="pr-sl" aria-hidden="true"></span>'+(req?'<span class="pr-lock">Required</span>':'')+'</label></td>';}).join("")+'</tr>';}).join("");
+ var why='<div class="callout info"><h4>Some Messages Always Reach You</h4><p><b>In the portal</b>: notifications in the bell and pop-up confirmations stay on for everything, so you never miss something while you&rsquo;re signed in. <b>Email</b> is required for case updates, documents needed, financial aid, billing, course activity and account security, because they can affect your aid, your enrollment or your account. <b>App push</b> is also required for financial aid once you have the app. Everything else is up to you.</p></div>';
+ var smsBox=hasMob?prRow("Texts go to",PH("(207) 555-0142")+' '+chip("done","Verified"),'<button class="btn--link" style="padding:0" data-goto="PR1">Change</button>')+
+   '<p style="font-size:12px;color:var(--ink-3)">Message and data rates may apply. Reply STOP to any text to stop texts, or HELP for help. Texts for optional types need your consent below.</p>'+
+   '<label class="ack"><input type="checkbox" data-prmk'+(pr.c.mkConsent?' checked':'')+'> <span style="font-size:13px">I agree to receive optional texts from Unity about news, events and programs. I can turn these off at any time.</span></label>'
+  :'<p style="font-size:13px">Add a mobile number on your profile to get texts. Account security codes can also come by text.</p><button class="btn" data-goto="PR1">Add a mobile number</button>';
+ var other=prRow("Quiet hours for texts and push",(pr.quiet?"On &middot; 9 pm to 8 am, your time ("+PH("Eastern")+")":"Off")+'<div class="hint">Held until morning. Sign-in codes still come straight away.</div>','<button class="btn--link" style="padding:0" data-prtog="quiet">'+(pr.quiet?"Turn off":"Turn on")+'</button>')+
+  prRow("Also send a copy to my personal email",(pr.copy?"On":"Off")+'<div class="hint">Official messages still go to your Unity email.</div>','<button class="btn--link" style="padding:0" data-prtog="copy">'+(pr.copy?"Turn off":"Turn on")+'</button>')+
+  prRow("Daily summary for optional emails",(pr.digest?"On &middot; one email a day at 8 am":"Off")+'<div class="hint">News, events and programs come together once a day.</div>','<button class="btn--link" style="padding:0" data-prtog="digest">'+(pr.digest?"Turn off":"Turn on")+'</button>');
+ return prCrumb("Preferences")+prTabs("PR2")+prToast()+'<h3 style="margin-top:12px">Communication Preferences</h3><p style="max-width:68ch;margin:4px 0 12px">Choose how Unity reaches you for each type of message. Changes save as you go.</p>'+why+
+  '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>How We Reach You</h4><span class="sub">Locked switches are required</span></div><button class="btn--link" style="padding:0" data-prreset>Reset to recommended</button></div><div class="panel-b"><div class="scroll-x"><table class="pr-tbl"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div></div></div>'+
+  (!appOn?'<div class="callout"><h4>Get the Unity App</h4><p>Get push notifications for financial aid and deadlines on your phone. '+PH("App store links")+'</p></div>':'')+
+  '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Text Messages</h4></div></div><div class="panel-b">'+smsBox+'</div></div>'+
+  '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>More Options</h4></div></div><div class="panel-b">'+other+'</div></div>';
+}
+function acctMenu(){return '<div class="pop pr-menu" role="menu" aria-label="Account menu"><div class="pop-b" style="padding:6px">'+
+ '<div style="padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px"><b>Alex Sterling</b><div style="font-size:12px;color:var(--ink-3)">'+PH("asterling@unity.edu")+'</div></div>'+
+ [["PR1","Profile"],["","Account"],["PR2","Preferences"],["","Settings"]].map(function(x){return '<button role="menuitem" class="pr-mi"'+(x[0]?' data-goto="'+x[0]+'"':'')+'>'+x[1]+'</button>';}).join("")+
+ '<button role="menuitem" class="pr-mi" style="border-top:1px solid var(--line);margin-top:4px">Sign out</button></div></div>';}
+function renderPR(id){var host=document.getElementById(id.toLowerCase());if(!host)return;
+ if(id==="PR1")host.innerHTML=prFrame(pr1(),prSw("Pronunciation","pron",[["added","Added"],["none","Not added"]])+prSw("Legal name","legal",[["none","No request"],["pending","Change requested"]])+prSw("Editing","edit",[["","None"],["name","Name"],["pron","Pronunciation"],["cont","Contact"]]));
+ else host.innerHTML=prFrame(pr2(),prSw("Unity app","app",[["no","Not installed"],["yes","Installed"]])+prSw("Mobile number","mob",[["verified","Verified"],["none","Not added"]]));}
+document.addEventListener("click",function(e){var id=SCREENS[cur].id,b;if(id.indexOf("PR")!==0)return;if(e.target.closest("[data-goto]"))return;
+ if(b=e.target.closest("[data-prset]")){var v=b.dataset.v;pr[b.dataset.prset]=v;if(b.dataset.prset==="legal"&&v==="pending")pr.flash=["Legal name change requested","Upload your document in the email we sent. Enrollment Records will check it."];pr.rec=false;renderPR(id);return;}
+ if(b=e.target.closest("[data-predit]")){pr.edit=b.dataset.predit||null;pr.rec=false;renderPR(id);return;}
+ if(b=e.target.closest("[data-prsave]")){var k=b.dataset.prsave;if(k==="pron")pr.pron="added";pr.edit=null;pr.rec=false;
+  pr.flash=k==="cont"?["Contact information saved","We sent a link to confirm any new email and a code to any new number."]:k==="pron"?["Pronunciation saved","Your instructors and advisor will see it next to your name."]:["Profile updated",""];renderPR(id);return;}
+ if(e.target.closest("[data-prrec]")){pr.rec=!pr.rec;renderPR(id);return;}
+ if(b=e.target.closest("[data-prtog]")){pr[b.dataset.prtog]=!pr[b.dataset.prtog];pr.flash=["Preferences saved",""];renderPR(id);return;}
+ if(e.target.closest("[data-prreset]")){pr.c={};pr.quiet=true;pr.copy=false;pr.digest=false;pr.flash=["Preferences reset","Back to the recommended settings."];renderPR(id);return;}
+});
+document.addEventListener("change",function(e){var id=SCREENS[cur].id;if(id!=="PR2")return;var t=e.target;
+ if(t.dataset.prc){pr.c[t.dataset.prc]=t.checked;pr.flash=["Preferences saved",""];renderPR(id);}
+ else if(t.hasAttribute("data-prmk")){pr.c.mkConsent=t.checked;pr.flash=["Preferences saved",""];renderPR(id);}});
+NOTES.PR1=["<b>14 Dec: Profile.</b> Opens from the account menu (the initials in the header: Profile, Account, Preferences, Settings, Sign out); the same four pages are tabs at the top. Account and Settings are <i>not drawn yet</i>. Each panel shows read-only details with an Edit button that turns it into a form with Save and Cancel. Use Editing in the prototype controls to open a form.",
+ "<b>How to say your name.</b> A phonetic spelling for the first and last name, an optional recording (up to 10 seconds), or both. It shows next to the name for instructors and advisors, plays from the profile header, and goes to the Commencement reader. <span class=\"ph\">Open: whether Canvas can show it (a NameCoach-style integration or a custom field), and whether the Commencement name reader list can pull it.</span>",
+ "<b>Who changes what.</b> Preferred name, pronouns, pronunciation, personal email, phone, addresses and emergency contact are self-serve. A new email or phone is confirmed by link or code before it&rsquo;s used. Legal name, date of birth and SSN go through Enrollment Records with a document (as in the Applicant file A5 and B1), and a requested legal name change shows its status here. Program changes go through the advisor (DP10).",
+ "<b>Recommendation: preferred name everywhere except legal documents</b> (transcript, diploma, financial aid, 1098-T). Pronouns are optional with a visibility choice. <span class=\"ph\">Confirm with Enrollment Records and IT that the Unity email display name can follow the preferred name.</span>",
+ "<b>Replaces the drawer&rsquo;s Settings shortcuts.</b> Edit profile and Details you can change in the side panel now open this page; Notification preferences opens PR2."];
+NOTES.PR2=["<b>14 Dec: Communication preferences.</b> One row per type of message, one column per channel: in the portal, email, text and app push. Changes save as you go with a toast. Locked switches are required and say so; a dash means the channel isn&rsquo;t available yet (no app, or no verified mobile number). Use Unity app and Mobile number in the prototype controls.",
+ "<b>Rules from Jessie, 14 Dec:</b> in-portal notifications (the bell) and toasts can&rsquo;t be turned off. Financial aid updates must go by email, and by push once the student has the app.",
+ "<b>Recommendations, to confirm:</b> email is also required for <i>Case and request updates</i>, <i>Documents needed</i>, <i>Billing and payments</i> and <i>Course activity and deadlines</i>, because missing them can cost aid, a place in a course or enrollment. <i>Account and security</i> can&rsquo;t be changed at all. Text is on by default only where it&rsquo;s urgent (documents, billing, course activity, security) and the student has a verified number. News, programs and surveys are marketing: optional, and texts for them need a separate consent (TCPA), so they&rsquo;re off until the student agrees.",
+ "<b>More options (recommendations):</b> quiet hours for texts and push, 9 pm to 8 am in the student&rsquo;s time zone, with sign-in codes exempt; a copy of official email to the personal address; and a daily summary for optional emails. Reset to recommended undoes everything.",
+ "<b>Build:</b> every message in the build maps&rsquo; All communications needs a type from this list, so the sender checks the student&rsquo;s preference before sending. See the Profile and preferences section of the build map."];
 var BMNEW=["<b>14 Dec: Application Email Strategy.</b> All communications now aligns with the Application Email Strategy (20 Nov draft). Its messages are all <i>Proposed</i>, and each carries a <i>Phase</i> tag from its rollout: Phase 1 now (first email, first texts, acceptance button), Phase 2 next (three coach-availability wordings and the day 1 to 14 reminder sequence), Phase 3 with the portal build (saved-step links, acceptance opens Confirm your place). Filter by Phase above the table; the phase also goes into Copy for tickets. Here, only Bachelor&rsquo;s to graduate: the application email uses the short &ldquo;Sign in&rdquo; version (these students already have a login), and the acceptance letter&rsquo;s Confirm Your Place goes to sign-in. They get no applicant reminders. <i>Source: Jessie, 14 Dec.</i>","<b>10 Dec: loose links.</b> Buttons and links with a screen behind them now open it. Header Financial Aid and Billing, See degree progress, Pay or set up a plan and the Financial Aid page link now open their screens (Billing opens Financial Aid file P5). Everything else is marked <i>not drawn yet</i>: hover shows a dashed outline, and clicking says it&rsquo;s marked for later. Nothing was removed. Adding #ID to the address opens a screen directly.","<b>10 Dec: communication tags.</b> All communications now tags each message <i>Transactional</i> or <i>Marketing</i>, and flags urgent transactional ones as <i>Could be push later</i> (anything that goes by text, plus a few picked by hand). Filter by type above the table; the tag also goes into Copy for tickets. This is a first pass: please check the marketing ones, which need an opt-out.","<b>9 Dec: communications.</b> Every trigger now lists the messages it sends the student, by channel: in-app (the portal and its bell), push, email and SMS. <i>All communications</i>, the last section button, collects every message in this file with its trigger, recipient, sender, timing and status, filters by channel, and copies as Markdown for tickets. <i>In the wireframes</i> means a screen or note already says it is sent. <i>Proposed</i> marks a message a flow clearly needs but no screen names yet: approve or strike each one. Push needs a mobile app or browser push, so every push row is a proposal (Financial Aid called push the future state). Keep it in step: when a screen gains or loses a message, change its trigger here in the same edit. <i>Source: Jessie, 9 Dec.</i> The refund tracker&rsquo;s triggers and messages are at the end of the Home map.", "<b>4 Dec:</b> the Home and Degree Progress maps gain the triggers from the commencement and degree progress reviews: automatic commencement eligibility, the livestream for everyone, holds, schedule pending, credit rules, locks, the prerequisite sweep and default picks."].concat(NOTES.BM||[]);
 
 var cur=0, notesEl=document.getElementById("notes"), railEl=document.getElementById("rail");
@@ -3198,10 +3350,10 @@ function show(id){for(var i=0;i<SCREENS.length;i++) if(SCREENS[i].id===id) cur=i
  document.getElementById("sid").textContent=id;document.getElementById("stitle").textContent=SCREENS[cur].t;
  document.getElementById("pos").textContent=(cur+1)+" / "+SCREENS.length;
  document.getElementById("prev").disabled=cur===0;document.getElementById("next").disabled=cur===SCREENS.length-1;
- renderNotes(id); if(id==="BM"&&window.renderBM) window.renderBM(); if(id==="H1") render(); if(id.indexOf("DP")===0) dpShow(id); if(id.indexOf("SS")===0) renderSS(id); if(id.indexOf("TE")===0) renderTE(id); if(id.indexOf("CP")===0) renderCP(id);}
+ renderNotes(id); if(id==="BM"&&window.renderBM) window.renderBM(); if(id==="H1") render(); if(id.indexOf("DP")===0) dpShow(id); if(id.indexOf("SS")===0) renderSS(id); if(id.indexOf("TE")===0) renderTE(id); if(id.indexOf("CP")===0) renderCP(id); if(id.indexOf("PR")===0) renderPR(id);}
 
 document.addEventListener("click",function(e){
- var g=e.target.closest("[data-goto]"); if(g){ps.drawer=null;ps.bell=false;ps.menu=false;if(g.dataset.telvl)te.lvl=g.dataset.telvl;if(g.dataset.dprog){ds.prog=g.dataset.dprog;ds.sel=0;}show(g.dataset.goto);return;}
+ var g=e.target.closest("[data-goto]"); if(g){ps.drawer=null;ps.bell=false;ps.menu=false;ps.acct=false;if(g.dataset.telvl)te.lvl=g.dataset.telvl;if(g.dataset.dprog){ds.prog=g.dataset.dprog;ds.sel=0;}show(g.dataset.goto);return;}
  if(e.target.closest("[data-gx]")){ps.gx=!ps.gx;render();return;}
  if(e.target.closest("[data-gdx]")){ps.gdx=!ps.gdx;rerender();return;}
  if(e.target.closest("[data-gdp]")){ps.gdx=true;ds.prog="bacc";show("DP1");return;}
@@ -3213,7 +3365,8 @@ document.addEventListener("click",function(e){
  var gs=e.target.closest("[data-gset]"); if(gs){ps[gs.dataset.gset]=gs.dataset.v;renderGR(SCREENS[cur].id);return;}
  var s=e.target.closest("[data-ps]"); if(s){ps[s.dataset.ps]=s.dataset.v; if(s.dataset.ps==="app"&&s.dataset.v==="reentry")ps.lvl="bacc"; if(s.dataset.ps==="lvl"&&s.dataset.v==="grad"&&ps.app==="grad")ps.app="none"; ps.drawer=null; ps.fb=false; ps.svy=true; render(); return;}
  var vp=e.target.closest("[data-vp]"); if(vp){var m=vp.dataset.vp==="mob";document.getElementById("stageInner").className="stage-inner "+(m?"mobile":"home");vp.parentNode.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b===vp));});ps.menu=false;ps.bell=false;rerender();return;}
- if(e.target.closest("[data-pbell]")){ps.bell=!ps.bell;ps.menu=false;rerender();return;}
+ if(e.target.closest("[data-pbell]")){ps.bell=!ps.bell;ps.menu=false;ps.acct=false;rerender();return;}
+ if(e.target.closest("[data-pacct]")){ps.acct=!ps.acct;ps.bell=false;ps.menu=false;rerender();return;}
  if(e.target.closest("[data-pmenu]")){ps.menu=!ps.menu;ps.bell=false;rerender();return;}
  var d=e.target.closest("[data-pdrawer]"); if(d){ps.drawer=d.dataset.pdrawer;ps.bell=false;rerender();return;}
  if(e.target.closest("[data-pclose]")){ps.drawer=null;rerender();return;}
@@ -3227,7 +3380,7 @@ document.addEventListener("click",function(e){
  if(e.target.id==="themeBtn"){var c=document.documentElement.getAttribute("data-theme");var dk=c?c==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",dk?"light":"dark");return;}
  if(e.target.id==="menuBtn"){railEl.classList.add("open");var sc=document.createElement("div");sc.className="scrim";sc.addEventListener("click",function(){railEl.classList.remove("open");sc.remove();});document.body.appendChild(sc);return;}
 });
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(ps.drawer||ps.bell||ps.fb)){ps.drawer=null;ps.bell=false;ps.fb=false;rerender();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(ps.drawer||ps.bell||ps.fb||ps.acct)){ps.drawer=null;ps.bell=false;ps.fb=false;ps.acct=false;rerender();}});
 
 /* Loose links (10 Dec audit). data-xfile opens another Unity wireframe at a screen.
    Any other button or link with nothing behind it yet is marked "for later":
@@ -3256,7 +3409,7 @@ window.addEventListener("load",function(){var h=location.hash.slice(1);if(h&&SCR
 })();
 </script>
 <script>
-window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and returning students", "DP1": "Degree Progress: terms and registration", "DP2": "Course card: search vs. enrolled", "DP3": "Course trailer: watch and share", "DP4": "Stop out, and leaving this term", "DP5": "Choose a course (pick one)", "DP6": "Elective list (pick several)", "DP7": "Add a course to a term", "DP8": "Pace: live preview", "DP9": "Registration hold", "DP10": "What if I changed my major?", "DP11": "Degree audit: official snapshot", "TE1": "Transfer Evaluation: my evaluations", "TE2": "Transfer Evaluation: request an evaluation", "TE3": "Transfer Evaluation: estimate to official", "CP1": "Credit for Prior Learning: my portfolios", "CP2": "CPL: before you begin", "CP3": "CPL step 1: choose a course", "CP4": "CPL step 2: upload portfolio documents", "CP5": "CPL step 3: review and submit", "CP6": "CPL: submitted, then pay", "SS1": "Student Support: Accessibility and ADA Services", "SS2": "ADA: before you begin", "SS3": "ADA step 1: request details", "SS4": "ADA step 2: healthcare practitioner", "SS5": "ADA step 3: meeting with an ADA coordinator", "SS6": "ADA step 4: outcome and agreement", "GR1": "Explore grad programs", "GR2": "Start a grad application", "BM": "Build map: decisions and triggers"},sections:[
+window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and returning students", "DP1": "Degree Progress: terms and registration", "DP2": "Course card: search vs. enrolled", "DP3": "Course trailer: watch and share", "DP4": "Stop out, and leaving this term", "DP5": "Choose a course (pick one)", "DP6": "Elective list (pick several)", "DP7": "Add a course to a term", "DP8": "Pace: live preview", "DP9": "Registration hold", "DP10": "What if I changed my major?", "DP11": "Degree audit: official snapshot", "TE1": "Transfer Evaluation: my evaluations", "TE2": "Transfer Evaluation: request an evaluation", "TE3": "Transfer Evaluation: estimate to official", "CP1": "Credit for Prior Learning: my portfolios", "CP2": "CPL: before you begin", "CP3": "CPL step 1: choose a course", "CP4": "CPL step 2: upload portfolio documents", "CP5": "CPL step 3: review and submit", "CP6": "CPL: submitted, then pay", "SS1": "Student Support: Accessibility and ADA Services", "SS2": "ADA: before you begin", "SS3": "ADA step 1: request details", "SS4": "ADA step 2: healthcare practitioner", "SS5": "ADA step 3: meeting with an ADA coordinator", "SS6": "ADA step 4: outcome and agreement", "GR1": "Explore grad programs", "GR2": "Start a grad application", "PR1": "Profile: view and edit, with name pronunciation", "PR2": "Preferences: communications", "BM": "Build map: decisions and triggers"},sections:[
 {k:"GR",label:"Bachelor’s to graduate",scope:"H1, DP1, GR1, GR2 (and Financial Aid file B1)",
  tree:{seq:[{s:"H1",d:"Near graduation"},{q:"Nudge shown. What does the student do?",br:[["Not now",{end:"Quieter card in the sidebar"}],["Explore",{s:"GR1"}],["Start an application",{seq:[{s:"GR2",d:"Prefilled from the student record"},{sys:"Grad application created",d:"Home gets the application panel"},{s:"H1",d:"Your grad application panel, minimized; student can expand it"},
    {q:"Stage",br:[["Before conferral",{end:"All set; head start optional (commitment, FAFSA if a different year)"}],["Admitted after conferral",{you:"About 2 business days: commitment, and FAFSA if a different year"}],["Committed",{sys:"First grad course registered from the program sequence"}]]},
@@ -3389,6 +3542,26 @@ window.BMDATA={file:"Student Portal wireframes",ids:{"H1": "Home: current and re
   {when:"Practitioner needs more before a decision",fe:"Awaiting further documentation.",be:"New status, post-launch.",scr:["SS5"],st:"proposal"}],
  open:["Is the SS2 gate deployed, or did step 1’s checkboxes replace it?","How the decision letter reaches the student at launch. Owner: Doreen, Hannah.","Keep the practitioner Specialty field? Owner: Hannah, Doreen."]},
 
+{k:"PR",label:"Profile and preferences",scope:"PR1–PR2, account menu",
+ intro:"The account menu (the initials in the header) holds Profile, Account, Preferences, Settings and Sign out. Account and Settings aren&rsquo;t drawn yet.",
+ tree:{seq:[{you:"Opens the account menu"},{q:"Which Page?",br:[
+  ["Profile",{seq:[{s:"PR1",d:"Read-only panels, each with Edit"},{q:"What Is Changing?",br:[
+    ["Preferred name, pronouns, pronunciation, emergency contact",{end:"Saves at once"}],
+    ["Personal email or mobile",{sys:"Confirm by link or code before use"}],
+    ["Legal name, date of birth, SSN",{end:"Request to Enrollment Records with a document"}],
+    ["Program",{end:"Advisor ([[DP10]])"}]]}]}],
+  ["Preferences",{seq:[{s:"PR2",d:"Type by channel; saves as you go"},{sys:"Every message checks the student&rsquo;s choice and the required rules before it sends"}]}],
+  ["Account or Settings",{end:"Not drawn yet"}]]}]},
+ triggers:[
+  {when:"Student saves a profile panel",fe:"Toast; the panel returns to read-only.",be:"Write to the Contact: {{Contact.Preferred name}}, {{Contact.Pronouns}}, {{Contact.Pronoun visibility}}, emergency contact fields. Preferred name flows to the portal, Canvas and the Unity email display name; legal name stays on transcript, diploma and aid.",scr:["PR1"],st:"proposal",cm:[{ch:["inapp"],m:"Profile updated (toast)",by:"System",w:"On save",st:"shown"}]},
+  {when:"Student adds or changes how to say their name",fe:"Phonetic spelling for first and last name, an optional recording up to 10 seconds, played from the profile header.",be:"Store {{Contact.Name pronunciation}} (text) and the audio file. Show next to the name for instructors and advisors, and include it in the Commencement name reader list.",scr:["PR1"],st:"proposal",cm:[{ch:["inapp"],m:"Pronunciation saved (toast)",by:"System",w:"On save",st:"shown"}]},
+  {when:"Student changes their personal email or mobile",fe:"Saved, but marked Not verified until confirmed.",be:"Send a confirmation link or code; use the new value only once confirmed. Keep the old value until then.",scr:["PR1","PR2"],st:"proposal",cm:[{ch:["email"],m:"Confirm your new email address (to the new address), and a note to the old one",by:"System",w:"On save",st:"proposal"},{ch:["sms"],m:"Your Unity confirmation code",by:"System",w:"On save",st:"proposal"}]},
+  {when:"Student requests a legal name change",fe:"Change requested chip and status callout on PR1.",be:"Create a request for Enrollment Records with the document upload, as Applicant file A5. Portico doesn&rsquo;t resync names; staff update it by hand.",scr:["PR1"],st:"proposal",cm:[{ch:["inapp","email"],m:"Legal name change requested: upload your document",by:"Enrollment Records",w:"On request",st:"proposal"},{ch:["inapp","email"],m:"Your legal name is updated",by:"Enrollment Records",w:"When staff finish",st:"proposal"}]},
+  {when:"Student changes a communication preference",fe:"Switch moves; toast Preferences saved. Required switches are locked and say Required.",be:"Store one record per student, type and channel: {{Communication preference}}. Defaults apply until the student changes one.",scr:["PR2"],st:"proposal",cm:[{ch:["inapp"],m:"Preferences saved (toast)",by:"System",w:"On change",st:"shown"}]},
+  {when:"Any message is about to send",fe:"Nothing.",be:"Look up the message&rsquo;s type (every row in All communications needs one: case, documents, financial aid, billing, course, registration, graduation, security, news, programs, surveys). Send on the channels the student chose, plus the required ones: in-portal always; email for case, documents, financial aid, billing, course and security; push for financial aid once the app is installed; security on every channel. Hold texts and push during quiet hours except security codes.",scr:["PR2"],st:"proposal"},
+  {when:"Student agrees to optional texts",fe:"Consent checkbox under Text messages.",be:"Store the consent with time and wording, separate from transactional texts. STOP to any text turns off all texts except security codes, and shows here.",scr:["PR2"],st:"proposal",cm:[{ch:["sms"],ty:"marketing",m:"You&rsquo;re signed up for optional texts from Unity. Reply STOP to stop.",by:"System",w:"On consent",st:"proposal"}]},
+  {when:"Student installs the Unity app and signs in",fe:"The App push column turns on; financial aid push is locked on.",be:"Register the device for push; turn on required push types.",scr:["PR2"],st:"open"}],
+ open:["Which types are required by email beyond financial aid (recommended: case updates, documents needed, billing, course activity, security). Owner: Jessie, with Financial Aid, Bursar and Advising.","What goes on the Account and Settings pages (recommended: Account = sign-in, password, two-step verification, linked personal login, Unity Account; Settings = time zone, language, display and accessibility). Owner: Jessie.","Whether Canvas and the Commencement reader list can show the pronunciation. Owner: IT, events team.","Whether the Unity email display name can follow the preferred name. Owner: IT, Enrollment Records.","Quiet hours and the optional-text consent wording. Owner: compliance (Jordan).","Every message in All communications needs a preference type. Owner: Andrew."]},
 {k:"GV",label:"Grievance",scope:"SS1, SS7–SS10",
  tree:{"seq": [{"you": "Opens Student Support"}, {"s": "SS1", "d": "Concerns and complaints: the three levels, 60 days, policy link"}, {"s": "SS7", "d": "Sections 1–2: prefilled details, incident date, category and issue"}, {"q": "Incident more than 60 days ago?", "br": [["Yes", {"end": "Soft warning; can still send"}], ["No", {"end": "Continue"}]]}, {"s": "SS8", "d": "Sections 3–6: description (300 words), previous efforts (200), outcome (100), documents"}, {"q": "Discrimination, harassment or retaliation?", "br": [["Yes", {"end": "Levels I and II not required; outcome optional"}], ["No", {"end": "Levels I and II asked"}]]}, {"s": "SS9", "d": "Section 7: review, 8 acknowledgments, typed-name signature"}, {"sys": "Case created in the Student Success Deans queue; copy emailed"}, {"s": "SS10", "d": "Case status and messages"}, {"q": "Outcome?", "br": [["Needs more", {"end": "Student replies here, with files"}], ["Determination", {"end": "Written determination; 7-day procedural appeal"}], ["Separate procedure", {"end": "Referred to the right official"}]]}]},
  triggers:[
@@ -3580,8 +3753,8 @@ a.xref:hover{text-decoration-style:solid;}
 <script>
 /* Added by scripts/apply-design.mjs: deep links (#ID) and links between screen sets. */
 (function () {
-  var SETS = [{"title":"Applicant to Student Portal","href":"applicant-to-student.html","ids":["BM","A1","A2","A3","A4","A5","A6","B1","B2","B3","B4","B5","B6","B7","C1","C2","C3","C4","C5","C6","C7","C8","D1","D2","D3","D4","D5","D6","D7","E1","E2","E3","E4","E5","S1","S2","R1","R2","R3","R4","R5","S3"]},{"title":"Student Portal","href":"","ids":["H1","DP1","DP2","DP3","DP4","DP5","DP6","DP7","DP8","DP9","DP10","DP11","TE1","TE2","TE4","TE3","CP1","CP2","CP3","CP4","CP5","CP6","SS1","SS2","SS3","SS4","SS5","SS6","SS7","SS8","SS9","SS10","GR1","GR2","BM","TR1","TR2"]},{"title":"Financial Aid","href":"financial-aid.html","ids":["BM","A1","A2","A3","A4","A5","A6","P1","P2","P3","P4","F1","F2","F3","B1","B2","B3","P5","P6","P7","P8","P9","P10","P11","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","SA1","SA2","SA3","SA4","SA5","SA6","SA7","CA1","CA2","CA3","CA4","CA5","CA6","CA7"]}];
-  var re = new RegExp("\\b(Applicant to Student Portal|Student Portal|Financial Aid)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?|\\b(DP10|DP11|SS10|DP1|DP2|DP3|DP4|DP5|DP6|DP7|DP8|DP9|TE1|TE2|TE4|TE3|CP1|CP2|CP3|CP4|CP5|CP6|SS1|SS2|SS3|SS4|SS5|SS6|SS7|SS8|SS9|GR1|GR2|TR1|TR2|H1|BM)\\b", "g");
+  var SETS = [{"title":"Applicant to Student Portal","href":"applicant-to-student.html","ids":["BM","A1","A2","A3","A4","A5","A6","B1","B2","B3","B4","B5","B6","B7","C1","C2","C3","C4","C5","C6","C7","C8","D1","D2","D3","D4","D5","D6","D7","E1","E2","E3","E4","E5","S1","S2","R1","R2","R3","R4","R5","S3"]},{"title":"Student Portal","href":"","ids":["H1","DP1","DP2","DP3","DP4","DP5","DP6","DP7","DP8","DP9","DP10","DP11","TE1","TE2","TE4","TE3","CP1","CP2","CP3","CP4","CP5","CP6","SS1","SS2","SS3","SS4","SS5","SS6","SS7","SS8","SS9","SS10","GR1","GR2","PR1","PR2","BM","TR1","TR2"]},{"title":"Financial Aid","href":"financial-aid.html","ids":["BM","A1","A2","A3","A4","A5","A6","P1","P2","P3","P4","F1","F2","F3","B1","B2","B3","P5","P6","P7","P8","P9","P10","P11","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","SA1","SA2","SA3","SA4","SA5","SA6","SA7","CA1","CA2","CA3","CA4","CA5","CA6","CA7"]}];
+  var re = new RegExp("\\b(Applicant to Student Portal|Student Portal|Financial Aid)(\\s+(?:wireframe file|wireframes?|file))?(?:\\s*\\(?\\s*([A-Z]{1,2}[0-9]{1,2})\\b)?|\\b(DP10|DP11|SS10|DP1|DP2|DP3|DP4|DP5|DP6|DP7|DP8|DP9|TE1|TE2|TE4|TE3|CP1|CP2|CP3|CP4|CP5|CP6|SS1|SS2|SS3|SS4|SS5|SS6|SS7|SS8|SS9|GR1|GR2|PR1|PR2|TR1|TR2|H1|BM)\\b", "g");
   function code(el) { return ((el.querySelector("code") || el).textContent || "").trim(); }
   function openScreen(id) {
     var b = [].slice.call(document.querySelectorAll(".rail-item")).filter(function (x) { return code(x) === id; })[0];
