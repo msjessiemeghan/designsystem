@@ -65,7 +65,7 @@
       "date": "2026-12-14",
       "notes": [
         "Student Portal: the initials in the header open an account menu (Profile, Account, Preferences, Settings, Sign out). New Profile screen: view and edit name, pronouns, contact details and emergency contact, plus a way to add how to say your first and last name (a phonetic spelling, a short recording, or both).",
-        "Student Portal: new Communication Preferences screen. Students choose, for each type of message, whether it comes in the portal, by email, by text or by app push. In-portal notifications and toasts are always on, and financial aid always comes by email (and by push once the student has the app).",
+        "Student Portal: new Communication Preferences screen. Students choose, for each type of message, whether it comes in the portal, by email, by text or by app push. In-portal notifications and toasts are always on, and financial aid always comes by email (and by push once the student has the app). Email is always the floor: a student can get texts or push for a type only while its email is on.",
         "Nothing to update."
       ]
     },
