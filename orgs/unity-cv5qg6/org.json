@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.29",
+  "version": "0.8.30",
   "updated": "2026-12-14",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.30",
+      "date": "2026-12-14",
+      "notes": [
+        "Build maps: the preference type tag in All communications was hard to read in light and dark themes (it picked up a grey fill meant for something else). It now shows as regular text in an outline, at full contrast in both themes.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.29",
       "date": "2026-12-14",

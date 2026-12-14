@@ -3676,7 +3676,7 @@ var CSS = ''+
 '.bm-chs{display:flex;flex-wrap:wrap;gap:3px;}'+
 '.bm-ch{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line-strong);border-radius:2px;padding:0 4px;color:var(--ink-2);background:var(--paper);white-space:nowrap;}'+
 '.bm-ch.inapp{border-color:var(--ink);color:var(--ink);}.bm-ch.push{border-style:dashed;}.bm-ch.email{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);}.bm-ch.sms{background:var(--amber-soft);border-color:var(--amber);color:var(--ink);}'+
-'.bm-cmi .ty,.bm-tg{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);}.bm-tg.mk{color:var(--blue,#1d4ed8);}.bm-tg.pl{color:var(--ink-3);}.bm-tg.pt{color:var(--ink);border:1px solid var(--line-strong);border-radius:3px;padding:0 4px;text-transform:none;letter-spacing:0;font-size:10.5px;}.bm-tg.phs{color:var(--ink);font-weight:600;}'+
+'.bm-cmi .ty,.bm-tg{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);}.bm-tg.mk{color:var(--blue,#1d4ed8);}.bm-tg.pl{color:var(--ink-3);}.bm-tg.ptg{background:none;color:var(--ink);border:1px solid var(--line-strong);border-radius:3px;padding:0 4px;text-transform:none;letter-spacing:0;font-size:10.5px;}.bm-tg.phs{color:var(--ink);font-weight:600;}'+
 '.bm-cmi .pr{font-family:var(--mono);font-size:9.5px;color:var(--amber);text-transform:uppercase;letter-spacing:.05em;}'+
 '.bm-tbl td.cm{background:var(--fill);}'+
 '.bm-sec td{background:var(--fill);font-weight:600;font-size:12px;}'+
@@ -3704,7 +3704,7 @@ var chf = "all";
 function cty(c){ return c.ty==="marketing"?"marketing":"transactional"; }
 /* Could be push later: a transactional message with no push today that is urgent (it goes by text) or marked pl. */
 function cpl(c){ return cty(c)==="transactional"&&(c.ch||[]).indexOf("push")<0&&(!!c.pl||(c.ch||[]).indexOf("sms")>=0); }
-function tags(c){ return '<span class="bm-tg pt">'+ptl(c)+'</span> '+(c.ph?'<span class="bm-tg phs">Phase '+c.ph+'</span> ':'')+'<span class="bm-tg'+(cty(c)==="marketing"?' mk">Marketing':'">Transactional')+'</span>'+(cpl(c)?' <span class="bm-tg pl">&middot; Could be push later</span>':''); }
+function tags(c){ return '<span class="bm-tg ptg">'+ptl(c)+'</span> '+(c.ph?'<span class="bm-tg phs">Phase '+c.ph+'</span> ':'')+'<span class="bm-tg'+(cty(c)==="marketing"?' mk">Marketing':'">Transactional')+'</span>'+(cpl(c)?' <span class="bm-tg pl">&middot; Could be push later</span>':''); }
 var phf = "all", ptf = "all";
 /* Preference types: the rows of Student Portal PR2 (Preferences), plus Application (applicants only) and three that no preference controls. */
 var PTL = {app:"Application and getting started",case:"Case and request updates",docs:"Documents needed",fa:"Financial aid updates",bill:"Billing and payments",course:"Course activity and deadlines",reg:"Registration and degree progress",grad:"Graduation and Commencement",sec:"Account and security",news:"University news and events",opp:"Programs and opportunities",svy:"Research surveys",toast:"Toast: always on",mix:"Bell feed: each item keeps its type",staff:"Not to the student"};
