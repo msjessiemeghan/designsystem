@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.30",
+  "version": "0.8.31",
   "updated": "2026-12-14",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.31",
+      "date": "2026-12-14",
+      "notes": [
+        "Financial Aid: the Financial Aid screen (B1) now uses the simplified layout (a summary first, loan changes in their own step, reference sections collapsed). The switch between the current and simplified layouts is gone.",
+        "Nothing to update."
+      ]
+    },
     {
       "version": "0.8.30",
       "date": "2026-12-14",
