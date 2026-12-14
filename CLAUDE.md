@@ -124,6 +124,19 @@ and dark (Playwright, or `python3 -m http.server` and a browser). Then:
   and give other orgs a fallback: `var(--c-x, var(--ds-y))`.
 - Check every org's page, since the change ships to all of them.
 
+## Heading capitalization
+
+Orgs with `"headingCase": "initial-caps"` under `docs` in `org.json` (both Unity orgs) use Initial
+Caps for every heading in their wireframes and designed screens: h3-h6, panel and section titles,
+callout headings, and headings built in script from data or conditions (check the data values and
+both sides of each condition). Capitalize the first letter of each word, including short verbs and
+pronouns (Is, It, Be, Your, With, From). Keep a, an, the, and, but, or, for, nor, of, in, on, at,
+to, by, as lowercase unless first or last. Capitalize after a colon or dash and each part of a
+hyphenated word; leave acronyms, names and version tags as written (FAFSA, iPad, v5). Wireframe
+chrome (h1, rail group names, the screen title, design notes, the build map) and learner-facing
+course content (quiz and discussion questions) are exempt. The org page's Typography section
+states the rule for each org's teams.
+
 ## Wireframes -> designed screens
 
 When starting a new wireframe in Claude, use this prompt so it converts cleanly:
@@ -135,7 +148,8 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
 > hsteps / hs, details.more, opt, ackl, drop, file, dbox, pop, p-head / p-nav, icob, switcher,
 > avatar, bar-track / bar-fill). Keep layout-only CSS in your own <style> block, and use the kit's
 > variables (--ink, --paper, --line, ...) for any color. Keep the screen list in a left rail with
-> data-screen sections.
+> data-screen sections. Write every heading in Initial Caps: capitalize each word, keeping a, an,
+> the, and, but, or, for, nor, of, in, on, at, to, by and as lowercase unless first or last.
 
 1. Put the wireframe at `orgs/<slug>/screens/<name>-wireframe.html`. Best results come from
    wireframes built on `core/wireframe-kit.css` class names.

@@ -909,7 +909,7 @@ function bellPanel(){
 
 function announcement(){
  if(!ps.ann) return '';
- return '<div class="callout info" data-label="Announcement"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="display:flex;flex-direction:column;gap:4px"><h4>Offices closed 26&ndash;27 November</h4><p>Unity offices are closed for Thanksgiving. Courses keep running and deadlines don&rsquo;t move. Messages sent those days are answered on 30 November.</p></div><button class="btn--link" data-pann style="padding:0;flex:0 0 auto" aria-label="Dismiss announcement">Dismiss</button></div></div>';
+ return '<div class="callout info" data-label="Announcement"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="display:flex;flex-direction:column;gap:4px"><h4>Offices Closed 26&ndash;27 November</h4><p>Unity offices are closed for Thanksgiving. Courses keep running and deadlines don&rsquo;t move. Messages sent those days are answered on 30 November.</p></div><button class="btn--link" data-pann style="padding:0;flex:0 0 auto" aria-label="Dismiss announcement">Dismiss</button></div></div>';
 }
 
 function cmUrgent(){return ps.lvl==="near"&&ps.app!=="reentry"&&ps.cm==="start"&&ps.cmd==="near";}
@@ -927,31 +927,31 @@ function attention(){
  if(ps.who==="current"&&!GL()&&ds.st==="dflt") it.push(["you","Please review","Review the Humanities course we picked for you","We picked HUMN 215 for the term starting 5 Apr, from what most students in your program choose. Keep it, or change it.","Review my pick",' data-dchoice="DP5"']);
  else if(ps.who==="current"&&!GL()) it.push(["you","Needs your choice","Choose your Humanities course","It&rsquo;s in your plan for the term starting 5 Apr. Want to choose now, or talk it through with your advisor?","Choose a course",' data-dchoice="DP5"']);
  it.push(GL()?["you","Before 1 July","File your 2027&ndash;28 FAFSA","Your terms after June need it for your loans. About 30 minutes; most answers carry over.","File my FAFSA"]:["you","Before 1 July","File your 2027&ndash;28 FAFSA","Without it, your Pell Grant stops after June. About 30 minutes; most answers carry over.","File my FAFSA"]);}
- return '<div class="panel"><div class="panel-h"><h4>Needs your attention</h4>'+chip("you",it.length+" waiting on you")+'</div><div class="panel-b">'+
+ return '<div class="panel"><div class="panel-h"><h4>Needs Your Attention</h4>'+chip("you",it.length+" waiting on you")+'</div><div class="panel-b">'+
   it.slice(0,3).map(function(x){return '<div class="task">'+chip(x[0],x[1])+'<div class="body"><b>'+x[2]+'</b><p>'+x[3]+'</p><div class="row" style="margin-top:8px"><button class="btn'+(x[0]==="no"?" btn--pri":"")+'"'+(x[5]||'')+'>'+x[4]+'</button></div></div></div>';}).join("")+
   '<div class="row"><button class="btn--link" data-pbell style="padding:0">See everything in notifications</button></div></div></div>';
 }
 
 function currentCourses(){
  if(GL()&&ps.who!=="returning"){var w=ps.att==="items";
-  return '<section><div class="sec-h"><h3>Current course</h3><span class="eyebrow">8-week term &middot; 12 Oct &ndash; 6 Dec</span></div><div class="cgrid">'+
+  return '<section><div class="sec-h"><h3>Current Course</h3><span class="eyebrow">8-week term &middot; 12 Oct &ndash; 6 Dec</span></div><div class="cgrid">'+
   '<div class="ccard"><div class="row" style="justify-content:space-between"><span class="eyebrow">NRM 550 &middot; 3 credits</span>'+chip("done","Enrolled")+'</div>'+
   '<h4>Human Dimensions of Conservation</h4>'+
   '<div class="kv"><div><div class="k">This week</div><div>Week 4 of 8</div></div></div>'+
   '<div class="kv"><div><div class="k">Next deadline</div><div>Assignment 4 &middot; Mon 9 Nov, 3:00 AM '+PH("your time zone")+'</div></div></div>'+
   '<div class="kv"><div><div class="k">Last activity</div><div>'+(w?'8 days ago':'Yesterday')+'</div></div></div>'+
-  (w?'<div class="callout stop"><h4>2 days left to stay enrolled</h4><p>Ten days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
+  (w?'<div class="callout stop"><h4>2 Days Left to Stay Enrolled</h4><p>Ten days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
   '<button class="btn btn--pri">Open in Canvas</button></div></div></section>';}
- if(ps.who==="returning"&&HOLD()) return '<section><div class="sec-h"><h3>Welcome back</h3></div><div class="sbox"><p><b>You don&rsquo;t have a course in progress.</b> Your last course, ENV 301, ended on 8 Nov. You&rsquo;re not registered for an upcoming term, and a '+HOLD().short+' is pausing registration until it&rsquo;s resolved.</p><div class="row"><button class="btn btn--pri" data-goto="DP9">'+holdCta()+'</button><button class="btn" data-goto="DP1">See my degree progress</button></div></div></section>';
- if(ps.who==="returning") return '<section><div class="sec-h"><h3>Welcome back</h3></div><div class="sbox"><p><b>You don&rsquo;t have a course in progress.</b> Your last course, ENV 301, ended on 8 Nov. You&rsquo;re not registered for an upcoming term yet. Would you like to message your advisor about getting registered?</p><div class="row"><button class="btn btn--pri">Message my advisor</button><button class="btn" data-goto="DP1">See my degree progress</button></div></div></section>';
+ if(ps.who==="returning"&&HOLD()) return '<section><div class="sec-h"><h3>Welcome Back</h3></div><div class="sbox"><p><b>You don&rsquo;t have a course in progress.</b> Your last course, ENV 301, ended on 8 Nov. You&rsquo;re not registered for an upcoming term, and a '+HOLD().short+' is pausing registration until it&rsquo;s resolved.</p><div class="row"><button class="btn btn--pri" data-goto="DP9">'+holdCta()+'</button><button class="btn" data-goto="DP1">See my degree progress</button></div></div></section>';
+ if(ps.who==="returning") return '<section><div class="sec-h"><h3>Welcome Back</h3></div><div class="sbox"><p><b>You don&rsquo;t have a course in progress.</b> Your last course, ENV 301, ended on 8 Nov. You&rsquo;re not registered for an upcoming term yet. Would you like to message your advisor about getting registered?</p><div class="row"><button class="btn btn--pri">Message my advisor</button><button class="btn" data-goto="DP1">See my degree progress</button></div></div></section>';
  var warn = ps.att==="items";
- return '<section><div class="sec-h"><h3>Current course</h3><span class="eyebrow">Term DE5W10.05.26 &middot; 5 Oct &ndash; 8 Nov</span></div><div class="cgrid">'+
+ return '<section><div class="sec-h"><h3>Current Course</h3><span class="eyebrow">Term DE5W10.05.26 &middot; 5 Oct &ndash; 8 Nov</span></div><div class="cgrid">'+
   '<div class="ccard"><div class="row" style="justify-content:space-between"><span class="eyebrow">ENV 301 &middot; 3 credits</span>'+chip("done","Enrolled")+'</div>'+
   '<h4>Environmental Systems Analysis</h4>'+
   '<div class="kv"><div><div class="k">This week</div><div>Week 5 of 5</div></div></div>'+
   '<div class="kv"><div><div class="k">Next deadline</div><div>Final project &middot; Mon 9 Nov, 3:00 AM '+PH("your time zone")+'</div></div></div>'+
   '<div class="kv"><div><div class="k">Last activity</div><div>'+(warn?'4 days ago':'Yesterday')+'</div></div></div>'+
-  (warn?'<div class="callout stop"><h4>2 days left to stay enrolled</h4><p>Six days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
+  (warn?'<div class="callout stop"><h4>2 Days Left to Stay Enrolled</h4><p>Six days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
   '<details class="more"><summary>Things to know (1)</summary><p><b>Final project:</b> visible since day one. Submissions close at the Monday deadline.</p></details>'+
   '<details class="more"><summary>Course materials</summary><p>Digital textbook, linked in Canvas. No purchase needed.</p></details>'+
   '<button class="btn btn--pri">Open in Canvas</button></div>'+
@@ -960,8 +960,8 @@ function currentCourses(){
 
 function upcomingCourses(){
  if(ps.who==="returning") return '';
- if(GL()){setCal("grad");var PGr=PG("grad");return '<section><div class="sec-h"><h3>Next course</h3><span class="eyebrow">Jan 4 &ndash; Feb 28 &middot; 8 weeks</span></div><div class="cgrid">'+cardEnrolled(PGr.lock[0],LOCKT,{noAct:true,req:PGr.lock[1],P:"grad"})+'</div><div class="row" style="margin-top:8px"><button class="btn--link" data-goto="DP1" data-dprog="grad" style="padding:0">All terms and registration in Degree Progress</button></div></section>';}
- return '<section><div class="sec-h"><h3>Next course</h3><span class="eyebrow">Nov 16 &ndash; Dec 20 &middot; DE5W11.16.26</span></div><div class="cgrid">'+cardEnrolled("ENV305",LOCKT,{noAct:true,req:"EPF",P:"bacc"})+'</div><div class="row" style="margin-top:8px"><button class="btn--link" data-goto="DP1" style="padding:0">All terms and registration in Degree Progress</button></div></section>';
+ if(GL()){setCal("grad");var PGr=PG("grad");return '<section><div class="sec-h"><h3>Next Course</h3><span class="eyebrow">Jan 4 &ndash; Feb 28 &middot; 8 weeks</span></div><div class="cgrid">'+cardEnrolled(PGr.lock[0],LOCKT,{noAct:true,req:PGr.lock[1],P:"grad"})+'</div><div class="row" style="margin-top:8px"><button class="btn--link" data-goto="DP1" data-dprog="grad" style="padding:0">All terms and registration in Degree Progress</button></div></section>';}
+ return '<section><div class="sec-h"><h3>Next Course</h3><span class="eyebrow">Nov 16 &ndash; Dec 20 &middot; DE5W11.16.26</span></div><div class="cgrid">'+cardEnrolled("ENV305",LOCKT,{noAct:true,req:"EPF",P:"bacc"})+'</div><div class="row" style="margin-top:8px"><button class="btn--link" data-goto="DP1" style="padding:0">All terms and registration in Degree Progress</button></div></section>';
 }
 function upcomingTerms(){
  function dm(d){return d.getDate()+" "+MON[d.getMonth()];}
@@ -970,10 +970,10 @@ function upcomingTerms(){
  function pend(){return side(chip("","Schedule pending"),"We&rsquo;ll register you when it&rsquo;s out");}
  function held(){return side(chip("no",sus?"Suspended":"On hold"),sus?"Registration paused":"Changes paused");}
  function sched(T){return '<span style="color:var(--ink-3)">Not registered yet &middot; '+MONL[T.s.getMonth()]+' schedule still pending</span>';}
- if(ps.who==="returning") return '<section><div class="sec-h"><h3>Upcoming terms</h3><button class="btn" data-goto="DP1">See my plan</button></div><div class="panel"><div class="panel-b" style="gap:0">'+
+ if(ps.who==="returning") return '<section><div class="sec-h"><h3>Upcoming Terms</h3><button class="btn" data-goto="DP1">See my plan</button></div><div class="panel"><div class="panel-b" style="gap:0">'+
   ot.map(function(T){return '<div class="kv" style="align-items:center"><div><div class="k">'+dm(T.s)+' &ndash; '+dm(T.e)+' '+T.s.getFullYear()+'</div><div>'+(T.k==="sched"?sched(T):'<span style="color:var(--ink-3)">No course yet</span>')+'</div></div>'+(T.k==="sched"?pend():H?held():chip("","Not registered"))+'</div>';}).join("")+
   '<div class="row" style="padding-top:12px;justify-content:space-between">'+(H?'<span style="font-size:12.5px">A '+H.short+' is pausing registration.</span><button class="btn" data-goto="DP9">'+holdCta()+'</button>':'<span style="font-size:12.5px">Would you like to message your advisor about getting registered?</span><button class="btn">Message my advisor</button>')+'</div></div></div></section>';
- return '<section><div class="sec-h"><h3>Upcoming terms</h3><button class="btn" data-goto="DP1">See my plan</button></div>'+
+ return '<section><div class="sec-h"><h3>Upcoming Terms</h3><button class="btn" data-goto="DP1">See my plan</button></div>'+
   '<div class="panel"><div class="panel-b" style="gap:0">'+ot.map(function(T){
    var txt=T.k==="sched"?sched(T):T.items.map(function(it){return it.slot?P.reqs[it.req].n+' &middot; <b>needs your choice</b>':cd(it.c)+' '+C[it.c].t;}).join(" + ");
    return '<div class="kv" style="align-items:center"><div><div class="k">'+dm(T.s)+' &ndash; '+dm(T.e)+' '+T.s.getFullYear()+'</div><div>'+(txt||'<span style="color:var(--ink-3)">No course</span>')+'</div></div>'+
@@ -1003,13 +1003,13 @@ function sCal(){
  for(var i=0;i<first;i++) cells+='<span></span>';
  for(var d=1;d<=days;d++){var c=ev[d]==="today"?"d today":(ev[d]==="Offices closed"?"d mk off":(ev[d]?"d mk":"d"));cells+='<span class="'+c+'"'+(ev[d]&&ev[d]!=="today"?' title="'+ev[d]+'"':'')+'>'+d+'</span>';}
  var up=[["Sun 8 Nov","Term ends"],["Mon 9 Nov","ENV 305 syllabus opens"],["Mon 16 Nov","Next term starts"],["Sun 22 Nov","Add/drop ends"]];
- return '<div class="sbox" id="sec-cal"><div class="sbox-h"><h4>Academic calendar</h4><span class="row" style="gap:6px"><button class="btn--link" style="padding:0" aria-label="Previous month">&lsaquo;</button><span style="font-size:12.5px">November 2026</span><button class="btn--link" style="padding:0" aria-label="Next month">&rsaquo;</button></span></div>'+
+ return '<div class="sbox" id="sec-cal"><div class="sbox-h"><h4>Academic Calendar</h4><span class="row" style="gap:6px"><button class="btn--link" style="padding:0" aria-label="Previous month">&lsaquo;</button><span style="font-size:12.5px">November 2026</span><button class="btn--link" style="padding:0" aria-label="Next month">&rsaquo;</button></span></div>'+
   '<div class="cal">'+cells+'</div>'+
   '<div><span class="eyebrow">Coming up</span><div class="evlist">'+up.map(function(u){return '<div class="kv"><div><div class="k">'+u[0]+'</div><div>'+u[1]+'</div></div></div>';}).join("")+'</div></div>'+
   '<button class="btn--link" style="padding:0">Full academic calendar</button></div>';
 }
 function sAdv(){
- return '<div class="sbox" id="sec-adv"><div class="sbox-h"><h4>Your advisor</h4><span class="eyebrow">Student Success</span></div>'+
+ return '<div class="sbox" id="sec-adv"><div class="sbox-h"><h4>Your Advisor</h4><span class="eyebrow">Student Success</span></div>'+
   '<div class="row" style="gap:12px;flex-wrap:nowrap"><div class="avatar" style="width:48px;height:48px">photo</div><div><b>'+PH("Jane Smith")+'</b><div style="font-size:12px;color:var(--ink-3)">Student Success Advisor</div></div></div>'+
   '<div style="display:flex;flex-direction:column">'+
   '<div class="kv"><div><div class="k">Phone</div><div>'+PH("(207) 509-7240")+'</div></div></div>'+
@@ -1018,7 +1018,7 @@ function sAdv(){
 }
 function sDocs(){
  var docs=[["PDF","Academic Catalog 2025&ndash;26","Your edition &middot; pinned"],["PDF","Student Handbook","Pinned"]].concat(typeof ds!=="undefined"&&ds.audDl?[["PDF","Degree audit","You saved &middot; as of 4 Nov, 2:41 PM"]]:[]).concat([["PDF","Transfer credit evaluation","From the Registrar &middot; 14 Oct"],["PDF","Payment plan agreement","From Billing &middot; 2 Oct"],["DOCX","Resume_Alex_Sterling","You uploaded &middot; 28 Sep"]]);
- return '<div class="sbox" id="sec-docs"><div class="sbox-h"><h4>My documents</h4><button class="btn--link" style="padding:0">View all</button></div>'+
+ return '<div class="sbox" id="sec-docs"><div class="sbox-h"><h4>My Documents</h4><button class="btn--link" style="padding:0">View all</button></div>'+
   '<div>'+docs.map(function(d){return '<div class="doc"><span class="ftype">'+d[0]+'</span><span class="t"><b>'+d[1]+'</b><span>'+d[2]+'</span></span></div>';}).join("")+'</div>'+
   '<span style="font-size:11.5px;color:var(--ink-3)">'+PH("2.4 GB of 5 GB used")+'</span><button class="btn">Upload a document</button></div>';
 }
@@ -1044,7 +1044,7 @@ function strip(){
 }
 
 function siderail(){return '<aside class="p-side" aria-label="My info">'+(ps.side==="min" ? strip() : '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-pside="min" style="padding:0;font-size:12px">Minimize sidebar &raquo;</button></div>'+sideAll())+'</aside>';}
-function drawerHtml(){return ps.drawer?'<div class="dscrim" data-pclose></div><div class="drawer" role="dialog" aria-label="My info"><div class="row" style="justify-content:space-between"><h4>My profile</h4><button class="btn--link" data-pclose style="padding:0">Close</button></div>'+sProfile()+sPast()+sAdv()+sDocs()+sSettings()+sCal()+sSurvey()+'</div>':'';}
+function drawerHtml(){return ps.drawer?'<div class="dscrim" data-pclose></div><div class="drawer" role="dialog" aria-label="My info"><div class="row" style="justify-content:space-between"><h4>My Profile</h4><button class="btn--link" data-pclose style="padding:0">Close</button></div>'+sProfile()+sPast()+sAdv()+sDocs()+sSettings()+sCal()+sSurvey()+'</div>':'';}
 function drawerScroll(){if(ps.drawer){var t=document.querySelector("section:not([hidden]) #sec-"+ps.drawer)||document.getElementById("sec-"+ps.drawer); var dr=document.querySelector("section:not([hidden]) .drawer"); if(t&&dr) dr.scrollTop=t.offsetTop-dr.offsetTop-12;}}
 function rerender(){var cid=SCREENS[cur].id;if(cid.indexOf("GR")===0){renderGR(cid);return;}if(cid==="H1")render();else if(cid.indexOf("SS")===0)renderSS(cid);else if(cid.indexOf("TE")===0)renderTE(cid);else if(cid.indexOf("CP")===0)renderCP(cid);else dpShow(cid,true);}
 function render(){
@@ -1059,10 +1059,10 @@ function render(){
   '</aside></div>';
  if(ps.survey==="tab"){
   h+='<button class="fbtab" data-pfb>Feedback</button>';
-  if(ps.fb) h+='<div class="pop" style="top:auto;bottom:70px;right:44px;width:min(300px,calc(100% - 60px))"><div class="pop-h"><h4>Help improve the portal</h4><button class="btn--link" data-pfb style="padding:0">Close</button></div><div class="pop-b"><p style="font-size:12.5px;margin:8px 0">Two questions, about a minute.</p><div class="row"><button class="btn btn--pri">Take the survey</button><button class="btn">Tell us something else</button></div></div></div>';
+  if(ps.fb) h+='<div class="pop" style="top:auto;bottom:70px;right:44px;width:min(300px,calc(100% - 60px))"><div class="pop-h"><h4>Help Improve the Portal</h4><button class="btn--link" data-pfb style="padding:0">Close</button></div><div class="pop-b"><p style="font-size:12.5px;margin:8px 0">Two questions, about a minute.</p><div class="row"><button class="btn btn--pri">Take the survey</button><button class="btn">Tell us something else</button></div></div></div>';
  }
  if(ps.drawer){
-  h+='<div class="dscrim" data-pclose></div><div class="drawer" role="dialog" aria-label="My info"><div class="row" style="justify-content:space-between"><h4>My profile</h4><button class="btn--link" data-pclose style="padding:0">Close</button></div>'+sProfile()+sPast()+sAdv()+sDocs()+sSettings()+sCal()+sSurvey()+'</div>';
+  h+='<div class="dscrim" data-pclose></div><div class="drawer" role="dialog" aria-label="My info"><div class="row" style="justify-content:space-between"><h4>My Profile</h4><button class="btn--link" data-pclose style="padding:0">Close</button></div>'+sProfile()+sPast()+sAdv()+sDocs()+sSettings()+sCal()+sSurvey()+'</div>';
  }
  h+='</div>';
  document.getElementById("h1").innerHTML=h;
@@ -1131,7 +1131,7 @@ function trailerModal(){var code=ds.trc&&C[ds.trc]?ds.trc:"EVPC211",c=C[code],mo
  var post="I'm taking "+cc(code)+" "+c.t+" at Unity Environmental University. Here's a preview:";
  return '<div class="dbox" role="dialog" aria-label="Course trailer"><div class="dbox-h"><div><div class="eyebrow">Course trailer &middot; '+cc(code)+'</div><h4 style="margin-top:2px">'+c.t+'</h4></div><button class="btn--link" style="padding:0" data-dclose>Close</button></div>'+
   '<div class="dbox-b"><div class="player">'+(ds.live?'<iframe src="'+TRAILER_URL+'" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="'+cc(code)+' course trailer"></iframe>':'<div style="text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center"><span class="pb" style="width:56px;height:56px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center">'+IC.play+'</span><span style="font-family:var(--mono);font-size:10.5px;letter-spacing:.06em">KALTURA PLAYER &middot; CAPTIONS ON BY DEFAULT</span><button class="btn" style="color:var(--ink)" data-dlive>Load the real trailer</button></div>')+'</div>'+
-  '<div id="dshare" style="display:flex;flex-direction:column;gap:10px"><h4>Share this trailer</h4>'+
+  '<div id="dshare" style="display:flex;flex-direction:column;gap:10px"><h4>Share This Trailer</h4>'+
   (mob?'<div class="sheet"><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="qr" style="width:48px;height:48px">img</span><span style="font-size:12.5px"><b>'+c.t+'</b><br><span style="color:var(--ink-3)">'+PH("unity.edu/courses/evpc-211")+'</span></span></div><div class="apps"><span>Messages</span><span>Instagram</span><span>Facebook</span><span>LinkedIn</span><span>More</span></div><div class="row" style="gap:8px"><button class="btn" style="flex:1">Copy link</button><button class="btn" style="flex:1">Save video</button></div><span style="font-size:11px;color:var(--ink-3)">The phone&#39;s own share sheet. The apps shown are whatever the student has installed.</span></div>'
    :'<div class="field"><label for="dpost">Your message</label><textarea id="dpost">'+post+'</textarea><span class="hint">Edit it however you like. Only the course name and trailer are shared, nothing from your record.</span></div><div class="sharerow"><button class="btn">Copy link</button><button class="btn">Facebook</button><button class="btn">X</button><button class="btn">LinkedIn</button><button class="btn">Email</button></div>')+
   '</div></div></div>';}
@@ -1200,13 +1200,13 @@ var P0={
  bacc:{key:"bacc",name:"BS in Applied Positive Psychology and Leadership",plan:"DE5W01.12.26 ONWARD",short:"Bachelor&rsquo;s",total:120,paces:[3,4,6,7],tpys:[8,6,4],regAll:false,gpa:"3.85",ch:"HUM",el:"EL",
   groups:[["GE","General Education Core"],["EP","Environmental Professional Core"],["PC","Program Core"],["EL","General Electives"]],
   reqs:{
-   GEF:{g:"GE",ty:"fixed",n:"General Education courses",need:24},
-   HUM:{g:"GE",ty:"one",n:"A Humanities course",lab:"Humanities",need:3,opts:["HUMN203","HUMN210","HUMN215","HUMN220","HUMN230","HUMN240","HUMN250","HUMN305","HUMN310","HUMN1XX"],pick:"HUMN203",by:"you"},
-   LANG:{g:"GE",ty:"one",n:"A Language course",lab:"Language",need:3,opts:["SPAN101","FREN101","ASL101"],pick:"SPAN101",by:"you"},
-   EPF:{g:"EP",ty:"fixed",n:"Environmental Professional courses",need:17},
-   EV:{g:"EP",ty:"several",n:"2 credits of Environmental Issues",short:"Environmental Issues",lab:"Env. Issues",need:2,opts:["EVPC210","EVPC211","EVPC212","EVPC213"],list:[["EVPC210","you"],["EVPC211","you"]]},
-   PCF:{g:"PC",ty:"fixed",n:"Program Core courses",need:33},
-   EL:{g:"EL",ty:"several",n:"38 credits of General Electives",short:"General Electives",lab:"Elective",need:38,opts:["PSYC315","LEAD330","OUTR210","ECON310","SUST310","PSYC340","ARTS220","BUSN301","GEO210","BIO201L","MATH201","ARTS210"],list:[]}},
+   GEF:{g:"GE",ty:"fixed",n:"General Education Courses",need:24},
+   HUM:{g:"GE",ty:"one",n:"A Humanities Course",lab:"Humanities",need:3,opts:["HUMN203","HUMN210","HUMN215","HUMN220","HUMN230","HUMN240","HUMN250","HUMN305","HUMN310","HUMN1XX"],pick:"HUMN203",by:"you"},
+   LANG:{g:"GE",ty:"one",n:"A Language Course",lab:"Language",need:3,opts:["SPAN101","FREN101","ASL101"],pick:"SPAN101",by:"you"},
+   EPF:{g:"EP",ty:"fixed",n:"Environmental Professional Courses",need:17},
+   EV:{g:"EP",ty:"several",n:"2 Credits of Environmental Issues",short:"Environmental Issues",lab:"Env. Issues",need:2,opts:["EVPC210","EVPC211","EVPC212","EVPC213"],list:[["EVPC210","you"],["EVPC211","you"]]},
+   PCF:{g:"PC",ty:"fixed",n:"Program Core Courses",need:33},
+   EL:{g:"EL",ty:"several",n:"38 Credits of General Electives",short:"General Electives",lab:"Elective",need:38,opts:["PSYC315","LEAD330","OUTR210","ECON310","SUST310","PSYC340","ARTS220","BUSN301","GEO210","BIO201L","MATH201","ARTS210"],list:[]}},
   xc:[["ENGL101","GEF","t"],["MATH110","GEF","t"],["BIOL101","GEF","t"],["TR1","EL","t"],["TR2","EL","t"],["CPL1","EL","c"]],
   past:[[["ENGL201","GEF","A-"]],[["SOC101","GEF","B+"]],[["PSYC101","PCF","A"]],[["GEO101","GEF","B"]],[["SPAN101","LANG","A"]],[["PSYC203","PCF","A"]],[["MATH201","GEF","B+"]],[["LEAD210","PCF","A-"]],[["ETHC201","GEF","A"]],[["SUST201","EPF","B+"]],[["PSYC220","PCF","A"]],[["ARTS210","EL","A"]],[["ECON201","EL","B"]],[["PSYC230","PCF","A-"]],[["EVPC210","EV","A"],["OUTR101","EL","Pass"]],[["ENV210","EPF","B+"]]],
   cur:["ENV301","EPF"],lock:["ENV305","EPF"],
@@ -1215,10 +1215,10 @@ var P0={
  ce:{key:"ce",name:"[Career Edge program]",plan:"[plan code]",short:"Career Edge",total:90,paces:[3,4,6,7],tpys:[8,6,4],regAll:false,gpa:"3.40",ch:"HUM",el:"EL",
   groups:[["GE","General Education"],["PC","Career Core"],["EL","General Electives"]],
   reqs:{
-   GEF:{g:"GE",ty:"fixed",n:"General Education courses",need:18},
-   HUM:{g:"GE",ty:"one",n:"A Humanities course",lab:"Humanities",need:3,opts:["HUMN203","HUMN210","HUMN215","HUMN220","HUMN230","HUMN240","HUMN250","HUMN305","HUMN310","HUMN1XX"],pick:"HUMN215",by:"you"},
-   PCF:{g:"PC",ty:"fixed",n:"Career Core courses",need:45},
-   EL:{g:"EL",ty:"several",n:"24 credits of General Electives",short:"General Electives",lab:"Elective",need:24,opts:["BUSN301","PSYC315","LEAD330","ECON310","SUST310","ARTS220","ARTS210","ECON201"],list:[]}},
+   GEF:{g:"GE",ty:"fixed",n:"General Education Courses",need:18},
+   HUM:{g:"GE",ty:"one",n:"A Humanities Course",lab:"Humanities",need:3,opts:["HUMN203","HUMN210","HUMN215","HUMN220","HUMN230","HUMN240","HUMN250","HUMN305","HUMN310","HUMN1XX"],pick:"HUMN215",by:"you"},
+   PCF:{g:"PC",ty:"fixed",n:"Career Core Courses",need:45},
+   EL:{g:"EL",ty:"several",n:"24 Credits of General Electives",short:"General Electives",lab:"Elective",need:24,opts:["BUSN301","PSYC315","LEAD330","ECON310","SUST310","ARTS220","ARTS210","ECON201"],list:[]}},
   xc:[["ENGL101","GEF","t"],["MATH110","GEF","t"],["CPL2","EL","c"]],
   past:[[["COMM110","GEF","B+"]],[["CARE101","PCF","A"]],[["SOC101","GEF","B"]],[["CARE110","PCF","A-"]],[["CARE120","PCF","A"]],[["ARTS210","EL","B+"]],[["CARE130","PCF","B+"]],[["CARE140","PCF","A"]],[["ECON201","EL","B"]],[["CARE150","PCF","A-"]]],
   cur:["CARE210","PCF"],lock:["CARE220","PCF"],
@@ -1227,9 +1227,9 @@ var P0={
  grad:{key:"grad",name:"M.S. in Sustainable Natural Resource Management",plan:"[plan code]",short:"Graduate",total:30,paces:[3,6],tpys:[5],regAll:true,gpa:"3.90",ch:"METH",el:"EL",
   groups:[["PC","Program Core"],["EL","Program Electives"],["EP","Capstone"]],
   reqs:{
-   PCF:{g:"PC",ty:"fixed",n:"Core courses",need:18},
-   METH:{g:"PC",ty:"one",n:"A methods course",lab:"Methods",need:3,opts:["NRM570","NRM571","NRM572"],pick:"NRM572",by:"you"},
-   EL:{g:"EL",ty:"several",n:"6 credits of Program Electives",short:"Program Electives",lab:"Elective",need:6,opts:["NRM610","NRM620","NRM630","NRM640"],list:[]},
+   PCF:{g:"PC",ty:"fixed",n:"Core Courses",need:18},
+   METH:{g:"PC",ty:"one",n:"A Methods Course",lab:"Methods",need:3,opts:["NRM570","NRM571","NRM572"],pick:"NRM572",by:"you"},
+   EL:{g:"EL",ty:"several",n:"6 Credits of Program Electives",short:"Program Electives",lab:"Elective",need:6,opts:["NRM610","NRM620","NRM630","NRM640"],list:[]},
    CAP:{g:"EP",ty:"fixed",n:"Capstone",need:3}},
   xc:[["NRM510","PCF","c"],["NRM520","PCF","c"]],
   past:[[["NRM530","PCF","A"]],[["NRM540","PCF","A-"]]],
@@ -1275,17 +1275,17 @@ function hrs(cr){return CALK==="grad"?cr*7.5:cr*9;}
 // ---- 4 Dec (degree progress review with Hannah and Emerson): holds, schedule, locks, prerequisites, credit rules
 // Every hold type blocks self-registration (PolicyTech). One component for all of them. Names, wording and contacts are placeholders.
 var HOLDS={
- payment:{n:"Payment hold",short:"payment hold",what:"There&rsquo;s an unpaid balance from an earlier term.",steps:["Pay the balance, or set up a payment plan.","The hold lifts on its own once the payment posts, usually within "+PH("1 business day")+"."],who:"Billing",contact:PH("billing@unity.edu &middot; phone"),act:"Pay or set up a plan"},
- suspension:{n:"Academic suspension",short:"suspension",what:"Your academic progress review found your GPA or completed credits below what your program needs. Academic progress is reviewed every 4 terms.",steps:["Read your suspension letter in My Documents. It says why, and your appeal deadline.","Start your appeal. It&rsquo;s the same appeal whatever the reason, and your advisor can help you with it.","If your appeal is approved, you move to academic probation. Your advisor sets up an academic progress plan and registers you."],who:"Your advisor",contact:PH("Jane Smith &middot; (207) 509-7240"),act:"Start appeal"},
- judicial:{n:"Conduct hold",short:"conduct hold",what:"There&rsquo;s an open academic integrity or code of conduct matter on your record.",steps:["Read the letter from "+PH("Student Conduct office")+" in My Documents. It says what the matter is and what happens next.","Meet with them when they reach out. The hold lifts once the matter is resolved."],who:PH("Student Conduct office"),contact:PH("conduct@unity.edu &middot; phone"),act:"See the letter"},
- security:{n:"Account security hold",short:"security hold",what:"We noticed unusual activity on your account, so we paused changes to keep it safe.",steps:["Call the Help Desk so they can confirm it&rsquo;s you.","They lift the hold once you&rsquo;re verified."],who:"IT Help Desk",contact:PH("helpdesk@unity.edu &middot; phone"),act:"Contact the Help Desk"}};
+ payment:{n:"Payment Hold",short:"payment hold",what:"There&rsquo;s an unpaid balance from an earlier term.",steps:["Pay the balance, or set up a payment plan.","The hold lifts on its own once the payment posts, usually within "+PH("1 business day")+"."],who:"Billing",contact:PH("billing@unity.edu &middot; phone"),act:"Pay or set up a plan"},
+ suspension:{n:"Academic Suspension",short:"suspension",what:"Your academic progress review found your GPA or completed credits below what your program needs. Academic progress is reviewed every 4 terms.",steps:["Read your suspension letter in My Documents. It says why, and your appeal deadline.","Start your appeal. It&rsquo;s the same appeal whatever the reason, and your advisor can help you with it.","If your appeal is approved, you move to academic probation. Your advisor sets up an academic progress plan and registers you."],who:"Your advisor",contact:PH("Jane Smith &middot; (207) 509-7240"),act:"Start appeal"},
+ judicial:{n:"Conduct Hold",short:"conduct hold",what:"There&rsquo;s an open academic integrity or code of conduct matter on your record.",steps:["Read the letter from "+PH("Student Conduct office")+" in My Documents. It says what the matter is and what happens next.","Meet with them when they reach out. The hold lifts once the matter is resolved."],who:PH("Student Conduct office"),contact:PH("conduct@unity.edu &middot; phone"),act:"See the letter"},
+ security:{n:"Account Security Hold",short:"security hold",what:"We noticed unusual activity on your account, so we paused changes to keep it safe.",steps:["Call the Help Desk so they can confirm it&rsquo;s you.","They lift the hold once you&rsquo;re verified."],who:"IT Help Desk",contact:PH("helpdesk@unity.edu &middot; phone"),act:"Contact the Help Desk"}};
 /* 11 Dec (Doreen): Start appeal shows only before an appeal exists. In progress, denied, or approved but sitting out a term each get their own message. */
 function holdCta(){if(ps.hold!=="suspension")return "See what to do";var a=ps.appeal||"none";return a==="none"?"Start appeal":a==="progress"?"See my appeal":"See what&rsquo;s next";}
 function appealSw(){return '<span class="lbl">Appeal</span><span class="switcher">'+[["none","Not started"],["progress","In progress"],["denied","Denied"],["sitout","Approved, sitting out a term"]].map(function(o){return '<button data-dappeal="'+o[0]+'" aria-pressed="'+((ps.appeal||"none")===o[0])+'">'+o[1]+'</button>';}).join("")+'</span>';}
 function appealNote(){var a=ps.appeal||"none";if(ps.hold!=="suspension"||a==="none")return '';
- if(a==="progress")return '<div class="callout info"><h4>Your appeal is in review</h4><p>You submitted it on '+PH("date")+'. We&rsquo;ll email you a decision by '+PH("date")+'. You don&rsquo;t need to do anything else right now.</p></div>';
- if(a==="denied")return '<div class="callout stop"><h4>Your appeal wasn&rsquo;t approved</h4><p>'+PH("Reason from the appeals committee")+' You can come back after '+PH("term")+'. Your advisor can talk through your options.</p><div class="row"><button class="btn btn--pri">Talk with my advisor</button></div></div>';
- return '<div class="callout good"><h4>Your appeal was approved</h4><p>You&rsquo;ll sit out the term starting '+PH("date")+', then come back on academic probation. Your advisor sets up your academic progress plan and registers you for when you return.</p></div>';}
+ if(a==="progress")return '<div class="callout info"><h4>Your Appeal Is in Review</h4><p>You submitted it on '+PH("date")+'. We&rsquo;ll email you a decision by '+PH("date")+'. You don&rsquo;t need to do anything else right now.</p></div>';
+ if(a==="denied")return '<div class="callout stop"><h4>Your Appeal Wasn&rsquo;t Approved</h4><p>'+PH("Reason from the appeals committee")+' You can come back after '+PH("term")+'. Your advisor can talk through your options.</p><div class="row"><button class="btn btn--pri">Talk with my advisor</button></div></div>';
+ return '<div class="callout good"><h4>Your Appeal Was Approved</h4><p>You&rsquo;ll sit out the term starting '+PH("date")+', then come back on academic probation. Your advisor sets up your academic progress plan and registers you for when you return.</p></div>';}
 function HOLD(){return ps.hold&&ps.hold!=="none"?HOLDS[ps.hold]:null;}
 /* 10 Dec (Emerson, Hannah): academic progress (SAP). Reviewed every 4 terms for bachelor's and Career Edge, in 2 fixed periods for graduate programs.
    Needs a 2.0 GPA, 67% of attempted credits completed, and a program finishable within 150% of its credits. */
@@ -1301,7 +1301,7 @@ function stdSw(){return '<span class="lbl">Academic standing</span><span class="
 /* Informational only (11 Dec, Doreen): not a button. Every 4 terms for bachelor's and Career Edge; twice a year for graduate programs. */
 function sapCard(){return '<div class="tc sap" role="listitem" aria-label="Academic progress review"><span class="k">Review</span><b>Academic progress</b><span class="d">'+(ds.prog==="grad"?'Twice a year':'Every 4 terms')+' &middot; '+PH("date")+'</span></div>';}
 function holdBanner(){var H=HOLD();if(!H)return '';
- return '<div class="callout stop" data-label="Registration hold"><h4>'+H.n+': registration is paused</h4><p>'+H.what+' Until it&rsquo;s resolved, you can&rsquo;t add a course, change a pick or change your pace.</p><div class="row"><button class="btn btn--pri" data-goto="DP9">'+holdCta()+'</button><span style="font-size:12.5px">'+H.who+' &middot; '+H.contact+'</span></div></div>';}
+ return '<div class="callout stop" data-label="Registration hold"><h4>'+H.n+': Registration Is Paused</h4><p>'+H.what+' Until it&rsquo;s resolved, you can&rsquo;t add a course, change a pick or change your pace.</p><div class="row"><button class="btn btn--pri" data-goto="DP9">'+holdCta()+'</button><span style="font-size:12.5px">'+H.who+' &middot; '+H.contact+'</span></div></div>';}
 function holdNote(){return '<span style="font-size:12px;color:var(--ink-3)">A '+HOLD().short+' is pausing changes. <button class="btn--link" style="padding:0;font-size:12px" data-goto="DP9">'+holdCta()+'</button></span>';}
 function holdCallout(){return '<div class="callout stop"><p>A '+HOLD().short+' is pausing changes, so you can look but not change anything right now. <button class="btn--link" style="padding:0;font-size:12.5px" data-goto="DP9">'+holdCta()+'</button></p></div>';}
 function holdSw(){return '<span class="lbl">Registration hold</span><span class="switcher">'+[["none","None"],["payment","Payment"],["suspension","Suspension"],["judicial","Conduct"],["security","Suspicious activity"]].map(function(o){return '<button data-dhold="'+o[0]+'" aria-pressed="'+(ps.hold===o[0])+'">'+o[1]+'</button>';}).join("")+'</span>';}
@@ -1325,18 +1325,18 @@ var PRQ={ENV405:"ENV301",LEAD410:"LEAD340",PSYC490:"PSYC310",CARE240:"CARE230",C
 var FLAGS={sun:{chip:"Last offering &middot; locked"},wd:{chip:"Prerequisite needed"},tr:{chip:"Needs transfer credit"}};
 function cardFlag(code,T){if(!code)return null;if(isSun(code)&&(!T||T.k!=="cur"))return "sun";var q=PQ[ds.prog];if(!q)return null;if(ds.pq==="wd"&&code===q.wd[1])return "wd";if(ds.pq==="tr"&&code===q.tr[0])return "tr";return null;}
 function flagBlock(f,code){var q=PQ[ds.prog]||PQ.bacc;
- if(f==="sun")return '<div class="callout warn"><h4>Last time this course is offered</h4><p>'+cd(code)+' is being retired after this term, so it&rsquo;s locked in your plan and can&rsquo;t be removed or swapped here. If you need a change, <button class="btn--link" style="padding:0;font-size:12.5px">talk with your advisor</button>.</p></div>';
- if(f==="wd")return '<div class="callout warn"><h4>Prerequisite needed</h4><p>'+cd(code)+' needs '+cd(q.wd[0])+', which you withdrew from. At the end of this term we&rsquo;ll take you out of '+cd(code)+', register you for '+cd(q.wd[0])+' again, and let your advisor know. Nothing for you to do.</p></div>';
- if(f==="tr")return '<div class="callout warn"><h4>Depends on transfer credit that isn&rsquo;t official yet</h4><p>'+cd(code)+' needs '+q.tr[1]+', which is in your transfer estimate. If it doesn&rsquo;t count, we&rsquo;ll move '+cd(code)+' later and register you for something else in its place before the term starts.</p><div class="row"><button class="btn--link" style="padding:0;font-size:12.5px" data-goto="TE1">Check my transfer evaluation</button></div></div>';
+ if(f==="sun")return '<div class="callout warn"><h4>Last Time This Course Is Offered</h4><p>'+cd(code)+' is being retired after this term, so it&rsquo;s locked in your plan and can&rsquo;t be removed or swapped here. If you need a change, <button class="btn--link" style="padding:0;font-size:12.5px">talk with your advisor</button>.</p></div>';
+ if(f==="wd")return '<div class="callout warn"><h4>Prerequisite Needed</h4><p>'+cd(code)+' needs '+cd(q.wd[0])+', which you withdrew from. At the end of this term we&rsquo;ll take you out of '+cd(code)+', register you for '+cd(q.wd[0])+' again, and let your advisor know. Nothing for you to do.</p></div>';
+ if(f==="tr")return '<div class="callout warn"><h4>Depends on Transfer Credit That Isn&rsquo;t Official Yet</h4><p>'+cd(code)+' needs '+q.tr[1]+', which is in your transfer estimate. If it doesn&rsquo;t count, we&rsquo;ll move '+cd(code)+' later and register you for something else in its place before the term starts.</p><div class="row"><button class="btn--link" style="padding:0;font-size:12.5px" data-goto="TE1">Check my transfer evaluation</button></div></div>';
  return '';}
 function pqCallout(B){var q=PQ[ds.prog];if(!q||ds.pq==="none"||!ds.pq)return '';
- if(ds.pq==="wd"){var t=termOf(B,q.wd[1]);return '<div class="callout warn"><h4>You withdrew from '+cd(q.wd[0])+'</h4><p>'+cd(q.wd[1])+(t?', in the term starting '+dmd(t.s)+',':'')+' needs it. At the end of this term we&rsquo;ll take you out of '+cd(q.wd[1])+', register you for '+cd(q.wd[0])+' again, and let your advisor know.</p></div>';}
- var t2=termOf(B,q.tr[0]);return '<div class="callout warn"><h4>One course depends on transfer credit that isn&rsquo;t official yet</h4><p>'+cd(q.tr[0])+(t2?', in the term starting '+dmd(t2.s)+',':'')+' needs '+q.tr[1]+' from your transfer estimate. If it doesn&rsquo;t count, we&rsquo;ll change the plan before that term starts.</p><div class="row"><button class="btn--link" style="padding:0;font-size:12.5px" data-goto="TE1">Check my transfer evaluation</button></div></div>';}
+ if(ds.pq==="wd"){var t=termOf(B,q.wd[1]);return '<div class="callout warn"><h4>You Withdrew From '+cd(q.wd[0])+'</h4><p>'+cd(q.wd[1])+(t?', in the term starting '+dmd(t.s)+',':'')+' needs it. At the end of this term we&rsquo;ll take you out of '+cd(q.wd[1])+', register you for '+cd(q.wd[0])+' again, and let your advisor know.</p></div>';}
+ var t2=termOf(B,q.tr[0]);return '<div class="callout warn"><h4>One Course Depends on Transfer Credit That Isn&rsquo;t Official Yet</h4><p>'+cd(q.tr[0])+(t2?', in the term starting '+dmd(t2.s)+',':'')+' needs '+q.tr[1]+' from your transfer estimate. If it doesn&rsquo;t count, we&rsquo;ll change the plan before that term starts.</p><div class="row"><button class="btn--link" style="padding:0;font-size:12.5px" data-goto="TE1">Check my transfer evaluation</button></div></div>';}
 function prqRow(B){var P=PG(),pos={},bad=[];doneItems(P).concat(inProg(P)).forEach(function(x){pos[x.c]=-1;});
  B.terms.forEach(function(T){T.items.forEach(function(it){if(it.c&&!it.slot)pos[it.c]=T.i;});});
  for(var c in PRQ){var p=PRQ[c];if(pos[c]!=null&&pos[c]>=0&&(pos[p]==null||pos[p]>=pos[c]))bad.push([c,p]);}
  return ["Prerequisites",bad.length?'<b>'+bad.map(function(x){return cd(x[0])+' would come before or alongside '+cd(x[1])+', which it needs';}).join('; ')+'.</b> We&rsquo;ll flag it to your advisor before anything is registered.':'Still in order. Courses that need another course still come after it.'];}
-function stopFyi(){return '<div class="callout info"><h4>Before you stop out, here&rsquo;s what to consider</h4><p>Time away can change your financial aid, your payment plan and any VA or military benefits, and what changes is different for everyone. Your graduation date moves too (below). Not sure? Talk with your advisor before you submit.</p><div class="row"><button class="btn">Talk with my advisor</button></div><p style="font-size:12px">'+PH("A general note for now. Effects worked out for each student (return of aid, payment period, VA benefits) come later.")+'</p></div>';}
+function stopFyi(){return '<div class="callout info"><h4>Before You Stop Out, Here&rsquo;s What to Consider</h4><p>Time away can change your financial aid, your payment plan and any VA or military benefits, and what changes is different for everyone. Your graduation date moves too (below). Not sure? Talk with your advisor before you submit.</p><div class="row"><button class="btn">Talk with my advisor</button></div><p style="font-size:12px">'+PH("A general note for now. Effects worked out for each student (return of aid, payment period, VA benefits) come later.")+'</p></div>';}
 
 // ---- state
 var ds={prog:"bacc",st:"none",P:null,pace:{bacc:[3,8],ce:[3,8],grad:[3,5]},pv:null,pvFrom:null,pvLost:false,s8:"pv",sel:0,hl:null,open:{},reqMob:false,
@@ -1446,7 +1446,7 @@ function otherLearning(P){var d=doneItems(P),tr=d.filter(function(x){return x.sr
  var pend='';
  if(cx.pend){var P2=JSON.parse(JSON.stringify(P));P2.reqs.EL.need-=Math.floor(cx.pend/3)*3;var B2=build(P.key,{P:P2});
   pend='<p class="pend">+'+cx.pend+' pending in a transfer estimate. If they count, that could move graduation to <b>'+dmy(B2.grad)+'</b>.</p>';}
- return '<div class="ol"><div class="ol-h"><b>Credit from other learning</b><span class="num">'+(tr+cpl)+' credits</span></div>'+
+ return '<div class="ol"><div class="ol-h"><b>Credit From Other Learning</b><span class="num">'+(tr+cpl)+' credits</span></div>'+
   (P.key==="grad"?rC+'<p class="pend">CPL is the usual path for graduate students: work, certifications and training can count.</p>'+rT+'<p class="pend">Graduate courses rarely transfer.</p>':rT+rC)+pend+
   '<div class="row" style="gap:12px"><button class="btn--link" style="padding:0;font-size:12px" data-goto="TE1">Transfer evaluation</button><button class="btn--link" style="padding:0;font-size:12px" data-goto="CP1">Credit for Prior Learning</button></div>'+
   (P.key==="ce"?'<p class="pend">'+PH("Career Edge transfer and CPL maximums")+'</p>':'')+'</div>';}
@@ -1494,7 +1494,7 @@ function reqPanel(P,B){var L=Object.keys(P.reqs).filter(function(r){return P.req
  function rank(o){return o.needs?0:o.el?3:o.R.ty==="one"?1:2;}
  var live=L.filter(function(o){return !o.done;}).sort(function(a,b){return rank(a)-rank(b);}),done=L.filter(function(o){return o.done;}),nn=live.filter(function(o){return o.needs;}).length;
  var h='<div class="rp'+(ds.reqMob?' mopen':'')+'"><button class="reqtog" data-dreqmob aria-expanded="'+ds.reqMob+'"><b>Choices in your plan</b><span>'+(nn?nn+' need'+(nn>1?'':'s')+' you':'All set')+'</span><span class="btn--link" style="padding:0">'+(ds.reqMob?'Hide':'Show')+'</span></button><div class="rp-body">'+
-  '<div class="rp-h" style="flex-direction:column;align-items:stretch;gap:4px"><div class="row" style="justify-content:space-between"><h4>Choices in your plan</h4>'+(nn?chip("you",nn+' need'+(nn>1?'':'s')+' you'):'<span class="sub">All set</span>')+'</div><span class="sub">Your required courses are set and placed in your terms for you. These are the ones you choose.</span></div>';
+  '<div class="rp-h" style="flex-direction:column;align-items:stretch;gap:4px"><div class="row" style="justify-content:space-between"><h4>Choices in Your Plan</h4>'+(nn?chip("you",nn+' need'+(nn>1?'':'s')+' you'):'<span class="sub">All set</span>')+'</div><span class="sub">Your required courses are set and placed in your terms for you. These are the ones you choose.</span></div>';
  h+=live.map(function(o){return choiceRow(P,B,o);}).join('');
  if(done.length)h+='<div class="chdone"><span class="eyebrow">Done</span>'+done.map(function(o){var d=doneItems(P).concat(inProg(P)).filter(function(x){return x.req===o.r;});return '<div class="olr"><span>&check; '+o.R.n+'</span><span>'+d.map(function(x){return cd(x.c);}).join(', ')+'</span></div>';}).join('')+'</div>';
  h+='<div class="chfoot"><button class="btn--link" style="padding:0" data-goto="DP11">See every requirement in your degree audit &rsaquo;</button></div>';
@@ -1580,12 +1580,12 @@ function choiceAct(P,R,rid,T){var one=R.ty==="one",n=(R.opts||[]).length,el=rid=
   '<span style="font-size:12px;color:var(--ink-3)">'+(one?'Any of the '+n+' '+R.lab.toLowerCase()+' options counts.':'Swap for another course that counts toward '+R.n.replace(/^\d+ credits of /,'')+'.')+' We check prerequisites before anything changes.</span></div>';}
 function noWant(P,code,R,T){var op=ds.nowant===code;
  if(!op)return '<div class="row"><button class="btn--link nowant" data-dnowant="'+code+'" aria-expanded="false">What if I don&rsquo;t want this course?</button></div>';
- return '<div class="callout"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>'+cd(code)+' is required for your program</h4><button class="btn--link" style="padding:0" data-dnowant="'+code+'" aria-expanded="true">Close</button></div>'+
+ return '<div class="callout"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>'+cd(code)+' Is Required for Your Program</h4><button class="btn--link" style="padding:0" data-dnowant="'+code+'" aria-expanded="true">Close</button></div>'+
   '<p>Your program requires this exact course, so it can&rsquo;t be swapped for another one here. If it isn&rsquo;t working for you, there are still options:</p>'+
   '<ul style="margin:0;padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:4px"><li>Your advisor can check whether a substitution is possible, for example with transfer credit.</li>'+(ds.prog==="bacc"?'<li>See how your credits would count in a different major.</li>':'')+(T.k==="open"?'<li>Need time away? You can stop out of this term.</li>':'')+'</ul>'+
   '<div class="row"><button class="btn btn--pri">Book a meeting with my advisor</button>'+(ds.prog==="bacc"?'<button class="btn" data-goto="DP10">Compare another major</button>':'')+'</div></div>';}
 function slotCard(it,T,P){var R=P.reqs[it.req],one=R.ty==="one";
- return '<div class="crd slot"><div class="row" style="justify-content:space-between"><span class="req">'+gsq(R.g)+R.n+'</span>'+chip("you","Needs your choice")+'</div><h4>Nothing picked yet</h4>'+
+ return '<div class="crd slot"><div class="row" style="justify-content:space-between"><span class="req">'+gsq(R.g)+R.n+'</span>'+chip("you","Needs your choice")+'</div><h4>Nothing Picked Yet</h4>'+
   '<p style="font-size:12.5px">This term has room for '+(one?R.n.replace(/^A /,"a "):"a "+R.short.toLowerCase()+" course")+'. Want to choose now, or talk it through with your advisor?</p>'+
   '<div class="row"><button class="btn btn--pri" data-d'+(one?'pick':'list')+'="'+it.req+'"'+(HOLD()?' disabled':'')+'>'+(one?'Choose a course':'Add to my elective list')+'</button><button class="btn">Message my advisor</button></div>'+
   '<p style="font-size:12px;color:var(--ink-3)">You and your advisor both got a notification. You can choose until '+until(T)+'. '+PH("What happens if nothing is picked: open question")+'</p></div>';}
@@ -1593,7 +1593,7 @@ function meterAdd(n,add,mx){mx=mx||7;var h='<span class="meter" aria-label="'+(n
 function pastPanel(P){var rows=[],np=P.past.length;
  P.past.forEach(function(t,ti){var s=CALK==="grad"?addD(new Date(2026,7,3),-70*(np-1-ti)):addD(new Date(2026,7,31),-42*(np-1-ti)),T={s:s,e:addD(s,tLen())};t.forEach(function(x){rows.unshift([rng(T)+', '+s.getFullYear(),cd(x[0])+' '+C[x[0]].t,x[2],C[x[0]].cr,P.reqs[x[1]].n]);});});
  P.xc.forEach(function(x){rows.push([x[2]==="t"?"Transfer credit":"Credit for Prior Learning",(C[x[0]].lbl?C[x[0]].t:cd(x[0])+' '+C[x[0]].t),x[2]==="t"?"T":"CPL",C[x[0]].cr,P.reqs[x[1]].n]);});
- return '<div class="dterm-h"><div><div class="eyebrow">Past &middot; '+np+' terms at Unity</div><h3 style="margin-top:4px">Your record</h3></div><b style="font-size:12.5px">'+earned(P)+' credits earned</b></div>'+
+ return '<div class="dterm-h"><div><div class="eyebrow">Past &middot; '+np+' terms at Unity</div><h3 style="margin-top:4px">Your Record</h3></div><b style="font-size:12.5px">'+earned(P)+' credits earned</b></div>'+
   '<div class="scroll-x"><table><thead><tr><th>Term</th><th>Course</th><th>Grade</th><th>Credits</th><th>Requirement filled</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>';}).join("")+'</tbody></table></div>';}
 /* Credits in the term and the time they take, on one line: "3 credits / about 27 hours a week". */
 function credLine(n){return '<span class="tcred"><b>'+n+' credit'+(n===1?'':'s')+'</b> / about '+hrs(n)+' hours a week</span>';}
@@ -1609,9 +1609,9 @@ function termPanel(P,B){var sel=ds.sel,h='<div class="dterm lnk" id="dterm"><spa
  h+='<div class="dterm-h"><div><div class="eyebrow">'+(open?'Registered':T.k==="sched"?MONL[T.s.getMonth()]+' schedule pending':'Projected')+' &middot; '+tcode(T.s)+'</div><h3 style="margin-top:4px">'+rng(T)+', '+T.s.getFullYear()+'</h3></div>';
  if(!gone)h+=credLine(T.cr);
  h+='</div>';
- if(so==="pending")h+='<div class="callout info"><h4>Stop out requested &middot; waiting for approval</h4><p>Your courses stay in place until it&rsquo;s approved. We&rsquo;ll email you by '+PH("date")+'.</p><div class="row"><button class="btn" data-dsoundo>Cancel my request</button></div></div>';
- if(so==="declined")h+='<div class="callout stop"><h4>Your stop out wasn&rsquo;t approved</h4><p>'+PH("Reason from the approver")+' Your courses for this term are still in place.</p><div class="row"><button class="btn btn--pri">Talk with your advisor</button></div></div>';
- if(so==="approved")h+='<div class="callout good"><h4>You&rsquo;re stopped out for '+rng(T)+'</h4><p>You&rsquo;re not taking a course this term. Courses in your later terms may have shifted to make room; your timeline shows the new plan. Graduation is now '+dmy(B.grad)+'. Your advisor has been told.</p><div class="row"><button class="btn" data-dsoundo>Undo my stop out</button><span style="font-size:12px;color:var(--ink-3)">You can undo it until '+until(T)+'.</span></div></div>';
+ if(so==="pending")h+='<div class="callout info"><h4>Stop Out Requested &middot; Waiting for Approval</h4><p>Your courses stay in place until it&rsquo;s approved. We&rsquo;ll email you by '+PH("date")+'.</p><div class="row"><button class="btn" data-dsoundo>Cancel my request</button></div></div>';
+ if(so==="declined")h+='<div class="callout stop"><h4>Your Stop Out Wasn&rsquo;t Approved</h4><p>'+PH("Reason from the approver")+' Your courses for this term are still in place.</p><div class="row"><button class="btn btn--pri">Talk with your advisor</button></div></div>';
+ if(so==="approved")h+='<div class="callout good"><h4>You&rsquo;re Stopped Out for '+rng(T)+'</h4><p>You&rsquo;re not taking a course this term. Courses in your later terms may have shifted to make room; your timeline shows the new plan. Graduation is now '+dmy(B.grad)+'. Your advisor has been told.</p><div class="row"><button class="btn" data-dsoundo>Undo my stop out</button><span style="font-size:12px;color:var(--ink-3)">You can undo it until '+until(T)+'.</span></div></div>';
  if(gone)return h+'</div>';
  if(!so&&open&&H)h+='<div class="callout stop"><p><b style="color:var(--ink)">'+(ps.hold==="suspension"?'Registration is paused during your suspension.':'Changes are paused by a '+H.short+'.')+'</b> '+(ps.hold==="suspension"?PH("What happens to these registrations during a suspension: Registrar")+' ':'')+'<button class="btn--link" style="padding:0;font-size:12.5px" data-goto="DP9">'+holdCta()+'</button></p></div>';
  else if(!so&&al)h+='<div class="callout info"><p><b style="color:var(--ink)">Your advisor locked this term</b> as part of your academic progress plan, so the courses here stay as they are and can&rsquo;t be swapped. To change something, book a meeting with your advisor. You can still stop out of this term; your advisor is told.</p><div class="row"><button class="btn btn--pri">Book a meeting with my advisor</button></div></div>';
@@ -1620,16 +1620,16 @@ function termPanel(P,B){var sel=ds.sel,h='<div class="dterm lnk" id="dterm"><spa
  else if(!so)h+=open?'<div class="callout info"><p><b style="color:var(--ink)">You&rsquo;re registered.</b> You don&rsquo;t need to do anything. If you want to, you can change a pick, add a course or stop out until <b style="color:var(--ink)">'+until(T)+'</b>.</p></div>'
   :'<div class="callout"><p><b style="color:var(--ink)">Projected, not registered yet.</b> This is where we expect these courses to land. We register you about four terms ahead, so this can still shift. You can change your picks any time.</p></div>';
  var TT={k:open?"open":"proj",s:T.s,e:T.e};
- h+='<div class="ccards">'+T.items.map(function(it){if(it.slot)return open?slotCard(it,T,P):'<div class="crd slot"><span class="req">'+gsq(P.reqs[it.req].g)+P.reqs[it.req].n+'</span><h4>Not picked yet</h4><p style="font-size:12.5px">You&rsquo;ve got time. Pick from your list whenever you like.</p><div class="row"><button class="btn" data-d'+(P.reqs[it.req].ty==="one"?'pick':'list')+'="'+it.req+'">'+(P.reqs[it.req].ty==="one"?'Choose a course':'Add to my elective list')+'</button></div></div>';
+ h+='<div class="ccards">'+T.items.map(function(it){if(it.slot)return open?slotCard(it,T,P):'<div class="crd slot"><span class="req">'+gsq(P.reqs[it.req].g)+P.reqs[it.req].n+'</span><h4>Not Picked Yet</h4><p style="font-size:12.5px">You&rsquo;ve got time. Pick from your list whenever you like.</p><div class="row"><button class="btn" data-d'+(P.reqs[it.req].ty==="one"?'pick':'list')+'="'+it.req+'">'+(P.reqs[it.req].ty==="one"?'Choose a course':'Add to my elective list')+'</button></div></div>';
   return cardEnrolled(it.c,TT,{req:it.req,added:it.added,i:T.i,noAct:al});}).join("")+'</div>';
  if(open&&so!=="pending"){var canAdd=T.cr<maxCr(T)&&!H&&!al&&build(ds.prog,{added:addOne(T.i)}).terms.some(function(x){return x.i===T.i&&x.cr>T.cr;});
-  if(ds.prog==="grad"&&ds.fast&&ds.fast[T.i])h+='<div class="callout info"><h4>Second course requested &middot; with your advisor</h4><p>We opened a case for your advisor, who will confirm the second course with you and register it. Nothing changes until then.</p></div>';
+  if(ds.prog==="grad"&&ds.fast&&ds.fast[T.i])h+='<div class="callout info"><h4>Second Course Requested &middot; With Your Advisor</h4><p>We opened a case for your advisor, who will confirm the second course with you and register it. Nothing changes until then.</p></div>';
   h+='<div class="row" style="border-top:1px solid var(--line);padding-top:14px;justify-content:space-between"><span class="row"><button class="btn" data-dadd7="'+T.i+'"'+(canAdd&&!(ds.fast&&ds.fast[T.i])?'':' disabled')+'>'+(ds.prog==="grad"?'Request a second course':'Add a course')+'</button><button class="btn--link" data-dstop="'+T.i+'">Stop out this term</button></span><span style="font-size:12px;color:var(--ink-3)">'+(H?'A '+H.short+' is pausing changes. ':al?'Locked by your advisor. ':'')+(T.cr>=maxCr(T)?'This term is full. ':'')+creditRuleTxt()+'</span></div>';}
  return h+'</div>';}
 /* 10 Dec (Emerson): leaving the current term. Before add/drop ends it's a stop out the student can do here; after, it's a withdrawal, through the advisor. */
 function curLeave(){
- if(ds.curStop)return '<div class="callout good"><h4>You&rsquo;re stopped out of this term</h4><p>Your course is dropped with no grade. Your later terms may shift to fit it back in. Your advisor has been told.</p><div class="row"><button class="btn" data-dstopnowundo>Undo</button><span style="font-size:12px;color:var(--ink-3)">You can undo it until add/drop ends, '+PH("date")+'.</span></div></div>';
- if(ds.ad==="closed")return '<div class="callout warn"><h4>Need to leave this course?</h4><p>Add/drop ended '+PH("date")+', so leaving now is a <b style="color:var(--ink)">withdrawal</b>, not a stop out. A withdrawal shows as a W on your transcript and can change your financial aid. Your advisor walks you through it.</p><div class="row"><button class="btn btn--pri">Talk with my advisor</button><button class="btn--link" style="padding:0" data-goto="SS1">About withdrawing</button></div></div>';
+ if(ds.curStop)return '<div class="callout good"><h4>You&rsquo;re Stopped Out of This Term</h4><p>Your course is dropped with no grade. Your later terms may shift to fit it back in. Your advisor has been told.</p><div class="row"><button class="btn" data-dstopnowundo>Undo</button><span style="font-size:12px;color:var(--ink-3)">You can undo it until add/drop ends, '+PH("date")+'.</span></div></div>';
+ if(ds.ad==="closed")return '<div class="callout warn"><h4>Need to Leave This Course?</h4><p>Add/drop ended '+PH("date")+', so leaving now is a <b style="color:var(--ink)">withdrawal</b>, not a stop out. A withdrawal shows as a W on your transcript and can change your financial aid. Your advisor walks you through it.</p><div class="row"><button class="btn btn--pri">Talk with my advisor</button><button class="btn--link" style="padding:0" data-goto="SS1">About withdrawing</button></div></div>';
  return '<div class="callout info"><p><b style="color:var(--ink)">Need to stop this term?</b> Until add/drop ends on '+PH("date")+', you can stop out of it here. It won&rsquo;t count as a withdrawal.</p><div class="row"><button class="btn" data-dstopnow>Stop out of this term</button></div></div>';}
 function addOne(i){var a={},o=ds.added[ds.prog];for(var k in o)a[k]=o[k];a[i]=(a[i]||0)+1;return a;}
 
@@ -1666,12 +1666,12 @@ function stopModal(P){var i=ds.soI,n=ds.son,third=n>=3,base=build(ds.prog,{so:ds
  var rows=[["Credits this term",T?T.cr:0,0],["Graduation",dmy(base.grad),dmy(after.grad)],["Later terms","Courses in your later terms may shift to make room. Your timeline shows the new plan before you submit."],prqRow(after)];
  if(T&&T.items.some(function(it){return isSun(it.c);}))rows.push(["Last offering",cd(sunCode())+' isn&rsquo;t offered after this term. Your advisor will work out a substitute with you.']);
  var lim=ds.prog==="grad"?5:7,away='You can stop out for up to '+lim+' terms in a row'+(ds.prog==="grad"?' in a graduate program':'')+'. After that, coming back means reapplying.';
- if(n>=4)return '<div class="dbox" role="dialog" aria-label="Stop out: talk with your advisor"><div class="dbox-h"><h4>Stop out for '+(T?rng(T):'')+': set it up with your advisor</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div>'+
-  '<div class="dbox-b"><div class="callout warn"><h4>This would be your 4th stop out</h4><p>You can request 3 stop outs yourself. From the 4th, your advisor sets it up with you, so you both know what it means for your aid and your plan before anything changes.</p></div>'+
+ if(n>=4)return '<div class="dbox" role="dialog" aria-label="Stop out: talk with your advisor"><div class="dbox-h"><h4>Stop Out for '+(T?rng(T):'')+': Set It Up With Your Advisor</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div>'+
+  '<div class="dbox-b"><div class="callout warn"><h4>This Would Be Your 4th Stop Out</h4><p>You can request 3 stop outs yourself. From the 4th, your advisor sets it up with you, so you both know what it means for your aid and your plan before anything changes.</p></div>'+
   '<p style="font-size:12.5px">Here&rsquo;s what would change, so you can talk it through:</p>'+wc(rows,['<div class="wcr"><span class="k">Time away</span><span class="v">'+away+'</span></div>'])+
   '</div><div class="dbox-f"><button class="btn" data-dclose>Cancel</button><button class="btn btn--pri">Book a meeting with my advisor</button></div></div>';
  var reasons=["Work schedule","Family or caregiving","Health","Paying for school","Military duty","I need a break","Something else"];
- return '<div class="dbox" role="dialog" aria-label="Stop out"><div class="dbox-h"><h4>Stop out for '+(T?rng(T):'')+'</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+stopFyi()+
+ return '<div class="dbox" role="dialog" aria-label="Stop out"><div class="dbox-h"><h4>Stop Out for '+(T?rng(T):'')+'</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+stopFyi()+
   wc(rows,['<div class="wcr"><span class="k">When it starts</span><span class="v">As soon as you submit. No approval is needed, and your advisor is told. You can undo it until '+(T?until(T):PH("date"))+'.</span></div>','<div class="wcr"><span class="k">Time away</span><span class="v">'+away+' This is stop out '+n+' of the 3 you can request yourself.</span></div>'])+
   (T&&T.i===advLockI(base)?'<div class="callout info"><p><b style="color:var(--ink)">Your advisor locked this term</b> as part of your academic progress plan. You can still stop out. We&rsquo;ll tell your advisor so they can update your plan with you.</p></div>':'')+
   '<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px"><legend style="font-size:12.5px;font-weight:500;margin-bottom:6px">Why do you need to stop out? <span style="color:var(--stop)">Required</span></legend>'+
@@ -1685,7 +1685,7 @@ function stopModal(P){var i=ds.soI,n=ds.son,third=n>=3,base=build(ds.prog,{so:ds
 
 // ---- DP7 add a course: pulls the next requirement into this term (a one-term pace change)
 function fastModal(P){var i=ds.t7,base=build(ds.prog),T=findT(base,i);if(!T)return '';
- return '<div class="dbox" role="dialog" aria-label="Request a second course"><div class="dbox-h"><h4>Take a second course in '+rng(T)+'</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+
+ return '<div class="dbox" role="dialog" aria-label="Request a second course"><div class="dbox-h"><h4>Take a Second Course in '+rng(T)+'</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+
   '<div class="callout"><p><b style="color:var(--ink)">Going faster is optional.</b> Two courses at once can shorten your program. It doubles your weekly time, so we send it to your advisor rather than adding it straight away.</p></div>'+
   wc([["Courses this term",'1 &rarr; <b>2</b>'],["Weekly workload","about "+hrs(T.cr)+" hours","about "+hrs(T.cr+3)+" hours"],["What happens","We open a case for your advisor, who confirms the second course with you and registers it."]],[aidNote(),'<p style="font-size:12px;color:var(--ink-3)">'+PH("Graduation date after a second course: shown once the advisor confirms")+'</p>'])+
   '</div><div class="dbox-f"><button class="btn" data-dclose>Cancel</button><button class="btn btn--pri" data-dfastok>Send my request to my advisor</button></div></div>';}
@@ -1697,7 +1697,7 @@ function addModal(P){if(ds.prog==="grad")return fastModal(P);var i=ds.t7,base=bu
    wc([["Credits this term",'<span class="row" style="gap:8px">'+meterAdd(T.cr,pulled.cr,maxCr(T))+'<span class="was">'+T.cr+'</span> &rarr; <b>'+(T.cr+pulled.cr)+' of '+maxCr(T)+'</b></span>'],["Weekly workload","about "+hrs(T.cr)+" hours","about "+hrs(T.cr+pulled.cr)+" hours"],["Graduation",dmy(base.grad),dmy(after.grad)],prqRow(after)],[tier==="adv"?'<div class="callout info"><p><b style="color:var(--ink)">This takes you to '+tot+' credits.</b> Over 4 credits a term, we open a case for your advisor, who checks in with you about the workload. '+PH("Confirm: is the course added now with a check-in, or held until the advisor agrees?")+'</p></div>':'',tier==="self"?'<p style="font-size:12px;color:var(--ink-3)">4 credits or fewer: no advisor conversation needed.</p>':'',aidNote(),'<p style="font-size:12px;color:var(--ink-3)">Registered courses in locked terms won&rsquo;t move. You can remove it again until '+until(T)+'.</p>'])
   :(CR()?'<p>Nothing else fits in this term at 6 credits or fewer. More than 6 credits a term needs approval from the academic dean: talk with your advisor if you want to ask.</p>':'<p>There&rsquo;s nothing that can move into this term without going over 7 credits.</p>');
  if(HOLD())body=holdCallout()+body;
- return '<div class="dbox" role="dialog" aria-label="Add a course"><div class="dbox-h"><h4>Add a course to '+rng(T)+'</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+body+'</div>'+
+ return '<div class="dbox" role="dialog" aria-label="Add a course"><div class="dbox-h"><h4>Add a Course to '+rng(T)+'</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+body+'</div>'+
   '<div class="dbox-f"><button class="btn" data-dclose>Cancel</button><button class="btn">Talk with my advisor first</button><button class="btn btn--pri" data-daddok'+(pulled&&!HOLD()?'':' disabled')+'>'+(tier==="adv"?'Add and tell my advisor':'Add to this term')+'</button></div></div>';}
 
 // ---- option card (DP2, used in DP5 and DP6): requirement fit and eligibility lead
@@ -1753,11 +1753,11 @@ function auditData(P,B){var rows={},order=[],np=P.past.length;function add(rid,x
 var AST={done:"Completed",tr:"Transfer credit",cpl:"Credit for Prior Learning",cur:"In progress",reg:"Registered",plan:"Planned",open:"Not picked yet"};
 function aType(P,r){var R=P.reqs[r];return r===P.el?'Electives &middot; running total':R.ty==="fixed"?'Required courses':R.ty==="one"?'Choose 1':'Choose courses for '+R.need+' credits';}
 function dp11(){var P=PG(),B=build(ds.prog,{so:ds.so[ds.prog]}),A=auditData(P,B),f=ds.af||"all",stamp=PH("Wed, Nov 4, 2026 &middot; 2:41 PM ET");
- var h=dpCrumb("DEGREE AUDIT")+'<div><h3 style="font-size:20px;margin:4px 0 0">Degree audit</h3><p style="margin-top:4px;font-size:12.5px">Every requirement in your program and how each one is met, in the order you take them.</p></div>';
+ var h=dpCrumb("DEGREE AUDIT")+'<div><h3 style="font-size:20px;margin:4px 0 0">Degree Audit</h3><p style="margin-top:4px;font-size:12.5px">Every requirement in your program and how each one is met, in the order you take them.</p></div>';
  h+='<div class="snap"><div class="who"><span class="row" style="gap:8px">'+chip("done","Official")+'<b>Office of the Registrar</b></span><span class="ts">As of '+stamp+'</span></div><div class="row"><button class="btn btn--pri" data-dauditdl>Download PDF</button><button class="btn" data-dauditshare aria-expanded="'+!!ds.audSh+'">Share</button></div>'+
   '<p style="font-size:12px;color:var(--ink-3);flex-basis:100%">Each download is saved to My Documents with its date and time, so you always have a copy of what your audit said that day.</p></div>';
  if(ds.audDl)h+='<div class="callout good"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>Saved to My Documents</h4><button class="btn--link" style="padding:0" data-dauditx>Dismiss</button></div><p>Degree audit, as of '+stamp+'. It&rsquo;s also downloading now.</p></div>';
- if(ds.audSh)h+='<div class="callout info"><h4>Share this audit</h4><p>Anyone with the link sees this snapshot, as of its date and time, not later changes. The link works for 30 days. '+PH("Link length and how others verify it: Registrar")+'</p><div class="row"><button class="btn">Copy link</button><button class="btn">Email a copy</button></div></div>';
+ if(ds.audSh)h+='<div class="callout info"><h4>Share This Audit</h4><p>Anyone with the link sees this snapshot, as of its date and time, not later changes. The link works for 30 days. '+PH("Link length and how others verify it: Registrar")+'</p><div class="row"><button class="btn">Copy link</button><button class="btn">Email a copy</button></div></div>';
  var S={good:"Good standing",warning:"Academic progress warning",probation:"Academic probation",low:"GPA below 2.0"};
  h+='<div class="akv">'+[["Program",P.name],["Plan",'<span style="font-family:var(--mono);font-size:12px">'+P.plan+'</span>'],["Catalog edition",PH("2025&ndash;26")],["GPA",P.gpa],["Academic standing",S[ps.std]||S.good],["Expected graduation",dmy(B.grad)]].map(function(x){return '<div><div class="k">'+x[0]+'</div><b>'+x[1]+'</b></div>';}).join('')+'</div>';
  h+=progBar(P,B,{audit:false});
@@ -1771,21 +1771,21 @@ function dp11(){var P=PG(),B=build(ds.prog,{so:ds.so[ds.prog]}),A=auditData(P,B)
   h+='<div class="areq"><div class="areq-h"><div><span class="seq">'+(r===P.el?'LAST':'SEQ '+n)+' &middot; '+aType(P,r)+'</span><h4 style="margin:2px 0 0">'+R.n+'</h4></div><span class="row" style="gap:10px"><span style="font-size:12.5px"><b>'+Math.min(k.got,k.need)+'</b> of '+k.need+' credits complete</span>'+ch+'</span></div>'+
    (A.rows[r].length?'<div class="scroll-x"><table><thead><tr><th>Course</th><th>Credits</th><th>Status</th><th>Term</th><th>Grade</th></tr></thead><tbody>'+A.rows[r].map(function(x){
     return '<tr><td>'+(x.slot?'<span style="color:var(--ink-3)">Not picked yet</span>':'<b>'+cd(x.c)+'</b> '+(C[x.c]&&!C[x.c].lbl?C[x.c].t:''))+'</td><td>'+x.cr+'</td><td class="'+(x.st==="open"?'st-open':'')+'">'+AST[x.st]+'</td><td>'+(x.when||'&ndash;')+'</td><td>'+(x.gr||(x.st==="tr"?'T':x.st==="cpl"?'CPL':'&ndash;'))+'</td></tr>';}).join('')+'</tbody></table></div>':'<p style="padding:10px 14px;font-size:12.5px;color:var(--ink-3)">Nothing planned yet.</p>')+'</div>';});
- h+='<div class="sbox"><div class="sbox-h"><h4>Earlier snapshots</h4><span style="font-size:12px;color:var(--ink-3)">In My Documents</span></div>'+[[PH("Sep 2, 2026 &middot; 10:15 AM ET")],[PH("May 12, 2026 &middot; 4:03 PM ET")]].map(function(x){return '<div class="doc"><span class="ftype">PDF</span><span class="t"><b>Degree audit</b><span>As of '+x[0]+'</span></span></div>';}).join('')+'</div>';
+ h+='<div class="sbox"><div class="sbox-h"><h4>Earlier Snapshots</h4><span style="font-size:12px;color:var(--ink-3)">In My Documents</span></div>'+[[PH("Sep 2, 2026 &middot; 10:15 AM ET")],[PH("May 12, 2026 &middot; 4:03 PM ET")]].map(function(x){return '<div class="doc"><span class="ftype">PDF</span><span class="t"><b>Degree audit</b><span>As of '+x[0]+'</span></span></div>';}).join('')+'</div>';
  h+='<p style="font-size:12px;color:var(--ink-3)">This is your official degree audit. The Registrar uses it to confirm you&rsquo;ve met your degree requirements. If something looks wrong, contact the Registrar: '+PH("registrar@unity.edu &middot; phone")+'. '+PH("Official styling to review with the Registrar")+'</p>';
  return h;}
 function dpCrumb(t){return '<div class="eyebrow"><button class="btn--link" style="padding:0;font-size:10px;letter-spacing:.1em" data-goto="DP1">DEGREE PROGRESS</button> &rsaquo; '+t+'</div>';}
 
-function gradFlex(){return '<div class="callout info"><h4>Graduate programs follow a set sequence</h4><p>There are only a few choices to make, and most of your courses come in a fixed order. Your advisor can talk through any change with you.</p><p style="font-size:12px">'+PH("How much flexibility graduate students get: to confirm with Doreen before this is final")+'</p></div>';}
+function gradFlex(){return '<div class="callout info"><h4>Graduate Programs Follow a Set Sequence</h4><p>There are only a few choices to make, and most of your courses come in a fixed order. Your advisor can talk through any change with you.</p><p style="font-size:12px">'+PH("How much flexibility graduate students get: to confirm with Doreen before this is final")+'</p></div>';}
 // ---- DP5 pick one
 function dp5(){var P=PG(),rid=ds.r5&&P.reqs[ds.r5]?ds.r5:P.ch,R=P.reqs[rid],B=build(ds.prog),T=termOfReq(B,rid),done=reqTaken(P,rid)>=R.need;
- var h=dpCrumb(R.lab.toUpperCase())+'<div><h3 style="font-size:20px;margin:4px 0 0">'+(R.pick?'Change your '+R.lab.toLowerCase()+' pick':'Choose '+R.n.replace(/^A /,"a ").toLowerCase())+'</h3><p style="margin-top:4px;font-size:12.5px">'+gsq(R.g)+' Choose 1 &middot; '+R.need+' credits &middot; '+P.groups.filter(function(g){return g[0]===R.g;})[0][1]+(T?' &middot; in your plan for the term starting '+dmd(T.s)+' ('+(T.k==="open"?'registered':'projected')+')':'')+'</p></div>';
+ var h=dpCrumb(R.lab.toUpperCase())+'<div><h3 style="font-size:20px;margin:4px 0 0">'+(R.pick?'Change Your '+R.lab+' Pick':'Choose '+R.n.replace(/^A /,"a "))+'</h3><p style="margin-top:4px;font-size:12.5px">'+gsq(R.g)+' Choose 1 &middot; '+R.need+' credits &middot; '+P.groups.filter(function(g){return g[0]===R.g;})[0][1]+(T?' &middot; in your plan for the term starting '+dmd(T.s)+' ('+(T.k==="open"?'registered':'projected')+')':'')+'</p></div>';
  h+=qBar(rid);
  if(done)return h+'<div class="callout good"><p>You&rsquo;ve already done this requirement. Nothing to choose.</p></div>';
- if(ds.saved5)h+='<div class="callout good"><h4>Saved. '+cd(ds.saved5)+' is your pick.</h4><p>'+(T?'It&rsquo;s in the term starting '+dmd(T.s)+'.':'')+' You can change it until that term locks.</p>'+qNav(rid,true)+'</div>';
- else if(!R.pick)h+='<div class="callout warn"><h4>Needs your choice</h4><p>'+(T?'It&rsquo;s in your plan for the term starting '+dmd(T.s)+'. ':'')+'Want to choose now, or talk it through with your advisor?</p><div class="row"><button class="btn">Message my advisor</button></div></div>';
- if(!ds.saved5&&R.by==="dflt"&&R.pick)h+='<div class="callout warn"><h4>We picked '+cd(R.pick)+' for you</h4><p>It&rsquo;s what most students in your program choose. Keep it, or pick another below.</p><div class="row"><button class="btn btn--pri" data-dkeep="'+rid+'">Keep this pick</button><button class="btn">Message my advisor</button></div><p style="font-size:12px">'+PH("Defaults come from past enrollments in the program; where two choices are common, Advising picks the default (4 Dec)")+'</p></div>';
- if(isSun(R.pick))h+='<div class="callout warn"><h4>Your pick is locked</h4><p>'+cd(R.pick)+' is offered for the last time in the term it&rsquo;s in, so it stays in your plan. To change it, talk with your advisor.</p></div>';
+ if(ds.saved5)h+='<div class="callout good"><h4>Saved. '+cd(ds.saved5)+' Is Your Pick.</h4><p>'+(T?'It&rsquo;s in the term starting '+dmd(T.s)+'.':'')+' You can change it until that term locks.</p>'+qNav(rid,true)+'</div>';
+ else if(!R.pick)h+='<div class="callout warn"><h4>Needs Your Choice</h4><p>'+(T?'It&rsquo;s in your plan for the term starting '+dmd(T.s)+'. ':'')+'Want to choose now, or talk it through with your advisor?</p><div class="row"><button class="btn">Message my advisor</button></div></div>';
+ if(!ds.saved5&&R.by==="dflt"&&R.pick)h+='<div class="callout warn"><h4>We Picked '+cd(R.pick)+' for You</h4><p>It&rsquo;s what most students in your program choose. Keep it, or pick another below.</p><div class="row"><button class="btn btn--pri" data-dkeep="'+rid+'">Keep this pick</button><button class="btn">Message my advisor</button></div><p style="font-size:12px">'+PH("Defaults come from past enrollments in the program; where two choices are common, Advising picks the default (4 Dec)")+'</p></div>';
+ if(isSun(R.pick))h+='<div class="callout warn"><h4>Your Pick Is Locked</h4><p>'+cd(R.pick)+' is offered for the last time in the term it&rsquo;s in, so it stays in your plan. To change it, talk with your advisor.</p></div>';
  if(HOLD())h+=holdCallout();
  if(ps.std==="probation")h+=probNote();
  if(ds.prog==="grad")h+=gradFlex();
@@ -1806,18 +1806,18 @@ function dp6(){var P=PG(),rid=ds.r6&&P.reqs[ds.r6]&&P.reqs[ds.r6].ty==="several"
  var rem=R.need-tk,acc=0,prim=[],bk=[];R.list.forEach(function(l,j){if(isTaken(P,l[0]))return;if(acc<rem){prim.push([l,j]);acc+=C[l[0]].cr;}else bk.push([l,j]);});
  var picked=tk+Math.min(acc,rem),more=Math.ceil(Math.max(0,R.need-picked)/3),ot=openTerms(B).slice(0,4),nd=null;
  B.terms.forEach(function(T){T.items.forEach(function(it){if(!nd&&it.slot&&it.req===rid)nd=T;});});
- var h=dpCrumb(R.short.toUpperCase())+'<div><h3 style="font-size:20px;margin:4px 0 0">'+R.short+' &middot; '+picked+' of '+R.need+' credits picked'+(more?' &middot; about '+more+' more course'+(more>1?'s':''):'')+'</h3><p style="margin-top:4px;font-size:12.5px">'+gsq(R.g)+' Choose several. We register you for these in order, as slots open in your plan. Graduating <b>'+dmy(B.grad)+'</b>.</p></div>';
+ var h=dpCrumb(R.short.toUpperCase())+'<div><h3 style="font-size:20px;margin:4px 0 0">'+R.short+' &middot; '+picked+' of '+R.need+' Credits Picked'+(more?' &middot; About '+more+' More Course'+(more>1?'s':''):'')+'</h3><p style="margin-top:4px;font-size:12.5px">'+gsq(R.g)+' Choose several. We register you for these in order, as slots open in your plan. Graduating <b>'+dmy(B.grad)+'</b>.</p></div>';
  var empty=!R.list.filter(function(l){return !isTaken(P,l[0]);}).length;
- if(ds.st6==="needs"&&nd)h+='<div class="callout warn"><h4>Needs your choice</h4><p>Your '+R.short.toLowerCase()+' slot in the term starting '+dmd(nd.s)+' has nothing picked. Want to choose now, or talk it through with your advisor?</p><div class="row"><button class="btn">Message my advisor</button></div><p style="font-size:12px">'+PH("How far ahead we notify, and any fallback pick: open question")+'</p></div>';
+ if(ds.st6==="needs"&&nd)h+='<div class="callout warn"><h4>Needs Your Choice</h4><p>Your '+R.short.toLowerCase()+' slot in the term starting '+dmd(nd.s)+' has nothing picked. Want to choose now, or talk it through with your advisor?</p><div class="row"><button class="btn">Message my advisor</button></div><p style="font-size:12px">'+PH("How far ahead we notify, and any fallback pick: open question")+'</p></div>';
  h+=qBar(rid);
  if(ds.prog==="grad")h+=gradFlex();
  if(HOLD())h+=holdCallout();
  if(ps.std==="probation")h+=probNote();
- if(R.list.some(function(l){return l[1]==="dflt";}))h+='<div class="callout warn"><h4>We started your list for you</h4><p>These are the courses students in your program usually take, in a typical order. Please review it: reorder, remove or add courses. Your advisor sees the same list.</p><div class="row"><button class="btn btn--pri" data-d6ok>Looks good</button><button class="btn">Talk it through with my advisor</button></div><p style="font-size:12px">'+PH("Defaults come from past enrollments in the program; where two choices are common, Advising picks the default (4 Dec)")+'</p></div>';
+ if(R.list.some(function(l){return l[1]==="dflt";}))h+='<div class="callout warn"><h4>We Started Your List for You</h4><p>These are the courses students in your program usually take, in a typical order. Please review it: reorder, remove or add courses. Your advisor sees the same list.</p><div class="row"><button class="btn btn--pri" data-d6ok>Looks good</button><button class="btn">Talk it through with my advisor</button></div><p style="font-size:12px">'+PH("Defaults come from past enrollments in the program; where two choices are common, Advising picks the default (4 Dec)")+'</p></div>';
  var advL=R.list.filter(function(l){return l[1]==="adv"&&!isTaken(P,l[0]);})[0];
- h+='<div class="wl"><div class="stack" style="gap:8px"><div class="row" style="justify-content:space-between"><h4>My list</h4><span style="font-size:12px;color:var(--ink-3)">You and your advisor fill this in together</span></div>'+
+ h+='<div class="wl"><div class="stack" style="gap:8px"><div class="row" style="justify-content:space-between"><h4>My List</h4><span style="font-size:12px;color:var(--ink-3)">You and your advisor fill this in together</span></div>'+
   (advL?'<p style="font-size:12px;color:var(--ink-2)"><b style="color:var(--ink)">Your advisor added '+cd(advL[0])+'</b> &middot; '+PH("today, 10:42")+'. Changes either of you make show for both of you right away.</p>':'');
- if(empty&&ds.st6!=="needs")h+='<div class="callout"><h4>Start your list</h4><p>Pick courses you&rsquo;d like for your '+R.need+' credits, in the order you&rsquo;d like them. We take the first one that&rsquo;s offered each time a slot opens. You can change the order any time.</p><div class="row"><button class="btn btn--pri" data-d6focus>Browse courses</button><button class="btn">Talk it through with my advisor</button></div></div>';
+ if(empty&&ds.st6!=="needs")h+='<div class="callout"><h4>Start Your List</h4><p>Pick courses you&rsquo;d like for your '+R.need+' credits, in the order you&rsquo;d like them. We take the first one that&rsquo;s offered each time a slot opens. You can change the order any time.</p><div class="row"><button class="btn btn--pri" data-d6focus>Browse courses</button><button class="btn">Talk it through with my advisor</button></div></div>';
  if(taken.length)h+='<div class="wdiv">Taken &middot; '+tk+' credits</div>'+taken.map(function(x){return '<div class="wrow taken"><span class="handle" aria-hidden="true"></span><span class="wt"><b>'+cd(x.c)+'</b> '+C[x.c].t+'<span class="wm">'+x.cr+' cr &middot; '+(x.k==="cur"?'In progress':x.k==="lock"?'Registered':'Taken')+'</span></span><span></span></div>';}).join("");
  function wrow(p,kind){var l=p[0],j=p[1],T=termOf(B,l[0]),inH=T&&ot.indexOf(T)>=0;
   return '<div class="wrow'+(kind==="bk"?' bk':'')+'" draggable="true" data-wi="'+j+'"><span class="handle" aria-hidden="true">&#8942;&#8942;</span><span class="wt"><b>'+cd(l[0])+'</b> '+C[l[0]].t+'<span class="wm">'+C[l[0]].cr+' cr &middot; '+(kind==="bk"?'Backup':inH?'Term starting '+dmd(T.s):T?'Later':'Later')+'</span></span>'+
@@ -1829,7 +1829,7 @@ function dp6(){var P=PG(),rid=ds.r6&&P.reqs[ds.r6]&&P.reqs[ds.r6].ty==="several"
  // browse
  var SUB={psy:["PSYC"],lead:["LEAD","BUSN","CARE"],env:["SUST","GEO","OUTR","BIO","EVPC","ENV","NRM"],hum:["ARTS","HUMN","ECON","MATH"]};
  var q=ds.q6.toLowerCase(),res=R.opts.filter(function(x){var pre=(/^[A-Z]+/.exec(x)||[""])[0];return (!q||(cd(x)+" "+C[x].t).toLowerCase().indexOf(q)>=0)&&(ds.sub6==="any"||SUB[ds.sub6].indexOf(pre)>=0)&&(ds.lv6==="any"||lvl(x)>=300)&&kfOk(x,ds.kf6);});
- h+='<div class="stack" style="gap:10px" id="d6browse"><h4>Browse courses</h4><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="field"><label for="d6q">Course code or name</label><input id="d6q" value="'+ds.q6+'" placeholder="For example, PSYC or coaching"></div>'+
+ h+='<div class="stack" style="gap:10px" id="d6browse"><h4>Browse Courses</h4><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="field"><label for="d6q">Course code or name</label><input id="d6q" value="'+ds.q6+'" placeholder="For example, PSYC or coaching"></div>'+
   '<div class="field"><label for="d6s">Subject</label><select id="d6s">'+[["any","Any subject"],["psy","Psychology"],["lead","Leadership and business"],["env","Environment"],["hum","Arts and humanities"]].map(function(o){return '<option value="'+o[0]+'"'+(ds.sub6===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select></div>'+
   '<div class="field"><label for="d6l">Level</label><select id="d6l"><option value="any"'+(ds.lv6==="any"?' selected':'')+'>Any level</option><option value="300"'+(ds.lv6==="300"?' selected':'')+'>300-level and up</option></select></div>'+
   '<div class="field"><label for="d6k">Things You Should Know</label>'+kfSel("d6k",ds.kf6)+'</div></div>'+
@@ -1845,7 +1845,7 @@ function dp2(){var P=PG("bacc"),B=build("bacc"),x=ds.anat,c=C[x];
  var en=cardEnrolled(x,TT,{req:x==="EVPC211"?"EV":x==="HUMN215"?"HUM":null,P:"bacc",state:ds.enSt});
  if(x!=="EVPC211"&&x!=="HUMN215")en=en.replace('<div style="font-size:12px;color:var(--ink-3)">'+reqLine(c)+'</div>','<div style="font-size:12px;color:var(--ink-3)"><span class="req">'+gsq("PC")+'Fulfills Program Core</span> &middot; fixed, no actions</div>');
  return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+sw2("Course","anat",[["EVPC211","EVPC 211 &middot; trailer"],["HUMN215","HUMN 215 &middot; choice"],["ENV401","ENV 401 &middot; materials list"],["ENV401L","ENV 401L &middot; Labster"]])+sw2("Option card in","cardIn",[["one","Pick one"],["several","Pick several"],["taken","Already taken"]])+sw2("On my term","enSt",[["auto","Normal"],["sun","Last offering, locked"],["wd","Prerequisite needed"],["tr","Needs pending transfer credit"]])+'</div>'+
-  '<div class="wf"><div class="eyebrow">One card, two jobs</div><h3>The same course as an option and on the student&rsquo;s term</h3><p>Same order of parts, so the student recognises the course when it moves from a choice into their term. What leads changes.</p>'+
+  '<div class="wf"><div class="eyebrow">One card, two jobs</div><h3>The Same Course as an Option and on the Student&rsquo;s Term</h3><p>Same order of parts, so the student recognises the course when it moves from a choice into their term. What leads changes.</p>'+
   '<div class="anat"><div class="stack" style="gap:10px"><div class="eyebrow">Option card &middot; does it fit my degree? (DP5, DP6)</div>'+opt+'</div><div class="stack" style="gap:10px"><div class="eyebrow">On my term &middot; am I ready?</div>'+en+'</div></div>'+
   '<div class="scroll-x"><table><thead><tr><th>Part</th><th>Option card</th><th>On my term</th></tr></thead><tbody>'+
   '<tr><td>Requirement</td><td><b>Leads.</b> Which requirement it fills, and credits still to pick there.</td><td>One quiet line at the bottom.</td></tr>'+
@@ -1893,7 +1893,7 @@ function dpRender(id,scroll){var host=document.getElementById(id.toLowerCase());
  placeModal(host,!scroll);
  var nb=host.querySelector('.dbox');if(!scroll&&nb&&oTop!=null){var dy=nb.getBoundingClientRect().top-oTop;if(Math.abs(dy)>2){var sp=nb.parentElement;while(sp&&sp!==document.body&&!(sp.scrollHeight>sp.clientHeight&&/(auto|scroll)/.test(getComputedStyle(sp).overflowY)))sp=sp.parentElement;(sp&&sp!==document.body?sp:window).scrollBy(0,dy);}}}
 function stopNowModal(P){var ip=inProg(P),c=C[ip[0].c];
- return '<div class="dbox" role="dialog" aria-label="Stop out of this term"><div class="dbox-h"><h4>Stop out of this term ('+rng(CURT)+')</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+stopFyi()+
+ return '<div class="dbox" role="dialog" aria-label="Stop out of this term"><div class="dbox-h"><h4>Stop Out of This Term ('+rng(CURT)+')</h4><button class="btn--link" style="padding:0" data-dclose>Close</button></div><div class="dbox-b">'+stopFyi()+
   wc([["Credits this term",c.cr,0],["Your course",cd(ip[0].c)+' is dropped with no grade, and moves to a later term.'],["Graduation",PH("current date"),PH("new date")],["When it starts","As soon as you submit. Add/drop ends "+PH("date")+"; until then you can undo it."]])+
   '</div><div class="dbox-f"><button class="btn" data-dclose>Cancel</button><button class="btn btn--pri" data-dstopnowok>Stop out of this term</button></div></div>';}
 function presetDP4(){var k=ds.prog,fm=ds.soOut==="form";ds.soI=1;ds.soStep="form";ds.curStop=false;
@@ -1906,7 +1906,7 @@ function presetDP8(){var k=ds.prog,P=PG();ds.pvFrom="DP8";ds.flash=null;ds.paceO
  if(ds.s8==="applied"){ds.pace[k]=[3,8];ds.pv=[6,8];applyPace();}
  if(ds.s8==="left"){ds.pace[k]=[3,8];ds.pv=null;ds.pvLost=true;ds.paceFlash=null;}}
 function applyPace(){var k=ds.prog,base=build(k,{so:ds.so[k]}),pv=build(k,{pace:ds.pv});ds.pace[k]=ds.pv;ds.pv=null;ds.pvLost=false;
- ds.paceFlash='<div class="callout good"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>Your new pace is applied: '+paceTxt(ds.pace[k])+(ds.pace[k][0]%3?', on average':'')+'.</h4><p>We updated your registrations in your '+(PG().regAll?'program':'next 4 terms')+'. Graduation moved from '+dmy(base.grad)+' to '+dmy(pv.grad)+'. '+(CR()&&ds.pace[k][0]<=4?'No advisor conversation needed at '+ds.pace[k][0]+' credits a term.':'We opened a case for your advisor, who will reach out about the change.')+'</p></div>';ds.paceFlash=ds.paceFlash.replace('</h4>','</h4><button class="btn--link" style="padding:0" data-dpfx>Dismiss</button></div>');}
+ ds.paceFlash='<div class="callout good"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><h4>Your New Pace Is Applied: '+paceTxt(ds.pace[k])+(ds.pace[k][0]%3?', on Average':'')+'.</h4><p>We updated your registrations in your '+(PG().regAll?'program':'next 4 terms')+'. Graduation moved from '+dmy(base.grad)+' to '+dmy(pv.grad)+'. '+(CR()&&ds.pace[k][0]<=4?'No advisor conversation needed at '+ds.pace[k][0]+' credits a term.':'We opened a case for your advisor, who will reach out about the change.')+'</p></div>';ds.paceFlash=ds.paceFlash.replace('</h4>','</h4><button class="btn--link" style="padding:0" data-dpfx>Dismiss</button></div>');}
 function dpShow(id,keep){
  if(!keep&&!ds.nav){
   if(ds.pv&&ds.pvFrom&&ds.pvFrom!==id){ds.pv=null;ds.pvLost=true;}
@@ -1965,18 +1965,18 @@ document.addEventListener("click",function(e){var b,id=dpCur();
  if(e.target.closest("[data-dauditshare]")){ds.audSh=!ds.audSh;dpRender(id);return;}
  if(b=e.target.closest("[data-dappeal]")){ps.appeal=b.dataset.dappeal;dpRender(id);return;}
  if(b=e.target.closest("[data-dstd]")){ps.std=b.dataset.dstd;dpRender(id);return;}
- if(b=e.target.closest("[data-dkeep]")){var rk=b.dataset.dkeep;P.reqs[rk].by="you";if(ds.st==="dflt")ds.st="none";if(id==="DP5")ds.saved5=P.reqs[rk].pick;else ds.flash='<div class="callout good"><h4>Kept. '+cd(P.reqs[rk].pick)+' is your pick.</h4><p>You can still change it until its term locks.</p></div>';dpRender(id);return;}
+ if(b=e.target.closest("[data-dkeep]")){var rk=b.dataset.dkeep;P.reqs[rk].by="you";if(ds.st==="dflt")ds.st="none";if(id==="DP5")ds.saved5=P.reqs[rk].pick;else ds.flash='<div class="callout good"><h4>Kept. '+cd(P.reqs[rk].pick)+' Is Your Pick.</h4><p>You can still change it until its term locks.</p></div>';dpRender(id);return;}
  if(b=e.target.closest("[data-dpick]")){if(id!=="DP5"&&id!=="DP6"){ds.qFrom=ds.sel;ds.q=null;}ds.r5=b.dataset.dpick;ds.p5=null;ds.saved5=null;ds.modal=null;go("DP5");return;}
  if(b=e.target.closest("[data-dlist]")){if(id!=="DP5"&&id!=="DP6"){ds.qFrom=ds.sel;ds.q=null;}ds.r6=b.dataset.dlist;ds.modal=null;go("DP6");return;}
  if(e.target.closest("[data-dqstart]")){var Bq=build(ds.prog);ds.q=choiceQ(Bq);var nq=needItem(Bq);ds.qFrom=nq?nq.T.i:ds.sel;if(ds.q.length)qOpen(ds.q[0]);return;}
  if(e.target.closest("[data-dqnext]")){var cr=id==="DP5"?ds.r5:ds.r6,qi=ds.q?ds.q.indexOf(cr):-1;if(qi>=0&&ds.q[qi+1])qOpen(ds.q[qi+1]);return;}
  if(e.target.closest("[data-dback]")){var wasQ=!!ds.q;ds.q=null;ds.saved5=null;ds.p5=null;if(ds.qFrom!=null)ds.sel=ds.qFrom;
-  ds.flash=wasQ?'<div class="callout good"><h4>Your choices are saved.</h4><p>They&rsquo;re in your plan below. You can change them until each term locks.</p></div>':null;
+  ds.flash=wasQ?'<div class="callout good"><h4>Your Choices Are Saved.</h4><p>They&rsquo;re in your plan below. You can change them until each term locks.</p></div>':null;
   if(wasQ&&(ds.st==="multi"||ds.st==="choice"))ds.st="none";go("DP1");return;}
  if(b=e.target.closest("[data-dadd7]")){ds.t7=+b.dataset.dadd7;ds.modal="add";if(id==="DP7")ds.s7="before";dpRender(id,true);return;}
  if(e.target.closest("[data-dfastok]")){ds.fast=ds.fast||{};ds.fast[ds.t7]=true;ds.modal=null;ds.sel=ds.t7;dpRender(id);return;}
  if(e.target.closest("[data-daddok]")){var a=ds.added[ds.prog],before=build(ds.prog);a[ds.t7]=(a[ds.t7]||0)+1;var aft=build(ds.prog);ds.modal=null;ds.sel=ds.t7;if(id==="DP7")ds.s7="after";
-  ds.flash='<div class="callout good"><h4>Added to this term.</h4><p>Graduation moved from '+dmy(before.grad)+' to '+dmy(aft.grad)+'. '+addMsg(findT(aft,ds.t7))+' You can remove it until '+until(findT(aft,ds.t7))+'.</p></div>';dpRender(id);return;}
+  ds.flash='<div class="callout good"><h4>Added to This Term.</h4><p>Graduation moved from '+dmy(before.grad)+' to '+dmy(aft.grad)+'. '+addMsg(findT(aft,ds.t7))+' You can remove it until '+until(findT(aft,ds.t7))+'.</p></div>';dpRender(id);return;}
  if(b=e.target.closest("[data-dremadd]")){var a2=ds.added[ds.prog],i2=+b.dataset.dremadd;a2[i2]=Math.max(0,(a2[i2]||0)-1);ds.flash=null;if(id==="DP7")ds.s7="before";dpRender(id);return;}
  if(b=e.target.closest("[data-dtr]")){ds.trc=b.dataset.dtr;ds.modal="trailer";ds.live=false;var foc=b.hasAttribute("data-dsharefocus");if(id==="DP2"){ds.nav=true;show("DP3");ds.modal="trailer";ds.trc=b.dataset.dtr;dpRender("DP3",true);return;}dpRender(id,true);if(foc){var sh=document.getElementById("dshare");if(sh)sh.scrollIntoView({block:"center"});}return;}
  if(e.target.closest("[data-dlive]")){ds.live=true;dpRender(id);return;}
@@ -2148,7 +2148,7 @@ function majorCard(){if(ds.prog!=="bacc")return '';var P=PG(),e=earned(P),why;
  if(ds.pq==="wd"||ps.std==="low"||ps.std==="warning")why='If a required course isn&rsquo;t working out, see how your credits would count in a program that fits you better. Talk it through with your advisor too.';
  else if(e>=70)why='You&rsquo;re '+e+' credits in. See which programs would use the most of what you&rsquo;ve already earned.';
  else why='See how the credits you have would count in another program. Nothing changes unless you ask your advisor to switch.';
- return '<div class="cta"><h4>Thinking about a different major?</h4><p style="font-size:12.5px">'+why+'</p><div class="row"><button class="btn" data-goto="DP10">Compare another major</button></div></div>';}
+ return '<div class="cta"><h4>Thinking About a Different Major?</h4><p style="font-size:12.5px">'+why+'</p><div class="row"><button class="btn" data-goto="DP10">Compare another major</button></div></div>';}
 function impact(e){if(!e.add[1])return '';var lo=66+e.add[0],hi=66+e.add[1];
  return '<div class="stack" style="gap:6px"><div class="row" style="justify-content:space-between"><span class="eyebrow">What this could do for your degree</span><span style="font-size:12.5px"><b>66</b> now &rarr; <b>'+(lo===hi?lo:lo+'&ndash;'+hi)+'</b> of 120</span></div>'+
   '<div class="cbar"><i class="a" style="width:55%"></i><i class="b" style="width:'+(e.add[1]/120*100).toFixed(1)+'%"></i></div>'+
@@ -2162,7 +2162,7 @@ function courseRows(e){
 function evalCard(e){var open=te.open===e.id;
  var h='<div class="evc'+(open?' on':'')+'"><button class="evc-h" data-topen="'+e.id+'" aria-expanded="'+open+'"><span class="evc-t"><span class="row" style="gap:8px"><b>'+e.inst+'</b><span class="chip">'+(e.type==="unofficial"?"Estimate":"Official")+'</span></span><span class="meta">'+e.dates+'</span></span><span class="evc-c"><b>'+e.cr+'</b><span class="meta">'+e.crl+'</span></span>'+chip(e.st[0],e.st[1])+'<span class="car">'+(open?'Hide':'Show')+'</span></button>';
  if(open){h+='<div class="evc-b">';
-  if(e.type==="unofficial") h+='<div class="callout warn"><h4>This is an estimate</h4><p>No credits are applied yet. '+e.next+'</p><div class="row"><button class="btn btn--pri" data-goto="TE3" data-tgo="off:confirm">Submit for official evaluation</button></div></div>';
+  if(e.type==="unofficial") h+='<div class="callout warn"><h4>This Is an Estimate</h4><p>No credits are applied yet. '+e.next+'</p><div class="row"><button class="btn btn--pri" data-goto="TE3" data-tgo="off:confirm">Submit for official evaluation</button></div></div>';
   else h+='<p style="font-size:12.5px">'+e.next+'</p>';
   h+=impact(e)+courseRows(e);
   h+='<div class="row" style="border-top:1px solid var(--line);padding-top:10px"><button class="btn--link" style="padding:0">View transcript</button>'+(e.id==="e2"?'<button class="btn--link" style="padding:0">Download evaluation (PDF)</button><button class="btn--link" style="padding:0">Ask about a course</button>':'<button class="btn--link" style="padding:0">Ask a question</button>')+'</div></div>';}
@@ -2176,14 +2176,14 @@ function schoolBlock(n){var nf=te.nf&&n===1;
   '<div class="field"><label>* When you attended</label><div class="row" style="flex-wrap:nowrap;gap:6px"><input aria-label="From, month and year" placeholder="MM / YYYY"><span>to</span><input aria-label="To, month and year" placeholder="MM / YYYY"></div></div></div>'+
   (te.type==="unofficial"
    ?'<div class="field"><label>* Unofficial transcript</label><div class="drop"><b>Drop a file here or choose a file</b><span>PDF preferred. DOCX, JPG or PNG also work. Up to 10 MB.</span><span>Make sure every page is readable and the grading key is included.</span></div>'+(n===1?'<div class="file"><span class="ftype">PDF</span><span style="flex:1">transcript.pdf</span><button class="btn--link" style="padding:0">Remove</button></div>':'')+'</div>'
-   :'<div class="callout info"><h4>Ask this school to send your official transcript</h4><p>It must come straight from the school to Unity, to '+PH("transcripts@unity.edu")+' or through '+PH("Parchment or National Student Clearinghouse")+'. We&rsquo;ll match it to this request when it arrives.</p><p style="font-size:12px">Already have an unofficial copy? Upload it too, so we can start sooner.</p><button class="btn--link" style="padding:0;align-self:flex-start">Upload an unofficial copy (optional)</button></div>')+
+   :'<div class="callout info"><h4>Ask This School to Send Your Official Transcript</h4><p>It must come straight from the school to Unity, to '+PH("transcripts@unity.edu")+' or through '+PH("Parchment or National Student Clearinghouse")+'. We&rsquo;ll match it to this request when it arrives.</p><p style="font-size:12px">Already have an unofficial copy? Upload it too, so we can start sooner.</p><button class="btn--link" style="padding:0;align-self:flex-start">Upload an unofficial copy (optional)</button></div>')+
   (n>1?'<div><button class="btn--link" style="padding:0" data-tschool="-1">Remove this school</button></div>':'')+
   '</fieldset>';}
 // ---- TE4 (10 Dec): check what Una read, then confirm with a typed-name signature. From Percy's proof of concept (8 Dec) and the shadow-mode results (9 Dec).
 var TEREAD=[["BIO 101","Intro to Biology",3,"A","hi"],["CHM 201","Organic Chemistry",4,"B+","hi"],["PSY 101","Intro to Psychology",3,"B","hi"],["MTH 12?","College Alg&hellip;",3,"B","lo"]];
 var TEPRIOR=[["Jan 3, 2026","Lakeside State University","6&ndash;9 credits","Replaced by your Jan 15 estimate"],["Nov 20, 2025","Lakeside State University","4&ndash;6 credits","Before you added your second transcript"]];
 function te4(){var sig=(te.sig||""),ok=te.chk&&sig.trim().length>1;
- var una='<div class="callout info" style="display:flex;gap:12px;align-items:flex-start"><span class="avatar" aria-hidden="true" style="flex:0 0 auto">Una</span><div><h4>Here&rsquo;s my first pass at your transcript</h4><p>I read '+TEREAD.length+' courses from <b>Lakeside State University</b>. I can still make mistakes, especially on blurry or scanned pages, so please check each course against your transcript before I estimate your credits.</p></div></div>';
+ var una='<div class="callout info" style="display:flex;gap:12px;align-items:flex-start"><span class="avatar" aria-hidden="true" style="flex:0 0 auto">Una</span><div><h4>Here&rsquo;s My First Pass at Your Transcript</h4><p>I read '+TEREAD.length+' courses from <b>Lakeside State University</b>. I can still make mistakes, especially on blurry or scanned pages, so please check each course against your transcript before I estimate your credits.</p></div></div>';
  var inst='<div class="grid2"><div class="field"><label for="t4I">* School</label><input id="t4I" value="Lakeside State University"><span class="hint">We matched this from your transcript. Not right? Change it.</span></div>'+
   '<div class="field"><label for="t4P">Checked against</label><select id="t4P"><option>'+PH("your program, from your record")+'</option></select><span class="hint">Your current program. To see another, use What if I changed my major on Degree Progress.</span></div></div>';
  var rows='<div class="crs">'+TEREAD.map(function(r,i){var lo=r[4]==="lo";
@@ -2193,12 +2193,12 @@ function te4(){var sig=(te.sig||""),ok=te.chk&&sig.trim().length>1;
    '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">'+(lo?chip("you","Please check"):chip("","Read clearly"))+'<button class="btn--link" style="padding:0;font-size:12px">Remove</button></div></div>'+
    (lo?'<p style="font-size:12px;color:var(--ink-2);margin:-4px 0 4px">I couldn&rsquo;t read this one clearly. Fix the course number and title from your transcript.</p>':'');}).join("")+'</div>'+
   '<div class="row"><button class="btn">+ Add a course I missed</button><span style="font-size:12px;color:var(--ink-3)">Missing a course? Poor scans are the usual reason.</span></div>';
- var conf='<div class="sbox" style="gap:12px"><h4>Confirm your courses</h4>'+
+ var conf='<div class="sbox" style="gap:12px"><h4>Confirm Your Courses</h4>'+
   '<label class="ack"><input type="checkbox" data-t4chk'+(te.chk?' checked':'')+'><span style="font-size:13px;max-width:68ch">I checked these courses against my transcript, and they&rsquo;re accurate to the best of my knowledge.</span></label>'+
   '<div class="grid2"><div class="field"><label for="t4sig">* Type your full name to sign</label><input id="t4sig" data-t4sig value="'+sig.replace(/"/g,'&quot;')+'" autocomplete="off"><span class="hint">Your typed name is your signature.</span></div>'+
   '<div class="field"><label>Date</label><div style="padding:8px 0;font-size:13px">'+PH("today&rsquo;s date")+' <span class="hint">(added automatically)</span></div></div></div>'+
   '<p style="font-size:12px;color:var(--ink-3)">This is an unofficial estimate. Your official transcript can give a different result.</p></div>';
- return teCrumb("Check your courses")+'<h3 style="font-size:20px;margin:0">Check the courses we read</h3>'+una+inst+rows+conf+
+ return teCrumb("Check your courses")+'<h3 style="font-size:20px;margin:0">Check the Courses We Read</h3>'+una+inst+rows+conf+
   '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-goto="TE2" data-tgo="sent:false">Back</button><button class="btn btn--pri" data-goto="TE2" data-tgo="sent:true" data-t4go'+(ok?'':' disabled')+'>Confirm and get my estimate</button></div>';}
 function tePrior(){return '<details class="more"><summary>Earlier estimates ('+TEPRIOR.length+')</summary><div class="stack" style="gap:8px;margin-top:8px">'+
  TEPRIOR.map(function(p){return '<div class="file"><span class="ftype">EST</span><span style="flex:1"><b>'+p[1]+'</b> &middot; '+p[2]+'<span style="display:block;font-size:12px;color:var(--ink-3)">'+p[0]+' &middot; '+p[3]+'</span></span><button class="btn--link" style="padding:0">View</button></div>';}).join("")+
@@ -2207,13 +2207,13 @@ function renderTE(id){var host=document.getElementById(id.toLowerCase());if(!hos
  if(id==="TE4") h=teFrame(te4());
  if(id==="TE1"){
   var body=teCrumb()+'<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h3 style="font-size:20px;margin:0">Transfer Evaluation</h3><p style="margin-top:4px">See which courses from other colleges count toward your degree.</p></div><button class="btn btn--pri" data-goto="TE2" data-tgo="sent:false">+ Request an evaluation</button></div>';
-  if(te.has==="no") body+='<div class="sbox" style="gap:14px"><h4>Two ways to find out what transfers</h4><div class="grid2">'+
+  if(te.has==="no") body+='<div class="sbox" style="gap:14px"><h4>Two Ways to Find Out What Transfers</h4><div class="grid2">'+
    '<div class="stack"><b>Free estimate</b><p style="font-size:12.5px">Upload an unofficial transcript and see likely results in '+PH("24&ndash;48 hours")+'. Nothing is applied to your record.</p></div>'+
    '<div class="stack"><b>Official evaluation</b><p style="font-size:12.5px">Your school sends an official transcript to Unity. Credits are applied to your record, usually '+PH("5&ndash;10 business days")+' after it arrives.</p></div></div>'+
    '<p style="font-size:12.5px">Most students start with an estimate. You can turn it into an official evaluation with one click.</p><div class="row"><button class="btn btn--pri" data-goto="TE2" data-tgo="sent:false">Get a free estimate</button><button class="btn" data-goto="TE2" data-tgo="type:official">Request an official evaluation</button></div></div>';
-  else body+='<div class="row" style="justify-content:space-between"><h4>Your evaluations</h4><span style="font-size:12px;color:var(--ink-3)">Sorted by what needs you first</span></div><div class="stack" style="gap:10px">'+EVALS.map(evalCard).join("")+'</div>'+tePrior();
+  else body+='<div class="row" style="justify-content:space-between"><h4>Your Evaluations</h4><span style="font-size:12px;color:var(--ink-3)">Sorted by what needs you first</span></div><div class="stack" style="gap:10px">'+EVALS.map(evalCard).join("")+'</div>'+tePrior();
   body+='<p style="font-size:12px">Transfer credits count toward the 90-credit maximum from transfer and Credit for Prior Learning combined. Questions? <button class="btn--link" style="padding:0;font-size:12px">Talk with your advisor</button>.</p>';
-  if(te.lvl==="grad") body=body.replace('<p style="font-size:12px">Transfer credits count toward the 90-credit maximum','<div class="callout info"><h4>Graduate students: graduate-level courses only</h4><p>Only courses taken for graduate credit can transfer into your master&rsquo;s. Most graduate students have nothing to transfer, and that&rsquo;s fine. Credit for prior learning is the more common way to bring in what you already know.</p></div><p style="font-size:12px">Transfer credits count toward the 90-credit maximum');
+  if(te.lvl==="grad") body=body.replace('<p style="font-size:12px">Transfer credits count toward the 90-credit maximum','<div class="callout info"><h4>Graduate Students: Graduate-Level Courses Only</h4><p>Only courses taken for graduate credit can transfer into your master&rsquo;s. Most graduate students have nothing to transfer, and that&rsquo;s fine. Credit for prior learning is the more common way to bring in what you already know.</p></div><p style="font-size:12px">Transfer credits count toward the 90-credit maximum');
   h=teFrame(body,teSw("Program","lvl",[["bacc","Bachelor&rsquo;s"],["grad","Graduate"]])+teSw("Student","has",[["yes","Has evaluations"],["no","None yet"]]));
  }
  if(id==="TE2"){
@@ -2226,11 +2226,11 @@ function renderTE(id){var host=document.getElementById(id.toLowerCase());if(!hos
     '<div class="row"><button class="btn btn--pri" data-goto="TE1">Back to my evaluations</button><button class="btn--link" data-goto="DP1">Degree Progress</button></div></div>';
    h=teFrame(body2,teSw("Type","type",[["unofficial","Free estimate"],["official","Official"]])+teSw("State","sent",[[false,"Form"],[true,"Submitted"]]));
   } else {
-   body2+='<h3 style="font-size:20px;margin:0">Request an evaluation</h3>'+
-    '<div class="stack"><h4>1. What do you need?</h4><div class="grid2">'+
+   body2+='<h3 style="font-size:20px;margin:0">Request an Evaluation</h3>'+
+    '<div class="stack"><h4>1. What Do You Need?</h4><div class="grid2">'+
     '<button class="opt" data-tset="type" data-v="unofficial" aria-pressed="'+!off+'"><span class="dot"></span><span><b>Free estimate</b><span>Upload an unofficial transcript. Results in about '+PH("24&ndash;48 hours")+'. Nothing is applied to your record.</span></span></button>'+
     '<button class="opt" data-tset="type" data-v="official" aria-pressed="'+off+'"><span class="dot"></span><span><b>Official evaluation</b><span>Your school sends an official transcript. Credits are applied, usually '+PH("5&ndash;10 business days")+' after it arrives.</span></span></button></div></div>'+
-    '<div class="stack"><h4>2. Where did you study?</h4>';
+    '<div class="stack"><h4>2. Where Did You Study?</h4>';
    for(var n=1;n<=te.schools;n++) body2+=schoolBlock(n);
    body2+='<div><button class="btn--link" style="padding:0" data-tschool="1">+ Add another school</button></div></div>'+
     '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-goto="TE1">Cancel</button><button class="btn btn--pri" '+(off?'data-tset="sent" data-v="true">Request official evaluation':'data-goto="TE4">Continue: check your courses')+'</button></div>';
@@ -2238,12 +2238,12 @@ function renderTE(id){var host=document.getElementById(id.toLowerCase());if(!hos
   }
  }
  if(id==="TE3"){var e=EVALS[0],body3=teCrumb("Official evaluation");
-  if(te.off==="confirm") body3+='<h3 style="font-size:20px;margin:0">Make your estimate official</h3><p>'+e.inst+' &middot; estimate from Jan 17, 2026</p>'+
-   '<div class="sbox" style="gap:12px"><h4>What we estimated</h4><p style="font-size:12.5px"><b>7&ndash;10 credits</b>: 2 courses likely to transfer, 1 under review. The official evaluation can differ.</p>'+courseRows(e)+'</div>'+
-   '<div class="sbox" style="gap:10px"><h4>What happens next</h4><div class="steps"><div class="step on"><span class="n">1</span><div class="t"><b>Ask '+e.inst+' to send your official transcript</b><p>Straight to Unity, to '+PH("transcripts@unity.edu")+' or through '+PH("Parchment or National Student Clearinghouse")+'.</p></div></div><div class="step"><span class="n">2</span><div class="t"><b>We evaluate it</b><p>Usually '+PH("5&ndash;10 business days")+' after it arrives.</p></div></div><div class="step"><span class="n">3</span><div class="t"><b>Credits are applied</b><p>They show on Degree Progress and may change your plan and expected graduation.</p></div></div></div></div>'+
+  if(te.off==="confirm") body3+='<h3 style="font-size:20px;margin:0">Make Your Estimate Official</h3><p>'+e.inst+' &middot; estimate from Jan 17, 2026</p>'+
+   '<div class="sbox" style="gap:12px"><h4>What We Estimated</h4><p style="font-size:12.5px"><b>7&ndash;10 credits</b>: 2 courses likely to transfer, 1 under review. The official evaluation can differ.</p>'+courseRows(e)+'</div>'+
+   '<div class="sbox" style="gap:10px"><h4>What Happens Next</h4><div class="steps"><div class="step on"><span class="n">1</span><div class="t"><b>Ask '+e.inst+' to send your official transcript</b><p>Straight to Unity, to '+PH("transcripts@unity.edu")+' or through '+PH("Parchment or National Student Clearinghouse")+'.</p></div></div><div class="step"><span class="n">2</span><div class="t"><b>We evaluate it</b><p>Usually '+PH("5&ndash;10 business days")+' after it arrives.</p></div></div><div class="step"><span class="n">3</span><div class="t"><b>Credits are applied</b><p>They show on Degree Progress and may change your plan and expected graduation.</p></div></div></div></div>'+
    '<label class="ack"><input type="checkbox" data-tack'+(te.ack?' checked':'')+'><span style="font-size:13px;max-width:68ch">I&rsquo;ve asked, or will ask, '+e.inst+' to send my <b>official transcript</b> to Unity.</span></label>'+
    '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-goto="TE1">Not now</button><button class="btn btn--pri" data-tset="off" data-v="sent"'+(te.ack?'':' disabled')+'>Submit for official evaluation</button></div>';
-  else body3+='<div class="sbox" style="gap:12px">'+chip("done","Submitted")+'<h3 style="font-size:18px;margin:0">Your estimate is now an official request</h3><p>We&rsquo;ll email you when your official transcript from '+e.inst+' arrives, and again when the evaluation is done.</p><div class="row"><button class="btn btn--pri" data-goto="TE1">Back to my evaluations</button></div></div>';
+  else body3+='<div class="sbox" style="gap:12px">'+chip("done","Submitted")+'<h3 style="font-size:18px;margin:0">Your Estimate Is Now an Official Request</h3><p>We&rsquo;ll email you when your official transcript from '+e.inst+' arrives, and again when the evaluation is done.</p><div class="row"><button class="btn btn--pri" data-goto="TE1">Back to my evaluations</button></div></div>';
   h=teFrame(body3,teSw("State","off",[["confirm","Confirm"],["sent","Submitted"]]));
  }
  host.innerHTML=h;}
@@ -2323,7 +2323,7 @@ function cpPayForm(){return '<div class="sbox" style="background:var(--paper)"><
 function cpPayReq(){return '<div class="callout warn"><h4>Payment Required to Begin Review</h4><p>The <b>non-refundable $500 fee</b> must be paid before your portfolio can advance to <b>Review</b> status. Unpaid submissions expire after <b>60 days</b>.</p>';}
 function cpPaid(){return '<div class="callout good"><h4>Payment Received &mdash; Portfolio Now in Review</h4><p>Your $500 fee has been processed. Your portfolio has advanced to Review status.</p></div>';}
 function cpPanel(p){var st=cpStat(p),c=cpC(p.c),h='';
- if(p.c==="MGMT 303"&&!cp.sentBack) h+='<div class="callout warn"><h4>Feedback from the Academic Dean</h4><p>Thank you for your submission. After an initial review of your portfolio for <b>MGMT 303: Strategic Management</b>, we require additional information before this portfolio can advance to full faculty review. Specifically:</p><p>(1) Your narrative for Learning Outcome 4 does not include sufficient evidence of stakeholder engagement activities. Please provide meeting records, correspondence, or a more detailed account of your role.<br>(2) The compliance audit plan referenced in Learning Outcome 5 appears to be missing from your uploaded files. Please upload this document or provide a shared link.</p><p>Please upload the missing materials and update your Learning Outcome responses as needed using the tools below.</p></div>';
+ if(p.c==="MGMT 303"&&!cp.sentBack) h+='<div class="callout warn"><h4>Feedback From the Academic Dean</h4><p>Thank you for your submission. After an initial review of your portfolio for <b>MGMT 303: Strategic Management</b>, we require additional information before this portfolio can advance to full faculty review. Specifically:</p><p>(1) Your narrative for Learning Outcome 4 does not include sufficient evidence of stakeholder engagement activities. Please provide meeting records, correspondence, or a more detailed account of your role.<br>(2) The compliance audit plan referenced in Learning Outcome 5 appears to be missing from your uploaded files. Please upload this document or provide a shared link.</p><p>Please upload the missing materials and update your Learning Outcome responses as needed using the tools below.</p></div>';
  if(p.c==="MGMT 303"&&cp.sentBack) h+=cpToast(PH("Sent back for review"),PH(" Not in the design: confirm the wording."));
  h+='<b class="cp-cap">Uploaded Files &amp; Links</b><div class="stack" style="gap:6px">'+p.files.concat(p.links).map(function(n){return cpFile(n);}).join("")+(p.c==="MGMT 303"?cp.more.map(function(n,i){return cpFile(n,'data-cprmmore="'+i+'"',"(newly added)");}).join(""):'')+'</div>';
  if(st==="info"){h+='<button class="btn--link" style="padding:0;align-self:flex-start" data-cpset="upOpen" data-v="'+!cp.upOpen+'" aria-expanded="'+!!cp.upOpen+'">'+(cp.upOpen?'&#9652;':'&#9662;')+' Upload Additional Documents</button>';
@@ -2346,7 +2346,7 @@ var CPCOST5=CPCOST2.concat(["An Academic Dean will oversee a review of the portf
 function cpCost(a){return '<div class="callout warn"><h4>Cost &amp; Important Expectations</h4><ul class="cp-ul">'+a.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>';}
 function cpFrame(inner,ctl){return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+(ctl||'')+'</div><div class="portal">'+header("Degree Progress")+(ps.bell?bellPanel():'')+'<div style="padding:22px;display:flex;flex-direction:column;gap:18px">'+inner+'</div></div>';}
 function cp1(){var b=cpCrumb()+cpHead();
- if(cp.has==="no") b+='<div class="sbox" style="gap:14px;align-items:center;text-align:center"><h4>You haven&rsquo;t started a portfolio yet</h4><p style="font-size:12.5px">Students may apply to earn credit for experience outside of coursework with certain qualifying experiences.</p><button class="btn btn--pri" data-goto="CP2" data-cgo="reset">+ Start New Portfolio</button>'+
+ if(cp.has==="no") b+='<div class="sbox" style="gap:14px;align-items:center;text-align:center"><h4>You Haven&rsquo;t Started a Portfolio Yet</h4><p style="font-size:12.5px">Students may apply to earn credit for experience outside of coursework with certain qualifying experiences.</p><button class="btn btn--pri" data-goto="CP2" data-cgo="reset">+ Start New Portfolio</button>'+
   '<div class="stack" style="gap:12px;max-width:560px;text-align:left;border-top:1px solid var(--line);padding-top:14px"><b class="cp-cap">Portfolio Checklist</b>'+cpChecklist()+cpCost(CPCOST2)+'</div></div>';
  else{var L=CPP.slice();
   b+=cpMeter()+'<div class="row" style="justify-content:space-between"><h4 style="font-size:16px">Your CPL Portfolios</h4><button class="btn btn--pri" data-goto="CP2" data-cgo="reset">+ Start New Portfolio</button></div><div class="stack" style="gap:8px">'+L.map(cpCard).join("")+'</div>';}
@@ -2513,7 +2513,7 @@ function phBox(t,s){return '<div class="ss-ph"><div class="row" style="justify-c
 function ckList(arr,key,cls){return '<div class="ackl '+(cls||'')+'">'+arr.map(function(a,i){var on=ss[key][i];return '<label class="'+(on?'on':'')+'"><input type="checkbox" data-sck="'+key+':'+i+'"'+(on?' checked':'')+'><span>'+a+'</span></label>';}).join("")+'</div>';}
 
 // one case card: header, horizontal stepper, step cards, summary
-var SSTEPS=["Request Details","Healthcare Practitioner Documentation","Meeting with an ADA Coordinator","Outcome &amp; Agreement"];
+var SSTEPS=["Request Details","Healthcare Practitioner Documentation","Meeting With an ADA Coordinator","Outcome &amp; Agreement"];
 var SSHORT=["Request Details","Healthcare Practitioner","Meeting","Outcome"];
 function caseCard(o){
  var h='<div class="case"><div class="case-h"><div><div class="row" style="gap:8px">'+SHIELD+'<h4 style="font-size:17px">Accessibility and ADA Services</h4></div><div style="font-size:12px;color:var(--ink-3);margin-top:2px">Case ID: '+PH("ADA-2026-0000")+'</div><button class="btn--link" style="padding:2px 0;font-size:12px" data-goto="SS1">Questions? Visit the Accessibility &amp; ADA Services page</button></div><span class="chip '+o.chip[0]+'">'+o.chip[1]+'</span></div>';
@@ -2543,7 +2543,7 @@ function summary(opts){opts=opts||{};
 function adaSection(){
  var h='<div class="row"><button class="btn btn--pri" data-sset="who" data-v="returning">My open cases &rarr;</button></div>';
  if(ss.who==="returning"){
-  h+='<div class="adacard"><div class="row" style="justify-content:space-between"><div class="row" style="gap:8px">'+SHIELD+'<h3>My open cases</h3></div><button class="btn--link" style="padding:0" data-sset="who" data-v="new">Back to Accessibility and ADA Services</button></div>'+
+  h+='<div class="adacard"><div class="row" style="justify-content:space-between"><div class="row" style="gap:8px">'+SHIELD+'<h3>My Open Cases</h3></div><button class="btn--link" style="padding:0" data-sset="who" data-v="new">Back to Accessibility and ADA Services</button></div>'+
    '<p>'+SSREQ.length+' accommodation requests on file.</p><div class="row"><button class="btn btn--pri" data-goto="SS2">+ Start a new request</button></div><div class="stack">';
   SSREQ.forEach(function(r,i){var open=ss.open===i;
    h+='<div class="reqrow"><button data-sopen="'+i+'"><b>Request Summary &mdash; Case '+r[0]+'</b><span class="chip '+r[2]+'">'+r[1]+'</span><span style="font-size:12px;color:var(--ink-3)">'+r[3]+'</span><span class="car">'+(open?'Hide':'Show')+'</span></button>';
@@ -2561,7 +2561,7 @@ function adaSection(){
   '<p class="lede"><b>At Unity Environmental University all asynchronous Distance Education courses are created by instructional designers in collaboration with content experts with accessibility in mind. Here is what you can expect:</b></p>'+
   '<ul class="list" style="font-size:13px">'+list.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
   '<div class="row"><button class="btn--link" style="padding:0" data-smore>'+(ss.more?'Show Less':'Show 7 more accessibility features')+'</button>'+chg("dep","label: accessibility features, not standard accommodations")+'</div>'+
-  '<h4>In addition, we offer all students:</h4><div class="chk3"><span>Free unlimited online tutoring services (including writing support)</span><span>Professional academic advising for support beyond the classroom</span><span>Free online counseling with licensed therapists</span></div>'+
+  '<h4>In Addition, We Offer All Students:</h4><div class="chk3"><span>Free unlimited online tutoring services (including writing support)</span><span>Professional academic advising for support beyond the classroom</span><span>Free online counseling with licensed therapists</span></div>'+
   '<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px"><p>Unity Environmental University is committed to providing a supportive and accessible learning environment through reasonable accommodations for all ADA qualified students.</p>'+
   '<h4>Process for Students Requesting ADA Accommodations</h4><ul class="list" style="font-size:13px"><li>While students may request an accommodation(s) any time in their educational career, we encourage students and '+PH("rest of this text not in the demo screenshots")+'</li><li>'+PH("further process bullets")+'</li></ul>'+
   '<div class="row"><button class="btn btn--pri" data-goto="SS2">'+PH("Start request")+'</button></div></div></div>';}
@@ -2625,10 +2625,10 @@ function renderGV(id){var host=document.getElementById(id.toLowerCase());if(!hos
    '<p style="font-size:12px;color:var(--ink-3)">Something wrong here? <button class="btn--link" style="padding:0;font-size:12px">Update your profile</button> before you send.</p>'+
    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div class="field"><label for="gvTerm">Academic term associated with the complaint (if applicable)</label><select id="gvTerm"><option>'+PH("terms the student took")+'</option></select></div>'+
    '<div class="field"><label for="gvDate">* Date of the problem or incident</label><input id="gvDate" type="date"><span class="hint">More than one incident? Give the date of the first and explain the other dates in your description.</span></div></div>'+
-   (late?'<div class="callout warn"><h4>This date is more than 60 days ago</h4><p>Official Student Complaints are normally submitted within 60 calendar days of the incident, with some exceptions in the University&rsquo;s procedure. You can still send it: explain in your description why it&rsquo;s coming now, and the Student Advocate will decide whether it can be reviewed.</p></div>':'');
+   (late?'<div class="callout warn"><h4>This Date Is More Than 60 Days Ago</h4><p>Official Student Complaints are normally submitted within 60 calendar days of the incident, with some exceptions in the University&rsquo;s procedure. You can still send it: explain in your description why it&rsquo;s coming now, and the Student Advocate will decide whether it can be reviewed.</p></div>':'');
   var s2='<fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-size:12.5px;font-weight:500;margin-bottom:6px">* Please select the category that most closely aligns with your complaint.</legend><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">'+
    GVCAT.map(function(c){return gvOpt("cat",c[0],c[1]);}).join("")+'</div></fieldset>'+gvBox();
-  h=gvFrame(gvCrumb()+gradNote+'<div class="case">'+gvHead(1)+gvSec(1,"Student information",s1)+gvSec(2,"Type of concern",s2)+
+  h=gvFrame(gvCrumb()+gradNote+'<div class="case">'+gvHead(1)+gvSec(1,"Student Information",s1)+gvSec(2,"Type of Concern",s2)+
    '<div class="row"><button class="btn btn--pri" data-goto="SS8">Continue</button><button class="btn--link" data-goto="SS1">Save and finish later</button></div></div>',
    gvSw("Incident date","when",[["in","Within 60 days"],["late","More than 60 days ago"]]));
  }
@@ -2656,7 +2656,7 @@ function renderGV(id){var host=document.getElementById(id.toLowerCase());if(!hos
    (dis==="bad"?'<div class="callout stop"><p><b>notes.pages can&rsquo;t be uploaded.</b> Pages files aren&rsquo;t accepted. Export it as a PDF and try again.</p></div>':'')+
    '<span class="hint">Large files can take a while. Let the upload finish before you leave the page. Trouble uploading? Contact the '+PH("Student Advocate")+'.</span></div>'+
    '<p style="font-size:12px;color:var(--ink-3)">If more documentation is needed, the Student Advocate or appropriate University official will contact you during the review.</p>';
-  h=gvFrame(gvCrumb()+'<div class="case">'+gvHead(2)+gvSec(3,"Description of complaint",s3)+gvSec(4,"Previous resolution efforts",s4)+gvSec(5,"Requested resolution",s5)+gvSec(6,"Supporting documentation",s6)+
+  h=gvFrame(gvCrumb()+'<div class="case">'+gvHead(2)+gvSec(3,"Description of Complaint",s3)+gvSec(4,"Previous Resolution Efforts",s4)+gvSec(5,"Requested Resolution",s5)+gvSec(6,"Supporting Documentation",s6)+
    '<div class="row"><button class="btn btn--pri" data-goto="SS9">Continue</button><button class="btn" data-goto="SS7">Back</button><button class="btn--link">Save and finish later</button></div></div>',
    gvSw("Discrimination, harassment or retaliation","exempt",[["no","No"],["yes","Yes (exempt)"]])+gvSw("Upload","files",[["none","None"],["one","One file"],["bad","Wrong format"]]));
  }
@@ -2670,7 +2670,7 @@ function renderGV(id){var host=document.getElementById(id.toLowerCase());if(!hos
    '<div class="row"><span class="prog"><i style="width:'+Math.round(n/GVACK.length*100)+'%"></i></span><span style="font-size:12px;color:var(--ink-3)">'+n+' of '+GVACK.length+' acknowledged</span></div>'+
    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div class="field"><label for="gvSig">* Electronic signature: type your full name</label><input id="gvSig" data-gsig value="'+gv.sig.replace(/"/g,'&quot;')+'" autocomplete="off"><span class="hint">Typing your name here signs this form.</span></div>'+
    '<div class="field"><label>Date of submission</label><div style="padding:8px 0;font-size:13px">'+PH("today&rsquo;s date")+' <span class="hint">(added automatically)</span></div></div></div>';
-  h=gvFrame(gvCrumb()+'<div class="case">'+gvHead(3)+gvSec("&check;","Review your answers",rev)+gvSec(7,"Student acknowledgment and certification",s7)+
+  h=gvFrame(gvCrumb()+'<div class="case">'+gvHead(3)+gvSec("&check;","Review Your Answers",rev)+gvSec(7,"Student Acknowledgment and Certification",s7)+
    '<div class="row"><button class="btn btn--pri" data-goto="SS10" data-gsend'+(ok?'':' disabled')+'>Submit Official Student Complaint</button><button class="btn" data-goto="SS8">Back</button></div>'+
    '<p style="font-size:12px;color:var(--ink-3)">After you submit, a copy goes to your Unity email.</p></div>');
  }
@@ -2679,8 +2679,8 @@ function renderGV(id){var host=document.getElementById(id.toLowerCase());if(!hos
   var steps=[["Received","Copy sent to your Unity email"],["Acknowledged","Within 3 business days"],["Reviewed","With the offices involved"],["Written response","Within 10 business days"]];
   var at={sent:1,ack:2,info:3,done:4}[C];
   var hs='<ol class="hsteps" aria-label="Complaint progress">'+steps.map(function(s,i){var n=i+1,st=n<at||(C==="done"&&n===4)?"done":n===at?"on":"";return '<li class="hs '+st+'"'+(n===at?' aria-current="step"':'')+'><span class="d">'+(st==="done"?"&check;":n)+'</span>'+s[0]+'<span style="font-weight:400;color:var(--ink-3)">'+s[1]+'</span></li>';}).join("")+'</ol>';
-  var top=C==="sent"?'<div class="callout good"><h4>Your Official Student Complaint was submitted</h4><p>Case '+PH("GRV-2026-0000")+'. A copy of your submission is in your Unity email. The Student Advocate acknowledges it within 3 business days.</p></div>':'';
-  var msgs='<div class="panel"><div class="panel-h"><h4>Messages about this complaint</h4><span class="sub">Also sent to your Unity email</span></div><div class="panel-b" style="gap:10px">';
+  var top=C==="sent"?'<div class="callout good"><h4>Your Official Student Complaint Was Submitted</h4><p>Case '+PH("GRV-2026-0000")+'. A copy of your submission is in your Unity email. The Student Advocate acknowledges it within 3 business days.</p></div>':'';
+  var msgs='<div class="panel"><div class="panel-h"><h4>Messages About This Complaint</h4><span class="sub">Also sent to your Unity email</span></div><div class="panel-b" style="gap:10px">';
   if(C!=="sent") msgs+='<div class="kv"><div><div class="k">Student Advocate &middot; '+PH("date")+'</div><div>We received your complaint and have started the review. We&rsquo;ll be in touch within 10 business days of receipt.</div></div></div>';
   if(C==="info") msgs+='<div class="kv"><div><div class="k">Student Advocate &middot; '+PH("date")+'</div><div>'+PH("Request for more information or a document")+'</div></div></div><div class="field"><label for="gvReply">Your reply</label><textarea id="gvReply"></textarea></div><div class="drop"><b>Add a file</b><span>PDF, DOCX, XLSX, JPEG/JPG, PNG or ZIP.</span></div><div class="row"><button class="btn btn--pri">Send reply</button></div>';
   if(C==="done") msgs+='<div class="kv"><div><div class="k">Student Advocate &middot; '+PH("date")+'</div><div>Your written determination is ready. <button class="btn--link" style="padding:0">Read the determination</button></div></div></div>';
@@ -2690,7 +2690,7 @@ function renderGV(id){var host=document.getElementById(id.toLowerCase());if(!hos
    '<p>For complaints under the Official Student Complaint procedure, the Student Advocate will:</p><ul class="list"><li>Acknowledge receipt within three business days.</li><li>Review your submission and documentation.</li><li>Coordinate the review with the appropriate University personnel and offices.</li><li>Ask for more information or documentation, when needed.</li><li>Give you a written response or status update within 10 business days of receipt.</li><li>Send the determination and any next steps to your Unity email.</li></ul>'+
    '<p>Reports of discrimination, harassment, retaliation or other matters covered by separate University policies are referred to the appropriate University official and handled under those procedures.</p>'+
    '<p>Please check your Unity email for messages about your complaint.</p></div></details>';
-  var appeal=C==="done"?'<div class="callout info"><h4>Appealing the determination</h4><p>You can appeal within <b>seven calendar days</b> of the written determination if you believe the University didn&rsquo;t follow the Official Student Complaint procedure. Name the procedural requirement that wasn&rsquo;t followed and include supporting information. Disagreeing with the determination isn&rsquo;t grounds for an appeal on its own.</p><div class="row"><button class="btn">Start an appeal</button><span style="font-size:12px;color:var(--ink-3)">Open until '+PH("date + 7 days")+'</span></div></div>':'';
+  var appeal=C==="done"?'<div class="callout info"><h4>Appealing the Determination</h4><p>You can appeal within <b>seven calendar days</b> of the written determination if you believe the University didn&rsquo;t follow the Official Student Complaint procedure. Name the procedural requirement that wasn&rsquo;t followed and include supporting information. Disagreeing with the determination isn&rsquo;t grounds for an appeal on its own.</p><div class="row"><button class="btn">Start an appeal</button><span style="font-size:12px;color:var(--ink-3)">Open until '+PH("date + 7 days")+'</span></div></div>':'';
   h=gvFrame(gvCrumb()+gradNote+top+'<div class="case"><div class="case-h"><div><h4 style="font-size:17px">Official Student Complaint</h4><div style="font-size:12px;color:var(--ink-3);margin-top:2px">Case '+PH("GRV-2026-0000")+' &middot; submitted '+PH("date")+'</div></div><span class="chip '+chipC[0]+'">'+chipC[1]+'</span></div>'+hs+msgs+appeal+next+
    '<div class="row"><button class="btn--link" style="padding:0">Download my submission (PDF)</button><button class="btn--link" style="padding:0" data-goto="SS1">Back to Student Support</button></div></div>',
    gvSw("Case","cs",[["sent","Just submitted"],["ack","Acknowledged"],["info","Needs more from you"],["done","Determination sent"]]));
@@ -2698,12 +2698,12 @@ function renderGV(id){var host=document.getElementById(id.toLowerCase());if(!hos
  host.innerHTML=h;drawerScroll();}
 // Student Support landing: where the form lives
 function wdLanding(){
- return '<div class="adacard"><h3>Withdrawing from a course or from Unity</h3>'+
+ return '<div class="adacard"><h3>Withdrawing From a Course or From Unity</h3>'+
   '<p style="font-size:13px">Before add/drop ends, you can stop out of a term yourself from <button class="btn--link" style="padding:0;font-size:13px" data-goto="DP1">Degree Progress</button>, and it won&rsquo;t count as a withdrawal. After add/drop ends, leaving is a withdrawal: talk with your advisor first, because a W shows on your transcript and can change your financial aid.</p>'+
   '<div class="row"><button class="btn">Withdraw from a course</button><button class="btn">Withdraw from Unity</button></div>'+
   '<p style="font-size:12px;color:var(--ink-3)">'+PH("Withdrawal forms and policy links from the Registrar")+'</p></div>';}
 function gvLanding(){
- return '<div class="adacard"><h3>Concerns and complaints</h3>'+
+ return '<div class="adacard"><h3>Concerns and Complaints</h3>'+
   '<p style="font-size:13px">Most concerns are best solved by talking with your instructor or advisor first (Level I), then an Assistant Dean of Student Success (Level II). If it&rsquo;s still unresolved, submit an Official Student Complaint (Level III).</p>'+
   '<p style="font-size:12.5px;color:var(--ink-3)">Submit within 60 calendar days of the incident. Reports of discrimination, harassment or retaliation don&rsquo;t need the earlier steps.</p>'+
   '<div class="row"><button class="btn btn--pri" data-goto="SS7">Submit an Official Student Complaint</button><button class="btn--link" style="padding:0">Read the grievance policy</button></div>'+
@@ -2748,7 +2748,7 @@ function renderSS(id){if(/^SS(7|8|9|10)$/.test(id)){renderGV(id);return;}var hos
  }
  if(id==="SS2"){var n=ss.ack.filter(Boolean).length;
   h=ssFrame(crumb()+'<div class="case"><div><div class="row" style="gap:8px">'+SHIELD+'<h4 style="font-size:17px">Accessibility and ADA Services</h4></div><p style="font-size:12.5px;margin-top:4px">Before you begin, please read and acknowledge each of the following statements.</p></div>'+
-   '<div class="row"><h4>Important &mdash; please read and acknowledge</h4>'+chg("must","readability: shorter lines, key phrases bold")+'</div>'+
+   '<div class="row"><h4>Important &mdash; Please Read and Acknowledge</h4>'+chg("must","readability: shorter lines, key phrases bold")+'</div>'+
    ckList(ACKS,"ack","measure")+
    '<div class="row"><span class="prog"><i style="width:'+(n*25)+'%"></i></span><span style="font-size:12px;color:var(--ink-3)">'+n+' of 4 acknowledged</span></div>'+
    '<div class="row"><button class="btn btn--pri" data-goto="SS3"'+(n<4?' disabled':'')+'>Continue</button><button class="btn--link" data-goto="SS1">Cancel</button></div></div>');
@@ -2779,15 +2779,15 @@ function renderSS(id){if(/^SS(7|8|9|10)$/.test(id)){renderGV(id);return;}var hos
   var M=ss.m, chipM={waiting:["us","Awaiting HCP"],received:["you","Ready to schedule"],pick:["you","Ready to schedule"],scheduled:["us","Meeting scheduled"],missed:["you","Reschedule needed"],done:["us","Processing"],further:["you","Awaiting further documentation"]}[M];
   var tst={waiting:toast("","Form sent to your practitioner","We emailed your practitioner at "+PH("practitioner email")+"."),received:toast("","Practitioner documentation received","You can now schedule your meeting with an ADA Coordinator."),pick:"",scheduled:toast("","Meeting scheduled",PH("date")+" at "+PH("time ET")+" with "+PH("coordinator name")+"."),missed:toast("warn","You missed your meeting","Please choose a new time."),done:toast("","Meeting Complete","An ADA Coordinator is reviewing your request."),further:toast("warn","More documentation needed","See step 3 for what your practitioner needs to send.")}[M];
   var b='';
-  if(M==="scheduled"){b='<div class="callout good"><h4>Meeting scheduled</h4><p>'+PH("date")+' &middot; '+PH("time ET")+' &middot; '+PH("coordinator name")+'</p></div><p style="font-size:12.5px">Video conference. A calendar invitation with the Microsoft Teams link has been sent to your Unity email.</p><div class="row"><button class="btn" data-sset="m" data-v="pick">Reschedule</button><button class="btn--link" data-sset="m" data-v="done">[Prototype] Meeting happens</button><button class="btn--link" data-sset="m" data-v="missed">[Prototype] Student misses it</button></div>';}
+  if(M==="scheduled"){b='<div class="callout good"><h4>Meeting Scheduled</h4><p>'+PH("date")+' &middot; '+PH("time ET")+' &middot; '+PH("coordinator name")+'</p></div><p style="font-size:12.5px">Video conference. A calendar invitation with the Microsoft Teams link has been sent to your Unity email.</p><div class="row"><button class="btn" data-sset="m" data-v="pick">Reschedule</button><button class="btn--link" data-sset="m" data-v="done">[Prototype] Meeting happens</button><button class="btn--link" data-sset="m" data-v="missed">[Prototype] Student misses it</button></div>';}
   else if(M==="done"){b='<div class="callout info"><div class="row" style="justify-content:space-between"><h4>Meeting Complete</h4>'+chg("must","was Agreement Being Drafted")+'</div><p>Your meeting has taken place. An ADA Coordinator is reviewing your request. You&rsquo;ll receive an email notification when there is an update.</p><p style="font-size:12px">Meeting held: '+PH("date, time ET")+' with '+PH("coordinator name")+'.</p></div><div class="row"><button class="btn--link" data-goto="SS6" data-ssgo="out:approved">[Prototype] Outcome ready</button><button class="btn--link" data-sset="m" data-v="further">[Prototype] More documentation needed</button></div>';}
   else if(M==="further"){b='<div class="callout warn"><div class="row" style="justify-content:space-between"><h4>Awaiting Further Documentation</h4>'+chg("post","new status")+'</div><p>Before we can make a decision, we need more information from your healthcare practitioner. '+PH("What the coordinator asked for")+'</p><p style="font-size:12px">We&rsquo;ll let you know when it arrives. Questions? Contact the Accessibility Office.</p></div><div class="row"><button class="btn--link" data-sset="m" data-v="done">[Prototype] Documentation arrives</button></div>';}
   else{
    var rcv=M!=="waiting";
-   b='<div class="callout good"><h4>Your request has been submitted &mdash; a copy was sent to your Unity email</h4><p>The full request is in the <b>Request Summary</b> below.</p>'+chg("post","PDF preview of the request here")+'</div>';
-   if(!rcv) b+='<div class="callout info"><h4>Action required: contact your practitioner</h4><p>Let '+PH("practitioner name")+' know to expect a documentation request form from Unity, sent by Adobe Sign, and ask them to complete it promptly to avoid delays.</p></div>';
-   if(M==="missed") b+='<div class="callout warn"><h4>You missed your meeting on '+PH("date")+'</h4><p>Please choose a new time. Your request stays open while you do.</p></div>';
-   b+='<div class="callout '+(rcv?'good':'warn')+'"><h4>'+(rcv?'Practitioner documentation received':'Waiting on practitioner documentation')+'</h4><p>'+(rcv?'You can now schedule your meeting with an ADA Coordinator.':'Once we have the completed form from your practitioner, you can schedule your meeting with an ADA Coordinator. We&rsquo;ll email you as soon as it arrives.')+'</p><div class="row"><button class="btn'+(rcv?' btn--pri':'')+'" data-sset="m" data-v="pick"'+(rcv?'':' disabled')+'>Schedule meeting</button>'+(rcv?'':'<span style="font-size:12px;color:var(--ink-3)">Available once the practitioner form is received</span>')+'</div></div>';
+   b='<div class="callout good"><h4>Your Request Has Been Submitted &mdash; A Copy Was Sent to Your Unity Email</h4><p>The full request is in the <b>Request Summary</b> below.</p>'+chg("post","PDF preview of the request here")+'</div>';
+   if(!rcv) b+='<div class="callout info"><h4>Action Required: Contact Your Practitioner</h4><p>Let '+PH("practitioner name")+' know to expect a documentation request form from Unity, sent by Adobe Sign, and ask them to complete it promptly to avoid delays.</p></div>';
+   if(M==="missed") b+='<div class="callout warn"><h4>You Missed Your Meeting on '+PH("date")+'</h4><p>Please choose a new time. Your request stays open while you do.</p></div>';
+   b+='<div class="callout '+(rcv?'good':'warn')+'"><h4>'+(rcv?'Practitioner Documentation Received':'Waiting on Practitioner Documentation')+'</h4><p>'+(rcv?'You can now schedule your meeting with an ADA Coordinator.':'Once we have the completed form from your practitioner, you can schedule your meeting with an ADA Coordinator. We&rsquo;ll email you as soon as it arrives.')+'</p><div class="row"><button class="btn'+(rcv?' btn--pri':'')+'" data-sset="m" data-v="pick"'+(rcv?'':' disabled')+'>Schedule meeting</button>'+(rcv?'':'<span style="font-size:12px;color:var(--ink-3)">Available once the practitioner form is received</span>')+'</div></div>';
    if(!rcv) b+='<div class="row"><button class="btn--link" data-sset="m" data-v="received">[Prototype] Practitioner sends documentation</button></div>';
    if(M==="pick"){
     var cal='<div class="mcal">'+["S","M","T","W","T","F","S"].map(function(d){return '<span class="dh">'+d+'</span>';}).join("");
@@ -2795,7 +2795,7 @@ function renderSS(id){if(/^SS(7|8|9|10)$/.test(id)){renderGV(id);return;}var hos
     for(var d=1;d<=31;d++){var wd=(d+1)%7,ok=wd!==0&&wd!==6&&d>=8;cal+='<button data-sday="'+d+'"'+(ok?'':' disabled')+' aria-pressed="'+(ss.day===d)+'">'+d+'</button>';}
     cal+='</div>';
     var times=["10:45 AM ET","11:00 AM ET","1:45 PM ET","2:00 PM ET","2:15 PM ET","2:30 PM ET"];
-    b+='<div class="panel"><div class="panel-h"><h4>Schedule your meeting with an ADA Coordinator</h4><button class="btn--link" style="padding:0" data-sset="m" data-v="received">Close</button></div>'+
+    b+='<div class="panel"><div class="panel-h"><h4>Schedule Your Meeting With an ADA Coordinator</h4><button class="btn--link" style="padding:0" data-sset="m" data-v="received">Close</button></div>'+
      '<div class="sched"><div><div class="eyebrow">Meeting details</div><b>'+PH("30-minute")+' video conference</b><span style="font-size:12.5px">The Microsoft Teams link comes in your calendar invitation.</span></div><div><div class="eyebrow">With</div><b>An ADA Coordinator</b><span style="font-size:12.5px">You&rsquo;ll see who once you book. Times shown are every coordinator&rsquo;s open slots combined.</span></div>'+
      '<div><div class="eyebrow">Select a date &middot; December 2026</div>'+cal+'</div><div><div class="eyebrow">Select a time</div>'+(ss.day?'<div class="tlist">'+times.map(function(t){return '<button data-stime="'+t+'" aria-pressed="'+(ss.time===t)+'">'+t+'</button>';}).join("")+'</div>':'<p style="font-size:12.5px">Select a date first to choose a time.</p>')+'</div></div>'+
      '<div class="row" style="padding:12px 14px;border-top:1px solid var(--line);justify-content:space-between"><span style="font-size:12.5px">'+(ss.day&&ss.time?'Dec '+ss.day+', 2026 at '+ss.time:'Please select a date and time to continue.')+'</span><button class="btn btn--pri" data-sset="m" data-v="scheduled"'+(ss.day&&ss.time?'':' disabled')+'>Confirm appointment</button></div><div style="padding:0 14px 12px"><span class="ph">Sumo scheduler embeds here</span></div></div>';
@@ -2808,13 +2808,13 @@ function renderSS(id){if(/^SS(7|8|9|10)$/.test(id)){renderGV(id);return;}var hos
   var O=ss.out,c={approved:["you","Action required"],active:["done","Active"],letter:["","Closed"],closed:["","Closed"]}[O];
   var t6={approved:toast("","Agreement ready","Please review and sign your accommodations agreement."),active:toast("","Agreement signed","Your accommodations are now active."),letter:"",closed:""}[O];
   var b6='';
-  if(O==="approved") b6='<div class="callout good"><h4>Request approved</h4><p>Please review the agreement and sign it to activate your accommodations.</p><ul class="list" style="font-size:12.5px"><li>'+PH("approved accommodation")+'</li><li>'+PH("approved accommodation")+'</li></ul></div>'+
+  if(O==="approved") b6='<div class="callout good"><h4>Request Approved</h4><p>Please review the agreement and sign it to activate your accommodations.</p><ul class="list" style="font-size:12.5px"><li>'+PH("approved accommodation")+'</li><li>'+PH("approved accommodation")+'</li></ul></div>'+
    '<div class="panel"><div class="panel-b"><div class="row" style="justify-content:space-between"><div><b>Accommodation agreement ready</b><p style="font-size:12.5px">Review your approved accommodations and sign electronically to activate them in all your enrolled courses.</p></div><button class="btn btn--pri" data-ssign>Sign agreement</button></div>'+
-   (ss.signing?'<div class="ss-ph" style="min-height:160px"><div class="row" style="justify-content:space-between"><h4>Accommodation agreement</h4><span class="ph">Adobe Sign</span></div><p style="font-size:12.5px">The agreement opens in Adobe Sign to read and sign. If Adobe Sign isn&rsquo;t available, the Accessibility Office emails the agreement as a PDF instead.</p><div class="lines"><i style="width:90%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="row"><button class="btn btn--pri" data-sset="out" data-v="active">[Prototype] Signed</button><button class="btn--link" data-ssign>Cancel</button></div></div>':'')+'</div></div>';
-  if(O==="active") b6='<div class="callout good"><h4>Active accommodations</h4><p>Your agreement is signed and active. Your instructors have been notified. Your accommodations apply to all enrolled courses.</p></div><p style="font-size:12.5px">It&rsquo;s still up to you to start any conversation with an instructor about how an accommodation works in their course.</p>';
-  if(O==="letter") b6='<div class="callout"><div class="row" style="justify-content:space-between"><h4>Your decision letter is ready</h4>'+chg("q","how a denial shows the student")+'</div><p>A letter about your request was sent to your Unity email. You can also read it here.</p><div class="row"><button class="btn">View letter</button></div></div>'+
+   (ss.signing?'<div class="ss-ph" style="min-height:160px"><div class="row" style="justify-content:space-between"><h4>Accommodation Agreement</h4><span class="ph">Adobe Sign</span></div><p style="font-size:12.5px">The agreement opens in Adobe Sign to read and sign. If Adobe Sign isn&rsquo;t available, the Accessibility Office emails the agreement as a PDF instead.</p><div class="lines"><i style="width:90%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="row"><button class="btn btn--pri" data-sset="out" data-v="active">[Prototype] Signed</button><button class="btn--link" data-ssign>Cancel</button></div></div>':'')+'</div></div>';
+  if(O==="active") b6='<div class="callout good"><h4>Active Accommodations</h4><p>Your agreement is signed and active. Your instructors have been notified. Your accommodations apply to all enrolled courses.</p></div><p style="font-size:12.5px">It&rsquo;s still up to you to start any conversation with an instructor about how an accommodation works in their course.</p>';
+  if(O==="letter") b6='<div class="callout"><div class="row" style="justify-content:space-between"><h4>Your Decision Letter Is Ready</h4>'+chg("q","how a denial shows the student")+'</div><p>A letter about your request was sent to your Unity email. You can also read it here.</p><div class="row"><button class="btn">View letter</button></div></div>'+
    '<p style="font-size:12.5px">Questions about your letter? <button class="btn--link" style="padding:0">Contact Accessibility Office</button></p>';
-  if(O==="closed") b6='<div class="callout"><h4>This request is closed</h4><p>'+PH("Note from the Accessibility Office, for example: the accessibility features already in every course meet your needs, so no separate agreement is needed.")+'</p></div><div class="row"><button class="btn" data-goto="SS2">Initiate a new request</button><button class="btn--link">Contact Accessibility Office</button></div>';
+  if(O==="closed") b6='<div class="callout"><h4>This Request Is Closed</h4><p>'+PH("Note from the Accessibility Office, for example: the accessibility features already in every course meet your needs, so no separate agreement is needed.")+'</p></div><div class="row"><button class="btn" data-goto="SS2">Initiate a new request</button><button class="btn--link">Contact Accessibility Office</button></div>';
   h=ssFrame(crumb()+t6+caseCard({chip:c,at:4,atDone:O==="active",body:b6,done:{2:'Request sent to '+PH("practitioner name")+' at '+PH("practitioner email")+'.',3:'Meeting completed &mdash; '+PH("date, time ET")+' with '+PH("coordinator name")+'.'},summary:summary({form:"recv",meet:true,agree:O==="active",tag:O==="active"?["done","Signed"]:null})}),
    ssSw("Outcome","out",[["approved","Approved: sign"],["active","Active"],["letter","Decision letter"],["closed","Closed"]]));
  }
@@ -2879,13 +2879,13 @@ function appLabel(){return ps.app==="reentry"?"Re-entry application":"Grad appli
 function gradCard(){
  if(ps.app==="grad"){var adm=ps.gst!=="review",com=ps.gst==="committed",open=!!ps.gx,diff=ps.gfy==="diff",you=com?0:adm?(diff?2:1):0;
   var sum=com?'You&rsquo;re admitted and committed, and registered for your first graduate course. It starts 4 January.':adm?'Your bachelor&rsquo;s is conferred and you&rsquo;re admitted. Your first graduate course starts 4 January, so finish '+(diff?'these two things':'your commitment')+' in the next 2 business days.':'You&rsquo;re all set. Nothing is needed from you until your bachelor&rsquo;s degree is conferred. Want a head start? You can do the rest now.';
-  return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Your grad application</h4><span class="sub">'+GPROG+' &middot; starts '+PH("first term")+'</span></div>'+
+  return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Your Grad Application</h4><span class="sub">'+GPROG+' &middot; starts '+PH("first term")+'</span></div>'+
    '<div class="row" style="gap:6px">'+(you?chip("you",you+" waiting on you"):chip("done",com?"Registered":"All set"))+(adm?'':chip("us","Waiting for conferral"))+'<button class="btn" data-gx aria-expanded="'+open+'">'+(open?'Hide details':'Show details')+'</button></div></div>'+
    '<div class="panel-b">'+(open?grRows():'<p>'+sum+'</p>')+'</div></div>';}
  if(ps.app==="reentry") return '';
  if(ps.lvl!=="near"||ps.app==="dismissed") return '';
  return '<div class="panel"><div class="panel-b">'+
-  '<h4>You&rsquo;re 3 courses from your bachelor&rsquo;s. What&rsquo;s next?</h4>'+
+  '<h4>You&rsquo;re 3 Courses From Your Bachelor&rsquo;s. What&rsquo;s Next?</h4>'+
   '<p>Unity graduates can apply to a master&rsquo;s program right here. We already have your transcript.</p>'+
   '<div class="row"><button class="btn" data-goto="GR1">Explore grad programs</button><button class="btn btn--pri" data-goto="GR2">Start an application</button><button class="btn--link" data-gnot style="margin-left:auto">Not now</button></div>'+
   '<p style="font-size:12px">'+PH("Trigger rule TBD: credits left, terms left, or a degree audit milestone (Q1)")+'</p></div></div>';
@@ -2898,15 +2898,15 @@ function refundCard(){var st=ps.rf;if(st==="off")return '';
  var amt=usd(RF.aid-RF.bill),head,sub,cls="",at=1,act='',chipH;
  var what='<p style="font-size:12.5px">Your refund is the financial aid left over after it pays your bill. Financial Aid pays your aid to your bill on the second Friday of the term; the Bursar&rsquo;s Office sends you what&rsquo;s left, usually by the end of week 3.</p>';
  if(st==="none"){var aid=2600;
-  return '<div class="panel" data-label="Refund tracker"><div class="panel-h"><div class="ph-t"><span class="eyebrow">Your refund &middot; this term</span><h4>No refund this term</h4><span class="sub">Your aid ('+usd(aid)+') was less than your bill ('+usd(RF.bill)+'), so there&rsquo;s nothing left over to send you.</span></div>'+chip("","No refund")+'</div>'+
+  return '<div class="panel" data-label="Refund tracker"><div class="panel-h"><div class="ph-t"><span class="eyebrow">Your refund &middot; this term</span><h4>No Refund This Term</h4><span class="sub">Your aid ('+usd(aid)+') was less than your bill ('+usd(RF.bill)+'), so there&rsquo;s nothing left over to send you.</span></div>'+chip("","No refund")+'</div>'+
    '<div class="panel-b"><p style="font-size:12.5px">You owe '+usd(RF.bill-aid)+'. Pay it by '+PH("date")+', or add it to a payment plan.</p><div class="row"><button class="btn btn--pri">See what I owe</button><button class="btn--link" style="padding:0">Why didn&rsquo;t I get a refund?</button></div></div></div>';}
  if(st==="docs"){
-  return '<div class="panel" data-label="Refund tracker" style="border-color:var(--amber)"><div class="panel-h"><div class="ph-t"><span class="eyebrow">Your refund &middot; term DE5W10.05.26</span><h4 style="font-size:17px">Your aid can&rsquo;t be paid until Financial Aid has your documents</h4><span class="sub">Financial Aid still needs '+PH("2")+' documents. Until they&rsquo;re in, no aid goes to your bill, so there&rsquo;s no refund to send yet.</span></div>'+chip("you","Waiting on you")+'</div>'+
+  return '<div class="panel" data-label="Refund tracker" style="border-color:var(--amber)"><div class="panel-h"><div class="ph-t"><span class="eyebrow">Your refund &middot; term DE5W10.05.26</span><h4 style="font-size:17px">Your Aid Can&rsquo;t Be Paid Until Financial Aid Has Your Documents</h4><span class="sub">Financial Aid still needs '+PH("2")+' documents. Until they&rsquo;re in, no aid goes to your bill, so there&rsquo;s no refund to send yet.</span></div>'+chip("you","Waiting on you")+'</div>'+
    '<div class="panel-b"><div class="task"><span class="chip you">To do</span><div class="body"><b>Send your missing documents</b><p>'+PH("Document 1")+', '+PH("Document 2")+'. Financial Aid file F1 lists what each one is and how to send it.</p><div class="row"><button class="btn btn--pri">Finish my documents</button></div></div></div>'+
    '<p style="font-size:12.5px">Once your documents are approved, your aid is paid on the next payment date and your refund timeline shows here.</p>'+
    '<p style="font-size:12px">'+PH("Shown instead of the timeline while any financial aid document that blocks payment is open.")+'</p></div></div>';}
  if(st==="paid"){at=2;chipH=chip("us","On its way");head='Your refund: about '+amt+', coming by '+RF.send;sub='Your aid was paid to your bill on '+RF.paid+'. The Bursar sends what&rsquo;s left over by the end of week 3.';}
- if(st==="proc"){at=2;chipH=chip("us","Being processed");head='Your refund of '+amt+' is being processed';sub='The Bursar sends it by '+RF.send+', by direct deposit to your account ending '+RF.acct+'.';}
+ if(st==="proc"){at=2;chipH=chip("us","Being processed");head='Your Refund of '+amt+' Is Being Processed';sub='The Bursar sends it by '+RF.send+', by direct deposit to your account ending '+RF.acct+'.';}
  if(st==="dd"){at=4;chipH=chip("done","Sent");head='Your refund of '+amt+' was sent on '+RF.sent;sub='By direct deposit to your account ending '+RF.acct+'. It should be in your bank account by '+RF.dd+' (1 to 3 business days).';}
  if(st==="chk"){at=4;chipH=chip("done","Mailed");head='Your refund check for '+amt+' was mailed on '+RF.sent;sub='Checks usually arrive in 7 to 10 days, so expect it by '+RF.chk+'. It goes to your mailing address: '+PH("address")+'.';
   act='<div class="callout info"><p><b style="color:var(--ink)">Get it faster next time.</b> Direct deposit arrives in 1 to 3 business days. Unity can deposit money into your account but can never take money out of it.</p><div class="row"><button class="btn">Set up direct deposit</button></div></div>';}
@@ -2938,13 +2938,13 @@ var CM_URL="https://unity.edu/commencement/";
 function commCard(){
  if(ps.lvl!=="near"||ps.app==="reentry") return '';
  var st=ps.cm, a=ps.cma, applied=st!=="start", rev=st==="review", open=applied&&!rev;
- var head='<div class="panel-h"><div class="ph-t"><span class="eyebrow">Commencement 2027</span><h4>Celebrate your graduation on Saturday, May 8</h4><span class="sub">Merrill Auditorium, Portland, Maine, and streamed live</span></div>';
+ var head='<div class="panel-h"><div class="ph-t"><span class="eyebrow">Commencement 2027</span><h4>Celebrate Your Graduation on Saturday, May 8</h4><span class="sub">Merrill Auditorium, Portland, Maine, and streamed live</span></div>';
  var more='<a class="btn--link" href="'+CM_URL+'" target="_blank" rel="noopener" style="padding:0">Commencement details</a>';
  var live='<div class="kv"><div><div class="k">Livestream &middot; for everyone</div><div>We&rsquo;ll send the link here and to your Unity Account before the ceremony, whichever way you celebrate. Share it with family who can&rsquo;t be there.</div></div></div>';
  // ceremony day
  if(st==="removed"){
   return '<div class="panel" style="border-color:var(--red)">'+head+chip("no","No longer eligible")+'</div><div class="panel-b">'+
-   '<div class="callout stop"><h4>You&rsquo;re no longer eligible for Commencement 2027</h4><p>Your record changed on '+PH("date")+': '+PH("withdrawal, dismissal or an academic hold")+'. Commencement is for students who stay eligible up to the ceremony, so your RSVP and tickets are cancelled.</p></div>'+
+   '<div class="callout stop"><h4>You&rsquo;re No Longer Eligible for Commencement 2027</h4><p>Your record changed on '+PH("date")+': '+PH("withdrawal, dismissal or an academic hold")+'. Commencement is for students who stay eligible up to the ceremony, so your RSVP and tickets are cancelled.</p></div>'+
    '<div class="kv"><div><div class="k">Your $100 apply-to-graduate fee</div><div>'+PH("Refunded, or kept toward a later conferral: policy to confirm")+'</div></div></div>'+
    '<div class="kv"><div><div class="k">Regalia you ordered</div><div>It&rsquo;s still yours. '+PH("What happens to an order in progress")+'</div></div></div>'+
    '<p style="font-size:12.5px">If you resolve this before '+PH("date")+', you may be able to take part. Talk with your advisor about next steps.</p>'+
@@ -2983,11 +2983,11 @@ function commCard(){
 // ---- DP9 registration hold (4 Dec): one component for every hold type
 function dp9(){var H=HOLD()||HOLDS.payment,sus=ps.hold==="suspension",B=build(ds.prog),ot=openTerms(B).slice(0,4);
  var h=dpCrumb("REGISTRATION HOLD")+'<div><h3 style="font-size:20px;margin:4px 0 0">'+H.n+'</h3><p style="margin-top:4px;font-size:12.5px">Placed '+PH("date")+' &middot; '+(sus?'until '+PH("date")+', or until an appeal is approved':'lifts once it&rsquo;s resolved')+'</p></div>';
- h+=appealNote()+'<div class="callout stop"><h4>What it means</h4><p>'+H.what+' While it&rsquo;s on, you can&rsquo;t add a course, change a pick or change your pace.</p></div>';
+ h+=appealNote()+'<div class="callout stop"><h4>What It Means</h4><p>'+H.what+' While it&rsquo;s on, you can&rsquo;t add a course, change a pick or change your pace.</p></div>';
  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start">'+
-  '<div class="panel"><div class="panel-h"><h4>What to do</h4></div><div class="panel-b"><div class="steps">'+H.steps.map(function(x,i){return '<div class="step"><span class="n">'+(i+1)+'</span><div>'+x+'</div></div>';}).join("")+'</div><div class="row"><button class="btn btn--pri"'+(H.act==="Pay or set up a plan"?' data-xfile="financial-aid-wireframe.html#P10"':'')+'>'+(sus&&(ps.appeal||"none")!=="none"?(ps.appeal==="progress"?'See my appeal':'Talk with my advisor'):H.act)+'</button></div></div></div>'+
-  '<div class="sbox"><div class="sbox-h"><h4>Who to contact</h4></div><b>'+H.who+'</b><span style="font-size:12.5px">'+H.contact+'</span><span style="font-size:12px;color:var(--ink-3)">Usually replies within '+PH("1")+' business day</span></div></div>';
- h+='<div class="panel"><div class="panel-h"><h4>What the hold pauses</h4></div><div class="panel-b" style="gap:0">'+
+  '<div class="panel"><div class="panel-h"><h4>What to Do</h4></div><div class="panel-b"><div class="steps">'+H.steps.map(function(x,i){return '<div class="step"><span class="n">'+(i+1)+'</span><div>'+x+'</div></div>';}).join("")+'</div><div class="row"><button class="btn btn--pri"'+(H.act==="Pay or set up a plan"?' data-xfile="financial-aid-wireframe.html#P10"':'')+'>'+(sus&&(ps.appeal||"none")!=="none"?(ps.appeal==="progress"?'See my appeal':'Talk with my advisor'):H.act)+'</button></div></div></div>'+
+  '<div class="sbox"><div class="sbox-h"><h4>Who to Contact</h4></div><b>'+H.who+'</b><span style="font-size:12.5px">'+H.contact+'</span><span style="font-size:12px;color:var(--ink-3)">Usually replies within '+PH("1")+' business day</span></div></div>';
+ h+='<div class="panel"><div class="panel-h"><h4>What the Hold Pauses</h4></div><div class="panel-b" style="gap:0">'+
   [["Adding a course, changing a pick or your pace",chip("no","Paused")],["Courses you&rsquo;re registered for",sus?chip("no","Paused")+' '+PH("Are existing registrations dropped during a suspension? Registrar"):chip("","Stay in place")+' '+PH("To confirm with the Registrar")],["Requesting a stop out, messaging your advisor",chip("done","Still open")]].map(function(r){return '<div class="kv" style="align-items:center"><div><div class="k">'+r[0]+'</div><div>'+r[1]+'</div></div></div>';}).join("")+'</div></div>';
  if(sus)h+='<div class="sbox"><b>About academic progress</b><p style="font-size:12.5px">Unity reviews academic progress every 4 terms. Your next review is after '+PH("term")+'. If your appeal is approved, your advisor sets up an academic progress plan, registers you, and may lock those terms so the plan stays as agreed.</p></div>';
  if(ot.length)h+='<div class="sbox"><b>Your next terms</b>'+ot.map(function(T){return '<div class="kv" style="align-items:center"><div><div class="k">'+rng(T)+', '+T.s.getFullYear()+'</div><div>'+(T.items.filter(function(it){return !it.slot;}).map(function(it){return cd(it.c);}).join(" + ")||'No course yet')+'</div></div>'+chip("no",sus?"Suspended":"On hold")+'</div>';}).join("")+'</div>';
@@ -3023,7 +3023,7 @@ function wiList(){var sel=ds.wiSel||[],full=sel.length>=3,ks=wiHits();
   var c=wiCalc(W);
   return '<label class="wi-r'+(on?' on':'')+'"><input type="checkbox" data-dwisel="'+k+'"'+(on?' checked':'')+(full&&!on?' disabled':'')+'><div class="wi-t"><b>'+W.n+'</b><span><b style="color:var(--ink)">'+c.cnt+'</b> of your credits would count &middot; graduate about '+dmy(c.gd)+'</span></div><span class="wi-c">'+(on?'Comparing':'Compare')+'</span></label>';}).join('');}
 function dp10(){var P=PG("bacc");setCal("bacc");var sel=(ds.wiSel||[]).filter(function(k){return WI[k]&&!WI[k].ce;});
- var h=dpCrumb("WHAT IF")+'<div><h3 style="font-size:20px;margin:4px 0 0">What if I changed my major?</h3><p style="margin-top:4px;font-size:12.5px">Search Unity&rsquo;s bachelor&rsquo;s programs and compare up to 3 with '+P.name+'. Nothing changes unless you ask to change your major.</p></div>';
+ var h=dpCrumb("WHAT IF")+'<div><h3 style="font-size:20px;margin:4px 0 0">What If I Changed My Major?</h3><p style="margin-top:4px;font-size:12.5px">Search Unity&rsquo;s bachelor&rsquo;s programs and compare up to 3 with '+P.name+'. Nothing changes unless you ask to change your major.</p></div>';
  h+='<div class="wi-s"><div class="field" style="margin:0"><label for="wiq">Search programs</label><input id="wiq" type="search" placeholder="Program name or subject, like biology" value="'+(ds.wiq||"").replace(/"/g,"&quot;")+'" autocomplete="off"></div>'+
   '<div class="row" style="justify-content:space-between;align-items:center"><span style="font-size:12px;color:var(--ink-3)">'+(sel.length?sel.length+' of 3 picked to compare':'Tick up to 3 to compare')+(sel.length?' &middot; <button class="btn--link" style="padding:0;font-size:12px" data-dwiclr>Clear</button>':'')+'</span><span class="switcher" role="group" aria-label="Sort">'+[["fit","Most credits that count"],["az","A&ndash;Z"]].map(function(o){return '<button data-dwisort="'+o[0]+'" aria-pressed="'+((ds.wiSort||"fit")===o[0])+'">'+o[1]+'</button>';}).join('')+'</span></div>'+
   '<div id="wilist" class="wi-l">'+wiList()+'</div><span class="hint">'+PH("Program list and requirements from the catalog")+'</span></div>';
@@ -3048,7 +3048,7 @@ function dp10(){var P=PG("bacc");setCal("bacc");var sel=(ds.wiSel||[]).filter(fu
  return h;}
 function gradQuiet(){
  if(ps.app!=="dismissed") return '';
- return '<div class="sbox"><div class="sbox-h"><h4>Thinking about a master&rsquo;s?</h4></div><p style="font-size:12.5px">We already have your transcript.</p><button class="btn--link" data-goto="GR1" style="padding:0">Explore grad programs</button></div>';
+ return '<div class="sbox"><div class="sbox-h"><h4>Thinking About a Master&rsquo;s?</h4></div><p style="font-size:12.5px">We already have your transcript.</p><button class="btn--link" data-goto="GR1" style="padding:0">Explore grad programs</button></div>';
 }
 function grCtl(items){return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+items.map(function(c){
  return '<span class="row" style="gap:6px"><span>'+c[0]+'</span><span class="switcher">'+c[2].map(function(o){return '<button data-gset="'+c[1]+'" data-v="'+o[0]+'" aria-pressed="'+(ps[c[1]]===o[0])+'">'+o[1]+'</button>';}).join("")+'</span></span>';}).join("")+'</div>';}
@@ -3077,7 +3077,7 @@ function grRows(){
   '</div>';
 }
 function reentryHome(){
- return '<div><div class="eyebrow">Re-entry application</div><h3 style="font-size:20px;margin:6px 0 0">Returning to your '+PH("B.S. program")+'</h3><p style="margin-top:4px">Your application is being reviewed.</p></div>'+
+ return '<div><div class="eyebrow">Re-entry application</div><h3 style="font-size:20px;margin:6px 0 0">Returning to Your '+PH("B.S. program")+'</h3><p style="margin-top:4px">Your application is being reviewed.</p></div>'+
    '<div class="panel"><div class="panel-b">'+
    row("done","Done","Return application submitted","Received "+PH("date")+".")+
    row("us","With us","Status and holds","We&rsquo;re checking your record. If anything needs you, it will show here, one item at a time.")+
@@ -3090,10 +3090,10 @@ function reentryHome(){
 function gradDP(){
  if(ds.prog!=="bacc"||ps.app!=="grad") return '';
  var open=!!ps.gdx;
- return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Your master&rsquo;s</h4><span class="sub">'+GPROG+' &middot; grad application</span></div>'+
+ return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>Your Master&rsquo;s</h4><span class="sub">'+GPROG+' &middot; grad application</span></div>'+
   '<div class="row" style="gap:6px"><span style="font-size:12.5px">0 of '+PH("30")+' credits &middot; starts '+PH("first term")+'</span><button class="btn" data-gdx aria-expanded="'+open+'">'+(open?'Hide details':'Show details')+'</button></div></div>'+
   (open?'<div class="panel-b">'+
-  '<div class="cta" style="border-width:2px;border-color:var(--ink)"><span class="eyebrow">Optional &middot; most common for graduate students</span><h4>Credit for prior learning</h4>'+
+  '<div class="cta" style="border-width:2px;border-color:var(--ink)"><span class="eyebrow">Optional &middot; most common for graduate students</span><h4>Credit for Prior Learning</h4>'+
   '<p>Professional work, certifications or military training may count toward your master&rsquo;s. We review what you send and tell you what counts.</p>'+
   '<div class="row"><button class="btn btn--pri">Start a review</button><button class="btn--link">What counts</button></div><p style="font-size:12px">'+PH("CPL flow not wireframed yet")+'</p></div>'+
   '<div class="sbox"><b>Have graduate coursework from another school?</b><p style="font-size:12.5px">Graduate courses rarely transfer because they&rsquo;re specific to a program, but we&rsquo;ll check.</p><button class="btn--link" data-goto="TE1" style="padding:0">Request a transfer evaluation</button></div>'+
@@ -3101,7 +3101,7 @@ function gradDP(){
 }
 function sPast(){
  if(ps.lvl!=="grad") return '';
- return '<div class="sbox"><div class="sbox-h"><h4>Past programs</h4></div>'+
+ return '<div class="sbox"><div class="sbox-h"><h4>Past Programs</h4></div>'+
   '<div class="kv"><div><div class="k">Conferred '+PH("date")+'</div><div>B.S. in '+PH("program")+'</div></div></div>'+
   '<button class="btn">Request an official transcript</button>'+
   '<button class="btn--link" style="padding:0">Academic Catalog '+PH("2023–24")+' &middot; your edition</button>'+
@@ -3110,17 +3110,17 @@ function sPast(){
 }
 function renderGR(id){var host=document.getElementById(id.toLowerCase());if(!host)return;var h;
  if(id==="GR1") h=grFrame("Home",
-  '<div><h3 style="font-size:20px;margin:0">Graduate programs at Unity</h3><p style="margin-top:4px" class="lede">Online, one course at a time. Apply from here and we&rsquo;ll fill in what we already know.</p></div>'+
+  '<div><h3 style="font-size:20px;margin:0">Graduate Programs at Unity</h3><p style="margin-top:4px" class="lede">Online, one course at a time. Apply from here and we&rsquo;ll fill in what we already know.</p></div>'+
   '<div class="panel"><div class="panel-b">'+[GPROG,PH("Program 2"),PH("Program 3"),PH("Program 4")].map(function(p,i){
    return '<div class="task">'+chip("","M.S.")+'<div class="body"><b>'+p+'</b><p>'+PH("One-line description")+'</p><div class="row" style="margin-top:8px"><button class="btn btn--pri" data-goto="GR2">Start an application</button><button class="btn--link">Program page on unity.edu</button></div></div></div>';}).join("")+'</div></div>'+
-  '<div class="callout"><h4>How graduate study is different</h4><p>Federal aid is loans only. Credit for prior learning is more common than transfer credit. Your Unity transcript counts as proof of your bachelor&rsquo;s.</p></div>'+
+  '<div class="callout"><h4>How Graduate Study Is Different</h4><p>Federal aid is loans only. Credit for prior learning is more common than transfer credit. Your Unity transcript counts as proof of your bachelor&rsquo;s.</p></div>'+
   '<div class="sbox"><b>Not sure which program fits?</b><p style="font-size:12.5px">Your advisor can talk it through with you.</p><button class="btn--link" style="padding:0">Talk to an advisor</button></div>');
  else if(id==="GR2") h=grFrame("Home",
-  '<div><h3 style="font-size:20px;margin:0">Apply to a master&rsquo;s program</h3><p style="margin-top:4px" class="lede">We filled in what we know from your student record. Check it, then answer the few questions that are new.</p></div>'+
-  '<div class="panel"><div class="panel-h"><h4>From your student record</h4>'+chip("done","Filled in")+'</div><div class="panel-b" style="gap:0">'+
+  '<div><h3 style="font-size:20px;margin:0">Apply to a Master&rsquo;s Program</h3><p style="margin-top:4px" class="lede">We filled in what we know from your student record. Check it, then answer the few questions that are new.</p></div>'+
+  '<div class="panel"><div class="panel-h"><h4>From Your Student Record</h4>'+chip("done","Filled in")+'</div><div class="panel-b" style="gap:0">'+
   [["Legal name",PH("legal name")],["Unity Account",PH("asterling@unity.edu")],["Mobile phone",PH("phone")],["Mailing address",PH("address")],["Background questions","As on your record"]].map(function(r){return '<div class="kv"><div><div class="k">'+r[0]+'</div><div>'+r[1]+'</div></div><button class="btn--link" style="padding:0">Change</button></div>';}).join("")+'</div></div>'+
-  '<div class="panel"><div class="panel-h"><h4>Proof of your bachelor&rsquo;s degree</h4>'+chip("done","Waived &middot; Unity student")+'</div><div class="panel-b"><p>We&rsquo;ll use your Unity transcript. You don&rsquo;t need to upload anything.</p></div></div>'+
-  '<div class="panel"><div class="panel-h"><h4>About this application</h4></div><div class="panel-b">'+
+  '<div class="panel"><div class="panel-h"><h4>Proof of Your Bachelor&rsquo;s Degree</h4>'+chip("done","Waived &middot; Unity student")+'</div><div class="panel-b"><p>We&rsquo;ll use your Unity transcript. You don&rsquo;t need to upload anything.</p></div></div>'+
+  '<div class="panel"><div class="panel-h"><h4>About This Application</h4></div><div class="panel-b">'+
   '<div class="field"><label for="grp">Program</label><select id="grp"><option>'+GPROG+'</option><option>Program 2</option></select></div>'+
   '<div class="field"><label for="grt">When do you want to start?</label><select id="grt"><option>First term after your bachelor&rsquo;s</option><option>A later term</option></select><span class="hint">'+PH("Terms open to students still finishing a bachelor’s (Q2)")+'</span></div>'+
   '<div class="field"><label for="gre">Statement of purpose</label><textarea id="gre"></textarea><span class="hint">Only some programs ask for this. '+PH("Program-specific requirements")+'</span></div></div></div>'+
@@ -3503,7 +3503,7 @@ function cmView(){
     var st=MST[x.c.st]||MST.shown;
     rows+='<tr><td>'+chs(x.c)+'</td><td>'+fmt(x.c.m)+'</td><td>'+tags(x.c)+'</td><td>'+fmt(x.t.when)+'</td><td>'+fmt(x.c.to||"Student")+'</td><td>'+fmt(x.c.by||"{{sender}}")+'</td><td>'+fmt(x.c.w||"When it happens")+'</td><td>'+(x.t.scr||[]).map(function(s){return fmt("[["+s+"]]");}).join(" ")+'</td><td><span class="chip '+st[0]+'">'+st[1]+'</span></td></tr>';
   });
-  return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>All communications in this file</h4><span class="sub">Every message sent to students, inside and outside the portal, and what triggers it</span></div><button class="btn" data-bmcopy="1">Copy for tickets</button></div><div class="panel-b">'+
+  return '<div class="panel"><div class="panel-h"><div class="ph-t"><h4>All Communications in This File</h4><span class="sub">Every message sent to students, inside and outside the portal, and what triggers it</span></div><button class="btn" data-bmcopy="1">Copy for tickets</button></div><div class="panel-b">'+
     '<div class="bm-cnt"><span><b>'+all.length+'</b> messages</span>'+CHL.map(function(k){ return '<span><span class="bm-ch '+k+'">'+CH[k]+'</span> '+n[k]+'</span>'; }).join("")+'<span><span class="chip you">Proposed</span> '+pr+' to approve</span><span>'+(all.length-nmk)+' transactional, '+nmk+' marketing</span><span>'+npl+' could be push later</span></div>'+
     '<div class="protoctl"><span class="eyebrow">Channel</span><div class="switcher bm-sw">'+[["all","All"]].concat(CHL.map(function(k){return [k,CH[k]];})).map(function(o){ return '<button data-bmch="'+o[0]+'" aria-pressed="'+(chf===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div></div>'+
     '<div class="protoctl"><span class="eyebrow">Type</span><div class="switcher bm-sw">'+[["all","All"],["transactional","Transactional"],["marketing","Marketing"],["pl","Could be push later"]].map(function(o){ return '<button data-bmty="'+o[0]+'" aria-pressed="'+(tyf===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div></div>'+
@@ -3521,7 +3521,7 @@ function render(){
   var s = D.sections.filter(function(x){ return x.k===cur; })[0] || D.sections[0];
   var h = '<div class="wf">'+
     '<div class="eyebrow">For Salesforce developers &middot; not student-facing</div>'+
-    '<h3 style="margin-top:6px">Build map: decisions and triggers</h3>'+
+    '<h3 style="margin-top:6px">Build Map: Decisions and Triggers</h3>'+
     '<p class="lede">How each section of this file branches, what has to happen in the front end and the back end at each point, and every message it sends the student. Pick a section, or All communications. Screen IDs open that screen.</p>'+
     '<div class="bm-legend"><span><span class="bm-id x">A1</span> Screen</span><span><span class="chip" style="border-width:2px;border-color:var(--ink);color:var(--ink)">?</span> Decision</span><span><span class="chip us">System</span> Back end acts</span><span><span class="chip you">Student</span> Student acts</span><span><span class="ph">Object.Field</span> Name for Andrew to fill in</span><span>'+CHL.map(function(k){return '<span class="bm-ch '+k+'">'+CH[k]+'</span>';}).join(" ")+' Message channels</span></div>'+
     '<div class="protoctl"><span class="eyebrow">Section</span><div class="switcher bm-sw">'+D.sections.map(function(x){ return '<button data-bms="'+x.k+'" aria-pressed="'+(x.k===cur)+'">'+esc(x.label)+'</button>'; }).join("")+'<button data-bms="__cm" aria-pressed="'+(cur==="__cm")+'">All communications</button></div></div>'+
@@ -3534,7 +3534,7 @@ function render(){
       s.triggers.map(function(t,i){ var c=STAT[t.st]||STAT.open;
         return '<tr><td>'+(i+1)+'</td><td>'+fmt(t.when)+'</td><td>'+fmt(t.fe)+'</td><td class="be">'+fmt(t.be)+'</td><td class="cm">'+cmCell(t)+'</td><td>'+(t.scr||[]).map(function(x){return fmt("[["+x+"]]");}).join(" ")+'</td><td><span class="chip '+c[0]+'">'+c[1]+'</span></td></tr>'; }).join("")+
       '</tbody></table></div></div></div>'+
-    (s.open&&s.open.length?'<div class="callout warn"><h4>Open before build</h4><ul class="bm-open">'+s.open.map(function(o){return '<li>'+fmt(o)+'</li>';}).join("")+'</ul></div>':'')+
+    (s.open&&s.open.length?'<div class="callout warn"><h4>Open Before Build</h4><ul class="bm-open">'+s.open.map(function(o){return '<li>'+fmt(o)+'</li>';}).join("")+'</ul></div>':'')+
     '</div>');
   root.innerHTML = h;
 }

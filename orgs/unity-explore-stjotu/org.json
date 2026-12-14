@@ -3,8 +3,8 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.1.7",
-  "updated": "2026-12-10",
+  "version": "0.1.8",
+  "updated": "2026-12-14",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -48,7 +48,8 @@
     "mark": "assets/unity-logomark.svg"
   },
   "docs": {
-    "hero": "radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--ds-accent-base) 26%, transparent), transparent 55%), linear-gradient(135deg, var(--ds-surface-deep), var(--ds-surface-chrome))"
+    "hero": "radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--ds-accent-base) 26%, transparent), transparent 55%), linear-gradient(135deg, var(--ds-surface-deep), var(--ds-surface-chrome))",
+    "headingCase": "initial-caps"
   },
   "screens": [
     {
@@ -57,7 +58,7 @@
       "wireframe": "screens/prospect-portal-wireframe.html",
       "count": 50,
       "audience": "",
-      "updated": "2026-12-10",
+      "updated": "2026-12-14",
       "summary": "Prospect and learner app, mobile first: onboarding and the personality reveal, Home, Explore (courses, programs, careers), Skill Tree, the course player, The Lab, profile, the Una assistant, and proposed journeys."
     },
     {
@@ -66,11 +67,18 @@
       "wireframe": "screens/laika-wireframe.html",
       "count": 29,
       "audience": "",
-      "updated": "2026-12-09",
+      "updated": "2026-12-14",
       "summary": "Course design for faculty: course settings and anchors, the course map, building modules and sections, assignments and quizzes, AI suggestions and an AI test student, review and publish, plus the learner views. The example course is EVPC 100 Ecoliteracy, brought in from its Canvas export."
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.8",
+      "date": "2026-12-14",
+      "notes": [
+        "Prospect Portal and Laika: every heading now uses Initial Caps (\"Your Journey Starts Here\", \"Bring in a Course From Canvas\"), with small words such as a, and, of, to and for kept lowercase unless they come first or last. Module titles follow the rule too; learner-facing questions written as part of a course stay as written. The Typography section now spells out the rule. If you copied heading text from these screens, re-copy it; nothing else to update."
+      ]
+    },
     {
       "version": "0.1.7",
       "date": "2026-12-10",
@@ -153,18 +161,18 @@
         "map": {
           "Courses": "book-open",
           "Programs": "target",
-          "Your program": "target",
-          "Career pathways": "briefcase",
+          "Your Program": "target",
+          "Career Pathways": "briefcase",
           "Careers": "briefcase",
-          "Your career": "briefcase",
+          "Your Career": "briefcase",
           "The Lab": "flask-conical",
           "Skill Tree": "git-branch",
           "Leaderboard": "trophy",
           "Notifications": "bell",
           "Settings": "settings",
           "Account": "user",
-          "Skills and growth": "sprout",
-          "Résumé and documents": "file-text",
+          "Skills and Growth": "sprout",
+          "Résumé and Documents": "file-text",
           "Levels": "layers"
         }
       },
@@ -173,12 +181,12 @@
         "match": "startsWith",
         "class": "title-icon",
         "map": {
-          "Your career pathways": "briefcase",
-          "Your progress": "trending-up",
-          "Unity near you": "map-pin",
-          "Your badges": "award",
-          "Your files": "folder",
-          "Your recommended course": "book-open"
+          "Your Career Pathways": "briefcase",
+          "Your Progress": "trending-up",
+          "Unity Near You": "map-pin",
+          "Your Badges": "award",
+          "Your Files": "folder",
+          "Your Recommended Course": "book-open"
         }
       }
     ],

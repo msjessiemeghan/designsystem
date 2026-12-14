@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.23",
-  "updated": "2026-12-11",
+  "version": "0.8.24",
+  "updated": "2026-12-14",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -37,7 +37,7 @@
       "wireframe": "screens/applicant-to-student-wireframe.html",
       "count": 42,
       "audience": "applicant-student",
-      "updated": "2026-12-10",
+      "updated": "2026-12-14",
       "summary": "From the submitted application (including picking a new start term when the first one passes) to the Student Portal reveal: confirming your place (identity verification, transfer credits), Items for Success, commitment and registration, returning students, the Enrollment Records staff queue, and the developer build map."
     },
     {
@@ -46,7 +46,7 @@
       "wireframe": "screens/financial-aid-wireframe.html",
       "count": 48,
       "audience": "applicant-student",
-      "updated": "2026-12-10",
+      "updated": "2026-12-14",
       "summary": "The applicant aid journey, funding sources (private loans, VA, Military TA), verification flags, the Student Portal aid screen, billing and payment plans, three appeal flows (dependency override, income change, higher costs), and the developer build map."
     },
     {
@@ -55,11 +55,18 @@
       "wireframe": "screens/student-portal-wireframe.html",
       "count": 27,
       "audience": "applicant-student",
-      "updated": "2026-12-11",
+      "updated": "2026-12-14",
       "summary": "Home (with a refund tracker and Commencement), Degree Progress (choosing courses, stop-outs and leaving a term, academic standing, registration holds, pace, and a what-if for changing major), Transfer Evaluation (with a check of the courses Una read), Student Support (ADA, withdrawing, and the Official Grievance Form) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.24",
+      "date": "2026-12-14",
+      "notes": [
+        "Applicant to Student Portal, Financial Aid and Student Portal: every heading now uses Initial Caps (\"Confirm Your Place\", \"Before You Register\"), with small words such as a, and, of, to and for kept lowercase unless they come first or last. Headings that change with the student's situation follow the same rule. The Typography section now spells out the rule. If you copied heading text from these screens, re-copy it; nothing else to update."
+      ]
+    },
     {
       "version": "0.8.23",
       "date": "2026-12-11",
@@ -390,6 +397,7 @@
     "mark": "assets/unity-logomark.svg"
   },
   "docs": {
-    "hero": "linear-gradient(135deg, var(--p-color-brand-gradient-dark-1), var(--p-color-brand-gradient-dark-2) 60%, var(--p-color-brand-600))"
+    "hero": "linear-gradient(135deg, var(--p-color-brand-gradient-dark-1), var(--p-color-brand-gradient-dark-2) 60%, var(--p-color-brand-600))",
+    "headingCase": "initial-caps"
   }
 }

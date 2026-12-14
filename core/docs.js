@@ -184,11 +184,14 @@
     // ---------- typography ----------
     var sizes = Object.keys(light).filter(function (k) { return /^--p-font-size-/.test(k); });
     h.push('<section class="s-sec" id="type"><h2>Typography</h2><p class="s-lede">' + esc(org.fonts.display) + " for headings and big numbers, " + esc(org.fonts.sans) + " for everything else. Headings take their family and weight from the audience tokens.</p>" +
-      '<div class="s-type"><small>Display</small><div style="font:var(--ds-heading-weight) 40px/1.15 var(--ds-heading-font);color:var(--ds-text-heading)">Your path to graduation</div></div>' +
+      (org.docs && org.docs.headingCase === "initial-caps" ?
+        "<h3>Heading capitalization</h3><p>Every heading in this org&rsquo;s products uses <b>Initial Caps</b>: capitalize the first letter of each word, including short verbs and pronouns such as <i>Is</i>, <i>It</i>, <i>Your</i> and <i>With</i>. Keep these small words lowercase unless they come first or last: <i>a, an, the, and, but, or, for, nor, of, in, on, at, to, by, as</i>. Capitalize each part of a hyphenated word (<i>Self-Paced</i>), capitalize the word after a colon or a dash, and leave acronyms and names as they are (<i>FAFSA</i>, <i>iPad</i>).</p>" +
+        '<div class="s-type"><small>Example</small><div style="font:var(--ds-heading-weight) 24px/1.25 var(--ds-heading-font);color:var(--ds-text-heading)">Before You Register for Your First Course</div></div>' : "") +
+      '<div class="s-type"><small>Display</small><div style="font:var(--ds-heading-weight) 40px/1.15 var(--ds-heading-font);color:var(--ds-text-heading)">' + (org.docs && org.docs.headingCase === "initial-caps" ? "Your Path to Graduation" : "Your path to graduation") + '</div></div>' +
       '<div class="s-type"><small>Sans</small><div style="font:400 16px/1.6 var(--ds-font-sans)">Post in your course by Saturday to stay enrolled. Terms are five weeks, usually one course at a time.</div></div>' +
       sizes.slice().reverse().map(function (k) {
         var big = parseInt(light[k], 10) >= 20;
-        return '<div class="s-type"><small><code>' + k + "</code><br>" + light[k] + '</small><div style="font-size:var(' + k + ");line-height:1.3;" + (big ? "font-family:var(--ds-heading-font);font-weight:var(--ds-heading-weight);color:var(--ds-text-heading)" : "") + '">Degree Progress and registration</div></div>';
+        return '<div class="s-type"><small><code>' + k + "</code><br>" + light[k] + '</small><div style="font-size:var(' + k + ");line-height:1.3;" + (big ? "font-family:var(--ds-heading-font);font-weight:var(--ds-heading-weight);color:var(--ds-text-heading)" : "") + '">Degree Progress and ' + (org.docs && org.docs.headingCase === "initial-caps" ? "Registration" : "registration") + '</div></div>';
       }).join("") +
       "<h3>Weights</h3>" + code(Object.keys(light).filter(function (k) { return /^--p-font-weight/.test(k); }).map(function (k) { return k + ": " + light[k] + ";"; }).join("\n")) + "</section>");
 
