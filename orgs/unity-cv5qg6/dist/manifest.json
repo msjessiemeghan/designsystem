@@ -10,6 +10,11 @@
   "issues": 1,
   "releases": [
     {
+      "version": "0.8.28",
+      "date": "2026-12-14",
+      "path": "dist/v0.8.28/"
+    },
+    {
       "version": "0.8.27",
       "date": "2026-12-14",
       "path": "dist/v0.8.27/"
