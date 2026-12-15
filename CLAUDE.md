@@ -168,6 +168,9 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
    selector and the `.img` placeholder labels that become a photo background), and `images`
    (subject slug -> file in `assets/`). A card's subject is its heading ("Wildlife Biologist" ->
    `wildlife-biologist`); other image slots use their label minus words like "art" or "photo".
+   Unity's `enhance.icons` places the icons from its `iconSet` (the org's icon list, shown under
+   Foundations, Icons on its page: Lucide name, label and where it's used). Add an icon to `iconSet`
+   before using it in a screen.
 5. Optional `designedScreens.appBackground: "page"` in `org.json` (Unity) gives the inside of each app frame
    (`.portal`, `.wf`) the page color so content cards stand out, and `header.markOnScroll: true` makes the
    portal header stick and swap the lockup for the logomark once the page scrolls.

@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.12.0",
+      "date": "2026-12-15",
+      "notes": [
+        "New: an Icons list under Foundations. It names each Lucide icon Unity uses, what it's for and where, and copies its SVG with one click. It starts with the icons from the Student Support design: goals, assessments, mental health, crisis, call, text, wellness, accommodations, alert, care plan, dates, added, included, add, external link and go, plus the notification and account icons in the portal header.",
+        "Two icons were added so every Student Support section has one: Withdraw (door open) and Concern (message with a warning).",
+        "Student Portal, Student Support: section headings, crisis lines, dates, the services every student gets, and links that leave Unity now show these icons in the designed screens. The wireframes are unchanged apart from small text markers the icons replace."
+      ]
+    },
     {
       "version": "0.11.0",
       "date": "2026-12-15",
@@ -500,5 +509,181 @@
   },
   "designedScreens": {
     "appBackground": "page"
+  },
+  "iconSet": [
+    {
+      "icon": "target",
+      "name": "Goals",
+      "use": "My Goals"
+    },
+    {
+      "icon": "clipboard-list",
+      "name": "Assessments",
+      "use": "Assessments and surveys"
+    },
+    {
+      "icon": "heart-handshake",
+      "name": "Mental health",
+      "use": "Mental Health & Crisis Support"
+    },
+    {
+      "icon": "life-buoy",
+      "name": "Crisis",
+      "use": "Crisis Resources"
+    },
+    {
+      "icon": "phone",
+      "name": "Call",
+      "use": "A crisis line to call (988)"
+    },
+    {
+      "icon": "message-square",
+      "name": "Text",
+      "use": "A crisis line to text"
+    },
+    {
+      "icon": "heart-pulse",
+      "name": "Wellness",
+      "use": "Counseling and wellness services (Uwill)"
+    },
+    {
+      "icon": "shield",
+      "name": "Accommodations",
+      "use": "Disability & ADA Accommodations and open cases"
+    },
+    {
+      "icon": "triangle-alert",
+      "name": "Alert",
+      "use": "Alerts"
+    },
+    {
+      "icon": "hand-heart",
+      "name": "Care plan",
+      "use": "Care Plans"
+    },
+    {
+      "icon": "door-open",
+      "name": "Withdraw",
+      "use": "Withdrawing from a course or from Unity"
+    },
+    {
+      "icon": "message-square-warning",
+      "name": "Concern",
+      "use": "Concerns and complaints"
+    },
+    {
+      "icon": "calendar",
+      "name": "Date",
+      "use": "Start and due dates"
+    },
+    {
+      "icon": "circle-dot",
+      "name": "Target date",
+      "use": "A goal's target date"
+    },
+    {
+      "icon": "clock",
+      "name": "Added",
+      "use": "When something was added"
+    },
+    {
+      "icon": "circle-check",
+      "name": "Included",
+      "use": "Services every student gets"
+    },
+    {
+      "icon": "plus",
+      "name": "Add",
+      "use": "New goal and other add actions"
+    },
+    {
+      "icon": "external-link",
+      "name": "External link",
+      "use": "Links that open another site or a policy document"
+    },
+    {
+      "icon": "chevron-right",
+      "name": "Go",
+      "use": "Take a survey, see more"
+    },
+    {
+      "icon": "bell",
+      "name": "Notifications",
+      "use": "Portal header"
+    },
+    {
+      "icon": "user",
+      "name": "Account",
+      "use": "Portal header"
+    }
+  ],
+  "enhance": {
+    "icons": [
+      {
+        "selector": ".ssx .sbox-h > h4",
+        "match": "startsWith",
+        "class": "title-icon",
+        "map": {
+          "My Goals": "target",
+          "Assessments": "clipboard-list",
+          "Mental Health": "heart-handshake",
+          "Disability": "shield",
+          "My Open Cases": "shield",
+          "Withdrawing": "door-open",
+          "Concerns": "message-square-warning",
+          "Alerts": "triangle-alert",
+          "Care Plans": "hand-heart"
+        }
+      },
+      {
+        "selector": ".ssx .callout > h4",
+        "match": "exact",
+        "class": "title-icon",
+        "map": {
+          "Crisis Resources": "life-buoy"
+        }
+      },
+      {
+        "selector": ".ssx .ss-item > b",
+        "match": "exact",
+        "class": "title-icon",
+        "map": {
+          "Suicide & Crisis Lifeline": "phone",
+          "Crisis Text Line": "message-square",
+          "Uwill Mental Health & Wellness": "heart-pulse"
+        }
+      },
+      {
+        "selector": ".ssx .ss-meta > span, .ssx span.ss-meta",
+        "match": "startsWith",
+        "map": {
+          "Start:": "calendar",
+          "Target:": "circle-dot",
+          "Due": "calendar",
+          "Added": "clock"
+        }
+      },
+      {
+        "selector": ".ssx .chk3 > span",
+        "match": "startsWith",
+        "map": {
+          "Free": "circle-check",
+          "Professional": "circle-check"
+        }
+      },
+      {
+        "selector": ".ssx button",
+        "match": "startsWith",
+        "into": "i",
+        "map": {
+          "+ New goal": "plus",
+          "Take survey": "chevron-right",
+          "Get support": "external-link",
+          "Find treatment": "external-link",
+          "Read the accommodations policy": "external-link",
+          "Read the grievance policy": "external-link"
+        }
+      }
+    ]
   }
 }

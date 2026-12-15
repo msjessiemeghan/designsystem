@@ -173,3 +173,13 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
 /* Versions: older releases tucked into an accordion */
 .s-older { margin-top: 12px; }
 .s-older > .s-table-wrap { margin: 0; border: 0; border-radius: 0; }
+
+/* Icons: the org's icon list */
+.s-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.s-ico { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--ds-border-default); border-radius: 12px; background: var(--ds-surface-raised); color: var(--ds-text-body); font-size: 12.5px; }
+.s-ico:hover { border-color: var(--ds-border-focus); }
+.s-ico:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 2px; }
+.s-ico-g { height: 28px; color: var(--ds-accent-text, var(--ds-text-link)); }
+.s-ico-g .icon { width: 26px; height: 26px; }
+.s-ico b { color: var(--ds-text-default); font-size: 13.5px; }
+.s-ico code { font-size: 11.5px; color: var(--ds-text-subtle); }

@@ -211,7 +211,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
 </style>
 
 
-<!-- Unity design system v0.11.0: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.12.0: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1769,6 +1769,64 @@ document.addEventListener("click",function(e){
 });
 function fallback(t){ var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); }
 window.renderBM = render;
+})();
+</script>
+
+<style>
+/* Image slots from the wireframe (.img): a branded stand-in until a photo is mapped. */
+.img{position:relative;overflow:hidden;border:0 !important;border-radius:var(--ds-radius-container);color:var(--ds-text-subtle) !important;font-family:var(--ds-font-sans) !important;
+  background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--ds-accent-base,var(--ds-text-link)) 22%,transparent),transparent 60%),var(--ds-surface-sunken) !important;}
+.img .icon{width:22px;height:22px;opacity:.7;display:block;margin:0 auto 4px;}
+.img.has-photo{background:var(--photo) center/cover no-repeat !important;color:transparent !important;}
+.img.has-photo>*{display:none;}
+.photo-card>.panel-b{padding:0;gap:6px;background:none;}
+.photo-card>.panel-b>.img{display:none;}
+.photo-card .big{color:var(--ds-accent-base,var(--ds-text-on-chrome)) !important;}
+.photo-card .bar-p{background:color-mix(in srgb,var(--ds-text-on-chrome) 20%,transparent);}
+.photo-card .bar-p i{background:var(--ds-action-primary,var(--ds-accent-base));}
+/* Floating assistant button from the wireframe (.una): branded until the mascot image is mapped. */
+.una{background:var(--ds-surface-brand-subtle) !important;color:var(--ds-accent-text,var(--ds-text-link)) !important;box-shadow:0 0 0 2px var(--ds-accent-base,var(--ds-border-focus)),var(--ds-shadow-overlay);font-family:var(--ds-heading-font);}
+.una.has-photo{background:var(--photo) center/cover no-repeat,var(--ds-surface-brand-subtle) !important;color:transparent !important;}
+</style>
+<script>
+/* Added by scripts/apply-design.mjs from org.json "enhance". */
+window.__dsEnhance = (function () {
+  var CFG = {"icons":[{"selector":".ssx .sbox-h > h4","match":"startsWith","class":"title-icon","map":{"My Goals":"target","Assessments":"clipboard-list","Mental Health":"heart-handshake","Disability":"shield","My Open Cases":"shield","Withdrawing":"door-open","Concerns":"message-square-warning","Alerts":"triangle-alert","Care Plans":"hand-heart"}},{"selector":".ssx .callout > h4","match":"exact","class":"title-icon","map":{"Crisis Resources":"life-buoy"}},{"selector":".ssx .ss-item > b","match":"exact","class":"title-icon","map":{"Suicide & Crisis Lifeline":"phone","Crisis Text Line":"message-square","Uwill Mental Health & Wellness":"heart-pulse"}},{"selector":".ssx .ss-meta > span, .ssx span.ss-meta","match":"startsWith","map":{"Start:":"calendar","Target:":"circle-dot","Due":"calendar","Added":"clock"}},{"selector":".ssx .chk3 > span","match":"startsWith","map":{"Free":"circle-check","Professional":"circle-check"}},{"selector":".ssx button","match":"startsWith","into":"i","map":{"+ New goal":"plus","Take survey":"chevron-right","Get support":"external-link","Find treatment":"external-link","Read the accommodations policy":"external-link","Read the grievance policy":"external-link"}}],"photoCards":null};
+  var SVG = {"target":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><circle cx=\"12\" cy=\"12\" r=\"6\" /><circle cx=\"12\" cy=\"12\" r=\"2\" />","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />","heart-handshake":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /><path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\" /><path d=\"m18 15-2-2\" /><path d=\"m15 18-2-2\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />","door-open":"<path d=\"M13 4h3a2 2 0 0 1 2 2v14\" /><path d=\"M2 20h3\" /><path d=\"M13 20h9\" /><path d=\"M10 12v.01\" /><path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\" />","message-square-warning":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\" /><path d=\"M12 7v2\" /><path d=\"M12 13h.01\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","hand-heart":"<path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /><path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /><path d=\"m2 15 6 6\" /><path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\" />","life-buoy":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m4.93 4.93 4.24 4.24\" /><path d=\"m14.83 9.17 4.24-4.24\" /><path d=\"m14.83 14.83 4.24 4.24\" /><path d=\"m9.17 14.83-4.24 4.24\" /><circle cx=\"12\" cy=\"12\" r=\"4\" />","phone":"<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" />","message-square":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\" />","heart-pulse":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /><path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />","calendar":"<path d=\"M8 2v4\" /><path d=\"M16 2v4\" /><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /><path d=\"M3 10h18\" />","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><circle cx=\"12\" cy=\"12\" r=\"1\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><polyline points=\"12 6 12 12 16 14\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m9 12 2 2 4-4\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","external-link":"<path d=\"M15 3h6v6\" /><path d=\"M10 14 21 3\" /><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />"};
+  var IMG = {};
+  function svg(n) { return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + SVG[n] + "</svg>"; }
+  function slug(t) { return (t || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function subject(label) { return slug(label.replace(/\b(hero art|hero photo|art|illustration|photo)\b/gi, "")); }
+  function lookup(key) { return key && (IMG[key] || null); }
+  function text(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
+  function find(map, t, mode) {
+    var k = Object.keys(map).filter(function (k) { return mode === "startsWith" ? t.toLowerCase().indexOf(k.toLowerCase()) === 0 : t.toLowerCase() === k.toLowerCase(); })[0];
+    return k ? map[k] : null;
+  }
+  return function run(root) {
+    CFG.icons.forEach(function (r) {
+      root.querySelectorAll(r.selector).forEach(function (el) {
+        if (el.hasAttribute("data-ds-icon")) return;
+        var n = find(r.map, text(el), r.match); el.setAttribute("data-ds-icon", n || "");
+        if (!n) return;
+        if (r.into === "i" && el.querySelector("i")) el.querySelector("i").outerHTML = svg(n);
+        else { el.insertAdjacentHTML("afterbegin", svg(n)); if (r.class) el.classList.add(r.class); }
+      });
+    });
+    var pc = CFG.photoCards;
+    root.querySelectorAll(".img:not([data-ds-img])").forEach(function (im) {
+      im.setAttribute("data-ds-img", "");
+      var label = text(im), card = pc ? im.closest(pc.selector) : null, generic = pc && pc.labels.indexOf(label) >= 0;
+      var head = card && card.querySelector("h3, h4");
+      var key = generic && head ? slug(text(head)) : subject(label), src = lookup(key);
+      if (generic && card) {
+        card.classList.add("photo-card"); card.style.background = "";
+        if (src) card.style.setProperty("--photo", 'url("' + src + '")');
+        card.setAttribute("data-ds-subject", key);
+      } else if (src) { im.classList.add("has-photo"); im.style.setProperty("--photo", 'url("' + src + '")'); im.setAttribute("role", "img"); im.setAttribute("aria-label", label); }
+      else { im.insertAdjacentHTML("afterbegin", svg("image")); im.setAttribute("data-ds-subject", key); }
+    });
+  };
 })();
 </script>
 

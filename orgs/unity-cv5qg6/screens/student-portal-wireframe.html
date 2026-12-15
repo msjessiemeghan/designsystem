@@ -615,12 +615,15 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .ss-item.fill{background:var(--fill);border-color:transparent;}
 .ss-item p{font-size:12.5px;color:var(--ink-2);margin:0;}
 .ss-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);}
+.ss-meta>span,span.ss-meta{display:inline-flex;align-items:center;gap:4px;}.ss-meta .icon{width:1.15em;height:1.15em;}
+.ssx button>i{font-style:normal;}.ssx .btn--link>i,.ssx .btn--link>.icon{margin-left:4px;}
 .ss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:stretch;}
 .ssx .callout .ss-item{margin-top:4px;}
 .adacard{border:1px solid var(--line-strong);border-left:3px solid var(--ink);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;}
 .adacard h3{font-size:18px!important;}
 .chk3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-size:12.5px;color:var(--ink-2);}
 .chk3 span::before{content:"\2713";margin-right:6px;color:var(--ink);}
+.chk3 span[data-ds-icon="circle-check"]{display:flex;gap:6px;align-items:flex-start;}.chk3 span[data-ds-icon="circle-check"]::before{display:none;}.chk3 .icon{flex:none;width:15px;height:15px;margin-top:2px;color:var(--ds-text-link,var(--ink));}
 .ackl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);}
 .ackl label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;}
 .ackl label:last-child{border-bottom:0;}
@@ -2570,7 +2573,7 @@ function summary(opts){opts=opts||{};
 function adaSection(){
  var h='';
  if(ss.who==="returning"){
-  h+='<section class="sbox ssx"><div class="sbox-h"><div class="row" style="gap:8px">'+SHIELD+'<h4>My Open Cases</h4></div><button class="btn--link" style="padding:0" data-sset="who" data-v="new">Back to Disability &amp; ADA Accommodations</button></div>'+
+  h+='<section class="sbox ssx"><div class="sbox-h"><h4>My Open Cases</h4><button class="btn--link" style="padding:0" data-sset="who" data-v="new">Back to Disability &amp; ADA Accommodations</button></div>'+
    '<p>'+SSREQ.length+' accommodation requests on file.</p><div class="row"><button class="btn btn--pri" data-goto="SS2">+ Start a new request</button></div><div class="stack">';
   SSREQ.forEach(function(r,i){var open=ss.open===i;
    h+='<div class="reqrow"><button data-sopen="'+i+'"><b>Request Summary &mdash; Case '+r[0]+'</b><span class="chip '+r[2]+'">'+r[1]+'</span><span style="font-size:12px;color:var(--ink-3)">'+r[3]+'</span><span class="car">'+(open?'Hide':'Show')+'</span></button>';
@@ -2584,14 +2587,14 @@ function adaSection(){
    h+='</div>';});
   return h+'</div></section>';}
  var list=ss.more?STDACC:STDACC.slice(0,3);
- return h+'<section class="sbox ssx"><div class="sbox-h"><div class="row" style="gap:8px">'+SHIELD+'<h4>Disability &amp; ADA Accommodations</h4></div><button class="btn--link" style="padding:0" data-sset="who" data-v="returning">My open cases &rsaquo;</button></div>'+
+ return h+'<section class="sbox ssx"><div class="sbox-h"><h4>Disability &amp; ADA Accommodations</h4><button class="btn--link" style="padding:0" data-sset="who" data-v="returning">My open cases &rsaquo;</button></div>'+
   '<p class="lede"><b>At Unity Environmental University all asynchronous Distance Education courses are created by instructional designers in collaboration with content experts with accessibility in mind. Here is what you can expect:</b></p>'+
   '<ul class="list" style="font-size:13px">'+list.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
   '<div class="row"><button class="btn--link" style="padding:0" data-smore>'+(ss.more?'Show Less':'Show 7 more accessibility features')+'</button>'+chg("dep","label: accessibility features, not standard accommodations")+'</div>'+
   '<h4>In Addition, We Offer All Students:</h4><div class="chk3"><span>Free unlimited online tutoring services (including writing support)</span><span>Professional academic advising for support beyond the classroom</span><span>Free online counseling with licensed therapists</span></div>'+
   '<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px"><p>Unity Environmental University is committed to providing a supportive and accessible learning environment through reasonable accommodations for all ADA qualified students.</p>'+
   '<h4>Process for Students Requesting ADA Accommodations</h4><ul class="list" style="font-size:13px"><li>While students may request an accommodation(s) any time in their educational career, we encourage students and '+PH("rest of this text not in the demo screenshots")+'</li><li>'+PH("further process bullets")+'</li></ul>'+
-  '<div class="row"><button class="btn btn--pri" data-goto="SS2">'+PH("Start request")+'</button><button class="btn--link" style="padding:0">Read the accommodations policy</button></div></div></section>';}
+  '<div class="row"><button class="btn btn--pri" data-goto="SS2">'+PH("Start request")+'</button><button class="btn--link" style="padding:0">Read the accommodations policy<i>&#8599;</i></button></div></div></section>';}
 
 // ---------- Student Support: Official Grievance Form (10 Dec). Outline: Doreen's form, Jessie 10 Dec; meeting 8 Dec. ----------
 SCREENS.push(
@@ -2733,13 +2736,13 @@ function gvLanding(){
  return '<section class="sbox ssx"><div class="sbox-h"><h4>Concerns and Complaints</h4></div>'+
   '<p style="font-size:13px">Most concerns are best solved by talking with your instructor or advisor first (Level I), then an Assistant Dean of Student Success (Level II). If it&rsquo;s still unresolved, submit an Official Student Complaint (Level III).</p>'+
   '<p style="font-size:12.5px;color:var(--ink-3)">Submit within 60 calendar days of the incident. Reports of discrimination, harassment or retaliation don&rsquo;t need the earlier steps.</p>'+
-  '<div class="row"><button class="btn btn--pri" data-goto="SS7">Submit an Official Student Complaint</button><button class="btn--link" style="padding:0">Read the grievance policy</button></div>'+
+  '<div class="row"><button class="btn btn--pri" data-goto="SS7">Submit an Official Student Complaint</button><button class="btn--link" style="padding:0">Read the grievance policy<i>&#8599;</i></button></div>'+
   (gv.done?'<div class="file"><span class="ftype">GRV</span><span style="flex:1">Official Student Complaint &middot; '+PH("GRV-2026-0000")+'</span><button class="btn--link" style="padding:0" data-goto="SS10">View status</button></div>':'')+'</section>';}
 /* 15 Dec: Student Support landing, laid out from the Unity reference screen. Main column: My Goals, Assessments,
    Mental Health & Crisis Support, Disability & ADA Accommodations, Withdrawing, Concerns and Complaints.
    Right rail: Alerts and Care Plans above the usual My info. Every section is the regular content card (sbox). */
 function ssGoals(){
- return '<section class="sbox ssx"><div class="sbox-h"><h4>My Goals</h4><button class="btn btn--pri">+ New goal</button></div>'+
+ return '<section class="sbox ssx"><div class="sbox-h"><h4>My Goals</h4><button class="btn btn--pri"><i>+</i> New goal</button></div>'+
   '<div class="ss-item"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>Achieve Dean&rsquo;s List</b><span class="chip you">High priority</span></div>'+
   '<span class="chip info" style="align-self:flex-start">Academic</span>'+
   '<p>Keep a GPA of 3.5 or higher for the Spring 2026 term.</p>'+
@@ -2747,7 +2750,7 @@ function ssGoals(){
 function ssAssess(){
  var A=[["Mid-Term Student Satisfaction Survey","Please complete this survey to help us improve your learning experience.","28 Feb 2026"],["Career Readiness Assessment","See how ready you are for the job market.","15 Mar 2026"]];
  return '<section class="sbox ssx"><div class="sbox-h"><h4>Assessments</h4></div><div class="ss-grid">'+
-  A.map(function(a){return '<div class="ss-item fill"><b>'+a[0]+'</b><p>'+a[1]+'</p><div class="row" style="justify-content:space-between;margin-top:auto"><span class="ss-meta">Due '+a[2]+'</span><button class="btn--link" style="padding:0">Take survey &rsaquo;</button></div></div>';}).join("")+'</div></section>';}
+  A.map(function(a){return '<div class="ss-item fill"><b>'+a[0]+'</b><p>'+a[1]+'</p><div class="row" style="justify-content:space-between;margin-top:auto"><span class="ss-meta">Due '+a[2]+'</span><button class="btn--link" style="padding:0">Take survey<i>&rsaquo;</i></button></div></div>';}).join("")+'</div></section>';}
 function ssMind(){
  var CR=[["Suicide &amp; Crisis Lifeline","Call or text <b>988</b>. 24/7, free and confidential."],["Crisis Text Line","Text <b>HOME</b> to <b>741741</b>."],["Uwill Mental Health &amp; Wellness","Free, unlimited access to therapists and on-demand crisis counseling for Distance Education students."]];
  var WR=[["NAMI &ndash; National Alliance on Mental Illness","Support and education for people and families affected by mental illness.","Get support and education"],["SAMHSA","The Substance Abuse and Mental Health Services Administration treatment referral service.","Find treatment"]];
@@ -2755,7 +2758,7 @@ function ssMind(){
   '<div class="callout stop" data-label="Crisis"><h4>Crisis Resources</h4><p>If you or someone you know is in immediate danger, call 911 or go to the nearest emergency room.</p>'+
    CR.map(function(c){return '<div class="ss-item"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>';}).join("")+'</div>'+
   '<div class="stack" style="gap:10px"><h4>Wellness Resources</h4><p style="font-size:13px">Unity offers wellness support to help you succeed in your studies and in life.</p>'+
-   WR.map(function(w){return '<div class="ss-item fill"><b>'+w[0]+'</b><p>'+w[1]+'</p><button class="btn--link" style="padding:0;align-self:flex-start">'+w[2]+' &#8599;</button></div>';}).join("")+'</div></div></section>';}
+   WR.map(function(w){return '<div class="ss-item fill"><b>'+w[0]+'</b><p>'+w[1]+'</p><button class="btn--link" style="padding:0;align-self:flex-start">'+w[2]+'<i>&#8599;</i></button></div>';}).join("")+'</div></div></section>';}
 function ssAlerts(){
  return '<section class="sbox ssx"><div class="sbox-h"><h4>Alerts</h4></div>'+
   '<div class="callout stop" data-label="Attendance"><div class="row" style="justify-content:space-between;align-items:flex-start"><h4>Attendance Warning</h4><span class="ss-meta">10 Feb</span></div><p>Your attendance in BIOL 103 has dropped below the required level. Please contact your instructor right away.</p></div></section>';}

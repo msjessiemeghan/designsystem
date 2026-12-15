@@ -53,7 +53,7 @@
     // ---------- shell ----------
     var nav = [
       ["Start", [["overview", "Overview"]].concat(hasScreens ? [["screens", "Screens"]] : []).concat([["start", "Getting started"], ["downloads", "Downloads and versions"]])],
-      ["Foundations", (org.logos && org.logos.length ? [["brand", "Logos"]] : []).concat([["color", "Color"], ["palette", "Palette"], ["type", "Typography"], ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]])],
+      ["Foundations", (org.logos && org.logos.length ? [["brand", "Logos"]] : []).concat([["color", "Color"], ["palette", "Palette"], ["type", "Typography"]]).concat(org.iconSet && org.iconSet.length ? [["icons", "Icons"]] : []).concat([ ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]])],
       ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
       ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
       ["Reference", [["tokens", "All tokens"], ["audit", "Token audit"], ["changelog", "Changelog"]]]
@@ -200,6 +200,13 @@
       }).join("") +
       "<h3>Weights</h3>" + code(Object.keys(light).filter(function (k) { return /^--p-font-weight/.test(k); }).map(function (k) { return k + ": " + light[k] + ";"; }).join("\n")) + "</section>");
 
+    // ---------- icons ----------
+    // org.iconSet: the org's icon list (Lucide name, label, where it's used). The SVGs load from core/icons/lucide.json.
+    if (org.iconSet && org.iconSet.length) {
+      h.push('<section class="s-sec" id="icons"><h2>Icons</h2><p class="s-lede">Line icons from Lucide (ISC license), drawn at 24px with a 2px stroke. Use them next to text, never alone; the text carries the meaning. Click an icon to copy its SVG, ready to paste with class="icon".</p><div class="s-icons">' +
+        org.iconSet.map(function (x) { return '<button class="s-ico" data-icon="' + esc(x.icon) + '" title="Copy the ' + esc(x.icon) + ' SVG"><span class="s-ico-g" aria-hidden="true"></span><b>' + esc(x.name) + "</b><span>" + esc(x.use) + "</span><code>" + esc(x.icon) + "</code></button>"; }).join("") + "</div></section>");
+    }
+
     // ---------- space & radius ----------
     var space = Object.keys(light).filter(function (k) { return /^--p-space-/.test(k); });
     var radii = Object.keys(light).filter(function (k) { return /^--p-radius-/.test(k); });
@@ -265,6 +272,13 @@
 
     h.push('</main></div><div class="s-toast" role="status"></div>');
     app.innerHTML = h.join("");
+    if (org.iconSet && org.iconSet.length) j("../../core/icons/lucide.json").then(function (L) {
+      document.querySelectorAll(".s-ico[data-icon]").forEach(function (b) {
+        var body = L.icons[b.getAttribute("data-icon")]; if (!body) return;
+        var svg = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + body + "</svg>";
+        b.querySelector(".s-ico-g").innerHTML = svg; b.setAttribute("data-copy", svg);
+      });
+    }).catch(function () {});
     document.title = (org.name) + " Design System";
     wire(audiences);
   }
