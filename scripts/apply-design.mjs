@@ -27,6 +27,9 @@ const logo = org.header?.logo ? rel(path.join(orgDir, org.header.logo)) : null;
 const mark = org.header?.mark ? rel(path.join(orgDir, org.header.mark)) : null;
 // header.markOnScroll: the portal header sticks, and the full lockup gives way to the logomark once its page scrolls.
 const markOnScroll = !!(logo && mark && org.header?.markOnScroll);
+// designedScreens.appBackground "page": the inside of each app frame (portal, screen card) takes the page color,
+// so content cards stand out on it, as in the org's own product.
+const appOnPage = org.designedScreens?.appBackground === "page";
 
 const layer = `
 <!-- ${org.name} design system v${org.version}: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
@@ -34,7 +37,7 @@ const layer = `
 <link rel="stylesheet" href="${tokens}">
 <link rel="stylesheet" href="${comps}">
 <style>
-${logo ? `.p-logo{background-image:url("${logo}");}` : ""}${mark ? `.p-mark{background-image:url("${mark}");}` : ""}${markOnScroll ? `.p-head.is-scrolled .p-logo{background-image:url("${mark}");}.p-head{position:sticky;top:0;z-index:20;}` : ""}
+${logo ? `.p-logo{background-image:url("${logo}");}` : ""}${mark ? `.p-mark{background-image:url("${mark}");}` : ""}${appOnPage ? `.portal,.wf,.fajump{background:var(--ds-surface-page);}` : ""}${markOnScroll ? `.p-head.is-scrolled .p-logo{background-image:url("${mark}");}.p-head{position:sticky;top:0;z-index:20;}` : ""}
 /* Viewer chrome (screen list, top bar, design notes): kept, restyled. */
 .rail-head h1{font:var(--ds-heading-weight) 18px/1.25 var(--ds-heading-font);letter-spacing:0;}
 .rail-group h2{font-family:var(--ds-font-sans);font-weight:600;}

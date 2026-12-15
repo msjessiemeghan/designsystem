@@ -607,6 +607,16 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .ss-ph{border:1px dashed var(--line-strong);border-radius:var(--r);background:var(--fill);padding:16px;display:flex;flex-direction:column;gap:8px;min-height:120px;}
 .ss-ph h4{font-size:14px;}
 .ss-ph .lines i{display:block;height:9px;border-radius:2px;background:var(--line);margin:6px 0;}
+/* 15 Dec: Student Support sections use the regular content card (sbox); no left stroke. */
+.sbox.ssx{padding:20px;gap:14px;}
+.ssx .sbox-h{flex-wrap:wrap;}.ssx .sbox-h h4{font-size:16px;white-space:normal;}
+.ss-top h3{font-size:22px!important;}.ss-top p{font-size:13px;color:var(--ink-2);margin-top:4px;}
+.ss-item{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--paper);}
+.ss-item.fill{background:var(--fill);border-color:transparent;}
+.ss-item p{font-size:12.5px;color:var(--ink-2);margin:0;}
+.ss-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);}
+.ss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:stretch;}
+.ssx .callout .ss-item{margin-top:4px;}
 .adacard{border:1px solid var(--line-strong);border-left:3px solid var(--ink);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;}
 .adacard h3{font-size:18px!important;}
 .chk3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-size:12.5px;color:var(--ink-2);}
@@ -1060,7 +1070,7 @@ function strip(){
  return '<div class="strip"><button data-pside="open" aria-label="Expand sidebar"><span class="ab">&laquo;</span>Expand</button>'+b.map(function(x){return '<button data-pdrawer="'+x[0]+'" aria-label="Open '+x[2]+'"><span class="ab">'+x[1]+'</span>'+x[2]+'</button>';}).join("")+'</div>';
 }
 
-function siderail(){return '<aside class="p-side" aria-label="My info">'+(ps.side==="min" ? strip() : '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-pside="min" style="padding:0;font-size:12px">Minimize sidebar &raquo;</button></div>'+sideAll())+'</aside>';}
+function siderail(top){return '<aside class="p-side" aria-label="My info">'+(ps.side==="min" ? strip() : '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-pside="min" style="padding:0;font-size:12px">Minimize sidebar &raquo;</button></div>'+(top||'')+sideAll())+'</aside>';}
 function drawerHtml(){return ps.drawer?'<div class="dscrim" data-pclose></div><div class="drawer" role="dialog" aria-label="My info"><div class="row" style="justify-content:space-between"><h4>My Profile</h4><button class="btn--link" data-pclose style="padding:0">Close</button></div>'+sProfile()+sPast()+sAdv()+sDocs()+sSettings()+sCal()+sSurvey()+'</div>':'';}
 function drawerScroll(){if(ps.drawer){var t=document.querySelector("section:not([hidden]) #sec-"+ps.drawer)||document.getElementById("sec-"+ps.drawer); var dr=document.querySelector("section:not([hidden]) .drawer"); if(t&&dr) dr.scrollTop=t.offsetTop-dr.offsetTop-12;}}
 function rerender(){var cid=SCREENS[cur].id;if(cid.indexOf("GR")===0){renderGR(cid);return;}if(cid==="H1")render();else if(cid.indexOf("PR")===0)renderPR(cid);else if(cid.indexOf("SS")===0)renderSS(cid);else if(cid.indexOf("TE")===0)renderTE(cid);else if(cid.indexOf("CP")===0)renderCP(cid);else dpShow(cid,true);}
@@ -2487,7 +2497,7 @@ NOTES.TE3=["<b>One click from estimate to official</b>, with a short confirmatio
 
 // ---------- Student Support: Accessibility and ADA Services ----------
 SCREENS.push(
- {id:"SS1",g:"SS",t:"Student Support: Accessibility and ADA Services"},
+ {id:"SS1",g:"SS",t:"Student Support: goals, wellbeing and accommodations"},
  {id:"SS2",g:"SS",t:"ADA: before you begin"},
  {id:"SS3",g:"SS",t:"ADA step 1: request details"},
  {id:"SS4",g:"SS",t:"ADA step 2: healthcare practitioner"},
@@ -2519,10 +2529,10 @@ var SSREQ=[["ADA-2026-001","Active","done","Apr 14, 2026"],["ADA-2025-003","Clos
 var SHIELD='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>';
 // change markers: must-fix / nice-to-fix / post-launch / deployed
 function chg(k,t){if(!ss.marks)return '';var L={must:"Must-fix",nice:"Nice-to-fix",post:"Post-launch",dep:"As deployed",q:"To confirm"}[k];return '<span class="chg '+k+'">'+L+(t?' &middot; '+t:'')+'</span>';}
-function ssFrame(inner,ctl){
+function ssFrame(inner,ctl,rail){
  return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+(ctl||'')+ssSw("Change markers","marks",[[true,"Show"],[false,"Hide"]])+'</div>'+
  '<div class="portal">'+header("Student Support")+(ps.bell?bellPanel():'')+
- '<div class="p-body'+(ps.side==="min"?" min":"")+'"><div class="p-main">'+inner+'</div>'+siderail()+'</div>'+drawerHtml()+'</div>';}
+ '<div class="p-body'+(ps.side==="min"?" min":"")+'"><div class="p-main">'+inner+'</div>'+siderail(rail)+'</div>'+drawerHtml()+'</div>';}
 function ssSw(lbl,key,opts){return '<span class="lbl">'+lbl+'</span><span class="switcher">'+opts.map(function(o){return '<button data-sset="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(String(ss[key])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</span>';}
 function toast(cls,t,s){return '<div class="toastwrap"><span class="eyebrow">Toast &middot; also sent by email and to the bell</span><div class="toast '+cls+'"><span>'+(cls==="stop"?"!":"&check;")+'</span><span><b>'+t+'</b>'+s+'</span></div></div>';}
 function crumb(){return '<div class="eyebrow"><button class="btn--link" style="padding:0;font-size:10px;letter-spacing:.1em" data-goto="SS1">STUDENT SUPPORT</button> &rsaquo; Accessibility and ADA Services</div>';}
@@ -2558,9 +2568,9 @@ function summary(opts){opts=opts||{};
  return '<div class="panel">'+head+b+'</div>';}
 
 function adaSection(){
- var h='<div class="row"><button class="btn btn--pri" data-sset="who" data-v="returning">My open cases &rarr;</button></div>';
+ var h='';
  if(ss.who==="returning"){
-  h+='<div class="adacard"><div class="row" style="justify-content:space-between"><div class="row" style="gap:8px">'+SHIELD+'<h3>My Open Cases</h3></div><button class="btn--link" style="padding:0" data-sset="who" data-v="new">Back to Accessibility and ADA Services</button></div>'+
+  h+='<section class="sbox ssx"><div class="sbox-h"><div class="row" style="gap:8px">'+SHIELD+'<h4>My Open Cases</h4></div><button class="btn--link" style="padding:0" data-sset="who" data-v="new">Back to Disability &amp; ADA Accommodations</button></div>'+
    '<p>'+SSREQ.length+' accommodation requests on file.</p><div class="row"><button class="btn btn--pri" data-goto="SS2">+ Start a new request</button></div><div class="stack">';
   SSREQ.forEach(function(r,i){var open=ss.open===i;
    h+='<div class="reqrow"><button data-sopen="'+i+'"><b>Request Summary &mdash; Case '+r[0]+'</b><span class="chip '+r[2]+'">'+r[1]+'</span><span style="font-size:12px;color:var(--ink-3)">'+r[3]+'</span><span class="car">'+(open?'Hide':'Show')+'</span></button>';
@@ -2572,16 +2582,16 @@ function adaSection(){
     else h+='<div class="reqrow-b"><p style="font-size:12.5px">Open the case to see where it stands and what&rsquo;s next.</p><div class="row"><button class="btn" data-goto="'+(i===1?"SS6":"SS5")+'" data-ssgo="'+(i===1?"out:closed":i===2?"m:done":i===3?"m:received":"m:waiting")+'">Open case</button></div></div>';
    }
    h+='</div>';});
-  return h+'</div></div>';}
+  return h+'</div></section>';}
  var list=ss.more?STDACC:STDACC.slice(0,3);
- return h+'<div class="adacard"><div class="row" style="gap:8px">'+SHIELD+'<h3>Accessibility and ADA Services</h3></div>'+
+ return h+'<section class="sbox ssx"><div class="sbox-h"><div class="row" style="gap:8px">'+SHIELD+'<h4>Disability &amp; ADA Accommodations</h4></div><button class="btn--link" style="padding:0" data-sset="who" data-v="returning">My open cases &rsaquo;</button></div>'+
   '<p class="lede"><b>At Unity Environmental University all asynchronous Distance Education courses are created by instructional designers in collaboration with content experts with accessibility in mind. Here is what you can expect:</b></p>'+
   '<ul class="list" style="font-size:13px">'+list.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
   '<div class="row"><button class="btn--link" style="padding:0" data-smore>'+(ss.more?'Show Less':'Show 7 more accessibility features')+'</button>'+chg("dep","label: accessibility features, not standard accommodations")+'</div>'+
   '<h4>In Addition, We Offer All Students:</h4><div class="chk3"><span>Free unlimited online tutoring services (including writing support)</span><span>Professional academic advising for support beyond the classroom</span><span>Free online counseling with licensed therapists</span></div>'+
   '<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px"><p>Unity Environmental University is committed to providing a supportive and accessible learning environment through reasonable accommodations for all ADA qualified students.</p>'+
   '<h4>Process for Students Requesting ADA Accommodations</h4><ul class="list" style="font-size:13px"><li>While students may request an accommodation(s) any time in their educational career, we encourage students and '+PH("rest of this text not in the demo screenshots")+'</li><li>'+PH("further process bullets")+'</li></ul>'+
-  '<div class="row"><button class="btn btn--pri" data-goto="SS2">'+PH("Start request")+'</button></div></div></div>';}
+  '<div class="row"><button class="btn btn--pri" data-goto="SS2">'+PH("Start request")+'</button><button class="btn--link" style="padding:0">Read the accommodations policy</button></div></div></section>';}
 
 // ---------- Student Support: Official Grievance Form (10 Dec). Outline: Doreen's form, Jessie 10 Dec; meeting 8 Dec. ----------
 SCREENS.push(
@@ -2715,16 +2725,44 @@ function renderGV(id){var host=document.getElementById(id.toLowerCase());if(!hos
  host.innerHTML=h;drawerScroll();}
 // Student Support landing: where the form lives
 function wdLanding(){
- return '<div class="adacard"><h3>Withdrawing From a Course or From Unity</h3>'+
+ return '<section class="sbox ssx"><div class="sbox-h"><h4>Withdrawing From a Course or From Unity</h4></div>'+
   '<p style="font-size:13px">Before add/drop ends, you can stop out of a term yourself from <button class="btn--link" style="padding:0;font-size:13px" data-goto="DP1">Degree Progress</button>, and it won&rsquo;t count as a withdrawal. After add/drop ends, leaving is a withdrawal: talk with your advisor first, because a W shows on your transcript and can change your financial aid.</p>'+
   '<div class="row"><button class="btn">Withdraw from a course</button><button class="btn">Withdraw from Unity</button></div>'+
-  '<p style="font-size:12px;color:var(--ink-3)">'+PH("Withdrawal forms and policy links from the Registrar")+'</p></div>';}
+  '<p style="font-size:12px;color:var(--ink-3)">'+PH("Withdrawal forms and policy links from the Registrar")+'</p></section>';}
 function gvLanding(){
- return '<div class="adacard"><h3>Concerns and Complaints</h3>'+
+ return '<section class="sbox ssx"><div class="sbox-h"><h4>Concerns and Complaints</h4></div>'+
   '<p style="font-size:13px">Most concerns are best solved by talking with your instructor or advisor first (Level I), then an Assistant Dean of Student Success (Level II). If it&rsquo;s still unresolved, submit an Official Student Complaint (Level III).</p>'+
   '<p style="font-size:12.5px;color:var(--ink-3)">Submit within 60 calendar days of the incident. Reports of discrimination, harassment or retaliation don&rsquo;t need the earlier steps.</p>'+
   '<div class="row"><button class="btn btn--pri" data-goto="SS7">Submit an Official Student Complaint</button><button class="btn--link" style="padding:0">Read the grievance policy</button></div>'+
-  (gv.done?'<div class="file"><span class="ftype">GRV</span><span style="flex:1">Official Student Complaint &middot; '+PH("GRV-2026-0000")+'</span><button class="btn--link" style="padding:0" data-goto="SS10">View status</button></div>':'')+'</div>';}
+  (gv.done?'<div class="file"><span class="ftype">GRV</span><span style="flex:1">Official Student Complaint &middot; '+PH("GRV-2026-0000")+'</span><button class="btn--link" style="padding:0" data-goto="SS10">View status</button></div>':'')+'</section>';}
+/* 15 Dec: Student Support landing, laid out from the Unity reference screen. Main column: My Goals, Assessments,
+   Mental Health & Crisis Support, Disability & ADA Accommodations, Withdrawing, Concerns and Complaints.
+   Right rail: Alerts and Care Plans above the usual My info. Every section is the regular content card (sbox). */
+function ssGoals(){
+ return '<section class="sbox ssx"><div class="sbox-h"><h4>My Goals</h4><button class="btn btn--pri">+ New goal</button></div>'+
+  '<div class="ss-item"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>Achieve Dean&rsquo;s List</b><span class="chip you">High priority</span></div>'+
+  '<span class="chip info" style="align-self:flex-start">Academic</span>'+
+  '<p>Keep a GPA of 3.5 or higher for the Spring 2026 term.</p>'+
+  '<div class="ss-meta"><span>Start: 6 Jan 2026</span><span>Target: 15 May 2026</span></div></div></section>';}
+function ssAssess(){
+ var A=[["Mid-Term Student Satisfaction Survey","Please complete this survey to help us improve your learning experience.","28 Feb 2026"],["Career Readiness Assessment","See how ready you are for the job market.","15 Mar 2026"]];
+ return '<section class="sbox ssx"><div class="sbox-h"><h4>Assessments</h4></div><div class="ss-grid">'+
+  A.map(function(a){return '<div class="ss-item fill"><b>'+a[0]+'</b><p>'+a[1]+'</p><div class="row" style="justify-content:space-between;margin-top:auto"><span class="ss-meta">Due '+a[2]+'</span><button class="btn--link" style="padding:0">Take survey &rsaquo;</button></div></div>';}).join("")+'</div></section>';}
+function ssMind(){
+ var CR=[["Suicide &amp; Crisis Lifeline","Call or text <b>988</b>. 24/7, free and confidential."],["Crisis Text Line","Text <b>HOME</b> to <b>741741</b>."],["Uwill Mental Health &amp; Wellness","Free, unlimited access to therapists and on-demand crisis counseling for Distance Education students."]];
+ var WR=[["NAMI &ndash; National Alliance on Mental Illness","Support and education for people and families affected by mental illness.","Get support and education"],["SAMHSA","The Substance Abuse and Mental Health Services Administration treatment referral service.","Find treatment"]];
+ return '<section class="sbox ssx"><div class="sbox-h"><h4>Mental Health &amp; Crisis Support</h4></div><div class="ss-grid">'+
+  '<div class="callout stop" data-label="Crisis"><h4>Crisis Resources</h4><p>If you or someone you know is in immediate danger, call 911 or go to the nearest emergency room.</p>'+
+   CR.map(function(c){return '<div class="ss-item"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>';}).join("")+'</div>'+
+  '<div class="stack" style="gap:10px"><h4>Wellness Resources</h4><p style="font-size:13px">Unity offers wellness support to help you succeed in your studies and in life.</p>'+
+   WR.map(function(w){return '<div class="ss-item fill"><b>'+w[0]+'</b><p>'+w[1]+'</p><button class="btn--link" style="padding:0;align-self:flex-start">'+w[2]+' &#8599;</button></div>';}).join("")+'</div></div></section>';}
+function ssAlerts(){
+ return '<section class="sbox ssx"><div class="sbox-h"><h4>Alerts</h4></div>'+
+  '<div class="callout stop" data-label="Attendance"><div class="row" style="justify-content:space-between;align-items:flex-start"><h4>Attendance Warning</h4><span class="ss-meta">10 Feb</span></div><p>Your attendance in BIOL 103 has dropped below the required level. Please contact your instructor right away.</p></div></section>';}
+function ssCare(){
+ var CP=[["Senior Year Transition","you","Pending","Schedule a meeting with an advisor once you complete 114 credits to talk through graduation requirements and career planning.","15 Jan 2026"],["Academic Probation Recovery","us","In progress","Attend 3 tutoring sessions for MATH 201 and meet your success coach every two weeks.","20 Nov 2025"]];
+ return '<section class="sbox ssx"><div class="sbox-h"><h4>Care Plans</h4></div>'+
+  CP.map(function(c){return '<div class="ss-item"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><b>'+c[0]+'</b><span class="chip '+c[1]+'">'+c[2]+'</span></div><p>'+c[3]+'</p><span class="ss-meta">Added '+c[4]+'</span></div>';}).join("")+'</section>';}
 document.addEventListener("click",function(e){var id=SCREENS[cur].id,b;if(!/^SS(1|7|8|9|10)$/.test(id))return;
  if(e.target.closest("[data-gsend]")){gv.cs="sent";gv.done=true;}
  if(e.target.closest("[data-goto]"))return;
@@ -2756,12 +2794,9 @@ NOTES.SS10=["<b>Submitted and case status.</b> Submission creates a case in a ne
 
 function renderSS(id){if(/^SS(7|8|9|10)$/.test(id)){renderGV(id);return;}var host=document.getElementById(id.toLowerCase());if(!host)return;var h='';
  if(id==="SS1"){
-  h=ssFrame(adaSection()+wdLanding()+gvLanding()+
-   phBox("Care Plans","Plans an advisor or success coach has set up, with status.")+
-   phBox("My Goals","Goals the student sets, with priority, category and dates.")+
-   phBox("Assessments","Surveys and assessments assigned to the student, with due dates.")+
-   phBox("Mental Health &amp; Crisis Support","Crisis resources (988 Suicide &amp; Crisis Lifeline, Crisis Text Line, Uwill) and wellness resources. Crisis lines must stay visible on this page whatever the design."),
-   ssSw("Student","who",[["new","Landing"],["returning","My open cases"]]));
+  h=ssFrame('<div class="ss-top"><h3>Student Support</h3><p>Your support network, your goals, and the alerts and tasks that need you.</p></div>'+
+   ssGoals()+ssAssess()+ssMind()+adaSection()+wdLanding()+gvLanding(),
+   ssSw("Student","who",[["new","Landing"],["returning","My open cases"]]),ssAlerts()+ssCare());
  }
  if(id==="SS2"){var n=ss.ack.filter(Boolean).length;
   h=ssFrame(crumb()+'<div class="case"><div><div class="row" style="gap:8px">'+SHIELD+'<h4 style="font-size:17px">Accessibility and ADA Services</h4></div><p style="font-size:12.5px;margin-top:4px">Before you begin, please read and acknowledge each of the following statements.</p></div>'+
@@ -3182,6 +3217,7 @@ NOTES.DP5=["<b>11 Dec: labels and the choices queue.</b> This screen is <i>Choos
 NOTES.DP6=["<b>11 Dec: labels and the choices queue.</b> This screen is <i>Edit my elective list</i>. Same entry points and queue as DP5; Next choice turns on once the list has a course."].concat(NOTES.DP6||[]);
 NOTES.DP8=["<b>11 Dec: who can change pace.</b> Every preview shows graduation before &rarr; after. Warning, probation or a GPA below 2.0: the student can preview but not apply, and the advisor is notified as soon as they look. New students: faster paces open after 3 terms at their current pace. More than 4 credits a term still opens an advisor case. Source: Portal: Degree Progress with Emerson and with Hannah, 10 Dec."].concat(NOTES.DP8||[]);
 NOTES.DP9=["<b>11 Dec: Start appeal.</b> For a suspension, the hold&rsquo;s button reads <i>Start appeal</i> everywhere (Home, DP1, the term, DP5 to DP8). The appeal is the same in every case. <span class=\"ph\">Appeal form not drawn yet</span>"].concat(NOTES.DP9||[]);
+NOTES.SS1=["<b>15 Dec: new layout, from the Unity reference screen.</b> Main column, in order: My Goals, Assessments, Mental Health &amp; Crisis Support, Disability &amp; ADA Accommodations (renamed from Accessibility and ADA Services), Withdrawing From a Course or From Unity, Concerns and Complaints. The right rail starts with Alerts and Care Plans, above the usual My info. Every section is the regular content card: the green left-hand stroke is gone. Crisis lines stay visible on this page whatever the design. My open cases moved into the Disability &amp; ADA Accommodations card header. Goals, surveys, alerts and care plans show sample content. <span class=\"ph\">Where goals, assessments, alerts and care plans come from (Salesforce objects) and who can create them</span>"].concat(NOTES.SS1||[]);
 NOTES.SS1=["<b>11 Dec: withdrawing.</b> A new panel above Concerns and complaints explains stop out before add/drop and withdrawal after, with links to withdraw from a course or from Unity. <span class=\"ph\">Forms and policy links from the Registrar</span>"].concat(NOTES.SS1||[]);
 NOTES.DP1=["<b>11 Dec (Doreen, Percy): small changes.</b> Probation copy: <i>a B or better</i> for graduate programs, <i>a C or better</i> otherwise, and it applies <i>until you&rsquo;re back in good standing</i>, not every term. GPA below 2.0 now says <i>so you can get back on track</i>. Academic progress review markers sit every 4 terms for bachelor&rsquo;s and Career Edge, twice a year (every 3 terms) for graduate programs; they&rsquo;re information, not buttons. A Conduct hold joins the Registration hold control. The page-level <i>What if I changed my major?</i> button is now a <i>Thinking about a different major?</i> card beside Transfer Evaluation and CPL; its text follows the likely reason (a course that didn&rsquo;t go well or a low GPA, 70+ credits, or general).","<b>11 Dec: open for redesign, not changed here.</b> Course sequencing, switching courses, the Requirements sidebar and program progress are being redesigned from Percy&rsquo;s requirements model (four requirement types, the learner program sequence) and the degree audit drill-down."].concat(NOTES.DP1||[]);
 NOTES.DP4=["<b>11 Dec (Doreen): stop out copy and form.</b> The dialog no longer says a term&rsquo;s courses move to the next term; it says later terms may shift to make room, and the timeline shows the new plan. The form now asks <i>Are you planning to enroll next term?</i> (Yes, No, Not sure yet), required with the reason. Stopping out of a term your advisor locked is allowed; the dialog says your advisor is told."].concat(NOTES.DP4||[]);

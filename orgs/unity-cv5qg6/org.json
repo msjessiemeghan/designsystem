@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -37,7 +37,7 @@
       "wireframe": "screens/applicant-to-student-wireframe.html",
       "count": 42,
       "audience": "applicant-student",
-      "updated": "2026-12-14",
+      "updated": "2026-12-15",
       "summary": "From the submitted application (including picking a new start term when the first one passes) to the Student Portal reveal: confirming your place (identity verification, transfer credits), Items for Success, commitment and registration, returning students, the Enrollment Records staff queue, and the developer build map."
     },
     {
@@ -46,7 +46,7 @@
       "wireframe": "screens/financial-aid-wireframe.html",
       "count": 48,
       "audience": "applicant-student",
-      "updated": "2026-12-14",
+      "updated": "2026-12-15",
       "summary": "The applicant aid journey, funding sources (private loans, VA, Military TA), verification flags, the Student Portal aid screen, billing and payment plans, three appeal flows (dependency override, income change, higher costs), and the developer build map."
     },
     {
@@ -60,6 +60,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Student Portal, Student Support: new layout. The main column runs My Goals, Assessments, Mental Health & Crisis Support, Disability & ADA Accommodations (renamed from Accessibility and ADA Services), Withdrawing From a Course or From Unity, then Concerns and Complaints. The right rail starts with Alerts and Care Plans. Every section uses the regular content card, without the green stroke on the left.",
+        "Designed screens: the inside of the app (the portal and each screen card) now uses the page color, so white content cards stand out on it, in the Student Portal, Applicant to Student and Financial Aid screens. Nothing to update in the components."
+      ]
+    },
     {
       "version": "0.10.1",
       "date": "2026-12-15",
@@ -489,5 +497,8 @@
   "docs": {
     "hero": "linear-gradient(135deg, var(--p-color-brand-gradient-dark-1), var(--p-color-brand-gradient-dark-2) 60%, var(--p-color-brand-600))",
     "headingCase": "initial-caps"
+  },
+  "designedScreens": {
+    "appBackground": "page"
   }
 }
