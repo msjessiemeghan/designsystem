@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.13.1",
+      "date": "2026-12-15",
+      "notes": [
+        "Student Portal, Student Support: Alerts now come first, above My Goals. Care Plans stay in the main column, under My Goals."
+      ]
+    },
     {
       "version": "0.13.0",
       "date": "2026-12-15",

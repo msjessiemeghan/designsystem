@@ -299,7 +299,6 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 @keyframes flyin{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
 .p-minbtn{display:inline-flex;align-items:center;gap:6px;}
 .p-main.dpbody{padding:0;}
-.ss-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start;}
 .dscrim{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:20;}
 .drawer{position:absolute;top:0;right:0;bottom:0;width:min(340px,92%);background:var(--paper);border-left:1px solid var(--line-strong);z-index:21;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;animation:slidein .18s ease;}
 @keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
@@ -785,7 +784,7 @@ textarea.cp-in{min-height:58px;resize:vertical;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.13.0: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.13.1: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -2809,7 +2808,7 @@ function gvLanding(){
   (gv.done?'<div class="file"><span class="ftype">GRV</span><span style="flex:1">Official Student Complaint &middot; '+PH("GRV-2026-0000")+'</span><button class="btn--link" style="padding:0" data-goto="SS10">View status</button></div>':'')+'</section>';}
 /* 15 Dec: Student Support landing, laid out from the Unity reference screen. Main column: My Goals, Assessments,
    Mental Health & Crisis Support, Disability & ADA Accommodations, Withdrawing, Concerns and Complaints.
-   Alerts and Care Plans sit side by side under My Goals (15 Dec); the sidebar is the same as on every screen. Every section is the regular content card (sbox). */
+   Alerts sit above My Goals and Care Plans under it (15 Dec); the sidebar is the same as on every screen. Every section is the regular content card (sbox). */
 function ssGoals(){
  return '<section class="sbox ssx"><div class="sbox-h"><h4>My Goals</h4><button class="btn btn--pri"><i>+</i> New goal</button></div>'+
   '<div class="ss-item"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>Achieve Dean&rsquo;s List</b><span class="chip you">High priority</span></div>'+
@@ -2867,8 +2866,8 @@ NOTES.SS10=["<b>Submitted and case status.</b> Submission creates a case in a ne
 function renderSS(id){if(/^SS(7|8|9|10)$/.test(id)){renderGV(id);return;}var host=document.getElementById(id.toLowerCase());if(!host)return;var h='';
  if(id==="SS1"){
   h=ssFrame('<div class="ss-top"><h3>Student Support</h3><p>Your support network, your goals, and the alerts and tasks that need you.</p></div>'+
-   /* 15 Dec: Alerts and Care Plans moved out of the sidebar, side by side under My Goals, so the sidebar is the same on every screen. */
-   ssGoals()+'<div class="ss-pair">'+ssAlerts()+ssCare()+'</div>'+ssAssess()+ssMind()+adaSection()+wdLanding()+gvLanding(),
+   /* 15 Dec: Alerts and Care Plans moved out of the sidebar, so the sidebar is the same on every screen. Alerts first, above My Goals; Care Plans under My Goals. */
+   ssAlerts()+ssGoals()+ssCare()+ssAssess()+ssMind()+adaSection()+wdLanding()+gvLanding(),
    ssSw("Student","who",[["new","Landing"],["returning","My open cases"]]));
  }
  if(id==="SS2"){var n=ss.ack.filter(Boolean).length;
@@ -3293,7 +3292,7 @@ NOTES.DP6=["<b>11 Dec: labels and the choices queue.</b> This screen is <i>Edit 
 NOTES.DP8=["<b>11 Dec: who can change pace.</b> Every preview shows graduation before &rarr; after. Warning, probation or a GPA below 2.0: the student can preview but not apply, and the advisor is notified as soon as they look. New students: faster paces open after 3 terms at their current pace. More than 4 credits a term still opens an advisor case. Source: Portal: Degree Progress with Emerson and with Hannah, 10 Dec."].concat(NOTES.DP8||[]);
 NOTES.DP9=["<b>11 Dec: Start appeal.</b> For a suspension, the hold&rsquo;s button reads <i>Start appeal</i> everywhere (Home, DP1, the term, DP5 to DP8). The appeal is the same in every case. <span class=\"ph\">Appeal form not drawn yet</span>"].concat(NOTES.DP9||[]);
 NOTES.SS1=["<b>15 Dec: new layout, from the Unity reference screen.</b> Main column, in order: My Goals, Assessments, Mental Health &amp; Crisis Support, Disability &amp; ADA Accommodations (renamed from Accessibility and ADA Services), Withdrawing From a Course or From Unity, Concerns and Complaints. The right rail starts with Alerts and Care Plans, above the usual My info. Every section is the regular content card: the green left-hand stroke is gone. Crisis lines stay visible on this page whatever the design. My open cases moved into the Disability &amp; ADA Accommodations card header. Goals, surveys, alerts and care plans show sample content. <span class=\"ph\">Where goals, assessments, alerts and care plans come from (Salesforce objects) and who can create them</span>"].concat(NOTES.SS1||[]);
-NOTES.SS1=["<b>15 Dec: Alerts and Care Plans moved into the main column</b>, side by side under My Goals, so the sidebar is the same on every screen."].concat(NOTES.SS1||[]);
+NOTES.SS1=["<b>15 Dec: Alerts and Care Plans moved into the main column</b>, so the sidebar is the same on every screen. Alerts come first, above My Goals, because they need the student now; Care Plans sit under My Goals."].concat(NOTES.SS1||[]);
 NOTES.SS1=["<b>11 Dec: withdrawing.</b> A new panel above Concerns and complaints explains stop out before add/drop and withdrawal after, with links to withdraw from a course or from Unity. <span class=\"ph\">Forms and policy links from the Registrar</span>"].concat(NOTES.SS1||[]);
 NOTES.DP1=["<b>11 Dec (Doreen, Percy): small changes.</b> Probation copy: <i>a B or better</i> for graduate programs, <i>a C or better</i> otherwise, and it applies <i>until you&rsquo;re back in good standing</i>, not every term. GPA below 2.0 now says <i>so you can get back on track</i>. Academic progress review markers sit every 4 terms for bachelor&rsquo;s and Career Edge, twice a year (every 3 terms) for graduate programs; they&rsquo;re information, not buttons. A Conduct hold joins the Registration hold control. The page-level <i>What if I changed my major?</i> button is now a <i>Thinking about a different major?</i> card beside Transfer Evaluation and CPL; its text follows the likely reason (a course that didn&rsquo;t go well or a low GPA, 70+ credits, or general).","<b>11 Dec: open for redesign, not changed here.</b> Course sequencing, switching courses, the Requirements sidebar and program progress are being redesigned from Percy&rsquo;s requirements model (four requirement types, the learner program sequence) and the degree audit drill-down."].concat(NOTES.DP1||[]);
 NOTES.DP4=["<b>11 Dec (Doreen): stop out copy and form.</b> The dialog no longer says a term&rsquo;s courses move to the next term; it says later terms may shift to make room, and the timeline shows the new plan. The form now asks <i>Are you planning to enroll next term?</i> (Yes, No, Not sure yet), required with the reason. Stopping out of a term your advisor locked is allowed; the dialog says your advisor is told."].concat(NOTES.DP4||[]);
