@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.12.1",
+      "date": "2026-12-15",
+      "notes": [
+        "Student Portal, Current Course card: Things You Should Know and Course Materials now follow the Next Course card's pattern: an icon, an Initial Caps label, a count or short summary in the heading, and the same content layout when opened.",
+        "Student Portal, Current Course card: the warning about days left to stay enrolled is now a Needs You callout instead of an error callout, in both the bachelor's and graduate versions."
+      ]
+    },
     {
       "version": "0.12.0",
       "date": "2026-12-15",

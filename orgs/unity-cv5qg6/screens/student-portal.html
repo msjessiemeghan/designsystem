@@ -262,6 +262,8 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .ccard .kv{padding:5px 0;}
 .ccard details.more{padding:8px 12px;}
 .ccard details.more p{font-size:12.5px;margin-top:6px;}
+.ccard details.more summary{display:flex;gap:8px;align-items:center;}
+.ccard details.more>div{margin-top:10px;}
 .sbox{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;}
 .sbox-h{display:flex;justify-content:space-between;align-items:center;gap:8px;}
 .sbox-h h4{font-size:13px;}
@@ -771,7 +773,7 @@ textarea.cp-in{min-height:58px;resize:vertical;}
 @container (max-width:760px){.evc-h{grid-template-columns:1fr auto;}.evc-t{grid-column:1;grid-row:1;}.evc .car{grid-column:2;grid-row:1;}.evc-c{text-align:left;grid-column:1;grid-row:2;}.evc-h>.chip{grid-column:2;grid-row:2;justify-self:end;}}
 </style>
 
-<!-- Unity design system v0.12.0: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.12.1: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1011,7 +1013,7 @@ function currentCourses(){
   '<div class="kv"><div><div class="k">This week</div><div>Week 4 of 8</div></div></div>'+
   '<div class="kv"><div><div class="k">Next deadline</div><div>Assignment 4 &middot; Mon 9 Nov, 3:00 AM '+PH("your time zone")+'</div></div></div>'+
   '<div class="kv"><div><div class="k">Last activity</div><div>'+(w?'8 days ago':'Yesterday')+'</div></div></div>'+
-  (w?'<div class="callout stop"><h4>2 Days Left to Stay Enrolled</h4><p>Ten days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
+  (w?'<div class="callout warn" data-label="Needs you"><h4>2 Days Left to Stay Enrolled</h4><p>Ten days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
   '<button class="btn btn--pri">Open in Canvas</button></div></div></section>';}
  if(ps.who==="returning"&&HOLD()) return '<section><div class="sec-h"><h3>Welcome Back</h3></div><div class="sbox"><p><b>You don&rsquo;t have a course in progress.</b> Your last course, ENV 301, ended on 8 Nov. You&rsquo;re not registered for an upcoming term, and a '+HOLD().short+' is pausing registration until it&rsquo;s resolved.</p><div class="row"><button class="btn btn--pri" data-goto="DP9">'+holdCta()+'</button><button class="btn" data-goto="DP1">See my degree progress</button></div></div></section>';
  if(ps.who==="returning") return '<section><div class="sec-h"><h3>Welcome Back</h3></div><div class="sbox"><p><b>You don&rsquo;t have a course in progress.</b> Your last course, ENV 301, ended on 8 Nov. You&rsquo;re not registered for an upcoming term yet. Would you like to message your advisor about getting registered?</p><div class="row"><button class="btn btn--pri">Message my advisor</button><button class="btn" data-goto="DP1">See my degree progress</button></div></div></section>';
@@ -1022,9 +1024,10 @@ function currentCourses(){
   '<div class="kv"><div><div class="k">This week</div><div>Week 5 of 5</div></div></div>'+
   '<div class="kv"><div><div class="k">Next deadline</div><div>Final project &middot; Mon 9 Nov, 3:00 AM '+PH("your time zone")+'</div></div></div>'+
   '<div class="kv"><div><div class="k">Last activity</div><div>'+(warn?'4 days ago':'Yesterday')+'</div></div></div>'+
-  (warn?'<div class="callout stop"><h4>2 Days Left to Stay Enrolled</h4><p>Six days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
-  '<details class="more"><summary>Things to know (1)</summary><p><b>Final project:</b> visible since day one. Submissions close at the Monday deadline.</p></details>'+
-  '<details class="more"><summary>Course materials</summary><p>Digital textbook, linked in Canvas. No purchase needed.</p></details>'+
+  (warn?'<div class="callout warn" data-label="Needs you"><h4>2 Days Left to Stay Enrolled</h4><p>Six days without course activity leads to administrative withdrawal. Post or submit something by Sat 7 Nov.</p></div>':'')+
+  /* 15 Dec: same pattern as the Next Course card (icon, Initial Caps label, count or summary, structured content). */
+  '<details class="more"><summary>'+IC.know+' Things You Should Know (1)</summary><div><div class="know"><div class="ki"><span>'+IC.know+'</span><b>Final project</b><p>Visible since day one. Submissions close at the Monday deadline.</p></div><div class="foot2">Questions about the project? <button class="btn--link" style="padding:0;font-size:12px">Message your instructor in Canvas</button>.</div></div></div></details>'+
+  '<details class="more"><summary>'+IC.book+' Course Materials &middot; <span style="font-weight:400">Digital textbook</span></summary><div><p style="font-size:12.5px"><b style="color:var(--ink)">Digital textbook, linked in Canvas.</b> No purchase needed.</p></div></details>'+
   '<button class="btn btn--pri">Open in Canvas</button></div>'+
  '</div></section>';
 }
@@ -3233,6 +3236,7 @@ NOTES.DP1=(NOTES.DP1||[]).concat(["<b>23 Nov: grad application panel (was GR5).<
 NOTES.DP1=(NOTES.DP1||[]).concat(["<b>24 Nov: two entry points below the term detail.</b> <i>Transfer Evaluation</i> (with a &ldquo;1 estimate ready&rdquo; pill, amber because the next step is the student&rsquo;s) goes to TE1. <i>Credit for Prior Learning</i> is a placeholder until it is wireframed. They sit below the selected term so the plan reads first, then the ways to add credit. <i>Source: Jessie, 24 Nov.</i>"]);
 NOTES.DP4=(NOTES.DP4||[]).concat(["<b>24 Nov: the request box now opens at the top of the page.</b> It was placed level with the term panel, far down the page, so the student had to scroll to find it. <i>Source: Jessie, 24 Nov.</i>"]);
 // ---------- shell ----------
+NOTES.H1=["<b>15 Dec: Current Course card.</b> Things You Should Know and Course Materials now use the same pattern as the Next Course card: an icon, the Initial Caps label with a count or a summary, and the same layout inside. The inactivity warning is now a Needs You callout (warning, labelled Needs you) instead of an error callout, since it asks the student to act and nothing has gone wrong yet. Set it with Needs attention: Has items."].concat(NOTES.H1||[]);
 NOTES.H1=["<b>2 Dec: graduate student home</b> (Program: Graduate). 8-week terms (Week 4 of 8), the 10-day inactivity limit, the next course and upcoming terms from the graduate plan, and a FAFSA reminder about loans rather than Pell. No Needs your choice item, since graduate programs follow a set sequence. A Career Hub card sits in the sidebar, because graduate students are often changing careers. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<b>2 Dec: back-to-grad application</b> (Application: Grad application). Unity bachelor&rsquo;s students already have a transcript and GPA on file, so both show as waived. Den admits them by hand after conferral, usually the Thursday after, so the first stage is <i>Before conferral</i>: &ldquo;You&rsquo;re all set, nothing needed until your degree is conferred&rdquo;, plus a <i>Get a head start</i> section, because December conferral leaves about 2 business days before the 4 January start. <b>FAFSA year</b> switch: in the same FAFSA year Financial Aid repackages the aid with nothing for the student to do; in a different one the student files a new FAFSA. The first graduate course is registered for them from the program sequence. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<span class=\"ph\">Proposal to confirm with Aislinn and Denise: admit automatically when the student has a master&rsquo;s application and the bachelor&rsquo;s enrollment changes to Graduated with a GPA of 2.25 or higher.</span> <span class=\"ph\">If the student opens the portal before Den removes the self-reported GPA task, they see it as a to-do. It should never be created for Unity students.</span>", "[Superseded 2 Dec] <i>Q2 answered: admission waits for conferral.</i> The Q2 placeholder in the earlier notes below."].concat(NOTES.H1||[]);
 NOTES.DP1=["<b>2 Dec: graduate calendar.</b> Program: Graduate now uses 8-week terms, five a year, and 22.5 hours a week per course (7.5 per credit). Terms a year has one option, 5. Dates are illustrative; the first start after December conferral is 4 January. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP1||[]);
 NOTES.DP5=["<b>2 Dec: graduate students have little to choose.</b> Graduate programs follow their sequence closely, so Program: Graduate shows a callout saying so. <span class=\"ph\">Confirm with Doreen how much flexibility is acceptable before the graduate version is final.</span> <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP5||[]);
