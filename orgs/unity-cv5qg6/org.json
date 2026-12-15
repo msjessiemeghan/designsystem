@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.13.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Student Portal: the sidebar is on every portal screen and starts minimized. Minimize sidebar has an icon. Minimized, the sidebar is a column of icons (Profile, Calendar, Advisor, Documents): each one shows just that card beside the column, and Expand at the top opens the full sidebar.",
+        "Student Portal, Student Support: Alerts and Care Plans moved from the sidebar into the main column, side by side under My Goals, so the sidebar is the same everywhere.",
+        "Applicant to Student and Financial Aid: screens a current student reaches now use the Student Portal header (logo, navigation, notifications, account) and the same minimized sidebar. Screens early in the student lifecycle (applying, admitted, confirming a place, registering, returning) show the Unity header with the navigation links and icons left out; their step bars stay. Staff (Salesforce) screens are unchanged.",
+        "Icons: Expand sidebar, Minimize sidebar, Profile, Advisor, Documents and Close were added to the Icons list; Calendar now also marks the sidebar's Calendar."
+      ]
+    },
     {
       "version": "0.12.1",
       "date": "2026-12-15",
@@ -582,7 +592,7 @@
     {
       "icon": "calendar",
       "name": "Date",
-      "use": "Start and due dates"
+      "use": "Start and due dates; Calendar in the sidebar"
     },
     {
       "icon": "circle-dot",
@@ -623,6 +633,36 @@
       "icon": "user",
       "name": "Account",
       "use": "Portal header"
+    },
+    {
+      "icon": "panel-right-open",
+      "name": "Expand sidebar",
+      "use": "Top of the minimized sidebar: opens it in full"
+    },
+    {
+      "icon": "panel-right-close",
+      "name": "Minimize sidebar",
+      "use": "Minimize sidebar, above the full sidebar"
+    },
+    {
+      "icon": "user-round",
+      "name": "Profile",
+      "use": "Sidebar: Profile card"
+    },
+    {
+      "icon": "contact",
+      "name": "Advisor",
+      "use": "Sidebar: Your Advisor card"
+    },
+    {
+      "icon": "file-text",
+      "name": "Documents",
+      "use": "Sidebar: My Documents card"
+    },
+    {
+      "icon": "x",
+      "name": "Close",
+      "use": "Closes a sidebar card opened from the minimized sidebar"
     }
   ],
   "enhance": {

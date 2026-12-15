@@ -284,10 +284,22 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .doc .t b{font-weight:500;display:block;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .doc .t span{color:var(--ink-3);font-size:11.5px;}
 .ftype{font-family:var(--mono);font-size:9.5px;border:1px solid var(--line-strong);padding:1px 4px;border-radius:2px;color:var(--ink-2);flex:0 0 auto;}
+.p-side{position:relative;}
 .strip{display:flex;flex-direction:column;gap:6px;align-items:stretch;}
-.strip button{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--ink-2);}
-.strip button .ab{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:9.5px;color:var(--ink);}
+.strip button{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:1.2;color:var(--ink-2);}
+.strip button svg{color:var(--ink);}
 .strip button:hover{border-color:var(--line-strong);background:var(--fill);}
+.strip button[aria-expanded="true"]{border-color:var(--ink);background:var(--fill);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);}
+.strip .strip-x{border-style:dashed;margin-bottom:4px;}
+.p-fly{position:absolute;top:0;right:calc(100% + 10px);width:300px;max-width:70cqi;z-index:15;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);display:flex;flex-direction:column;animation:flyin .16s ease;}
+.p-fly-h{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 0 14px;}
+.p-fly-x{width:30px;height:30px;border:0;background:none;border-radius:var(--r);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);}
+.p-fly-x:hover{background:var(--fill);color:var(--ink);}
+.p-fly>.sbox{border:0;}
+@keyframes flyin{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.p-minbtn{display:inline-flex;align-items:center;gap:6px;}
+.p-main.dpbody{padding:0;}
+.ss-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start;}
 .dscrim{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:20;}
 .drawer{position:absolute;top:0;right:0;bottom:0;width:min(340px,92%);background:var(--paper);border-left:1px solid var(--line-strong);z-index:21;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;animation:slidein .18s ease;}
 @keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
@@ -878,7 +890,7 @@ var NOTES={H1:[
  "<b>Dropped from the prototype, to discuss:</b> Unity Connect (student counts by program and location). It&rsquo;s community, not a task, and fits better under Student Support or a future community page. The large inline survey moved to the strip."
 ]};
 var NAV=["Home","Degree Progress","Student Support","Financial Aid","Billing"];
-var ps={std:"good",who:"current",att:"items",survey:"strip",side:"open",drawer:null,bell:false,menu:false,ann:true,fb:false,svy:true,lvl:"near",app:"none",ctx:"student",gst:"review",gfa:"sep",gfy:"same",cm:"start",cmw:"no",cma:"undecided",cmd:"far",hold:"none",rf:"proc"};
+var ps={std:"good",who:"current",att:"items",survey:"strip",side:"min",fly:null,drawer:null,bell:false,menu:false,ann:true,fb:false,svy:true,lvl:"near",app:"none",ctx:"student",gst:"review",gfa:"sep",gfy:"same",cm:"start",cmw:"no",cma:"undecided",cmd:"far",hold:"none",rf:"proc"};
 var notesOn=true;
 
 function chip(c,t){return '<span class="chip '+c+'">'+t+'</span>';}
@@ -886,6 +898,16 @@ var PH=function(t){return '<span class="ph">'+t+'</span>';};
 var BELL='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
 var PERSON='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
 var MENU='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+/* 15 Dec: sidebar icons, Lucide (see the Icons list in the design system). */
+var SB={
+ expand:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 15-3-3 3-3"/></svg>',
+ min:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>',
+ profile:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>',
+ cal:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>',
+ adv:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/><path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><path d="M8 2v2"/><circle cx="12" cy="11" r="3"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>',
+ docs:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+ close:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+};
 
 function controls(){
  function sw(lbl,key,opts){return '<span class="row" style="gap:6px"><span>'+lbl+'</span><span class="switcher">'+opts.map(function(o){return '<button data-ps="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(ps[key]===o[0])+'">'+o[1]+'</button>';}).join("")+'</span></span>';}
@@ -1071,12 +1093,17 @@ function sSettings(){
   '<details class="more"><summary>Notification preferences</summary><div style="margin-top:8px;display:flex;flex-direction:column">'+cats.map(function(c){return '<div class="kv"><div><div class="k">'+c[0]+'</div><div>'+c[1]+'</div></div><button class="btn--link" style="padding:0" data-goto="PR2">Change</button></div>';}).join("")+'</div></details>'+
   '<details class="more"><summary>Details you can change</summary><div style="margin-top:8px;display:flex;flex-direction:column">'+mine.map(function(c){return '<div class="kv"><div><div class="k">'+c[0]+'</div><div>'+c[1]+'</div></div><button class="btn--link" style="padding:0" data-goto="PR1">Edit</button></div>';}).join("")+'<p style="font-size:12px;margin-top:6px">Your legal name, date of birth and Social Security number are checked by Financial Aid, so changes to those go through them.</p></div></details></div>';
 }
+/* 15 Dec: the sidebar is on every portal screen and starts minimized. Minimized, it's a column of icons:
+   Expand at the top opens the full sidebar; each other icon shows just that one card beside the column. */
+var SBI=[["profile","Profile",function(){return sProfile();}],["cal","Calendar",function(){return sCal();}],["adv","Advisor",function(){return sAdv();}],["docs","Documents",function(){return sDocs();}]];
 function strip(){
- var b=[["profile","ME","Profile"],["cal","CAL","Calendar"],["adv","ADV","Advisor"],["docs","DOC","Docs"]];
- return '<div class="strip"><button data-pside="open" aria-label="Expand sidebar"><span class="ab">&laquo;</span>Expand</button>'+b.map(function(x){return '<button data-pdrawer="'+x[0]+'" aria-label="Open '+x[2]+'"><span class="ab">'+x[1]+'</span>'+x[2]+'</button>';}).join("")+'</div>';
+ return '<div class="strip"><button class="strip-x" data-pside="open" aria-label="Expand sidebar" title="Expand sidebar">'+SB.expand+'<span>Expand</span></button>'+
+  SBI.map(function(x){return '<button data-pfly="'+x[0]+'" aria-label="'+x[1]+'" aria-expanded="'+(ps.fly===x[0])+'" title="'+x[1]+'">'+SB[x[0]]+'<span>'+x[1]+'</span></button>';}).join("")+'</div>'+flyout();
 }
-
-function siderail(top){return '<aside class="p-side" aria-label="My info">'+(ps.side==="min" ? strip() : '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-pside="min" style="padding:0;font-size:12px">Minimize sidebar &raquo;</button></div>'+(top||'')+sideAll())+'</aside>';}
+function flyout(){var x=SBI.filter(function(t){return t[0]===ps.fly;})[0];if(!x)return '';
+ return '<div class="p-fly" role="dialog" aria-label="'+x[1]+'"><div class="p-fly-h"><span class="eyebrow">'+x[1]+'</span><button class="p-fly-x" data-pfly="'+x[0]+'" aria-label="Close '+x[1]+'">'+SB.close+'</button></div>'+x[2]()+'</div>';}
+function siderail(){return '<aside class="p-side'+(ps.side==="min"?" is-min":"")+'" aria-label="My info">'+(ps.side==="min" ? strip() : '<div class="row" style="justify-content:flex-end"><button class="btn--link p-minbtn" data-pside="min" style="padding:0;font-size:12px">'+SB.min+'Minimize sidebar</button></div>'+sideAll())+'</aside>';}
+function withRail(inner,cls){return '<div class="p-body'+(ps.side==="min"?" min":"")+'"><div class="p-main'+(cls?" "+cls:"")+'">'+inner+'</div>'+siderail()+'</div>';}
 function drawerHtml(){return ps.drawer?'<div class="dscrim" data-pclose></div><div class="drawer" role="dialog" aria-label="My info"><div class="row" style="justify-content:space-between"><h4>My Profile</h4><button class="btn--link" data-pclose style="padding:0">Close</button></div>'+sProfile()+sPast()+sAdv()+sDocs()+sSettings()+sCal()+sSurvey()+'</div>':'';}
 function drawerScroll(){if(ps.drawer){var t=document.querySelector("section:not([hidden]) #sec-"+ps.drawer)||document.getElementById("sec-"+ps.drawer); var dr=document.querySelector("section:not([hidden]) .drawer"); if(t&&dr) dr.scrollTop=t.offsetTop-dr.offsetTop-12;}}
 function rerender(){var cid=SCREENS[cur].id;if(cid.indexOf("GR")===0){renderGR(cid);return;}if(cid==="H1")render();else if(cid.indexOf("PR")===0)renderPR(cid);else if(cid.indexOf("SS")===0)renderSS(cid);else if(cid.indexOf("TE")===0)renderTE(cid);else if(cid.indexOf("CP")===0)renderCP(cid);else dpShow(cid,true);}
@@ -1087,9 +1114,7 @@ function render(){
  h+='<div class="p-body'+(ps.side==="min"?" min":"")+'"><div class="p-main">'+
   announcement()+holdBanner()+(ps.app==='reentry'?'':refundCard())+(ps.app==='reentry'?reentryHome():attention()+gradCard()+commCard()+currentCourses()+upcomingCourses()+upcomingTerms())+surveyStrip()+
   '<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--ink-3)"><span>Quick links &middot; Canvas &middot; Microsoft 365 &middot; Student Support</span><button class="btn--link" style="padding:0;font-size:12px">Give feedback on the portal</button></div>'+
-  '</div><aside class="p-side" aria-label="My info">'+
-  (ps.side==="min" ? strip() : '<div class="row" style="justify-content:flex-end"><button class="btn--link" data-pside="min" style="padding:0;font-size:12px">Minimize sidebar &raquo;</button></div>'+sideAll())+
-  '</aside></div>';
+  '</div>'+siderail()+'</div>';
  if(ps.survey==="tab"){
   h+='<button class="fbtab" data-pfb>Feedback</button>';
   if(ps.fb) h+='<div class="pop" style="top:auto;bottom:70px;right:44px;width:min(300px,calc(100% - 60px))"><div class="pop-h"><h4>Help Improve the Portal</h4><button class="btn--link" data-pfb style="padding:0">Close</button></div><div class="pop-b"><p style="font-size:12.5px;margin:8px 0">Two questions, about a minute.</p><div class="row"><button class="btn btn--pri">Take the survey</button><button class="btn">Tell us something else</button></div></div></div>';
@@ -1892,7 +1917,7 @@ function dp2(){var P=PG("bacc"),B=build("bacc"),x=ds.anat,c=C[x];
   '</tbody></table></div></div>';}
 
 // ---- frames and routing
-function dpFrame(ctl,inner,modal){return ctl+'<div class="portal" id="dportal"'+(modal?' style="min-height:1300px"':'')+'>'+header("Degree Progress")+(ps.bell?bellPanel():'')+'<div class="dpbody">'+inner+'</div>'+(modal?'<div class="dscrim2" data-dclose></div>'+modal:'')+'</div>';}
+function dpFrame(ctl,inner,modal){return ctl+'<div class="portal" id="dportal"'+(modal?' style="min-height:1300px"':'')+'>'+header("Degree Progress")+(ps.bell?bellPanel():'')+withRail(inner,"dpbody")+drawerHtml()+(modal?'<div class="dscrim2" data-dclose></div>'+modal:'')+'</div>';}
 function gappSw(){if(ds.prog!=="bacc")return "";return '<span class="lbl">Grad application</span><span class="switcher">'+[["none","None"],["grad","Applied"]].map(function(o){return '<button data-dgapp="'+o[0]+'" aria-pressed="'+((o[0]==="grad")===(ps.app==="grad"))+'">'+o[1]+'</button>';}).join("")+'</span>';}
 function ctlBox(items){return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+items.join("")+'</div>';}
 function progSw(){return sw2("Program","prog",[["bacc","Bachelor&rsquo;s"],["ce","Career Edge"],["grad","Graduate"]]);}
@@ -2166,7 +2191,7 @@ var EVALS=[
 var CST={ok:["","Likely to transfer"],rev:["us","Under review"],no:["no","Won&rsquo;t transfer"],in:["done","Applied"]};
 function teFrame(inner,ctl){
  return (ctl?'<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+ctl+'</div>':'')+
- '<div class="portal">'+header("Degree Progress")+(ps.bell?bellPanel():'')+'<div style="padding:22px;display:flex;flex-direction:column;gap:18px">'+inner+'</div></div>';}
+ '<div class="portal">'+header("Degree Progress")+(ps.bell?bellPanel():'')+withRail(inner)+drawerHtml()+'</div>';}
 function teSw(lbl,key,opts){return '<span class="lbl">'+lbl+'</span><span class="switcher">'+opts.map(function(o){return '<button data-tset="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(String(te[key])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</span>';}
 function teCrumb(t){return '<div class="eyebrow"><button class="btn--link" style="padding:0;font-size:10px;letter-spacing:.1em" data-goto="DP1">DEGREE PROGRESS</button> &rsaquo; '+(t?'<button class="btn--link" style="padding:0;font-size:10px;letter-spacing:.1em" data-goto="TE1">TRANSFER EVALUATION</button> &rsaquo; '+t:'Transfer Evaluation')+'</div>';}
 function legend(items){return '<div class="lg">'+items.map(function(i){return '<span class="'+i[0]+'">'+i[1]+'</span>';}).join("")+'</div>';}
@@ -2377,7 +2402,7 @@ function cpChecklist(){return '<ul class="cp-ul"><li><b>Course Information</b> &
 var CPCOST2=["All applicants must submit a portfolio that justifies the credits requested for award and pay a <b>non-refundable $500</b> fee per course. This fee covers administrative processing and faculty review costs and is charged regardless of whether credit is awarded.","Payment is due upon submission. Your portfolio will not advance to Review status until payment is received. Unpaid submissions expire in <b>60 days</b>, moving to Expired status and requiring resubmission."];
 var CPCOST5=CPCOST2.concat(["An Academic Dean will oversee a review of the portfolio. The dean may request any additional or clarifying information deemed necessary and will make a final recommendation about awarding credit to a group of reviewers within <b>30 days</b>.","The group of reviewers makes a final recommendation to the President and the President of the Enterprise, who is responsible for the final decision.","Students are limited to one portfolio resubmission per course. A second fee applies to any additional resubmissions requested."]);
 function cpCost(a){return '<div class="callout warn"><h4>Cost &amp; Important Expectations</h4><ul class="cp-ul">'+a.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>';}
-function cpFrame(inner,ctl){return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+(ctl||'')+'</div><div class="portal">'+header("Degree Progress")+(ps.bell?bellPanel():'')+'<div style="padding:22px;display:flex;flex-direction:column;gap:18px">'+inner+'</div></div>';}
+function cpFrame(inner,ctl){return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+(ctl||'')+'</div><div class="portal">'+header("Degree Progress")+(ps.bell?bellPanel():'')+withRail(inner)+drawerHtml()+'</div>';}
 function cp1(){var b=cpCrumb()+cpHead();
  if(cp.has==="no") b+='<div class="sbox" style="gap:14px;align-items:center;text-align:center"><h4>You Haven&rsquo;t Started a Portfolio Yet</h4><p style="font-size:12.5px">Students may apply to earn credit for experience outside of coursework with certain qualifying experiences.</p><button class="btn btn--pri" data-goto="CP2" data-cgo="reset">+ Start New Portfolio</button>'+
   '<div class="stack" style="gap:12px;max-width:560px;text-align:left;border-top:1px solid var(--line);padding-top:14px"><b class="cp-cap">Portfolio Checklist</b>'+cpChecklist()+cpCost(CPCOST2)+'</div></div>';
@@ -2535,10 +2560,10 @@ var SSREQ=[["ADA-2026-001","Active","done","Apr 14, 2026"],["ADA-2025-003","Clos
 var SHIELD='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>';
 // change markers: must-fix / nice-to-fix / post-launch / deployed
 function chg(k,t){if(!ss.marks)return '';var L={must:"Must-fix",nice:"Nice-to-fix",post:"Post-launch",dep:"As deployed",q:"To confirm"}[k];return '<span class="chg '+k+'">'+L+(t?' &middot; '+t:'')+'</span>';}
-function ssFrame(inner,ctl,rail){
+function ssFrame(inner,ctl){
  return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+(ctl||'')+ssSw("Change markers","marks",[[true,"Show"],[false,"Hide"]])+'</div>'+
  '<div class="portal">'+header("Student Support")+(ps.bell?bellPanel():'')+
- '<div class="p-body'+(ps.side==="min"?" min":"")+'"><div class="p-main">'+inner+'</div>'+siderail(rail)+'</div>'+drawerHtml()+'</div>';}
+ withRail(inner)+drawerHtml()+'</div>';}
 function ssSw(lbl,key,opts){return '<span class="lbl">'+lbl+'</span><span class="switcher">'+opts.map(function(o){return '<button data-sset="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(String(ss[key])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</span>';}
 function toast(cls,t,s){return '<div class="toastwrap"><span class="eyebrow">Toast &middot; also sent by email and to the bell</span><div class="toast '+cls+'"><span>'+(cls==="stop"?"!":"&check;")+'</span><span><b>'+t+'</b>'+s+'</span></div></div>';}
 function crumb(){return '<div class="eyebrow"><button class="btn--link" style="padding:0;font-size:10px;letter-spacing:.1em" data-goto="SS1">STUDENT SUPPORT</button> &rsaquo; Accessibility and ADA Services</div>';}
@@ -2627,7 +2652,7 @@ function gvSw(lbl,key,opts){return '<span class="lbl">'+lbl+'</span><span class=
 function gvFrame(inner,ctl){
  return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+gvSw("Student","stu",[["current","Current"],["grad","Graduated"]])+(ctl||'')+'</div>'+
  '<div class="portal">'+header("Student Support")+(ps.bell?bellPanel():'')+
- '<div class="p-body'+(ps.side==="min"?" min":"")+'"><div class="p-main">'+inner+'</div>'+siderail()+'</div>'+drawerHtml()+'</div>';}
+ withRail(inner)+drawerHtml()+'</div>';}
 function gvCrumb(){return '<div class="eyebrow"><button class="btn--link" style="padding:0;font-size:10px;letter-spacing:.1em" data-goto="SS1">STUDENT SUPPORT</button> &rsaquo; Official Grievance Form</div>';}
 function gvHead(at){
  return '<div class="case-h"><div><h4 style="font-size:17px">Official Grievance Form</h4><div style="font-size:12px;color:var(--ink-3);margin-top:2px">An Official Student Complaint &middot; Level III of the Student Concern, Complaint and Grievance Resolution Process</div><button class="btn--link" style="padding:2px 0;font-size:12px">Read the grievance policy</button></div>'+chip("","Saved as you go")+'</div>'+
@@ -2743,7 +2768,7 @@ function gvLanding(){
   (gv.done?'<div class="file"><span class="ftype">GRV</span><span style="flex:1">Official Student Complaint &middot; '+PH("GRV-2026-0000")+'</span><button class="btn--link" style="padding:0" data-goto="SS10">View status</button></div>':'')+'</section>';}
 /* 15 Dec: Student Support landing, laid out from the Unity reference screen. Main column: My Goals, Assessments,
    Mental Health & Crisis Support, Disability & ADA Accommodations, Withdrawing, Concerns and Complaints.
-   Right rail: Alerts and Care Plans above the usual My info. Every section is the regular content card (sbox). */
+   Alerts and Care Plans sit side by side under My Goals (15 Dec); the sidebar is the same as on every screen. Every section is the regular content card (sbox). */
 function ssGoals(){
  return '<section class="sbox ssx"><div class="sbox-h"><h4>My Goals</h4><button class="btn btn--pri"><i>+</i> New goal</button></div>'+
   '<div class="ss-item"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>Achieve Dean&rsquo;s List</b><span class="chip you">High priority</span></div>'+
@@ -2801,8 +2826,9 @@ NOTES.SS10=["<b>Submitted and case status.</b> Submission creates a case in a ne
 function renderSS(id){if(/^SS(7|8|9|10)$/.test(id)){renderGV(id);return;}var host=document.getElementById(id.toLowerCase());if(!host)return;var h='';
  if(id==="SS1"){
   h=ssFrame('<div class="ss-top"><h3>Student Support</h3><p>Your support network, your goals, and the alerts and tasks that need you.</p></div>'+
-   ssGoals()+ssAssess()+ssMind()+adaSection()+wdLanding()+gvLanding(),
-   ssSw("Student","who",[["new","Landing"],["returning","My open cases"]]),ssAlerts()+ssCare());
+   /* 15 Dec: Alerts and Care Plans moved out of the sidebar, side by side under My Goals, so the sidebar is the same on every screen. */
+   ssGoals()+'<div class="ss-pair">'+ssAlerts()+ssCare()+'</div>'+ssAssess()+ssMind()+adaSection()+wdLanding()+gvLanding(),
+   ssSw("Student","who",[["new","Landing"],["returning","My open cases"]]));
  }
  if(id==="SS2"){var n=ss.ack.filter(Boolean).length;
   h=ssFrame(crumb()+'<div class="case"><div><div class="row" style="gap:8px">'+SHIELD+'<h4 style="font-size:17px">Accessibility and ADA Services</h4></div><p style="font-size:12.5px;margin-top:4px">Before you begin, please read and acknowledge each of the following statements.</p></div>'+
@@ -2897,7 +2923,7 @@ var MK="<b>Change markers</b> (switch in the prototype controls) tag what differ
 NOTES.SS1=[MK,
  "<b>Copy now matches the demo</b>: the section is &ldquo;Accessibility and ADA Services&rdquo;, the ten-item list, the three extras, the commitment line and the start of &ldquo;Process for Students Requesting ADA Accommodations&rdquo;. The rest of that process text was cut off in the screenshots, so it&rsquo;s a placeholder, as is the start button.",
  "<b>&ldquo;Accessibility features&rdquo;, not &ldquo;standard accommodations&rdquo;</b>, from the meeting: these are built into every course, not accommodations. The list isn&rsquo;t exhaustive, which was agreed to be fine. Three show by default; the demo&rsquo;s collapsed count wasn&rsquo;t captured.",
- "<b>Same siderail as Home</b>: profile (now with SAP status), calendar, advisor and documents, with Minimize to the four-button strip, and each button sliding out the full drawer. On mobile the person icon in the header opens the drawer. It replaces the demo&rsquo;s Connect With Your New Student Navigator and My Program boxes. Alerts is removed.",
+ "<b>Same siderail as Home</b>: profile (now with SAP status), calendar, advisor and documents, minimized by default to a column of icons (15 Dec: each icon shows just that card; Expand opens the full sidebar). On mobile the person icon in the header opens the drawer. It replaces the demo&rsquo;s Connect With Your New Student Navigator and My Program boxes. Alerts is removed.",
  "<b>Main column order:</b> My open cases, Accessibility and ADA Services, then the placeholders Care Plans, My Goals, Assessments, and Mental Health &amp; Crisis Support.",
  "<b>We keep our nav</b> (Home, Degree Progress, Student Support, Financial Aid, Billing; Credit Management moved into Degree Progress). The deployed portal uses Home, My Education, Student Success, Academic Records, Payments &amp; Financials, Support, and the team said that nav is being reworked anyway."];
 NOTES.SS2=["<b>Not in Andrew&rsquo;s screenshots.</b> This gate comes from the journey map. <span class=\"ph\">Confirm whether it&rsquo;s deployed, or whether step 1&rsquo;s checkboxes replaced it.</span>",
@@ -3110,7 +3136,7 @@ function gradQuiet(){
 }
 function grCtl(items){return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+items.map(function(c){
  return '<span class="row" style="gap:6px"><span>'+c[0]+'</span><span class="switcher">'+c[2].map(function(o){return '<button data-gset="'+c[1]+'" data-v="'+o[0]+'" aria-pressed="'+(ps[c[1]]===o[0])+'">'+o[1]+'</button>';}).join("")+'</span></span>';}).join("")+'</div>';}
-function grFrame(active,body,ctl){return (ctl||'')+'<div class="portal">'+header(active)+(ps.bell?bellPanel():'')+'<div style="padding:22px;display:flex;flex-direction:column;gap:18px">'+body+'</div></div>';}
+function grFrame(active,body,ctl){return (ctl||'')+'<div class="portal">'+header(active)+(ps.bell?bellPanel():'')+withRail(body)+drawerHtml()+'</div>';}
 function row(c,ct,t,p,act){return '<div class="task">'+chip(c,ct)+'<div class="body"><b>'+t+'</b>'+(p?'<p>'+p+'</p>':'')+(act?'<div class="row" style="margin-top:8px">'+act+'</div>':'')+'</div></div>';}
 
 function grRows(){
@@ -3196,6 +3222,7 @@ NOTES.DP1=(NOTES.DP1||[]).concat(["<b>24 Nov: two entry points below the term de
 NOTES.DP4=(NOTES.DP4||[]).concat(["<b>24 Nov: the request box now opens at the top of the page.</b> It was placed level with the term panel, far down the page, so the student had to scroll to find it. <i>Source: Jessie, 24 Nov.</i>"]);
 // ---------- shell ----------
 NOTES.H1=["<b>15 Dec: Current Course card.</b> Things You Should Know and Course Materials now use the same pattern as the Next Course card: an icon, the Initial Caps label with a count or a summary, and the same layout inside. The inactivity warning is now a Needs You callout (warning, labelled Needs you) instead of an error callout, since it asks the student to act and nothing has gone wrong yet. Set it with Needs attention: Has items."].concat(NOTES.H1||[]);
+NOTES.H1=["<b>15 Dec: sidebar on every screen, minimized.</b> Minimize sidebar has an icon. Minimized, the sidebar is a column of icons: Expand at the top opens the full sidebar; Profile, Calendar, Advisor and Documents each show just that card beside the column (select it again, the close button or Escape to close it). It now appears on every portal screen, Degree Progress, Transfer Evaluation, Credit for Prior Learning, Bachelor&rsquo;s to graduate and Profile included, and each screen opens with it minimized. The header&rsquo;s person icon on a phone still opens the full profile panel."].concat(NOTES.H1||[]);
 NOTES.H1=["<b>2 Dec: graduate student home</b> (Program: Graduate). 8-week terms (Week 4 of 8), the 10-day inactivity limit, the next course and upcoming terms from the graduate plan, and a FAFSA reminder about loans rather than Pell. No Needs your choice item, since graduate programs follow a set sequence. A Career Hub card sits in the sidebar, because graduate students are often changing careers. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<b>2 Dec: back-to-grad application</b> (Application: Grad application). Unity bachelor&rsquo;s students already have a transcript and GPA on file, so both show as waived. Den admits them by hand after conferral, usually the Thursday after, so the first stage is <i>Before conferral</i>: &ldquo;You&rsquo;re all set, nothing needed until your degree is conferred&rdquo;, plus a <i>Get a head start</i> section, because December conferral leaves about 2 business days before the 4 January start. <b>FAFSA year</b> switch: in the same FAFSA year Financial Aid repackages the aid with nothing for the student to do; in a different one the student files a new FAFSA. The first graduate course is registered for them from the program sequence. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<span class=\"ph\">Proposal to confirm with Aislinn and Denise: admit automatically when the student has a master&rsquo;s application and the bachelor&rsquo;s enrollment changes to Graduated with a GPA of 2.25 or higher.</span> <span class=\"ph\">If the student opens the portal before Den removes the self-reported GPA task, they see it as a to-do. It should never be created for Unity students.</span>", "[Superseded 2 Dec] <i>Q2 answered: admission waits for conferral.</i> The Q2 placeholder in the earlier notes below."].concat(NOTES.H1||[]);
 NOTES.DP1=["<b>2 Dec: graduate calendar.</b> Program: Graduate now uses 8-week terms, five a year, and 22.5 hours a week per course (7.5 per credit). Terms a year has one option, 5. Dates are illustrative; the first start after December conferral is 4 January. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP1||[]);
 NOTES.DP5=["<b>2 Dec: graduate students have little to choose.</b> Graduate programs follow their sequence closely, so Program: Graduate shows a callout saying so. <span class=\"ph\">Confirm with Doreen how much flexibility is acceptable before the graduate version is final.</span> <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.DP5||[]);
@@ -3225,6 +3252,7 @@ NOTES.DP6=["<b>11 Dec: labels and the choices queue.</b> This screen is <i>Edit 
 NOTES.DP8=["<b>11 Dec: who can change pace.</b> Every preview shows graduation before &rarr; after. Warning, probation or a GPA below 2.0: the student can preview but not apply, and the advisor is notified as soon as they look. New students: faster paces open after 3 terms at their current pace. More than 4 credits a term still opens an advisor case. Source: Portal: Degree Progress with Emerson and with Hannah, 10 Dec."].concat(NOTES.DP8||[]);
 NOTES.DP9=["<b>11 Dec: Start appeal.</b> For a suspension, the hold&rsquo;s button reads <i>Start appeal</i> everywhere (Home, DP1, the term, DP5 to DP8). The appeal is the same in every case. <span class=\"ph\">Appeal form not drawn yet</span>"].concat(NOTES.DP9||[]);
 NOTES.SS1=["<b>15 Dec: new layout, from the Unity reference screen.</b> Main column, in order: My Goals, Assessments, Mental Health &amp; Crisis Support, Disability &amp; ADA Accommodations (renamed from Accessibility and ADA Services), Withdrawing From a Course or From Unity, Concerns and Complaints. The right rail starts with Alerts and Care Plans, above the usual My info. Every section is the regular content card: the green left-hand stroke is gone. Crisis lines stay visible on this page whatever the design. My open cases moved into the Disability &amp; ADA Accommodations card header. Goals, surveys, alerts and care plans show sample content. <span class=\"ph\">Where goals, assessments, alerts and care plans come from (Salesforce objects) and who can create them</span>"].concat(NOTES.SS1||[]);
+NOTES.SS1=["<b>15 Dec: Alerts and Care Plans moved into the main column</b>, side by side under My Goals, so the sidebar is the same on every screen."].concat(NOTES.SS1||[]);
 NOTES.SS1=["<b>11 Dec: withdrawing.</b> A new panel above Concerns and complaints explains stop out before add/drop and withdrawal after, with links to withdraw from a course or from Unity. <span class=\"ph\">Forms and policy links from the Registrar</span>"].concat(NOTES.SS1||[]);
 NOTES.DP1=["<b>11 Dec (Doreen, Percy): small changes.</b> Probation copy: <i>a B or better</i> for graduate programs, <i>a C or better</i> otherwise, and it applies <i>until you&rsquo;re back in good standing</i>, not every term. GPA below 2.0 now says <i>so you can get back on track</i>. Academic progress review markers sit every 4 terms for bachelor&rsquo;s and Career Edge, twice a year (every 3 terms) for graduate programs; they&rsquo;re information, not buttons. A Conduct hold joins the Registration hold control. The page-level <i>What if I changed my major?</i> button is now a <i>Thinking about a different major?</i> card beside Transfer Evaluation and CPL; its text follows the likely reason (a course that didn&rsquo;t go well or a low GPA, 70+ credits, or general).","<b>11 Dec: open for redesign, not changed here.</b> Course sequencing, switching courses, the Requirements sidebar and program progress are being redesigned from Percy&rsquo;s requirements model (four requirement types, the learner program sequence) and the degree audit drill-down."].concat(NOTES.DP1||[]);
 NOTES.DP4=["<b>11 Dec (Doreen): stop out copy and form.</b> The dialog no longer says a term&rsquo;s courses move to the next term; it says later terms may shift to make room, and the timeline shows the new plan. The form now asks <i>Are you planning to enroll next term?</i> (Yes, No, Not sure yet), required with the reason. Stopping out of a term your advisor locked is allowed; the dialog says your advisor is told."].concat(NOTES.DP4||[]);
@@ -3273,7 +3301,7 @@ function prSw(lbl,key,opts){return '<span class="lbl">'+lbl+'</span><span class=
 function prFrame(inner,ctl){
  return '<div class="ctx" style="margin-bottom:12px"><b>Prototype controls</b>'+(ctl||'')+'</div>'+
  '<div class="portal">'+header(" ")+(ps.bell?bellPanel():'')+
- '<div class="p-body" style="grid-template-columns:minmax(0,1fr)"><div class="p-main" style="max-width:900px">'+inner+'</div></div></div>';}
+ withRail('<div style="max-width:900px;display:flex;flex-direction:column;gap:22px">'+inner+'</div>')+drawerHtml()+'</div>';}
 function prCrumb(t){return '<div class="eyebrow">Profile &rsaquo; '+t+'</div>';}
 function prTabs(on){return '<div class="switcher pr-tabs" role="navigation" aria-label="Profile pages">'+[["PR1","Profile"],["PR3","Account"],["PR2","Preferences"],["PR4","Settings"]].map(function(t){return t[0]?'<button data-goto="'+t[0]+'" aria-pressed="'+(t[0]===on)+'">'+t[1]+'</button>':'<button aria-pressed="false">'+t[1]+'</button>';}).join("")+'</div>';}
 function prToast(){if(!pr.flash)return '';var t=pr.flash;pr.flash=null;return '<div class="toastwrap"><span class="eyebrow">Toast</span><div class="toast"><span>&check;</span><span><b>'+t[0]+'</b>'+t[1]+'</span></div></div>';}
@@ -3439,7 +3467,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
 NOTES.BM=BMNEW.concat(NOTES.BM);
 SCREENS.forEach(function(s){var g=railEl.querySelector('[data-group="'+s.g+'"]');var b=document.createElement("button");b.className="rail-item";b.dataset.goto=s.id;b.innerHTML="<code>"+s.id+"</code><span>"+s.t+"</span>";g.appendChild(b);});
 function renderNotes(id){var n=NOTES[id]||[];notesEl.hidden=!notesOn||!n.length;if(notesEl.hidden)return;notesEl.innerHTML="<h4>Design notes &mdash; "+id+"</h4><ul>"+n.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";}
-function show(id){for(var i=0;i<SCREENS.length;i++) if(SCREENS[i].id===id) cur=i;
+function show(id){ps.side="min";ps.fly=null;for(var i=0;i<SCREENS.length;i++) if(SCREENS[i].id===id) cur=i;
  if(id.indexOf("GR")===0) renderGR(id);
  document.querySelectorAll("[data-screen]").forEach(function(el){el.hidden=el.dataset.screen!==id;});
  railEl.querySelectorAll(".rail-item").forEach(function(el){el.setAttribute("aria-current",el.dataset.goto===id?"true":"false");});
@@ -3466,7 +3494,8 @@ document.addEventListener("click",function(e){
  if(e.target.closest("[data-pmenu]")){ps.menu=!ps.menu;ps.bell=false;rerender();return;}
  var d=e.target.closest("[data-pdrawer]"); if(d){ps.drawer=d.dataset.pdrawer;ps.bell=false;rerender();return;}
  if(e.target.closest("[data-pclose]")){ps.drawer=null;rerender();return;}
- var sd=e.target.closest("[data-pside]"); if(sd){ps.side=sd.dataset.pside;rerender();return;}
+ var sd=e.target.closest("[data-pside]"); if(sd){ps.side=sd.dataset.pside;ps.fly=null;rerender();return;}
+ var fl=e.target.closest("[data-pfly]"); if(fl){ps.fly=ps.fly===fl.dataset.pfly?null:fl.dataset.pfly;rerender();return;}
  if(e.target.closest("[data-pann]")){ps.ann=false;render();return;}
  if(e.target.closest("[data-psvy]")){ps.svy=false;render();return;}
  if(e.target.closest("[data-pfb]")){ps.fb=!ps.fb;render();return;}
@@ -3476,7 +3505,7 @@ document.addEventListener("click",function(e){
  if(e.target.id==="themeBtn"){var c=document.documentElement.getAttribute("data-theme");var dk=c?c==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",dk?"light":"dark");return;}
  if(e.target.id==="menuBtn"){railEl.classList.add("open");var sc=document.createElement("div");sc.className="scrim";sc.addEventListener("click",function(){railEl.classList.remove("open");sc.remove();});document.body.appendChild(sc);return;}
 });
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(ps.drawer||ps.bell||ps.fb||ps.acct)){ps.drawer=null;ps.bell=false;ps.fb=false;ps.acct=false;rerender();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(ps.drawer||ps.bell||ps.fb||ps.acct||ps.fly)){ps.fly=null;ps.drawer=null;ps.bell=false;ps.fb=false;ps.acct=false;rerender();}});
 
 /* Loose links (10 Dec audit). data-xfile opens another Unity wireframe at a screen.
    Any other button or link with nothing behind it yet is marked "for later":

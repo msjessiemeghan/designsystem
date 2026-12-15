@@ -291,6 +291,57 @@ html:not([data-lv="grad"]) .lv-g{display:none!important}
 html[data-lv="grad"] .lv-b{display:none!important}
 </style>
 
+<style>
+/* 15 Dec: portal chrome (header and sidebar), the same pattern as the Student Portal wireframes. */
+.wf-portal{padding:0;gap:0;container-type:inline-size;overflow:clip;}
+.wf-brand>.p-head{margin:-22px -22px 0;border-radius:var(--r) var(--r) 0 0;}
+.p-head{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);position:relative;}
+.p-head--brand{min-height:59px;}
+.p-logo{font-family:var(--mono);font-size:11px;letter-spacing:.1em;border:1px dashed var(--line-strong);padding:5px 9px;color:var(--ink-2);flex:0 0 auto;}
+.p-nav{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;}
+.p-nav button{background:none;border:0;padding:6px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink-3);cursor:pointer;}
+.p-nav button.on{color:var(--ink);box-shadow:0 2px 0 var(--ink);}
+.p-icons{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.p-head .icob{position:relative;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:50%;background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);font-family:var(--mono);font-size:10px;}
+.p-head .icob .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--ink);color:var(--paper);font-size:9.5px;display:grid;place-items:center;padding:0 4px;}
+.wf-portal>.p-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:22px;align-items:start;}
+.wf-portal>.p-body.min{grid-template-columns:minmax(0,1fr) 64px;}
+.wf-portal .p-main{display:flex;flex-direction:column;gap:16px;min-width:0;}
+.p-side{display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;}
+.p-side .sbox{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px;}
+.p-side .sbox-h{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.p-side .sbox-h h4{font-size:13px;margin:0;}
+.p-side .avatar{width:64px;height:64px;border-radius:50%;border:1px dashed var(--line-strong);background:var(--fill);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--ink-3);flex:0 0 auto;}
+.p-side .kv{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);}
+.p-side .kv:last-child{border-bottom:0;}
+.p-side .kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);}
+.p-side .evlist .kv{padding:6px 0;}
+.p-side .doc{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;}
+.p-side .doc:last-child{border-bottom:0;}
+.p-side .doc .t{flex:1;min-width:0;}
+.p-side .doc .t b{font-weight:500;display:block;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.p-side .doc .t span{color:var(--ink-3);font-size:11.5px;}
+.p-side .ftype{font-family:var(--mono);font-size:9.5px;border:1px solid var(--line-strong);padding:1px 4px;border-radius:2px;color:var(--ink-2);flex:0 0 auto;}
+.strip{display:flex;flex-direction:column;gap:6px;align-items:stretch;}
+.strip button{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:1.2;color:var(--ink-2);}
+.strip button svg{color:var(--ink);}
+.strip button:hover{border-color:var(--line-strong);background:var(--fill);}
+.strip button[aria-expanded="true"]{border-color:var(--ink);background:var(--fill);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);}
+.strip .strip-x{border-style:dashed;margin-bottom:4px;}
+.p-fly{position:absolute;top:0;right:calc(100% + 10px);width:300px;max-width:70cqi;z-index:15;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);display:flex;flex-direction:column;animation:flyin .16s ease;}
+.p-fly-h{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 0 14px;}
+.p-fly-x{width:30px;height:30px;border:0;background:none;border-radius:var(--r);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);}
+.p-fly-x:hover{background:var(--fill);color:var(--ink);}
+.p-fly>.sbox{border:0;}
+@keyframes flyin{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.p-minbtn{display:inline-flex;align-items:center;gap:6px;}
+@container (max-width:760px){
+ .p-nav{display:none;}
+ .wf-portal>.p-body,.wf-portal>.p-body.min{grid-template-columns:1fr;padding:14px;}
+ .wf-portal .p-side{display:none;}
+}
+</style>
+
 <div class="app">
   <nav class="rail" id="rail" aria-label="Screens">
     <div class="rail-head">
@@ -1184,7 +1235,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
   ];
 
   var NOTES = {
-    A1:["<b>Aislinn's reframe, now the live entry point.</b> Students know their own constraints before they know financing products. \"How do you plan to pay\" presumed you could tell a Ch. 33 benefit from Tuition Assistance; \"how much can you cover\" is answerable on day one. Approved in review as \"squishier but maintains the integrity of the questions.\"",
+    A1:["<b>15 Dec: Unity header only.</b> Early in the student lifecycle (applying, admitted, confirming a place, registering, returning) the header shows the Unity logo with the navigation links and icons left out. Step bars like Applied &rarr; Start class stay under it.","<b>Aislinn's reframe, now the live entry point.</b> Students know their own constraints before they know financing products. \"How do you plan to pay\" presumed you could tell a Ch. 33 benefit from Tuition Assistance; \"how much can you cover\" is answerable on day one. Approved in review as \"squishier but maintains the integrity of the questions.\"",
         "<b>This pair replaced both the old A1 and the old coverage check.</b> That screen asked \"will that cover your full cost?\", which is the same question in different words. Keeping both would have added a screen while claiming to remove one.",
         "<b>\"Can't attend unless all tuition is covered\" became \"not much, if anything.\"</b> The original asked a student to declare their own precarity in absolute terms on the first screen, before any trust exists. Same information, less weight.",
         "<b>No \"I'm not sure\" option, deliberately.</b> A fourth choice would undo the simplification and route nowhere. Instead the screen gives them what they need to answer: real per-credit rates, what a year costs, and the facts that make the number less frightening &mdash; locked tuition, no textbook for most courses, one $100 fee.",
@@ -4570,7 +4621,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
   NOTES.A3=["<b>2 Dec: the top-bar switch and this screen&rsquo;s switch are the same setting.</b> Graduate terms are 8 weeks, five in an aid year. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.A3||[]);
   NOTES.A6=["<b>2 Dec: graduate estimate.</b> Switch to Graduate: tuition $8,250 billed by Unity, no grants, so the net price is the cost of attendance, and one loan, the Federal Direct Unsubsidized Loan, about $4,100 a term across 5 terms ($20,500). <span class=\"ph\">Living and study costs, the graduate interest rate and the annual amount to confirm with Financial Aid.</span> <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.A6||[]);
   NOTES.P1=["<b>2 Dec: graduate students rarely need a private loan.</b> Fewer than 1 in 100 use one, so with Graduate on, a callout says federal loans usually cover enough. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.P1||[]);
-  NOTES.B1=["<b>2 Dec: a graduate student&rsquo;s offer.</b> Switch to Graduate on an offered stage. It replaces the bachelor&rsquo;s blocks: cost of attendance at 15 credits ($8,250 tuition), no grants, net price equal to the cost, one unsubsidized loan (about $4,100 a term, $20,500 a year) with Keep Full Amount, and a bill for each 8-week term that the loan covers, with the rest coming back to the student. Billing is every 8 weeks. The unsubsidized-before-subsidized rule doesn&rsquo;t apply, since there&rsquo;s no subsidized loan. Other ways to pay says private loans are rarely needed. This draws the grad student state the 13 Nov note left open. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<b>2 Dec: grad application, same or different FAFSA year.</b> With <i>Grad application open</i>, a new switch: in the same FAFSA year, Financial Aid repackages the aid internally and the student has nothing to do (pitched as &ldquo;we&rsquo;ll handle it&rdquo;); in a different year, they file a new FAFSA as before. The portal prompts for the next FAFSA when a student registers for terms that cross FAFSA years. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.B1||[]);
+  NOTES.B1=["<b>15 Dec: portal header and sidebar.</b> Screens a current student reaches now use the Student Portal&rsquo;s header (Unity logo, Home, Degree Progress, Student Support, Financial Aid, Billing, notifications, account) and its sidebar. The sidebar starts minimized: a column of icons for Profile, Calendar, Advisor and Documents. Each icon shows just that card beside the column; Expand at the top opens the full sidebar.","<b>2 Dec: a graduate student&rsquo;s offer.</b> Switch to Graduate on an offered stage. It replaces the bachelor&rsquo;s blocks: cost of attendance at 15 credits ($8,250 tuition), no grants, net price equal to the cost, one unsubsidized loan (about $4,100 a term, $20,500 a year) with Keep Full Amount, and a bill for each 8-week term that the loan covers, with the rest coming back to the student. Billing is every 8 weeks. The unsubsidized-before-subsidized rule doesn&rsquo;t apply, since there&rsquo;s no subsidized loan. Other ways to pay says private loans are rarely needed. This draws the grad student state the 13 Nov note left open. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>", "<b>2 Dec: grad application, same or different FAFSA year.</b> With <i>Grad application open</i>, a new switch: in the same FAFSA year, Financial Aid repackages the aid internally and the student has nothing to do (pitched as &ldquo;we&rsquo;ll handle it&rdquo;); in a different year, they file a new FAFSA as before. The portal prompts for the next FAFSA when a student registers for terms that cross FAFSA years. <i>Source: Den Suehiro, graduate recruitment meeting, 2 Dec.</i>"].concat(NOTES.B1||[]);
   NOTES.A1.unshift("<b>9 Nov: &ldquo;work-study&rdquo; removed from the description of federal aid</b>, because Unity doesn&rsquo;t offer it. <i>Source: consultant item 4; Jessie, 9 Nov.</i>");
   NOTES.B2.unshift("<b>9 Nov: the two downloads are the Financial Aid Offer and the College Financing Plan.</b> &ldquo;Just the comparison figures&rdquo; became the College Financing Plan, the standard federal format, which already exists in the portal for everyone. It is offered here, where a student is already comparing, rather than promoted elsewhere. <i>Source: Jessie, 9 Nov; GENERAL-21-70 (recommends the College Financing Plan); Isakson &amp; Roe section 1018 and Executive Order 13607 (required for VA and Tuition Assistance students).</i>","<b>The comparison advice now says net price</b>, cost of attendance minus grants and scholarships, and warns against figures with loans taken off. <i>Source: GENERAL-21-70, point 5.</i>");
   NOTES.P3.unshift("<b>9 Nov: Yellow Ribbon added.</b> Unity is a Yellow Ribbon school according to federal records, and the current letter doesn&rsquo;t say so. The details are placeholders for the School Certifying Official. One caution is on screen: Unity&rsquo;s tuition is probably under the VA&rsquo;s yearly cap for private schools, so Yellow Ribbon may rarely change what a student gets, and the copy shouldn&rsquo;t promise money. <i>Source: consultant item 6.</i>","<b>A quiet link to the College Financing Plan</b>, which VA-benefit students must be given. Unity meets that by making it available to everyone in the portal. <i>Source: Isakson &amp; Roe (Public Law 116-315) section 1018; Jessie, 9 Nov.</i>");
@@ -4967,4 +5018,81 @@ function fallback(t){ var ta=document.createElement("textarea"); ta.value=t; ta.
 window.renderBM = render;
 })();
 </script>
+<script>window.WFC={"file": "financial-aid-wireframe.html", "portal": ["B1", "B2", "B3", "P5", "P6", "P7", "P8", "P9", "P10", "P11", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "SA1", "SA2", "SA3", "SA4", "SA5", "SA6", "SA7", "CA1", "CA2", "CA3", "CA4", "CA5", "CA6", "CA7"], "brand": ["A1", "A2", "A3", "A4", "A5", "A6", "P1", "P2", "P3", "P4", "F1", "F2", "F3"]};</script>
+<script>
+/* 15 Dec: portal chrome, the same header and sidebar pattern as the Student Portal wireframes.
+   Screens listed in WFC.portal get the portal header (Unity logo, navigation, notifications, account)
+   and the sidebar, minimized: Expand opens it in full; each icon shows just that one card.
+   Screens in WFC.brand are early in the student lifecycle: the Unity header only, with the
+   navigation and icons left out. Any step bar the screen has stays under the header. */
+(function(){
+ var CFG=window.WFC||{portal:[],brand:[]};
+ var P={
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  expand:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 15-3-3 3-3"/>',
+  min:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/>',
+  profile:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  cal:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  adv:'<path d="M16 2v2"/><path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><path d="M8 2v2"/><circle cx="12" cy="11" r="3"/><rect x="3" y="4" width="18" height="18" rx="2"/>',
+  docs:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  close:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+ };
+ function ic(k,sz){return '<svg width="'+(sz||18)+'" height="'+(sz||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[k]+'</svg>';}
+ var NAV=[["Home","student-portal-wireframe.html#H1"],["Degree Progress","student-portal-wireframe.html#DP1"],["Student Support","student-portal-wireframe.html#SS1"],["Financial Aid","financial-aid-wireframe.html#B1"],["Billing","financial-aid-wireframe.html#P5"]];
+ var here=CFG.file||"";
+ var st={side:"min",fly:null};
+ function active(nav){var on=nav&&nav.querySelector(".on");var t=on?on.textContent.trim().toLowerCase():"";
+  return /^financial/.test(t)?"Financial Aid":/^billing/.test(t)?"Billing":/^degree/.test(t)?"Degree Progress":/^home/.test(t)?"Home":/support/.test(t)?"Student Support":"";}
+ function head(on,brand){
+  if(brand) return '<div class="p-head p-head--brand"><span class="p-logo">UNITY</span></div>';
+  return '<div class="p-head"><span class="p-logo">UNITY</span><nav class="p-nav" aria-label="Portal">'+NAV.map(function(n){
+    var u=n[1],same=u.indexOf(here+"#")===0&&here;
+    return '<button class="'+(n[0]===on?"on":"")+'"'+(n[0]===on?' aria-current="page"':same?' data-goto="'+u.split("#")[1]+'"':' data-xfile="'+u+'"')+'>'+n[0]+'</button>';}).join("")+'</nav>'+
+   '<div class="p-icons"><button class="icob" aria-label="Notifications, 2 unread">'+ic("bell",17)+'<span class="badge">2</span></button>'+
+   '<button class="icob acct" data-xfile="student-portal-wireframe.html#PR1" aria-label="Account: profile">AS</button></div></div>';
+ }
+ function kv(k,v){return '<div class="kv"><div><div class="k">'+k+'</div><div>'+v+'</div></div></div>';}
+ var CARDS=[
+  ["profile","Profile",function(){return '<div class="sbox"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="avatar">photo</div><div style="min-width:0"><b>Alex Sterling</b><div style="font-size:12px;color:var(--ink-3)">Student ID 0000000</div></div></div><div>'+kv("Program","BS in Applied Positive Psychology and Leadership")+kv("Credits toward your degree","111 of 120")+'</div><button class="btn--link" style="padding:0;align-self:flex-start" data-xfile="student-portal-wireframe.html#PR1">Edit profile</button></div>';}],
+  ["cal","Calendar",function(){return '<div class="sbox"><div class="sbox-h"><h4>Academic Calendar</h4></div><div class="evlist">'+kv("Sun 8 Nov","Term ends")+kv("Mon 16 Nov","Next term starts")+kv("Sun 22 Nov","Add/drop ends")+'</div><button class="btn--link" style="padding:0;align-self:flex-start" data-xfile="student-portal-wireframe.html#H1">Full academic calendar</button></div>';}],
+  ["adv","Advisor",function(){return '<div class="sbox"><div class="sbox-h"><h4>Your Advisor</h4></div><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="avatar" style="width:48px;height:48px">photo</div><div><b>Jane Smith</b><div style="font-size:12px;color:var(--ink-3)">Student Success Advisor</div></div></div><button class="btn btn--pri">Schedule a meeting</button><button class="btn">Send a message</button></div>';}],
+  ["docs","Documents",function(){return '<div class="sbox"><div class="sbox-h"><h4>My Documents</h4></div><div>'+[["PDF","Academic Catalog 2025&ndash;26","Your edition &middot; pinned"],["PDF","Student Handbook","Pinned"],["PDF","Payment plan agreement","From Billing &middot; 2 Oct"]].map(function(d){return '<div class="doc"><span class="ftype">'+d[0]+'</span><span class="t"><b>'+d[1]+'</b><span>'+d[2]+'</span></span></div>';}).join("")+'</div><button class="btn">Upload a document</button></div>';}]];
+ function side(){
+  if(st.side!=="min") return '<div class="row" style="justify-content:flex-end"><button class="btn--link p-minbtn" data-wfc-side="min" style="padding:0;font-size:12px">'+ic("min")+'Minimize sidebar</button></div>'+CARDS.map(function(c){return c[2]();}).join("");
+  var f=CARDS.filter(function(c){return c[0]===st.fly;})[0];
+  return '<div class="strip"><button class="strip-x" data-wfc-side="open" aria-label="Expand sidebar" title="Expand sidebar">'+ic("expand")+'<span>Expand</span></button>'+
+   CARDS.map(function(c){return '<button data-wfc-fly="'+c[0]+'" aria-label="'+c[1]+'" aria-expanded="'+(st.fly===c[0])+'" title="'+c[1]+'">'+ic(c[0])+'<span>'+c[1]+'</span></button>';}).join("")+'</div>'+
+   (f?'<div class="p-fly" role="dialog" aria-label="'+f[1]+'"><div class="p-fly-h"><span class="eyebrow">'+f[1]+'</span><button class="p-fly-x" data-wfc-fly="'+f[0]+'" aria-label="Close '+f[1]+'">'+ic("close")+'</button></div>'+f[2]()+'</div>':'');
+ }
+ function paint(){document.querySelectorAll(".wf-portal > .p-body").forEach(function(b){b.classList.toggle("min",st.side==="min");var a=b.querySelector(":scope > .p-side");if(a)a.innerHTML=side();});}
+ function apply(wf){
+  var sec=wf.closest("section[data-screen]");if(!sec)return;var id=sec.getAttribute("data-screen");
+  var kind=CFG.portal.indexOf(id)>=0?"portal":CFG.brand.indexOf(id)>=0?"brand":"";if(!kind)return;
+  if(wf.querySelector(":scope > .p-head"))return;
+  var nav=wf.querySelector(":scope > .wf-nav");
+  if(kind==="brand"){
+   if(nav&&nav.firstElementChild&&/^home$/i.test(nav.firstElementChild.textContent.trim()))nav.remove();
+   wf.classList.add("wf-brand");wf.insertAdjacentHTML("afterbegin",head("",true));return;}
+  var on=active(nav);if(nav)nav.remove();
+  wf.classList.add("wf-portal");
+  var body=document.createElement("div");body.className="p-body"+(st.side==="min"?" min":"");
+  var main=document.createElement("div");main.className="p-main";
+  while(wf.firstChild)main.appendChild(wf.firstChild);
+  var as=document.createElement("aside");as.className="p-side";as.setAttribute("aria-label","My info");as.innerHTML=side();
+  body.appendChild(main);body.appendChild(as);wf.appendChild(body);wf.insertAdjacentHTML("afterbegin",head(on,false));
+ }
+ function all(){document.querySelectorAll("section[data-screen] .wf").forEach(apply);}
+ var q=0;new MutationObserver(function(ms){
+  ms.forEach(function(m){if(m.type==="attributes"&&!m.target.hidden&&(st.side!=="min"||st.fly)){st.side="min";st.fly=null;paint();}});
+  if(!q){q=1;requestAnimationFrame(function(){q=0;all();});}
+ }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+ document.addEventListener("click",function(e){
+  var s=e.target.closest("[data-wfc-side]");if(s){st.side=s.getAttribute("data-wfc-side");st.fly=null;paint();return;}
+  var f=e.target.closest("[data-wfc-fly]");if(f){var k=f.getAttribute("data-wfc-fly");st.fly=st.fly===k?null:k;paint();}
+ });
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&st.fly){st.fly=null;paint();}});
+ all();
+})();
+</script>
+
 </body></html>
