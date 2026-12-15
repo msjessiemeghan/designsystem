@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.14.1",
+      "date": "2026-12-15",
+      "notes": [
+        "Financial Aid: prototype controls that change the whole screen now sit above the page, outside the portal frame, on F1, B1, P6, P7, P9, P10, P11, C8, C10, SA6, SA7, CA6 and CA7 (P5 already did). Controls tied to one card or spot stay in place: the loan-change review switch on B1, the plan frequency and set-up date on P6, the payment method on P7, the SAI switch on SA1, and the program level on A3."
+      ]
+    },
     {
       "version": "0.14.0",
       "date": "2026-12-15",

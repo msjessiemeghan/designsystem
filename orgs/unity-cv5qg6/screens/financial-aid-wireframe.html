@@ -208,7 +208,12 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
 .protoctl .eyebrow{color:var(--ink-3);}
 .protoctl .hint{font-size:12px;color:var(--ink-3);}
 /* 15 Dec: Billing (P5), the portal's Billing page. */
-.p5ctl{margin-bottom:12px;}
+/* 15 Dec: prototype controls that change the whole page sit above it, outside the portal frame. */
+.topctl{margin-bottom:12px;display:flex;flex-direction:column;gap:8px;}
+.topdyn{display:flex;flex-direction:column;gap:8px;}
+.topdyn:empty{display:none;}
+.topctl:has(> .topdyn:only-child:empty){display:none;}
+.topctl .protoctl{margin:0!important;}
 #p5body{display:flex;flex-direction:column;gap:18px;}
 .bill-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
 .bill-head p{margin-top:4px;}
@@ -704,10 +709,10 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ F1 ============ -->
 <section data-screen="F1">
+<div class="topctl"><div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing &middot; Flag type</span><div class="switcher" id="vSwitch" aria-label="Flag type"></div></div><div class="topdyn"></div></div>
 <div class="wf">
   <div class="eyebrow">Financial aid &rsaquo; What we need</div>
   <h3 id="f1h">Verification</h3>
-  <div class="switcher" id="vSwitch" aria-label="Flag type"></div>
   <div id="f1body"></div>
   <div class="callout">
     <h4>Why This Happens</h4>
@@ -780,9 +785,9 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ B1 ============ -->
 <section data-screen="B1">
+<div class="topctl"><div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing &middot; Stage</span><div class="switcher" id="faSwitch" aria-label="Stage"></div></div><div class="topdyn"></div></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span class="on">Financial aid</span><button data-goto="P5">Billing</button><span>Support</span></div>
-  <div class="switcher" id="faSwitch" aria-label="Stage"></div>
   <div id="faBody"></div>
 </div>
 </section>
@@ -879,7 +884,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ P5 ============ -->
 <section data-screen="P5">
-<div id="p5ctl" class="p5ctl"></div>
+<div id="p5ctl" class="topctl"></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span>Financial aid</span><button class="on" data-goto="P5">Billing</button><span>Support</span></div>
   <div id="p5body"></div>
@@ -888,6 +893,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ P6 ============ -->
 <section data-screen="P6">
+<div class="topctl"><div class="topdyn"></div></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span>Financial aid</span><button class="on" data-goto="P5">Billing</button><span>Support</span></div>
   <div class="eyebrow">Billing &rsaquo; Payment plan</div>
@@ -899,11 +905,11 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ P7 ============ -->
 <section data-screen="P7">
+<div class="topctl"><div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing &middot; Plan state</span><div class="switcher" id="ppSwitch" aria-label="Plan state"></div></div><div class="topdyn"></div></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span>Financial aid</span><button class="on" data-goto="P5">Billing</button><span>Support</span></div>
   <div class="eyebrow">Billing &rsaquo; Payment plan</div>
   <h3>Your Payment Plan</h3>
-  <div class="switcher" id="ppSwitch" aria-label="Plan state"></div>
   <div id="p7body"></div>
 </div>
 </section>
@@ -923,6 +929,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ P9 ============ -->
 <section data-screen="P9">
+<div class="topctl"><div class="topdyn"></div></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span>Financial aid</span><button class="on" data-goto="P5">Billing</button><span>Support</span></div>
   <div class="eyebrow">Billing &rsaquo; What you owe &rsaquo; Pay</div>
@@ -933,6 +940,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ P10 ============ -->
 <section data-screen="P10">
+<div class="topctl"><div class="topdyn"></div></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span>Financial aid</span><button class="on" data-goto="P5">Billing</button><span>Support</span></div>
   <div class="eyebrow">Billing &rsaquo; Earlier balance</div>
@@ -943,11 +951,11 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ P11 ============ -->
 <section data-screen="P11">
+<div class="topctl"><div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing &middot; Plan state</span><div class="switcher" id="p11Switch" aria-label="Plan state"></div></div><div class="topdyn"></div></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span>Financial aid</span><button class="on" data-goto="P5">Billing</button><span>Support</span></div>
   <div class="eyebrow">Billing &rsaquo; Earlier balance</div>
   <h3>Your Earlier-Balance Plan</h3>
-  <div class="switcher" id="p11Switch" aria-label="Plan state"></div>
   <div id="p11body"></div>
 </div>
 </section>
@@ -1132,13 +1140,13 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ C8 ============ -->
 <section data-screen="C8">
+<div class="topctl"><div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing &middot; Case state</span><div class="switcher" id="stateSwitch" aria-label="Case state"></div></div><div class="topdyn"></div></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span class="on">Financial aid</span><button data-goto="P5">Billing</button><span>Support</span></div>
   <div class="row" style="justify-content:space-between;align-items:flex-start">
     <div><div class="eyebrow">Financial aid &rsaquo; Your appeal</div><h3 style="margin-top:6px">Dependency Status Review</h3></div>
     <span class="eyebrow">Case <span class="ph">FA-0000</span></span>
   </div>
-  <div class="switcher" id="stateSwitch" aria-label="Case state"></div>
   <div id="caseBody"></div>
   <div class="panel">
     <div class="panel-h"><h4>Messages</h4><span class="eyebrow">Financial Aid review team</span></div>
@@ -1178,10 +1186,10 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ C10 ============ -->
 <section data-screen="C10">
+<div class="topctl"><div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing &middot; Outcome</span><div class="switcher" id="outSwitch" aria-label="Outcome"></div></div><div class="topdyn"></div></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span class="on">Financial aid</span><button data-goto="P5">Billing</button><span>Support</span></div>
   <div class="eyebrow">Financial aid &rsaquo; Your appeal</div>
-  <div class="switcher" id="outSwitch" aria-label="Outcome"></div>
   <div id="outBody"></div>
 </div>
 </section>
@@ -1192,15 +1200,19 @@ html[data-lv="grad"] .lv-b{display:none!important}
 <section data-screen="SA3"><div class="wf" id="apSA3"></div></section>
 <section data-screen="SA4"><div class="wf" id="apSA4"></div></section>
 <section data-screen="SA5"><div class="wf" id="apSA5"></div></section>
-<section data-screen="SA6"><div class="wf" id="apSA6"></div></section>
-<section data-screen="SA7"><div class="wf" id="apSA7"></div></section>
+<section data-screen="SA6">
+<div class="topctl"><div class="topdyn"></div></div><div class="wf" id="apSA6"></div></section>
+<section data-screen="SA7">
+<div class="topctl"><div class="topdyn"></div></div><div class="wf" id="apSA7"></div></section>
 <section data-screen="CA1"><div class="wf" id="apCA1"></div></section>
 <section data-screen="CA2"><div class="wf" id="apCA2"></div></section>
 <section data-screen="CA3"><div class="wf" id="apCA3"></div></section>
 <section data-screen="CA4"><div class="wf" id="apCA4"></div></section>
 <section data-screen="CA5"><div class="wf" id="apCA5"></div></section>
-<section data-screen="CA6"><div class="wf" id="apCA6"></div></section>
-<section data-screen="CA7"><div class="wf" id="apCA7"></div></section>
+<section data-screen="CA6">
+<div class="topctl"><div class="topdyn"></div></div><div class="wf" id="apCA6"></div></section>
+<section data-screen="CA7">
+<div class="topctl"><div class="topdyn"></div></div><div class="wf" id="apCA7"></div></section>
 
 </div>
 
@@ -1259,7 +1271,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
   ];
 
   var NOTES = {
-    A1:["<b>15 Dec: Unity header only.</b> Early in the student lifecycle (applying, admitted, confirming a place, registering, returning) the header shows the Unity logo with the navigation links and icons left out. Step bars like Applied &rarr; Start class stay under it.","<b>Aislinn's reframe, now the live entry point.</b> Students know their own constraints before they know financing products. \"How do you plan to pay\" presumed you could tell a Ch. 33 benefit from Tuition Assistance; \"how much can you cover\" is answerable on day one. Approved in review as \"squishier but maintains the integrity of the questions.\"",
+    A1:["<b>15 Dec: prototype controls above the page.</b> On every screen where a control changes the whole screen (F1, B1, P5, P6, P7, P9, P10, P11, C8, C10, SA6, SA7, CA6, CA7), it now sits above the page, outside the portal frame, as on the Student Portal. Controls tied to one card or spot stay next to it: the loan-change review switch on B1, the plan frequency and set-up date on P6, the payment method on P7, the SAI switch on SA1 and the program level on A3.","<b>15 Dec: Unity header only.</b> Early in the student lifecycle (applying, admitted, confirming a place, registering, returning) the header shows the Unity logo with the navigation links and icons left out. Step bars like Applied &rarr; Start class stay under it.","<b>Aislinn's reframe, now the live entry point.</b> Students know their own constraints before they know financing products. \"How do you plan to pay\" presumed you could tell a Ch. 33 benefit from Tuition Assistance; \"how much can you cover\" is answerable on day one. Approved in review as \"squishier but maintains the integrity of the questions.\"",
         "<b>This pair replaced both the old A1 and the old coverage check.</b> That screen asked \"will that cover your full cost?\", which is the same question in different words. Keeping both would have added a screen while claiming to remove one.",
         "<b>\"Can't attend unless all tuition is covered\" became \"not much, if anything.\"</b> The original asked a student to declare their own precarity in absolute terms on the first screen, before any trust exists. Same information, less weight.",
         "<b>No \"I'm not sure\" option, deliberately.</b> A fourth choice would undo the simplification and route nowhere. Instead the screen gives them what they need to answer: real per-credit rates, what a year costs, and the facts that make the number less frightening &mdash; locked tuition, no textbook for most courses, one $100 fee.",
@@ -2209,6 +2221,8 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
   // Both of these are prototype affordances, not questions a student is asked. Rendered
   // as labelled fields in the page flow they read as a choice the student gets to make
   // about their own bill, which is the one thing this screen must not imply.
+  // 15 Dec: put a screen's page-wide prototype controls above the page (its .topdyn slot).
+  function topCtl(id, html){var sec=document.querySelector('section[data-screen="'+id+'"]');if(!sec)return;var d=sec.querySelector(".topdyn");if(d)d.innerHTML=html||"";}
   function ppBalPicker(){
     return '<div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing</span>'+
       ppBalSwitch()+
@@ -2501,7 +2515,8 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     var host = document.getElementById("p6body");
     if(!host) return;
     var bal = ppBalAmt();
-    if(!bal){ host.innerHTML = ppBalPicker()+'<div class="callout good"><h4>Nothing to Pay This Term, So No Plan Needed</h4><p>Your aid covers '+PPTERM.code+'. Pick a different aid situation above to see a plan.</p><div class="row" style="margin-top:4px"><button class="btn" data-goto="P5">Back to your bill</button></div></div>'; return; }
+    topCtl("P6", ppBalPicker());
+    if(!bal){ host.innerHTML = '<div class="callout good"><h4>Nothing to Pay This Term, So No Plan Needed</h4><p>Your aid covers '+PPTERM.code+'. Pick a different aid situation above to see a plan.</p><div class="row" style="margin-top:4px"><button class="btn" data-goto="P5">Back to your bill</button></div></div>'; return; }
     var FREQS=[[7,"Weekly"],[14,"Biweekly"],[30,"Monthly"]].filter(function(f){return ppSched(ppWhenISO(),f[0]).length>=2;});
     if(FREQS.length && !FREQS.some(function(f){return f[0]===pp.freq;})) pp.freq=FREQS[0][0];
     var dates = ppSched(ppWhenISO(), pp.freq);
@@ -2509,7 +2524,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     var earliest = ppSched(PPWHEN[0].d, pp.freq).length;
 
     var h = '<div class="panel"><div class="panel-h"><h4>Your Plan</h4><span class="eyebrow">Term '+PPTERM.code+'</span></div><div class="panel-b">'+
-      ppBalPicker()+
+      
       '<div class="field"><label>How often do you want to pay?</label><div class="switcher">'+
         FREQS.map(function(f){return '<button data-ppfreq="'+f[0]+'" aria-pressed="'+(pp.freq===f[0])+'">'+f[1]+'</button>';}).join("")+
       '</div><div class="hint">'+(FREQS.length<3?'Only the options that still fit before the term ends are shown. Setting up earlier gives you more.':(pp.freq===30?'Monthly works best set up early. A five-week term only holds one or two monthly dates once it&rsquo;s close.':'Most students on a longer plan choose monthly.'))+'</div></div>'+
@@ -2579,14 +2594,14 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     {k:"cancel", label:"Cancelled"},
     {k:"done", label:"Paid off"}
   ];
-  function renderP7(){
+  function renderP7(){ topCtl("P7",""); 
     var sw = document.getElementById("ppSwitch"), host = document.getElementById("p7body");
     if(!host) return;
     sw.innerHTML = PPST.map(function(s){ return '<button data-ppst="'+s.k+'" aria-pressed="'+(s.k===pp.st)+'">'+s.label+'</button>'; }).join("");
 
     var bal = ppBalAmt();
     if(!bal){
-      host.innerHTML = ppBalPicker()+'<div class="callout good"><h4>Nothing to Pay This Term, So There Is No Plan to Show</h4>'+
+      topCtl("P7", ppBalPicker()); host.innerHTML = '<div class="callout good"><h4>Nothing to Pay This Term, So There Is No Plan to Show</h4>'+
         '<p>Your aid covers '+PPTERM.code+'. Pick an aid situation above that leaves a balance to see a plan running.</p>'+
         '<div class="row" style="margin-top:4px"><button class="btn" data-goto="P5">Back to your bill</button></div></div>';
       return;
@@ -2778,7 +2793,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
 
   // ---- P9: pay in full ----
   var PRIORBAL = {small:473, mid:1850, large:3200};
-  function renderP9(){
+  function renderP9(){ topCtl("P9",""); 
     var host = document.getElementById("p9body");
     if(!host) return;
     var term = ppBalAmt(), prior = pp.prior==="yes" ? PRIORBAL[pp.pbal] : 0;
@@ -2787,7 +2802,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     var amt = pp.payScope==="rest" && one ? one + (pp.oneLeft||0)
             : pp.payScope==="one" && one ? one
             : (pp.payScope==="both" && prior) ? term+prior : term;
-    if(!amt){ host.innerHTML = ppBalPicker()+'<div class="callout good"><h4>Nothing to Pay This Term</h4><p>Your aid covers '+PPTERM.code+'.</p><div class="row" style="margin-top:4px"><button class="btn" data-goto="P5">Back to your bill</button></div></div>'; return; }
+    if(!amt){ topCtl("P9", ppBalPicker()); host.innerHTML = '<div class="callout good"><h4>Nothing to Pay This Term</h4><p>Your aid covers '+PPTERM.code+'.</p><div class="row" style="margin-top:4px"><button class="btn" data-goto="P5">Back to your bill</button></div></div>'; return; }
     if(pp.paid){
       var m = pp.pay==="bank" ? "bank account" : "card";
       host.innerHTML = '<div class="callout good"><h4>We&rsquo;ve Taken Your Payment</h4>'+
@@ -2886,9 +2901,10 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     if(!host) return;
     var P = p10plan();
     var who = pp.pst==="enrolled" ? "advisor" : "bursar";
-    var h = '<div class="ctx"><span>Prototype controls</span>'+
+    topCtl("P10", '<div class="ctx"><span>Prototype controls</span>'+
       '<span class="switcher"><button data-pst="enrolled" aria-pressed="'+(pp.pst==="enrolled")+'">Enrolled now</button><button data-pst="out" aria-pressed="'+(pp.pst==="out")+'">Not enrolled</button></span>'+
-      '<span class="switcher">'+["small","mid","large"].map(function(k){ return '<button data-pbal="'+k+'" aria-pressed="'+(pp.pbal===k)+'">'+money(PRIORBAL[k])+'</button>'; }).join("")+'</span></div>';
+      '<span class="switcher">'+["small","mid","large"].map(function(k){ return '<button data-pbal="'+k+'" aria-pressed="'+(pp.pbal===k)+'">'+money(PRIORBAL[k])+'</button>'; }).join("")+'</span></div>');
+    var h = '';
 
     h += '<p class="lede">'+(pp.pst==="enrolled"
       ? 'You have '+money(P.b)+' left from an earlier term. A plan lets you keep registering while you pay it down, alongside whatever you owe for the term you&rsquo;re in.'
@@ -3546,7 +3562,7 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     var s = FASTAGE.filter(function(x){return x.k===state.faStage;})[0];
     var hasCoa = (s.blocks||[]).indexOf("coa") > -1;
     var simple = faLayout==="simple" && hasCoa && ay()===LOANAY;
-    var ctl = '<div style="margin-top:12px">'+(hasCoa ? soCtl() : '')+gradCtl()+'</div>';
+    topCtl("B1", (hasCoa ? soCtl() : '')+gradCtl()); var ctl = '';
     if(simple && loanFocus){
       document.getElementById("faBody").innerHTML = ctl+
         '<div class="row" style="margin-top:14px"><button class="btn--link" style="padding:0" data-loanfocus="0">&larr; Back to your offer</button></div>'+
@@ -4208,9 +4224,10 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
       '<div class="callout info"><h4>Message From the Financial Aid Review Team</h4><p>'+d.msg+'</p><p style="font-size:12px;color:var(--ink-3)">Sent <span class="ph">date</span></p></div>'+
       d.items.slice().sort(docSort).map(function(x){return docRow(x[0],x[1],x[2],x[3]);}).join("")+'</div></div>' : '';
     var go = br==="sai"?"SA7":"CA7";
+    topCtl(br==="sai"?"SA6":"CA6", '<div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing &middot; Case state</span><div class="switcher" aria-label="Case state">'+keys.map(function(k){return '<button data-apst="'+br+'" data-v="'+k+'" aria-pressed="'+(k===S.st)+'">'+APSTATES[k].label+'</button>';}).join("")+'</div></div>');
     return apNav()+
       '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="eyebrow">Financial aid &rsaquo; Your appeal</div><h3 style="margin-top:6px">'+(br==="sai"?"Income Change Review":"Cost of Attendance Review")+'</h3></div><span class="eyebrow">Case <span class="ph">FA-0000</span></span></div>'+
-      '<div class="switcher" aria-label="Case state">'+keys.map(function(k){return '<button data-apst="'+br+'" data-v="'+k+'" aria-pressed="'+(k===S.st)+'">'+APSTATES[k].label+'</button>';}).join("")+'</div>'+
+
       '<div class="panel"><div class="panel-h"><h4>'+s.h+'</h4>'+who+'</div><div class="panel-b"><p>'+b+'</p>'+
         (S.st==="repackaged"?'<div class="row"><button class="btn btn--pri" data-goto="B1">See my updated offer</button></div>':'')+
         (s.step===3&&S.st!=="repackaged"?'<div class="row"><button class="btn" data-goto="'+go+'" data-apout="'+br+'" data-v="'+(S.st==="approved"?"approved":S.st)+'">See the decision</button></div>':'')+
@@ -4224,8 +4241,8 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
   function apOut(br,opts,body){
     var S=AP[br];
     if(!opts.some(function(o){return o[0]===S.out;})) S.out=opts[0][0];
-    return apNav()+'<div class="eyebrow">Financial aid &rsaquo; Your appeal</div>'+
-      '<div class="switcher" aria-label="Outcome">'+opts.map(function(o){return '<button data-apout="'+br+'" data-v="'+o[0]+'" aria-pressed="'+(o[0]===S.out)+'">'+o[1]+'</button>';}).join("")+'</div>'+body;
+    topCtl(br==="sai"?"SA7":"CA7", '<div class="protoctl"><span class="eyebrow">Prototype control &middot; not student-facing &middot; Outcome</span><div class="switcher" aria-label="Outcome">'+opts.map(function(o){return '<button data-apout="'+br+'" data-v="'+o[0]+'" aria-pressed="'+(o[0]===S.out)+'">'+o[1]+'</button>';}).join("")+'</div></div>');
+    return apNav()+'<div class="eyebrow">Financial aid &rsaquo; Your appeal</div>'+body;
   }
   function SA7(){
     var o=AP.sai.out, h;
