@@ -207,6 +207,31 @@ tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)
 .protoctl{border:1px dashed var(--line-strong);border-radius:var(--r);padding:9px 10px;background:var(--fill);display:flex;flex-direction:column;gap:6px;}
 .protoctl .eyebrow{color:var(--ink-3);}
 .protoctl .hint{font-size:12px;color:var(--ink-3);}
+/* 15 Dec: Billing (P5), the portal's Billing page. */
+.p5ctl{margin-bottom:12px;}
+#p5body{display:flex;flex-direction:column;gap:18px;}
+.bill-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+.bill-head p{margin-top:4px;}
+.bill-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;}
+.bill-top .stat .v.big{font-size:34px;}
+.bill-top .stat .chip{align-self:flex-start;margin-bottom:4px;}
+.bill-dates{display:flex;flex-direction:column;}
+.bill-dates .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;}
+.bill-dates .kv:last-child{border-bottom:0;}
+.bill-dates .kv span:first-child{color:var(--ink-2);}
+.bill-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
+.bill-way{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px;}
+.bill-way h4{font-size:13.5px;}
+.bill-way .chip,.bill-top .stat .chip{align-self:flex-start;}
+.bill-way p{font-size:12.5px;}
+.bill-way .row{margin-top:auto;padding-top:6px;}
+.bill-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start;}
+.bill-list{display:flex;flex-direction:column;}
+.bill-list>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;}
+.bill-list>div:last-child{border-bottom:0;}
+.bill-list .t{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.bill-list .t span{font-size:11.5px;color:var(--ink-3);}
+@container (max-width:760px){.bill-top{grid-template-columns:1fr;}}
 .why{border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:var(--r);padding:8px 10px;margin-top:8px;}
 .why b{display:block;font-size:12px;}
 .why p{font-size:12.5px;margin-top:2px;}
@@ -854,10 +879,9 @@ html[data-lv="grad"] .lv-b{display:none!important}
 
 <!-- ============ P5 ============ -->
 <section data-screen="P5">
+<div id="p5ctl" class="p5ctl"></div>
 <div class="wf">
   <div class="wf-nav"><span>Home</span><span>Degree progress</span><span>Courses</span><span>Financial aid</span><button class="on" data-goto="P5">Billing</button><span>Support</span></div>
-  <div class="eyebrow">Billing &rsaquo; What you owe</div>
-  <h3>What You Owe This Term</h3>
   <div id="p5body"></div>
 </div>
 </section>
@@ -1200,7 +1224,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
     {id:"F3",g:"F",t:"Couldn't earn credit (stub)"},
     {id:"B1",g:"B",t:"Financial Aid screen"},
     {id:"B2",g:"B",t:"Share your financial aid"},
-    {id:"P5",g:"L",t:"What you owe this term"},
+    {id:"P5",g:"L",t:"Billing: what you owe and how to pay"},
     {id:"P6",g:"L",t:"Set up a payment plan"},
     {id:"P7",g:"L",t:"Your payment plan"},
     {id:"P8",g:"L",t:"Someone else is paying"},
@@ -1274,7 +1298,8 @@ html[data-lv="grad"] .lv-b{display:none!important}
     P4:["<b>The branch deadline is earlier than ours, and that is now the point of the screen.</b> The Army needs a request at least 7 days before the term starts; we ask for 14, because an authorization rejected for lateness leaves the whole term&rsquo;s cost with the student. The row carries a date rather than <i>before term starts</i>.", "<b>Added from Wendy: the evaluated degree plan, and where authorizations come from.</b> Tuition Assistance needs the same degree plan as a VA benefit, drawn as <i>we request this</i> for the same reason. And after the first term the authorization can usually be pulled from the branch system &mdash; Army Ignite or its equivalent &mdash; so the burden drops; the first one is normally the student&rsquo;s to send, which is said rather than discovered.", "Routes to the Bursar internally as a third-party payment.",
         "<b>TA is per term, not once</b>, which is the main way it differs from VA benefits and the main thing students get wrong.",
         "The gap warning is honest about branch caps. A student who assumes TA covers everything discovers the balance at the worst possible moment."],
-    P5:["<b>17 Nov: an approved stop out for the next term.</b> The prototype strip has a third switch. With it on, the bill adds a blue callout: this term&rsquo;s bill doesn&rsquo;t change, the stopped-out term is never charged, no aid pays out for it, and the next bill is the term after. <span class=\"ph\">Bursar to confirm a planned term isn&rsquo;t charged until registration closes.</span> <i>Source: Student Portal DP4; build map, 17 Nov.</i>",
+    P5:["<b>15 Dec: Billing, designed out.</b> P5 is now the Billing page of the fully revealed portal, reached from Billing in the header. Top: what you owe this term with Pay in full and Split It, beside the key dates (pay in full by the end of add/drop, or by the last day of term on a plan). Then Ways to Pay (pay it, Split It, someone else), How We Got to This Number, Account Activity (charges, aid, refunds and payments, with the running balance), Statements and Tax Forms (monthly statements, 1098-T), Your Account (who can see it, payment method, where refunds go, payment plan) and Questions About Your Bill (the Bursar&rsquo;s Office). The prototype controls moved above the page, outside the portal frame. The old note that plans start once you register is gone: a student who sees this page is registered. <span class=\"ph\">Dates in Account Activity and statements, the payment method, and the Bursar&rsquo;s contact details are placeholders.</span>",
+        "<b>17 Nov: an approved stop out for the next term.</b> The prototype strip has a third switch. With it on, the bill adds a blue callout: this term&rsquo;s bill doesn&rsquo;t change, the stopped-out term is never charged, no aid pays out for it, and the next bill is the term after. <span class=\"ph\">Bursar to confirm a planned term isn&rsquo;t charged until registration closes.</span> <i>Source: Student Portal DP4; build map, 17 Nov.</i>",
         "<b>Answered by Percy, 2 November &mdash; a fourth situation: aid not packaged yet.</b> A student whose verification is outstanding sees the <b>full tuition</b>, not a reduced figure and not nothing. That was an open question and the answer creates this state rather than closing one. It carries the warning it needs: nothing credited, most students owe a fraction of it, and paying now means waiting about three weeks for the difference &mdash; 5 to 10 business days to process plus up to a week at the bank, both of which Percy asked us to confirm with the Bursar. Not blocked, because a student may have to pay to register, but Pay loses its emphasis and the route to the aid screen takes it.",
         "<b>Three aid situations, not two balances.<\/b> Grants and loans covers this sample student&rsquo;s term and leaves $223 coming back, so it shows the nothing-to-pay state. Loans only leaves $731. No aid is the full $1,410. The old picker offered a pre-aid figure as a bill, which a student never actually receives.",
         "<b>Paying before aid is applied is a state, not an option, so there is nothing to gate.</b> That question came up on this screen and the answer is that no toggle is needed: the bill here is always after aid, and a student whose aid is packaged has no way to ask for the pre-aid figure. The case the screen still does not cover is the student whose aid is not packaged <i>yet</i> &mdash; verification outstanding, missing SAI, appeal open &mdash; who has no post-aid number to show while tuition is genuinely due. <b>Open with the Bursar:</b> what that student&rsquo;s bill shows today, and how long a refund takes once aid posts. Worth drawing as its own state rather than as a fourth entry in the picker.",
@@ -2376,13 +2401,60 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
     body.innerHTML = h;
   }
 
-  // ---- P5: what you owe ----
+  // ---- P5: Billing (15 Dec: designed out as the portal's Billing page) ----
+  // The fully revealed portal's Billing section: what's owed and by when, ways to pay, how the
+  // number was reached, account activity, statements and tax forms, account settings and help.
+  // Prototype controls sit above the page, outside the portal frame, as on the Student Portal.
   function renderP5(){
     var host = document.getElementById("p5body");
     if(!host) return;
+    var ctl = document.getElementById("p5ctl");
+    if(ctl) ctl.innerHTML = ppProtoStrip();
     var b = PPBAL.filter(function(x){return x.k===pp.bal;})[0];
     var A = aidFor(pp.bal);
-    var bd = '<div class="panel"><div class="panel-h"><h4>How We Got to This Number</h4><span class="eyebrow">Term '+PPTERM.code+'</span></div><div class="panel-b">'+
+    var payDue = fmtD(dparse(PPTERM.addDrop)), planDue = fmtD(dparse(PPTERM.end));
+    var prior = pp.prior==="yes" ? PRIORBAL[pp.pbal] : 0;
+    var PH = function(t){return '<span class="ph">'+t+'</span>';};
+
+    var h = '<div class="bill-head"><div><div class="eyebrow">Billing</div><h3>Billing</h3>'+
+      '<p class="lede">What you owe Unity, when it&rsquo;s due, and every way to pay it.</p></div>'+
+      '<button class="btn" data-goto="B1">See my financial aid</button></div>';
+
+    if(b.pending) h += '<div class="callout warn"><h4>Don&rsquo;t Pay This Yet If You Can Avoid It</h4>'+
+      '<p>Your aid hasn&rsquo;t been worked out yet, so this is tuition before aid. Once your FAFSA is settled, most students in this program owe a fraction of it.</p>'+
+      '<p><b>If you pay now and aid arrives afterwards, the difference comes back to you as a refund rather than sitting on your account.</b> That takes 5 to 10 business days for us to process and up to another week to reach your bank &mdash; so you would be out the money for around three weeks. '+PH("Timings to confirm with the Bursar")+'</p>'+
+      '<p>If you need to pay to clear a hold or to register, you still can. Nothing below is blocked.</p>'+
+      '<div class="row" style="margin-top:4px"><button class="btn btn--pri" data-goto="B1">See what&rsquo;s holding up my aid</button></div></div>';
+
+    // What's owed, and by when
+    h += '<div class="bill-top">'+
+      '<div class="stat">'+(A.bill?'<span class="chip you">'+(b.pending?'Before aid':'Payment due')+'</span>':'<span class="chip done">Paid by your aid</span>')+
+        '<span class="k">'+(A.bill?(b.pending?'Charged this term, before aid':'You owe this term, after aid'):'You owe this term')+'</span>'+
+        '<span class="v big">'+money(A.bill)+'</span><span class="s">Term '+PPTERM.code+' &middot; '+b.sub+'</span>'+
+        (A.bill?'<div class="row" style="margin-top:8px"><button class="btn'+(b.pending?'':' btn--pri')+'" data-goto="P9">Pay in full</button><button class="btn" data-goto="P6">Split It</button></div>'
+          :'<div class="row" style="margin-top:8px"><button class="btn" data-xfile="student-portal-wireframe.html#H1">Track your refund on Home</button></div>')+
+      '</div>'+
+      '<div class="stat"><span class="k">Key dates</span><div class="bill-dates">'+
+        (A.bill?'<div class="kv"><span>Pay in full by</span><b>'+payDue+'</b></div><div class="kv"><span>On a payment plan, by</span><b>'+planDue+'</b></div>'
+          :'<div class="kv"><span>Coming back to you</span><b>'+money(A.back)+'</b></div><div class="kv"><span>Usually arrives by</span><b>end of week 3</b></div>')+
+        '<div class="kv"><span>Term runs</span><b>'+fmtD(dparse(PPTERM.start))+' &ndash; '+planDue+'</b></div>'+
+      '</div></div></div>';
+
+    h += soCallout("bill");
+    if(prior) h += '<div class="callout warn"><h4>You '+(A.bill?'Also ':'Still ')+'Owe '+money(prior)+' From an Earlier Term</h4>'+
+      '<p>'+(A.bill?'That&rsquo;s separate from this term':'Your aid covers this term, but it can&rsquo;t be used to clear a balance from a past one. That amount is separate')+' and is paid on a plan of its own, monthly over up to a year.'+(A.bill?' You can pay toward both at the same time.':'')+'</p>'+
+      '<div class="row" style="margin-top:4px"><button class="btn" data-goto="P10">Set up a plan for it</button></div></div>';
+
+    // Ways to pay
+    if(A.bill) h += '<div><h4 style="margin-bottom:8px">Ways to Pay</h4><div class="bill-ways">'+
+      '<div class="bill-way"><span class="chip">Pay it</span><h4>Pay '+money(A.bill)+' now</h4><p>Card or bank transfer, done in one step. With no plan in place, the whole balance is due by '+payDue+', the last day of add/drop.</p><div class="row"><button class="btn'+(b.pending?'':' btn--pri')+'" data-goto="P9">Pay in full</button></div></div>'+
+      '<div class="bill-way"><span class="chip">Split It</span><h4>Split it across the term</h4><p>Weekly, biweekly or monthly payments, and your deadline moves to '+planDue+'. No set-up fee. The earlier you start, the more payments you get.</p><div class="row"><button class="btn" data-goto="P6">Set up a payment plan</button></div></div>'+
+      '<div class="bill-way"><span class="chip">Someone else</span><h4>Someone else is paying</h4><p>An employer, a 529 plan, an AmeriCorps award or a family member. Some leave the balance with you until the money arrives.</p><div class="row"><button class="btn" data-goto="P8">See how each one works</button></div></div>'+
+      '</div></div>';
+    else h += '<div class="callout info"><h4>Nothing to Pay, and No Plan Needed</h4><p>The '+money(A.back)+' coming back is borrowed money left over after your tuition was paid. If you don&rsquo;t need it, lowering your loans on the Financial Aid screen means less to repay.</p></div>';
+
+    // How we got to this number
+    h += '<div class="panel"><div class="panel-h"><h4>How We Got to This Number</h4><span class="eyebrow">Term '+PPTERM.code+'</span></div><div class="panel-b">'+
       '<div class="scroll-x"><table><tbody>'+
       '<tr><td>Tuition and fees</td><td class="num">'+money(DCT)+'</td></tr>'+
       '<tr><td>Grants</td><td class="num">'+(A.g?'&minus;'+money(A.g):'$0')+'</td></tr>'+
@@ -2391,47 +2463,36 @@ SCREENS.push({id:"BM",g:"X",t:"Build map: decisions and triggers"});NOTES.BM=["<
       (A.back?'<tr><td style="font-weight:400">Coming back to you</td><td class="num back">'+money(A.back)+'</td></tr>':'')+
       '</tfoot></table></div>'+
       '<div class="row"><button class="btn--link" data-goto="B1">See your aid in full</button></div></div></div>';
-    if(!A.bill){
-      host.innerHTML = ppProtoStrip()+'<p class="lede">Your aid has been applied, and it covers term '+PPTERM.code+'.</p>'+
-        '<div class="grid2"><div class="stat"><span class="k">You owe this term</span><span class="v">$0</span><span class="s">'+b.sub+'</span></div>'+
-        '<div class="stat"><span class="k">Coming back to you</span><span class="v">'+money(A.back)+'</span><span class="s">Excess loan funding, usually by the end of week 3. Track it on your Home.</span></div></div>'+
-        bd+soCallout("bill")+
-        '<div class="callout info"><h4>Nothing to Pay, and No Plan Needed</h4><p>The '+money(A.back)+' coming back is borrowed money left over after your tuition was paid. If you don&rsquo;t need it, lowering your loans on the Financial Aid screen means less to repay.</p></div>'+
-        (pp.prior==="yes" ? '<div class="callout warn"><h4>You Still Owe '+money(PRIORBAL[pp.pbal])+' From an Earlier Term</h4>'+
-          '<p>Your aid covers this term, but it can&rsquo;t be used to clear a balance from a past one. That amount is separate and is paid on a plan of its own, monthly over up to a year.</p>'+
-          '<p><span class="ph">Whether the '+money(A.back)+' coming back can go to the earlier balance instead of being paid out needs Financial Aid and the Bursar. Federal rules limit how much of a credit balance can be applied to prior-year charges, and doing it at all needs the student&rsquo;s authorization &mdash; but offering it is obviously better than refunding money to someone who owes it back.</span></p>'+
-          '<div class="row" style="margin-top:4px"><button class="btn" data-goto="P10">Set up a plan for it</button></div></div>' : '')+
-        '<div class="row" style="margin-top:16px"><button class="btn" data-goto="B1">Back to my financial aid</button></div>';
-      return;
-    }
-    var payDue = fmtD(dparse(PPTERM.addDrop));
-    var planDue = fmtD(dparse(PPTERM.end));
-    var h = ppProtoStrip()+
-      (b.pending
-        ? '<p class="lede">Your aid hasn&rsquo;t been worked out yet, so this is the full charge for term '+PPTERM.code+'. For most students it comes down a long way.</p>'
-        : '<p class="lede">Your aid has been applied. This is what Unity is billing you for term '+PPTERM.code+', and when it has to be paid.</p>')+
-      '<div class="grid2" style="margin-top:4px">'+
-        '<div class="stat"><span class="k">'+(b.pending?'Charged this term, before aid':'You owe this term, after aid')+'</span><span class="v">'+money(A.bill)+'</span><span class="s">'+b.sub+'</span></div>'+
-        '<div class="stat"><span class="k">Term runs</span><span class="v" style="font-size:17px">'+fmtD(dparse(PPTERM.start))+' &ndash; '+fmtD(dparse(PPTERM.end))+'</span><span class="s">Five weeks</span></div>'+
-      '</div>'+bd+soCallout("bill")+
-      (pp.prior==="yes" ? '<div class="callout warn"><h4>You Also Owe '+money(PRIORBAL[pp.pbal])+' From an Earlier Term</h4>'+
-        '<p>That&rsquo;s separate from this term and is paid on a plan of its own, monthly over up to a year. You can pay toward both at the same time.</p>'+
-        '<div class="row" style="margin-top:4px"><button class="btn" data-goto="P10">Set up a plan for it</button></div></div>' : '')+
-      (b.pending ? '<div class="callout warn"><h4>Don&rsquo;t Pay This Yet If You Can Avoid It</h4>'+
-        '<p>Nothing has been credited to your account, so this is tuition before aid. Once your FAFSA is settled, most students in this program owe a fraction of it.</p>'+
-        '<p><b>If you pay now and aid arrives afterwards, the difference comes back to you as a refund rather than sitting on your account.</b> That takes 5 to 10 business days for us to process and up to another week to reach your bank &mdash; so you would be out the money for around three weeks. <span class="ph">Those timings need confirming with the Bursar.</span></p>'+
-        '<p>If you need to pay to clear a hold or to register, you still can. Nothing below is blocked.</p>'+
-        '<div class="row" style="margin-top:8px"><button class="btn btn--pri" data-goto="B1">See what&rsquo;s holding up my aid</button></div></div>' : '')+
-      '<div class="panel"><div class="panel-h"><h4>How You Want to Handle It</h4><span class="eyebrow">Your deadline depends on which you pick</span></div><div class="panel-b">'+
-        '<div class="task"><span class="chip">Pay it</span><div class="body"><b>Pay '+money(A.bill)+' now &middot; due by '+payDue+'</b><p>Card or bank transfer, done in one step. '+payDue+' is the last day of add/drop, and with no plan in place that is when the whole balance is due.</p>'+
-          '<div class="row" style="margin-top:8px"><button class="btn'+(b.pending?'':' btn--pri')+'" data-goto="P9">Pay in full</button></div></div></div>'+
-        '<div class="task"><span class="chip">Split It</span><div class="body"><b>Split it across the term &middot; moves your deadline to '+planDue+'</b><p>Weekly, biweekly or monthly payments. A plan pushes the deadline from add/drop out to the last day of the term, three weeks further &mdash; but no further, and there are no extensions past '+planDue+'. The earlier you set it up, the more payments you can spread it over.</p>'+
-          '<div class="row" style="margin-top:8px"><button class="btn" data-goto="P6">Set up a payment plan</button></div></div></div>'+
-        '<div class="task"><span class="chip">Someone else</span><div class="body"><b>Someone else is paying this</b><p>An employer, a 529 plan, an AmeriCorps award, or a family member. Each one works differently, and some of them leave the balance with you until the money arrives &mdash; which means the deadline above is still yours.</p>'+
-          '<div class="row" style="margin-top:8px"><button class="btn" data-goto="P8">See how each one works</button></div></div></div>'+
-      '</div></div>'+
-      '<div class="callout info"><h4>Payment Plans Start Once You&rsquo;re Registered</h4><p>A plan is tied to the term you&rsquo;re enrolled in, so it can&rsquo;t be set up before you&rsquo;ve registered for a course. If you&rsquo;re not registered yet, that&rsquo;s the step that unlocks this.</p></div>'+
-      '<div class="row" style="margin-top:16px"><button class="btn" data-goto="B1">Back to my financial aid</button></div>';
+
+    // Account activity
+    var rows = [[PH("date"),"Tuition and fees","Term "+PPTERM.code,money(DCT)]];
+    if(A.g) rows.push([PH("date"),"Grants applied","Pell and state grants","&minus;"+money(A.g)]);
+    if(A.ln) rows.push([PH("date"),"Loans applied","Federal loans, after loan fees","&minus;"+money(A.ln)]);
+    if(A.back) rows.push([PH("date"),"Refund to you","Direct deposit, account ending 4821",money(A.back)]);
+    if(prior) rows.push([PH("date"),"Earlier term","Balance carried from a past term",money(prior)]);
+    h += '<div class="panel"><div class="panel-h"><h4>Account Activity</h4><span class="eyebrow">Charges, aid and payments</span></div><div class="panel-b">'+
+      '<div class="scroll-x"><table><thead><tr><th>Date</th><th>What</th><th class="num">Amount</th></tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td>'+r[0]+'</td><td><b style="font-weight:500">'+r[1]+'</b><div style="font-size:11.5px;color:var(--ink-3)">'+r[2]+'</div></td><td class="num">'+r[3]+'</td></tr>';}).join("")+
+      '</tbody><tfoot><tr><td colspan="2">Balance</td><td class="num'+(A.bill+prior?' owe':'')+'">'+money(A.bill+prior)+'</td></tr></tfoot></table></div>'+
+      '<p style="font-size:12px">Payments show here as soon as they go through. A bank payment can still be returned for about a week.</p></div></div>';
+
+    // Statements and tax forms | Account settings
+    h += '<div class="bill-two">'+
+      '<div class="panel"><div class="panel-h"><h4>Statements and Tax Forms</h4></div><div class="panel-b"><div class="bill-list">'+
+        '<div><span class="t"><b>October 2026 statement</b><span>PDF &middot; '+PH("date")+'</span></span><button class="btn--link" style="padding:0">Download</button></div>'+
+        '<div><span class="t"><b>September 2026 statement</b><span>PDF &middot; '+PH("date")+'</span></span><button class="btn--link" style="padding:0">Download</button></div>'+
+        '<div><span class="t"><b>1098-T for 2026</b><span>For your taxes &middot; ready by 31 January</span></span><span class="chip">Not yet</span></div>'+
+        '<div><span class="t"><b>1098-T for 2025</b><span>PDF</span></span><button class="btn--link" style="padding:0">Download</button></div>'+
+      '</div></div></div>'+
+      '<div class="panel"><div class="panel-h"><h4>Your Account</h4></div><div class="panel-b"><div class="bill-list">'+
+        '<div><span class="t"><b>Who can see your account</b><span>1 person can see your balance and pay it</span></span><button class="btn--link" style="padding:0" data-goto="B3">Manage</button></div>'+
+        '<div><span class="t"><b>Payment method</b><span>'+PH("card or bank account on file")+'</span></span><button class="btn--link" style="padding:0">Change</button></div>'+
+        '<div><span class="t"><b>Refunds go to</b><span>Direct deposit, account ending 4821</span></span><button class="btn--link" style="padding:0">Change</button></div>'+
+        '<div><span class="t"><b>Payment plan</b><span>'+(A.bill?'None this term':'Not needed this term')+'</span></span><button class="btn--link" style="padding:0" data-goto="'+(A.bill?'P6':'P7')+'">'+(A.bill?'Set one up':'See how plans work')+'</button></div>'+
+      '</div></div></div></div>';
+
+    h += '<div class="callout"><h4>Questions About Your Bill?</h4><p>The Bursar&rsquo;s Office handles charges, payments, plans and refunds. Financial Aid handles what you were awarded. '+PH("Bursar phone and hours")+'</p>'+
+      '<div class="row" style="margin-top:4px"><button class="btn">Message the Bursar&rsquo;s Office</button><button class="btn--link" data-goto="B1">Questions about aid instead</button></div></div>';
     host.innerHTML = h;
   }
 
@@ -5081,7 +5142,10 @@ window.renderBM = render;
   var as=document.createElement("aside");as.className="p-side";as.setAttribute("aria-label","My info");as.innerHTML=side();
   body.appendChild(main);body.appendChild(as);wf.appendChild(body);wf.insertAdjacentHTML("afterbegin",head(on,false));
  }
- function all(){document.querySelectorAll("section[data-screen] .wf").forEach(apply);}
+ /* 15 Dec: a portal screen always uses the wide stage, so the header and sidebar have room (not in Mobile view). */
+ function wide(){var si=document.getElementById("stageInner"),v=document.querySelector("section[data-screen]:not([hidden])");
+  if(si&&v&&CFG.portal.indexOf(v.getAttribute("data-screen"))>=0&&!si.classList.contains("mobile")&&!si.classList.contains("wide"))si.classList.add("wide");}
+ function all(){document.querySelectorAll("section[data-screen] .wf").forEach(apply);wide();}
  var q=0;new MutationObserver(function(ms){
   ms.forEach(function(m){if(m.type==="attributes"&&!m.target.hidden&&(st.side!=="min"||st.fly)){st.side="min";st.fly=null;paint();}});
   if(!q){q=1;requestAnimationFrame(function(){q=0;all();});}

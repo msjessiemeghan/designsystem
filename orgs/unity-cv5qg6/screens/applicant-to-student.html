@@ -262,7 +262,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
 </style>
 
 
-<!-- Unity design system v0.13.1: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.14.0: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -1885,7 +1885,10 @@ window.renderBM = render;
   var as=document.createElement("aside");as.className="p-side";as.setAttribute("aria-label","My info");as.innerHTML=side();
   body.appendChild(main);body.appendChild(as);wf.appendChild(body);wf.insertAdjacentHTML("afterbegin",head(on,false));
  }
- function all(){document.querySelectorAll("section[data-screen] .wf").forEach(apply);}
+ /* 15 Dec: a portal screen always uses the wide stage, so the header and sidebar have room (not in Mobile view). */
+ function wide(){var si=document.getElementById("stageInner"),v=document.querySelector("section[data-screen]:not([hidden])");
+  if(si&&v&&CFG.portal.indexOf(v.getAttribute("data-screen"))>=0&&!si.classList.contains("mobile")&&!si.classList.contains("wide"))si.classList.add("wide");}
+ function all(){document.querySelectorAll("section[data-screen] .wf").forEach(apply);wide();}
  var q=0;new MutationObserver(function(ms){
   ms.forEach(function(m){if(m.type==="attributes"&&!m.target.hidden&&(st.side!=="min"||st.fly)){st.side="min";st.fly=null;paint();}});
   if(!q){q=1;requestAnimationFrame(function(){q=0;all();});}

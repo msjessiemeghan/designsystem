@@ -1844,7 +1844,10 @@ window.renderBM = render;
   var as=document.createElement("aside");as.className="p-side";as.setAttribute("aria-label","My info");as.innerHTML=side();
   body.appendChild(main);body.appendChild(as);wf.appendChild(body);wf.insertAdjacentHTML("afterbegin",head(on,false));
  }
- function all(){document.querySelectorAll("section[data-screen] .wf").forEach(apply);}
+ /* 15 Dec: a portal screen always uses the wide stage, so the header and sidebar have room (not in Mobile view). */
+ function wide(){var si=document.getElementById("stageInner"),v=document.querySelector("section[data-screen]:not([hidden])");
+  if(si&&v&&CFG.portal.indexOf(v.getAttribute("data-screen"))>=0&&!si.classList.contains("mobile")&&!si.classList.contains("wide"))si.classList.add("wide");}
+ function all(){document.querySelectorAll("section[data-screen] .wf").forEach(apply);wide();}
  var q=0;new MutationObserver(function(ms){
   ms.forEach(function(m){if(m.type==="attributes"&&!m.target.hidden&&(st.side!=="min"||st.fly)){st.side="min";st.fly=null;paint();}});
   if(!q){q=1;requestAnimationFrame(function(){q=0;all();});}

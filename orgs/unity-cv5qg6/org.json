@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.14.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Financial Aid, Billing (P5): designed out as the Billing page of the fully revealed student portal. What you owe this term with Pay in full and Split It, next to the key dates; Ways to Pay; How We Got to This Number; Account Activity with the running balance; Statements and Tax Forms (monthly statements, 1098-T); Your Account (who can see it, payment method, where refunds go, payment plan); and Questions About Your Bill. Every aid situation still works, with the earlier-term balance and stop-out notices.",
+        "Financial Aid, Billing: the prototype controls moved above the page, outside the portal frame, as on the Student Portal.",
+        "Fix: Financial Aid and Applicant to Student portal screens now always use the wide stage. On the narrower one, the header navigation and the sidebar were hidden as if on a phone."
+      ]
+    },
     {
       "version": "0.13.1",
       "date": "2026-12-15",
