@@ -25,6 +25,8 @@ const wire = rel(inPath);
 const docs = rel(path.join(orgDir, "index.html")).replace(/index\.html$/, "") || "./";
 const logo = org.header?.logo ? rel(path.join(orgDir, org.header.logo)) : null;
 const mark = org.header?.mark ? rel(path.join(orgDir, org.header.mark)) : null;
+// header.markOnScroll: the portal header sticks, and the full lockup gives way to the logomark once its page scrolls.
+const markOnScroll = !!(logo && mark && org.header?.markOnScroll);
 
 const layer = `
 <!-- ${org.name} design system v${org.version}: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
@@ -32,7 +34,7 @@ const layer = `
 <link rel="stylesheet" href="${tokens}">
 <link rel="stylesheet" href="${comps}">
 <style>
-${logo ? `.p-logo{background-image:url("${logo}");}` : ""}${mark ? `.p-mark{background-image:url("${mark}");}` : ""}
+${logo ? `.p-logo{background-image:url("${logo}");}` : ""}${mark ? `.p-mark{background-image:url("${mark}");}` : ""}${markOnScroll ? `.p-head.is-scrolled .p-logo{background-image:url("${mark}");}.p-head{position:sticky;top:0;z-index:20;}` : ""}
 /* Viewer chrome (screen list, top bar, design notes): kept, restyled. */
 .rail-head h1{font:var(--ds-heading-weight) 18px/1.25 var(--ds-heading-font);letter-spacing:0;}
 .rail-group h2{font-family:var(--ds-font-sans);font-weight:600;}
@@ -53,6 +55,20 @@ ${logo ? `.p-logo{background-image:url("${logo}");}` : ""}${mark ? `.p-mark{back
 .ctx{background:var(--ds-surface-raised);}
 .chg{font-family:var(--ds-font-sans);border-radius:4px;}
 </style>
+${markOnScroll ? `<script>/* Lockup at the very top, logomark once scrolled. */
+(function () {
+  function sync() {
+    document.querySelectorAll(".p-head").forEach(function (h) {
+      var up = window.scrollY > 0;
+      for (var s = h.parentElement; s && !up; s = s.parentElement) up = s.scrollTop > 0;
+      h.classList.toggle("is-scrolled", up);
+    });
+  }
+  var q = 0; function soon() { if (!q) q = requestAnimationFrame(function () { q = 0; sync(); }); }
+  document.addEventListener("scroll", soon, true);
+  document.addEventListener("click", function () { setTimeout(soon, 0); }, true);
+})();
+</script>` : ""}
 `;
 if (html.includes("apply-design.mjs")) throw new Error("Input already has the design layer applied: " + inRel);
 const anchor = html.indexOf('<div class="app"');

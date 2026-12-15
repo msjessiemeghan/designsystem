@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -60,6 +60,20 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.10.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Callout: the icon in each callout's tag now sits inside a thin circle.",
+        "Toast: the colored stroke moved from the left edge to the top, and toasts now pop in with a small snap back into place. With reduced motion turned on, they simply appear.",
+        "Tag: the accent tag (the one tag that matters most) now has a thin accent-color stroke around the pill.",
+        "Progress: progress tracks now have a thin light gray stroke, a step darker than the track. The bar keeps its height.",
+        "Document list: the file type pill now has a thin stroke in a slightly darker shade of the pill color.",
+        "Portal header: in the designed screens the header now stays at the top as you scroll. It shows the full lockup at the very top and switches to the logomark once you scroll down. To match it in a product, add the class is-scrolled to the header once the page is scrolled; the Portal header entry shows how.",
+        "Versions: only the latest five versions are listed; older ones are under Older versions. A Files link in the Changelog opens the right one.",
+        "Nothing to update for the other changes: re-linking the new version applies them, and the component markup is unchanged."
+      ]
+    },
     {
       "version": "0.9.0",
       "date": "2026-12-15",
@@ -462,7 +476,8 @@
   ],
   "header": {
     "logo": "assets/unity-lockup-white-green-tight.svg",
-    "mark": "assets/unity-logomark.svg"
+    "mark": "assets/unity-logomark.svg",
+    "markOnScroll": true
   },
   "docs": {
     "hero": "linear-gradient(135deg, var(--p-color-brand-gradient-dark-1), var(--p-color-brand-gradient-dark-2) 60%, var(--p-color-brand-600))",

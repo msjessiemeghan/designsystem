@@ -278,8 +278,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ds-border-focu
 }
 .callout[data-label]::before { content: attr(data-label); }
 .callout::after { /* status icon in the tag; decorative, so screen readers skip it */
-  content: ""; display: var(--co-ico-show); position: absolute; top: -6px; left: 22px; width: 12px; height: 12px; background: var(--c-callout-tag-text);
-  -webkit-mask: var(--co-ico) center / contain no-repeat; mask: var(--co-ico) center / contain no-repeat;
+  content: ""; display: var(--co-ico-show); position: absolute; background: var(--c-callout-tag-text);
+  --co-ib: var(--c-callout-icon-box, 12px); --co-ir: var(--c-callout-icon-ring, 0px);
+  top: calc(var(--co-ib) / -2); left: calc(28px - var(--co-ib) / 2); width: var(--co-ib); height: var(--co-ib);
+  /* Two mask layers: the glyph, and an optional thin circle around it (--c-callout-icon-ring; at 0 the circle layer has no size, so nothing is drawn). */
+  -webkit-mask: var(--co-ico) center / var(--c-callout-icon-glyph, contain) no-repeat, radial-gradient(closest-side, transparent calc(100% - var(--co-ir) - 0.5px), #000 calc(100% - var(--co-ir)), #000 calc(100% - 0.5px), transparent 100%) center / min(100%, calc(var(--co-ir) * 999)) no-repeat;
+  mask: var(--co-ico) center / var(--c-callout-icon-glyph, contain) no-repeat, radial-gradient(closest-side, transparent calc(100% - var(--co-ir) - 0.5px), #000 calc(100% - var(--co-ir)), #000 calc(100% - 0.5px), transparent 100%) center / min(100%, calc(var(--co-ir) * 999)) no-repeat;
 }
 .callout h4 { font-size: var(--p-font-size-500); font-weight: var(--p-font-weight-semibold); color: var(--ds-text-default); line-height: 1.35; }
 .callout p { font-size: var(--p-font-size-400); color: var(--ds-text-body); }
@@ -289,12 +293,19 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ds-border-focu
 .toast {
   display: flex; gap: var(--p-space-200); align-items: flex-start; max-width: 440px;
   padding: var(--p-space-200) var(--p-space-300); border-radius: var(--ds-radius-container);
-  background: var(--ds-surface-raised); border: 1px solid var(--ds-border-default); border-left: 4px solid var(--ds-status-success-base);
+  --toast-c: var(--ds-status-success-base);
+  background: var(--ds-surface-raised); border: 1px solid var(--ds-border-default);
+  /* The colored stroke: on the left by default; an org can move it to the top with the --c-toast-stripe-* tokens. */
+  border-left: var(--c-toast-stripe-start-width, 4px) solid color-mix(in srgb, var(--toast-c) calc(var(--c-toast-stripe-start-opacity, 1) * 100%), var(--ds-border-default));
+  border-top: var(--c-toast-stripe-top-width, 1px) solid color-mix(in srgb, var(--toast-c) calc(var(--c-toast-stripe-top-opacity, 0) * 100%), var(--ds-border-default));
   box-shadow: var(--ds-shadow-overlay); font-size: var(--p-font-size-400); color: var(--ds-text-body);
+  /* Optional entrance: pops up and snaps back into place. --c-toast-pop-duration 0ms (the default) = none. */
+  animation: ds-toast-pop var(--c-toast-pop-duration, 0ms) var(--p-motion-easing-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
 }
+@keyframes ds-toast-pop { from { opacity: 0; transform: translateY(12px) scale(0.92); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 .toast b { display: block; color: var(--ds-status-success-text); font-weight: var(--p-font-weight-semibold); }
-.toast.stop { border-left-color: var(--ds-status-error-base); background: var(--ds-surface-raised); } .toast.stop b { color: var(--ds-status-error-text); }
-.toast.warn { border-left-color: var(--ds-status-warning-base); background: var(--ds-surface-raised); } .toast.warn b { color: var(--ds-status-warning-text); }
+.toast.stop { --toast-c: var(--ds-status-error-base); background: var(--ds-surface-raised); } .toast.stop b { color: var(--ds-status-error-text); }
+.toast.warn { --toast-c: var(--ds-status-warning-base); background: var(--ds-surface-raised); } .toast.warn b { color: var(--ds-status-warning-text); }
 
 /* Status chips. Wireframe names: you (action needed), us (waiting on us), done, no */
 .chip {
@@ -388,6 +399,8 @@ td .sub, td.sub { color: var(--c-table-row-secondary); }
 
 /* Progress */
 .bar-track, .prog, .seg { height: var(--p-progress-height-thin); border: 0; border-radius: var(--p-radius-full); background: var(--ds-surface-muted); overflow: hidden; }
+/* Optional thin stroke around the track (drawn outside it, so the bar keeps its height). */
+.bar-track, .prog, .seg, .bar-p { outline: var(--c-progress-track-border-width, 0px) solid var(--c-progress-track-border, transparent); outline-offset: 0; }
 .bar-fill, .prog i { height: 100%; background: var(--ds-progress-brand-fill); border-radius: inherit; display: block; }
 .progress-thick { height: var(--p-progress-height-thick); }
 .meter i { border: 0; border-radius: 2px; background: var(--ds-surface-muted); }
@@ -401,6 +414,10 @@ td .sub, td.sub { color: var(--c-table-row-secondary); }
 /* Logos: each page sets background-image on .p-logo (artwork for dark chrome) and .p-mark (logomark)
    and adds data-has-logo to <html>. The text inside stays for screen readers. */
 html[data-has-logo] .p-logo { font-size: 0; color: transparent; width: 88px; height: 46px; padding: 0; margin-right: var(--p-space-200); background-position: left center; background-size: contain; background-repeat: no-repeat; }
+/* Optional (org.json header.markOnScroll): once the page scrolls, the header sticks and the lockup gives way to the logomark.
+   The page adds .is-scrolled to .p-head and sets the logomark there: .p-head.is-scrolled .p-logo { background-image: url(...) }. */
+html[data-has-logo] .p-logo { transition: width var(--p-motion-duration-fast, 300ms) var(--p-motion-easing-standard, ease); }
+html[data-has-logo] .p-head.is-scrolled .p-logo { width: 46px; }
 .p-mark { display: inline-block; width: 48px; height: 48px; font-size: 0; color: transparent; background-position: center; background-size: contain; background-repeat: no-repeat; flex: none; }
 .p-nav { gap: var(--p-space-50); font-family: var(--ds-font-sans); font-size: var(--p-font-size-400); letter-spacing: 0; text-transform: none; }
 .p-nav button { color: var(--c-nav-item-default-text); padding: var(--p-space-100) var(--p-space-250); border-radius: var(--ds-radius-control); font-weight: var(--p-font-weight-medium); opacity: 0.88; }
@@ -532,7 +549,7 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
 .doc { border-bottom: 1px solid var(--ds-border-divider); font-size: var(--p-font-size-400); }
 .doc .t b { color: var(--ds-text-default); }
 .doc .t span { color: var(--ds-text-subtle); font-size: var(--p-font-size-200); }
-.ftype { font: var(--p-font-weight-semibold) 10px var(--ds-font-sans); border: 0; padding: 2px 6px; border-radius: var(--p-radius-xs); background: var(--ds-surface-brand-subtle); color: var(--ds-text-link); }
+.ftype { font: var(--p-font-weight-semibold) 10px var(--ds-font-sans); border: 0; padding: 2px 6px; border-radius: var(--p-radius-xs); background: var(--ds-surface-brand-subtle); color: var(--ds-text-link); box-shadow: inset 0 0 0 1px var(--c-document-type-border, transparent); }
 .cal .d.today, .mcal button[aria-pressed="true"] { background: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-text-on-chrome); }
 .cal .d.mk { border-color: var(--ds-border-focus); color: var(--ds-text-link); font-weight: var(--p-font-weight-semibold); }
 .cal .dh, .mcal .dh { font-family: var(--ds-font-sans); color: var(--ds-text-subtle); font-weight: var(--p-font-weight-medium); }
@@ -598,7 +615,7 @@ details.more > :not(summary), details.acc > :not(summary) { margin: var(--p-spac
   border: 1px solid var(--ds-border-strong); background: transparent; color: var(--ds-text-body);
   font: var(--p-font-weight-semibold) var(--p-font-size-100)/1.6 var(--ds-font-sans); letter-spacing: 0.04em; text-transform: uppercase;
 }
-.tag--accent { background: var(--ds-accent-base, var(--ds-surface-brand-subtle)); color: var(--ds-accent-on, var(--ds-text-link)); border-color: transparent; }
+.tag--accent { background: var(--ds-accent-base, var(--ds-surface-brand-subtle)); color: var(--ds-accent-on, var(--ds-text-link)); border-color: var(--c-tag-accent-border, transparent); }
 
 /* Photo card: an image behind a gradient, text on top. Set the photo with style="--photo:url(...)". */
 .photo-card {

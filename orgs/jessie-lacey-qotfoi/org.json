@@ -4,7 +4,7 @@
   "wordmark": "JL",
   "slug": "jessie-lacey-qotfoi",
   "prefix": "jl",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "updated": "2026-12-15",
   "summary": "The design system behind Jessie Lacey's portfolio: ultraviolet on violet-white, Alfa Slab One headings whose tracking shifts with the theme, and type set for legibility.",
   "fonts": {
@@ -39,6 +39,13 @@
   },
   "screens": [],
   "changelog": [
+    {
+      "version": "0.5.1",
+      "date": "2026-12-15",
+      "notes": [
+        "Nothing looks different. The shared components gained optional settings that other systems use (a circle around callout icons, a top stroke and pop-in for toasts, outlines for accent tags, progress tracks and file type pills, and a header that switches to the logomark on scroll). They are off here, so there is nothing to update."
+      ]
+    },
     {
       "version": "0.5.0",
       "date": "2026-12-15",

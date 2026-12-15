@@ -236,6 +236,21 @@
       "$type": "color",
       "$value": "{surface.raised}",
       "$description": "Text and icon on the callout tag; the tag itself uses the status text color."
+    },
+    "icon-box": {
+      "$type": "number",
+      "$value": 15,
+      "$description": "Size of the status icon in the callout tag, including its circle."
+    },
+    "icon-glyph": {
+      "$type": "number",
+      "$value": 9,
+      "$description": "Size of the icon glyph inside the circle."
+    },
+    "icon-ring": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Width of the thin circle drawn around the tag icon."
     }
   },
   "stat": {
@@ -444,6 +459,58 @@
     "badge-text": {
       "$type": "color",
       "$value": "{color.alpha.white-100}"
+    }
+  },
+  "toast": {
+    "stripe-start-width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Left edge width. 1 = a plain edge, since Unity's colored stroke is on top."
+    },
+    "stripe-start-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "How much of the status color the left edge takes (0 = plain border)."
+    },
+    "stripe-top-width": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Width of the colored stroke along the top."
+    },
+    "stripe-top-opacity": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "How much of the status color the top stroke takes (1 = full)."
+    },
+    "pop-duration": {
+      "$type": "number",
+      "$value": "{motion.duration.medium}",
+      "$description": "Entrance: the toast pops up and snaps back into place."
+    }
+  },
+  "tag": {
+    "accent-border": {
+      "$type": "color",
+      "$value": "{text.link}",
+      "$description": "Thin accent stroke around the one tag that matters most (tag--accent)."
+    }
+  },
+  "progress": {
+    "track-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Light gray stroke around progress tracks, a step darker than the track."
+    },
+    "track-border-width": {
+      "$type": "number",
+      "$value": 1
+    }
+  },
+  "document": {
+    "type-border": {
+      "$type": "color",
+      "$value": "{border.brand-subtle}",
+      "$description": "Stroke around the file type pill in document lists, a step darker than the pill."
     }
   }
 }

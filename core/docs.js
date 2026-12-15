@@ -126,13 +126,18 @@
       ["dist/tailwind.preset.js", "tailwind.preset.js", "Tailwind theme preset that points at the CSS variables."],
       ["dist/audit.json", "audit.json", "Contrast checks for every color pairing, in every theme."]
     ];
+    function verTable(list, start) {
+      return '<div class="s-table-wrap"><table class="s-table"><thead><tr><th>Version</th><th>Released</th><th>Files</th><th>Links to paste</th></tr></thead><tbody>' +
+        list.map(function (r, n) {
+          var b = "dist/v" + r.version + "/";
+          return '<tr id="ver-' + esc(r.version) + '"><td><b>v' + esc(r.version) + "</b>" + (start + n === 0 ? ' <span class="s-tag wf">Latest</span>' : "") + "</td><td>" + esc(r.date) + '</td><td><a href="' + b + 'tokens.css" download>tokens.css</a> &middot; <a href="' + b + 'components.css" download>components.css</a> &middot; <a href="' + b + 'tokens.json" download>tokens.json</a> &middot; <a href="' + b + 'tailwind.preset.js" download>tailwind</a> &middot; <a href="' + b + esc(man.zip) + '" download>zip</a></td><td><button class="btn btn--sm" data-copy="' + esc(linkTo(orgUrl + b)) + '">Copy links</button></td></tr>';
+        }).join("") + "</tbody></table></div>";
+    }
     h.push('<section class="s-sec" id="downloads"><h2>Downloads</h2><p class="s-lede">The latest version (v' + esc(org.version) + '). For a specific version, use Versions below.</p><div class="s-cards">' +
       dls.map(function (d) { return '<a class="s-card" href="' + esc(d[0]) + '" download><b>' + esc(d[1]) + "</b><span>" + esc(d[2]) + '</span><span class="s-go">Download</span></a>'; }).join("") + "</div>" +
-      (releases.length ? '<h3 id="versions">Versions</h3><p style="margin:-6px 0 12px;color:var(--ds-text-body)">Each version is frozen once published: its links and files never change.</p><div class="s-table-wrap"><table class="s-table"><thead><tr><th>Version</th><th>Released</th><th>Files</th><th>Links to paste</th></tr></thead><tbody>' +
-        releases.map(function (r, i) {
-          var b = "dist/v" + r.version + "/";
-          return "<tr><td><b>v" + esc(r.version) + "</b>" + (i === 0 ? ' <span class="s-tag wf">Latest</span>' : "") + "</td><td>" + esc(r.date) + '</td><td><a href="' + b + 'tokens.css" download>tokens.css</a> &middot; <a href="' + b + 'components.css" download>components.css</a> &middot; <a href="' + b + 'tokens.json" download>tokens.json</a> &middot; <a href="' + b + 'tailwind.preset.js" download>tailwind</a> &middot; <a href="' + b + esc(man.zip) + '" download>zip</a></td><td><button class="btn btn--sm" data-copy="' + esc(linkTo(orgUrl + b)) + '">Copy links</button></td></tr>';
-        }).join("") + "</tbody></table></div>" : "") + "</section>");
+      (releases.length ? '<h3 id="versions">Versions</h3><p style="margin:-6px 0 12px;color:var(--ds-text-body)">Each version is frozen once published: its links and files never change.' + (releases.length > 5 ? " The latest five are listed; older ones are under Older versions." : "") + '</p>' +
+        verTable(releases.slice(0, 5), 0) +
+        (releases.length > 5 ? '<details class="more s-older"><summary>Older versions (' + (releases.length - 5) + ')</summary>' + verTable(releases.slice(5), 5) + "</details>" : "") : "") + "</section>");
 
     // ---------- logos ----------
     if (org.logos && org.logos.length) {
@@ -255,7 +260,7 @@
     // ---------- changelog ----------
     h.push('<section class="s-sec" id="changelog"><h2>Changelog</h2>' + org.changelog.map(function (c) {
       var has = releases.some(function (r) { return r.version === c.version; });
-      return "<h3>" + esc(c.version) + ' <span style="font-weight:400;color:var(--ds-text-subtle);font-size:14px">' + esc(c.date) + "</span>" + (has ? ' <a href="#versions" style="font-size:13px;font-weight:500">Files</a>' : "") + "</h3><ul>" + c.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
+      return "<h3>" + esc(c.version) + ' <span style="font-weight:400;color:var(--ds-text-subtle);font-size:14px">' + esc(c.date) + "</span>" + (has ? ' <a href="#ver-' + esc(c.version) + '" style="font-size:13px;font-weight:500">Files</a>' : "") + "</h3><ul>" + c.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
     }).join("") + "</section>");
 
     h.push('</main></div><div class="s-toast" role="status"></div>');
@@ -275,7 +280,12 @@
       root.setAttribute("data-audience", audSel.value);
       audSel.onchange = function () { root.setAttribute("data-audience", audSel.value); store.set("ds-aud", audSel.value); };
     }
+    // A link to an older version opens the Older versions accordion first.
+    function openVer(hash) { var row = /^#ver-/.test(hash || "") && document.getElementById(hash.slice(1)); var d = row && row.closest("details"); if (d) d.open = true; }
+    window.addEventListener("hashchange", function () { openVer(location.hash); });
+    openVer(location.hash);
     document.addEventListener("click", function (e) {
+      var va = e.target.closest('a[href^="#ver-"]'); if (va) openVer(va.getAttribute("href"));
       var c = e.target.closest("[data-copy]");
       if (c && !e.target.closest(".s-preview")) {
         var txt = c.getAttribute("data-copy");
@@ -301,6 +311,7 @@
           if (last) last.classList.add("just-done");
           if (on) on.classList.add("just-on");
         });
+        rp.closest(".s-comp").querySelectorAll(".s-preview .toast").forEach(function (t) { t.style.animation = "none"; void t.offsetWidth; t.style.animation = ""; });
         return;
       }
       // previews: demo interactivity for toggles inside previews only

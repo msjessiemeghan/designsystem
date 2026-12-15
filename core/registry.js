@@ -76,15 +76,15 @@ window.DS_REGISTRY = (function () {
 
   /* ---------------- Feedback ---------------- */
   { id: "callout", name: "Callout", cat: "Feedback", from: "wireframe",
-    desc: "Inline message tied to the content around it, with a tag that names the type: info, success (.good), warning (.warn), error (.stop) and neutral. Change the tag text with data-label; put links in callout-actions.",
+    desc: "Inline message tied to the content around it, with a tag that names the type: info, success (.good), warning (.warn), error (.stop) and neutral. Change the tag text with data-label; put links in callout-actions. An org can draw a thin circle around the tag icon (--c-callout-icon-ring, with --c-callout-icon-box and --c-callout-icon-glyph for its size).",
     html: '<div class="stack" style="gap:18px">\n  <div class="callout warn" data-label="Needs you">\n    <h4>No course activity for 4 days</h4>\n    <p>Post in ENV 301 by Saturday 7 Nov to avoid administrative withdrawal.</p>\n    <div class="callout-actions"><a href="#">Open in Canvas</a></div>\n  </div>\n  <div class="callout info" data-label="In progress">\n    <h4>Your evaluation is in progress</h4>\n    <p>We\'ll email you when it\'s ready, usually within 5 business days.</p>\n    <div class="callout-actions"><a href="#">Track evaluation</a></div>\n  </div>\n  <div class="callout good">\n    <h4>You\'re registered for Ecology 210</h4>\n    <p>It starts Monday 6 January. The syllabus opens on Thursday.</p>\n    <div class="callout-actions"><a href="#">View course</a><a href="#">Add to calendar</a></div>\n  </div>\n  <div class="callout stop">\n    <h4>Your payment didn\'t go through</h4>\n    <p>Update your card before 15 January to keep your registration.</p>\n    <div class="callout-actions"><a href="#">Update card</a></div>\n  </div>\n  <div class="callout">\n    <h4>Terms are five weeks long</h4>\n    <p>Most students take one course per term.</p>\n  </div>\n</div>',
-    tokens: ["--ds-status-info-surface", "--ds-status-info-text", "--ds-status-success-subtle", "--ds-status-hold-surface", "--ds-status-error-surface", "--c-callout-info-border", "--c-callout-tag-text", "--c-callout-link", "--c-callout-radius", "--c-callout-padding", "--c-callout-border-opacity"],
+    tokens: ["--ds-status-info-surface", "--ds-status-info-text", "--ds-status-success-subtle", "--ds-status-hold-surface", "--ds-status-error-surface", "--c-callout-info-border", "--c-callout-tag-text", "--c-callout-link", "--c-callout-radius", "--c-callout-padding", "--c-callout-border-opacity", "--c-callout-icon-ring", "--c-callout-icon-box", "--c-callout-icon-glyph"],
     a11y: ["The tag text is read by screen readers, so keep it short and meaningful (default: Info, Success, Warning, Error, Note). The icon in the tag is decorative.", "Don't rely on color: the tag and the heading say what kind of message it is.", "If it appears after an action, put it in a role=status (or role=alert for errors) region.", "The tag sits 11px above the box; leave at least that much space above a callout."] },
 
   { id: "toast", name: "Toast", cat: "Feedback", from: "wireframe",
-    desc: "Short confirmation after an action. Disappears on its own; never holds the only copy of important information.",
+    desc: "Short confirmation after an action. Disappears on its own; never holds the only copy of important information. The colored stroke sits on the left by default; an org can move it to the top (--c-toast-stripe-*) and give the toast a pop-in that snaps back into place (--c-toast-pop-duration). The pop plays each time a toast is shown.",
     html: '<div class="stack" style="align-items:flex-start">\n  <div class="toast" role="status"><div><b>Request sent</b>An ADA coordinator will contact you within 2 business days.</div></div>\n  <div class="toast warn" role="status"><div><b>Saved as draft</b>Finish by 20 January to keep your spot.</div></div>\n</div>',
-    tokens: ["--ds-status-success-base", "--ds-status-warning-base", "--ds-status-error-base"], a11y: ["role=status (polite). Keep it on screen at least 5 seconds, and pause on hover."] },
+    tokens: ["--ds-status-success-base", "--ds-status-warning-base", "--ds-status-error-base", "--c-toast-stripe-top-width", "--c-toast-stripe-top-opacity", "--c-toast-stripe-start-width", "--c-toast-stripe-start-opacity", "--c-toast-pop-duration"], replay: true, a11y: ["role=status (polite). Keep it on screen at least 5 seconds, and pause on hover.", "The pop is decoration; with reduced motion turned on the toast simply appears."] },
 
   { id: "status-chip", name: "Status chip", cat: "Feedback", from: "wireframe",
     desc: "Who has the next move. Wireframe names: .you (action needed), .us (waiting on the school), .done, .no. Also .review, .hold, .pending and .info.",
@@ -130,9 +130,9 @@ window.DS_REGISTRY = (function () {
     a11y: ["Audit: three of four tags fail text contrast in light mode, and Electives fails in dark. Darken the text tokens before using them for body-size text."] },
 
   { id: "tag", name: "Tag", cat: "Data display", from: "core",
-    desc: "Small uppercase pill for an activity type or topic. tag--accent uses the org's accent color for the one tag that matters most.",
+    desc: "Small uppercase pill for an activity type or topic. tag--accent uses the org's accent color for the one tag that matters most; an org can add a thin accent stroke around it (--c-tag-accent-border).",
     html: "<div class=\"row\">\n  <span class=\"tag tag--accent\">Interactive</span>\n  <span class=\"tag\">Systems thinking</span>\n  <span class=\"tag\">Ecology</span>\n</div>",
-    tokens: ["--ds-accent-base", "--ds-accent-on", "--ds-border-strong"], a11y: ["Tags are labels, not buttons; if one filters a list, use a button with aria-pressed."] },
+    tokens: ["--ds-accent-base", "--ds-accent-on", "--ds-border-strong", "--c-tag-accent-border"], a11y: ["Tags are labels, not buttons; if one filters a list, use a button with aria-pressed."] },
 
   { id: "photo-card", name: "Photo card", cat: "Data display", from: "core",
     desc: "A card with a photo behind a gradient, for programs and careers. Set the photo with style=\"--photo:url(...)\"; without one it shows a branded gradient. Its button always takes the CTA style, so it stands out against the photo.",
@@ -141,9 +141,9 @@ window.DS_REGISTRY = (function () {
     a11y: ["The gradient keeps text readable on any photo; still check busy images, and keep text at the bottom where the gradient is darkest.", "Photos are decorative here (CSS background). If a photo carries meaning, use an <img> with alt text instead."] },
 
   { id: "progress", name: "Progress", cat: "Data display", from: "wireframe",
-    desc: "Progress toward a total, such as credits toward a degree.",
+    desc: "Progress toward a total, such as credits toward a degree. An org can give the track a thin stroke (--c-progress-track-border, --c-progress-track-border-width); it is drawn outside the track, so the bar keeps its height.",
     html: '<div class="stack" style="max-width:420px">\n  <div class="row" style="justify-content:space-between"><span>Degree progress</span><b>65%</b></div>\n  <div class="bar-track" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Degree progress"><div class="bar-fill" style="width:65%"></div></div>\n</div>',
-    tokens: ["--ds-progress-brand-fill", "--p-progress-height-thin", "--p-progress-height-thick"], a11y: ["role=progressbar with aria-valuenow, and the value in text."] },
+    tokens: ["--ds-progress-brand-fill", "--p-progress-height-thin", "--p-progress-height-thick", "--c-progress-track-border", "--c-progress-track-border-width"], a11y: ["role=progressbar with aria-valuenow, and the value in text."] },
 
   { id: "avatar", name: "Avatar", cat: "Data display", from: "wireframe",
     desc: "Initials when there's no photo.",
@@ -151,13 +151,13 @@ window.DS_REGISTRY = (function () {
     tokens: ["--c-avatar-placeholder-bg", "--c-avatar-initials", "--c-avatar-border"], a11y: ["Decorative next to a name: aria-hidden. On its own, give it an accessible name."] },
 
   { id: "document-list", name: "Document list", cat: "Data display", from: "wireframe",
-    desc: "Files with type, name and date.",
+    desc: "Files with type, name and date. An org can outline the file type pill (--c-document-type-border).",
     html: '<div style="max-width:420px">\n  <div class="doc"><span class="ftype">PDF</span><span class="t"><b>Academic Catalog 2025&ndash;26</b><span>Your edition</span></span></div>\n  <div class="doc"><span class="ftype">PDF</span><span class="t"><b>Student Handbook</b><span>Updated Aug 2025</span></span></div>\n  <div class="doc"><span class="ftype">DOC</span><span class="t"><b>Accommodation letter</b><span>2 Dec</span></span></div>\n</div>',
-    tokens: ["--ds-border-divider", "--ds-surface-brand-subtle", "--ds-text-link"], a11y: ["Say the file type and size in the link text or nearby."] },
+    tokens: ["--ds-border-divider", "--ds-surface-brand-subtle", "--ds-text-link", "--c-document-type-border"], a11y: ["Say the file type and size in the link text or nearby."] },
 
   /* ---------------- Navigation ---------------- */
   { id: "portal-header", name: "Portal header", cat: "Navigation", from: "wireframe",
-    desc: "Top bar for student-facing portals: logo, primary navigation, utilities. Collapses to a menu button on narrow screens.",
+    desc: "Top bar for student-facing portals: logo, primary navigation, utilities. Collapses to a menu button on narrow screens. Optional: once the page scrolls, the header sticks and the full lockup gives way to the logomark (add .is-scrolled to .p-head when the page is scrolled, and give .p-head.is-scrolled .p-logo the logomark as its background image).",
     html: '<div class="portal"><div class="p-head" style="display:flex;align-items:center;gap:14px">\n  <span class="p-logo">{ORG}</span>\n  <nav class="p-nav" aria-label="Portal" style="display:flex">\n    <button class="on" aria-current="page">Home</button><button>Degree Progress</button><button>Student Support</button><button>Financial Aid</button><button>Billing<span class="dot" aria-label="Something due"></span></button>\n  </nav>\n  <span class="p-icons" style="margin-left:auto;display:flex;gap:8px"><button class="icob" aria-label="Notifications, 2 unread">' + I.bell + '<span class="badge">2</span></button><button class="icob" aria-label="Profile">' + I.person + '</button></span>\n</div></div>',
     tokens: ["--ds-surface-chrome", "--ds-text-on-chrome", "--c-nav-item-default-text", "--c-nav-item-hover-bg", "--c-nav-item-active-bg", "--ds-action-cta"],
     a11y: ["Wrap links in <nav aria-label>. Mark the current page with aria-current=\"page\".", "The Billing dot needs a text equivalent."] },

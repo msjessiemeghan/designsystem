@@ -4,11 +4,16 @@
     "primitives": 161,
     "theme": 69,
     "audience": 5,
-    "components": 100
+    "components": 112
   },
   "zip": "unity-design-system.zip",
   "issues": 1,
   "releases": [
+    {
+      "version": "0.10.0",
+      "date": "2026-12-15",
+      "path": "dist/v0.10.0/"
+    },
     {
       "version": "0.9.0",
       "date": "2026-12-15",

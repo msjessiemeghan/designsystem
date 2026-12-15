@@ -3,7 +3,7 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "updated": "2026-12-15",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
@@ -72,6 +72,14 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.1",
+      "date": "2026-12-15",
+      "notes": [
+        "Nothing looks different. The shared components gained optional settings that other systems use (a circle around callout icons, a top stroke and pop-in for toasts, outlines for accent tags, progress tracks and file type pills, and a header that switches to the logomark on scroll). They are off here, so there is nothing to update.",
+        "Versions: only the latest five versions are listed; older ones are under Older versions."
+      ]
+    },
     {
       "version": "0.2.0",
       "date": "2026-12-15",
