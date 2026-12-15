@@ -15,6 +15,8 @@
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --r:3px;
+  /* Unity greens for the Program progress bar (Unity brand-600, brand-350, brand-300). */
+  --pg-u:#2D5016; --pg-t:#669939; --pg-c:#C3DDA0;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -28,6 +30,7 @@
     --amber:#D6AE71; --amber-soft:#302718;
     --ok:#8AC0A5; --ok-soft:#1A2B23;
     --stop:#D89A93; --stop-soft:#2E1E1C;
+  --pg-u:#669939; --pg-t:#C3DDA0; --pg-c:#2D5016;
   }
 }
 :root[data-theme="dark"]{
@@ -41,6 +44,7 @@
   --amber:#D6AE71; --amber-soft:#302718;
   --ok:#8AC0A5; --ok-soft:#1A2B23;
   --stop:#D89A93; --stop-soft:#2E1E1C;
+  --pg-u:#669939; --pg-t:#C3DDA0; --pg-c:#2D5016;
 }
 html,body{height:100%;}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;}
@@ -412,7 +416,18 @@ details.more summary{cursor:pointer;font-weight:500;font-size:13px;}
 .pgb-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;}
 .pgb-h .big{font-size:15px;margin-top:2px;}.pgb-h .big b{font-size:20px;}
 .seg.pg{height:16px;}
-.pu{background:var(--ink);}.pt{background:color-mix(in srgb,var(--ink) 58%,var(--paper));}.pc{background:color-mix(in srgb,var(--ink) 30%,var(--paper));}
+/* 15 Dec: Unity green. Each kind of credit gets its own shade or pattern, so it reads without color too:
+   Unity courses solid Unity green, transfer credit a contrasting solid green, CPL green dots,
+   in progress a fine green hatch, planned a dashed green outline, still to plan empty. */
+.pgb .pu{background:var(--pg-u);}
+.pgb .pt{background:var(--pg-t);}
+.pgb .pc{background:radial-gradient(circle,var(--pg-u) 1.3px,transparent 1.6px) 0 0/5px 5px,var(--pg-c);}
+.pgb .f-reg{background:repeating-linear-gradient(45deg,var(--pg-u) 0 1.5px,var(--paper) 1.5px 5px);}
+.pgb .f-proj{background:linear-gradient(90deg,var(--pg-u) 50%,transparent 50%) top left/6px 2px repeat-x,linear-gradient(90deg,var(--pg-u) 50%,transparent 50%) bottom left/6px 2px repeat-x,var(--paper);}
+.pgb .f-open{background:var(--paper);}
+.pgb .seg.pg{border-color:var(--pg-u);}
+.pgb .seg.pg i+i{box-shadow:inset 2px 0 0 var(--paper);}
+.pgb-lg i.pu,.pgb-lg i.pt,.pgb-lg i.pc,.pgb-lg i.f-reg,.pgb-lg i.f-proj{border-color:var(--pg-u);}
 .pgb-pend{position:relative;height:8px;margin-top:-6px;}
 .pgb-pend span{position:absolute;top:0;height:8px;border:1px dashed var(--ink-2);border-top:0;border-radius:0 0 3px 3px;}
 .pgb-lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2);}
@@ -3214,6 +3229,7 @@ NOTES.DP4=["<b>11 Dec (Doreen): stop out copy and form.</b> The dialog no longer
 NOTES.DP9=["<b>11 Dec (Doreen): appeal states and the Conduct hold.</b> Use the <i>Appeal</i> control with Suspension. <i>Start appeal</i> shows only when no appeal exists. In progress, denied, and approved-but-sitting-out-a-term each get their own message and button. The appeal form itself is still to draw. The Conduct hold (academic integrity, code of conduct) works like the others; office name and contact are placeholders."].concat(NOTES.DP9||[]);
 NOTES.DP1=["<b>11 Dec: layout.</b> The terms timeline (with Change pace) spans the full width. Under it, Requirements takes 25% and the selected term&rsquo;s details 75%. The caret and notch still connect the selected term to its details; the notch hides when the selected term sits above the Requirements column."].concat(NOTES.DP1||[]);
 NOTES.DP11=["<b>New 11 Dec (Percy): the degree audit.</b> The drill-down under Program progress, and the Registrar&rsquo;s official document, designed student-first. Requirements are the unit, in the order of the learner program sequence (LPPR); electives come last. Each requirement shows its type (Required courses, Choose 1, Choose courses for N credits, Electives running total), credits complete and every course with status, term and grade. Filter: All, Still to do, Complete.","<b>Snapshot.</b> Official mark, Office of the Registrar, and an <i>As of</i> date and time. Download PDF saves a timestamped copy to My Documents (Home shows it) as well as downloading; Share gives a link to that snapshot, not later changes. Earlier snapshots are listed. Styling to review with the Registrar.","<b>Data needed.</b> A requirement type field on each learner program requirement in Salesforce (Percy), clean sequence numbers (electives and 99-coded requirements today), and pending transfer and CPL credit for the progress bar."];
+NOTES.DP1=["<b>15 Dec: Program progress in Unity green.</b> Unity courses are solid Unity green, transfer credit a contrasting green, Credit for Prior Learning green dots, in progress and registered a fine green hatch, planned a dashed green outline, still to plan empty. A thin gap separates each part, and the shapes differ as well as the shades, so the parts read for people who can&rsquo;t tell the greens apart."].concat(NOTES.DP1||[]);
 NOTES.DP1=["<b>11 Dec (Percy): Program progress bar.</b> One bar for the whole degree replaces the core buckets as the headline: Unity courses, transfer credit, Credit for Prior Learning (each with its maximum), in progress and registered, planned, still to plan. Pending credit (an unofficial transfer estimate, CPL under review) shows as a dashed bracket under the bar and in the key, not counted. <i>See my degree audit</i> opens DP11; from 90 credits a note points there too. The Credit from other learning boxes in the sidebar and at the bottom are gone, since the bar carries them. The Requirements sidebar itself is next in the redesign."].concat(NOTES.DP1||[]);
 NOTES.DP1=["<b>11 Dec (Percy): Choices in your plan.</b> The Requirements sidebar with its core buckets is gone. Required courses are set and placed for the student, so they live in the timeline and the degree audit, not here. The sidebar lists only requirements with a choice: <i>Choose 1</i> (shows your pick, or Picked for you with Review my pick, or Needs your choice), <i>Choose courses for N credits</i> (credits picked and the list), and <i>General electives</i> as a running total (done, planned, to choose). Anything that needs the student comes first with an amber edge; finished choices fold into Done. Clicking a choice still highlights it in the timeline. The footer links to the degree audit, then program rules."].concat(NOTES.DP1||[]);
 NOTES.DP1=["<b>11 Dec (Percy): switching by requirement type.</b> <i>Choose 1</i> and <i>Choose for N credits</i> courses end with a Your choice strip: how many options, until when it can change, and one button (Choose a different course, or Swap from my list). Swaps stay within the same requirement, and prerequisites are checked first. A course we picked keeps its Keep this pick / Choose a different course callout. <i>Required</i> courses have no swap control, only a quiet <i>What if I don&rsquo;t want this course?</i> that explains it&rsquo;s required and offers the advisor (substitutions), Compare another major (bachelor&rsquo;s) and stopping out. Locked, last-offering, held and added courses behave as before."].concat(NOTES.DP1||[]);

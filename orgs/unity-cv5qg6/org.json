@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -55,11 +55,18 @@
       "wireframe": "screens/student-portal-wireframe.html",
       "count": 31,
       "audience": "applicant-student",
-      "updated": "2026-12-14",
+      "updated": "2026-12-15",
       "summary": "Home (with a refund tracker and Commencement), Degree Progress (choosing courses, stop-outs and leaving a term, academic standing, registration holds, pace, and a what-if for changing major), Transfer Evaluation (with a check of the courses Una read), Student Support (ADA, withdrawing, and the Official Grievance Form) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
   "changelog": [
+    {
+      "version": "0.10.1",
+      "date": "2026-12-15",
+      "notes": [
+        "Student Portal: the Program progress bar on Degree Progress (and the degree audit) is now in Unity green. Unity courses are solid Unity green, transfer credit a contrasting green, Credit for Prior Learning green dots, in progress and registered a fine green hatch, planned a dashed green outline and still to plan empty, with a thin gap between parts. The patterns differ as well as the shades, so the parts can be told apart without color."
+      ]
+    },
     {
       "version": "0.10.0",
       "date": "2026-12-15",
