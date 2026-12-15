@@ -211,7 +211,7 @@ html[data-lv="grad"] .lv-b{display:none!important}
 </style>
 
 
-<!-- Unity design system v0.8.31: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
+<!-- Unity design system v0.9.0: applied by scripts/apply-design.mjs. Everything above is the original wireframe. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="../../../core/components.css">
@@ -283,8 +283,8 @@ html[data-lv="grad"] .lv-b{display:none!important}
 <h3>Application Submitted</h3>
 <p class="lede">Everything you entered is saved. You won't need to type any of it again.</p>
 <div class="steps">
-<div class="step done"><span class="n">&check;</span><div class="t"><b>Application submitted</b><p>Received <span class="ph">date</span>.</p></div></div>
-<div class="step on"><span class="n">2</span><div class="t"><b>Set up your portal login</b><p>One password. Your application is already in there. Do it now, or later from the link we email and text you.</p></div></div>
+<div class="step done just-done"><span class="n">&check;</span><div class="t"><b>Application submitted</b><p>Received <span class="ph">date</span>.</p></div></div>
+<div class="step on just-on"><span class="n">2</span><div class="t"><b>Set up your portal login</b><p>One password. Your application is already in there. Do it now, or later from the link we email and text you.</p></div></div>
 <div class="step lv-b"><span class="n">3</span><div class="t"><b>Your application is under review</b><p>We'll email you and update your portal when there's a decision.</p></div></div>
 <div class="step lv-g"><span class="n">3</span><div class="t"><b>Send your transcript or report your GPA</b><p>Graduate applications are reviewed by a person. Your review starts once we have one of these. Your portal shows how.</p></div></div>
 <div class="step lv-g"><span class="n">4</span><div class="t"><b>Your application is reviewed</b><p>We'll email you and update your portal when there's a decision.</p></div></div>
@@ -1422,6 +1422,7 @@ document.addEventListener("input",function(e){if(e.target.id==="a2p")renderPw();
 document.addEventListener("change",function(e){var er=e.target.dataset.err;if(er!==undefined){ERF[+er].r=e.target.value;renderER();}});
 NOTES.C3.unshift("<b>9 Nov: the cost figure is split in two.</b> It used to be one number, &ldquo;cost per term after aid&rdquo;, showing $0 when aid covered it. That counted loans as if they lowered the cost, which is the &ldquo;$0 balance&rdquo; pattern federal guidance warns against. Now <b>tuition after grants</b> comes first, and the after-loans figure is labelled as what you&rsquo;d be billed if you keep your loans, never counting a parent or private loan. <i>Source: consultant review; ED Electronic Announcement GENERAL-21-70, point 5.</i>","<b>9 Nov: a quiet link to the College Financing Plan.</b> Unity makes it available to every applicant and student in the portal because of federal rules, without calling attention to it, so this is a single line where a student might be comparing costs. <i>Source: Jessie, 9 Nov; Isakson &amp; Roe section 1018 and Executive Order 13607.</i>","<b>No new VA question on the application.</b> We had proposed asking applicants whether they&rsquo;ll use VA benefits, so the College Financing Plan could be sent to them as section 1018 requires. Because the plan is already available to everyone in the portal, that question isn&rsquo;t needed for this purpose. <i>Source: Jessie, 9 Nov; Isakson &amp; Roe section 1018.</i>");
 NOTES.D5.unshift("<b>9 Nov: &ldquo;changes what you&rsquo;re awarded&rdquo; is now &ldquo;changes what you&rsquo;re offered&rdquo;.</b> Loans aren&rsquo;t awards, and the whole package is a Financial Aid Offer. <i>Source: consultant item 1; GENERAL-21-70, point 1.</i>");
+NOTES.A1.unshift("<b>15 Dec: step animation (designed version only).</b> Application submitted is the step just completed, so it carries <i>just-done</i> and Set up your portal login carries <i>just-on</i>. In the designed screen, a green ring draws around the gray check, the check grows and springs back as it turns green and the circle fills light green, then step 2 pops into dark green with a white number. It plays each time A1 opens. The wireframe stays still: motion lives in the design system&rsquo;s Stepper. In the product, add the two classes only when the step changes.");
 NOTES.A1.push("<b>Returning students and applicants see a version of this screen</b> when their details match an earlier record on Submit. See R1 for the versions.");
 
 /* Loose links (10 Dec audit). data-xfile opens another Unity wireframe at a screen.

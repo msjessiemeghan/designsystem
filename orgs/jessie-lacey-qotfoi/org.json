@@ -4,8 +4,8 @@
   "wordmark": "JL",
   "slug": "jessie-lacey-qotfoi",
   "prefix": "jl",
-  "version": "0.4.0",
-  "updated": "2026-12-02",
+  "version": "0.5.0",
+  "updated": "2026-12-15",
   "summary": "The design system behind Jessie Lacey's portfolio: ultraviolet on violet-white, Alfa Slab One headings whose tracking shifts with the theme, and type set for legibility.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap",
@@ -40,6 +40,15 @@
   "screens": [],
   "changelog": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Stepper: new step-change animation. Add just-done to the step the person just finished and just-on to the step they move to: a ring draws around the finished step, its check grows, springs back and turns green as the circle fills, then the next step pops into its active color. It plays once when the classes are added; people who turn off motion see the end state at once. Works for both the vertical and horizontal steppers. Press Replay on the Stepper to see it.",
+        "New token: motion easing spring, for the overshoot-and-settle movement.",
+        "Nothing to update: steppers without the two new classes look and behave as before."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-02",
       "notes": [
@@ -50,7 +59,7 @@
       "version": "0.3.0",
       "date": "2026-12-02",
       "notes": [
-        "The JL logo now ends in a filled circle in Greenery (#88B04B), Pantone\u2019s 2017 Color of the Year. It turns black in Print.",
+        "The JL logo now ends in a filled circle in Greenery (#88B04B), Pantone’s 2017 Color of the Year. It turns black in Print.",
         "New: a mark color token for that circle, and Greenery added to the palette. Nothing to update unless you draw the logo yourself."
       ]
     },

@@ -99,6 +99,8 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
 .s-comp { border: 1px solid var(--ds-border-default); border-radius: 14px; background: var(--ds-surface-raised); margin-bottom: 24px; overflow: hidden; scroll-margin-top: 130px; }
 .s-comp-h { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 18px 20px 6px; flex-wrap: wrap; }
 .s-comp-h h3 { margin: 0; font: var(--ds-heading-weight) 22px/1.2 var(--ds-heading-font); color: var(--ds-text-heading); }
+.s-replay { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--ds-border-strong); background: var(--ds-surface-raised); color: var(--ds-text-default); cursor: pointer; margin-left: auto; }
+.s-replay:hover { background: var(--ds-surface-hover); }
 .s-comp-h p { margin: 4px 0 0; color: var(--ds-text-body); font-size: 14px; max-width: 72ch; }
 .s-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--ds-surface-muted); color: var(--ds-text-subtle); white-space: nowrap; }
 .s-tag.wf { background: var(--ds-surface-brand-subtle); color: var(--ds-text-link); }

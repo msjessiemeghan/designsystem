@@ -438,6 +438,44 @@ html[data-has-logo] .p-logo { font-size: 0; color: transparent; width: 88px; hei
 .hs.on .d { background: var(--c-stepper-node-active-bg); color: var(--c-stepper-node-active-fg); box-shadow: 0 0 0 3px var(--ds-surface-brand-subtle); }
 .hs.on { color: var(--c-stepper-label-active); } .hs.done { color: var(--c-stepper-label-complete); }
 
+/* Stepper: step-change animation. Opt in by adding .just-done to the step that was just completed and
+   .just-on to the step the person moves to. The ring draws around the gray check, the check grows and springs
+   back as it turns green and the circle fills, then the next step pops into its active color.
+   Plays once, when the classes are added. Reduced motion (the rule at the end of this file) shows the end state. */
+@property --ds-step-ring { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.step .n { position: relative; }
+.step.just-done .n, .hs.just-done .d {
+  animation: ds-step-fill var(--p-motion-duration-medium, 400ms) var(--p-motion-easing-standard, ease) var(--p-motion-duration-medium, 400ms) both,
+             ds-step-check calc(var(--p-motion-duration-medium, 400ms) * 1.25) var(--p-motion-easing-spring, cubic-bezier(.34, 1.56, .64, 1)) var(--p-motion-duration-medium, 400ms) both;
+}
+.step.just-done .n::before, .hs.just-done .d::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--c-stepper-node-complete-fg) var(--ds-step-ring), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+  animation: ds-step-ring var(--p-motion-duration-medium, 400ms) var(--p-motion-easing-standard, ease) both;
+}
+.step.just-on .n, .hs.just-on .d {
+  animation: ds-step-pop calc(var(--p-motion-duration-medium, 400ms) * 1.25) var(--p-motion-easing-spring, cubic-bezier(.34, 1.56, .64, 1)) calc(var(--p-motion-duration-medium, 400ms) * 2) both;
+}
+.hs.just-on .d { animation-name: ds-step-pop-hs; }
+@keyframes ds-step-ring { from { --ds-step-ring: 0deg; } to { --ds-step-ring: 360deg; } }
+@keyframes ds-step-fill {
+  from { background: var(--c-stepper-node-upcoming-bg); color: var(--c-stepper-node-upcoming-fg); box-shadow: inset 0 0 0 1px transparent; }
+  to { background: var(--c-stepper-node-complete-bg); color: var(--c-stepper-node-complete-fg); box-shadow: inset 0 0 0 1px var(--c-stepper-node-complete-fg); }
+}
+@keyframes ds-step-check { 0% { font-size: var(--p-font-size-200); } 45% { font-size: calc(var(--p-font-size-200) * 1.45); } 100% { font-size: var(--p-font-size-200); } }
+@keyframes ds-step-pop {
+  0% { transform: scale(1); background: var(--c-stepper-node-upcoming-bg); color: var(--c-stepper-node-upcoming-fg); }
+  45% { transform: scale(1.2); background: var(--c-stepper-node-active-bg); color: var(--c-stepper-node-active-fg); }
+  100% { transform: scale(1); background: var(--c-stepper-node-active-bg); color: var(--c-stepper-node-active-fg); }
+}
+@keyframes ds-step-pop-hs {
+  0% { transform: scale(1); background: var(--c-stepper-node-upcoming-bg); color: var(--c-stepper-node-upcoming-fg); box-shadow: 0 0 0 0 var(--ds-surface-brand-subtle); }
+  45% { transform: scale(1.2); background: var(--c-stepper-node-active-bg); color: var(--c-stepper-node-active-fg); }
+  100% { transform: scale(1); background: var(--c-stepper-node-active-bg); color: var(--c-stepper-node-active-fg); box-shadow: 0 0 0 3px var(--ds-surface-brand-subtle); }
+}
+
 /* Accordion (details) */
 details.more, details.acc { border: 1px solid var(--c-accordion-border); border-radius: var(--ds-radius-container); background: var(--c-accordion-content-bg); padding: 0; overflow: hidden; }
 details.more > summary, details.acc > summary {

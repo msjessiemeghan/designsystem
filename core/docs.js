@@ -220,6 +220,7 @@
         }).join("") + "</div></div>" : "") +
         (c.a11y && c.a11y.length ? '<div class="s-comp-b" data-pane="a11y" hidden><ul>' + c.a11y.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul></div>" : "");
       return '<article class="s-comp" id="' + c.id + '" data-name="' + esc((c.name + " " + c.cat + " " + c.desc).toLowerCase()) + '" data-cat="' + esc(c.cat) + '"><div class="s-comp-h"><div><h3>' + esc(c.name) + "</h3><p>" + esc(c.desc) + "</p></div>" +
+        (c.replay ? '<button class="s-replay" data-replay>Replay animation</button>' : "") +
         (isPat || !hasScreens ? "" : '<span class="s-tag' + (c.from === "wireframe" ? " wf" : "") + '">' + (c.from === "wireframe" ? "From wireframes" : "Core") + "</span>") +
         '</div><div class="s-preview portal">' + c.html + "</div>" + tabs + body + "</article>";
     }
@@ -290,6 +291,18 @@
       }
       var pill = e.target.closest(".s-pill");
       if (pill) { document.querySelectorAll(".s-pill").forEach(function (p) { p.setAttribute("aria-pressed", p === pill); }); filterComps(); return; }
+      var rp = e.target.closest("[data-replay]");
+      if (rp) {
+        rp.closest(".s-comp").querySelectorAll(".s-preview .steps, .s-preview .hsteps").forEach(function (list) {
+          var done = list.querySelectorAll(":scope > .done"), on = list.querySelector(":scope > .on");
+          var last = done[done.length - 1];
+          [last, on].forEach(function (el) { if (el) el.classList.remove("just-done", "just-on"); });
+          void list.offsetWidth;
+          if (last) last.classList.add("just-done");
+          if (on) on.classList.add("just-on");
+        });
+        return;
+      }
       // previews: demo interactivity for toggles inside previews only
       var pv = e.target.closest(".s-preview");
       if (pv) {

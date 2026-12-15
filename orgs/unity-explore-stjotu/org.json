@@ -3,8 +3,8 @@
   "fullName": "Unity Explore",
   "slug": "unity-explore-stjotu",
   "prefix": "unity-explore",
-  "version": "0.1.8",
-  "updated": "2026-12-14",
+  "version": "0.2.0",
+  "updated": "2026-12-15",
   "summary": "Design system for Unity's Prospect Portal and Laika: Unity branding at the core, with electric-lime accents and a dark-first look.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -72,6 +72,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Stepper: new step-change animation. Add just-done to the step the person just finished and just-on to the step they move to: a ring draws around the finished step, its check grows, springs back and turns green as the circle fills, then the next step pops into its active color. It plays once when the classes are added; people who turn off motion see the end state at once. Works for both the vertical and horizontal steppers. Press Replay on the Stepper to see it.",
+        "New token: motion easing spring, for the overshoot-and-settle movement.",
+        "Nothing to update: steppers without the two new classes look and behave as before."
+      ]
+    },
     {
       "version": "0.1.8",
       "date": "2026-12-14",

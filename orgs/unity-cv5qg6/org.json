@@ -3,8 +3,8 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.8.31",
-  "updated": "2026-12-14",
+  "version": "0.9.0",
+  "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap",
@@ -60,6 +60,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.9.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Stepper: new step-change animation. Add just-done to the step the person just finished and just-on to the step they move to: a ring draws around the finished step, its check grows, springs back and turns green as the circle fills, then the next step pops into its active color. It plays once when the classes are added; people who turn off motion see the end state at once. Works for both the vertical and horizontal steppers. Press Replay on the Stepper to see it.",
+        "New token: motion easing spring, for the overshoot-and-settle movement.",
+        "Nothing to update: steppers without the two new classes look and behave as before."
+      ]
+    },
     {
       "version": "0.8.31",
       "date": "2026-12-14",

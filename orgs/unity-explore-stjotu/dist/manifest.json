@@ -1,7 +1,7 @@
 {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "counts": {
-    "primitives": 171,
+    "primitives": 172,
     "theme": 74,
     "audience": 0,
     "components": 100
@@ -9,6 +9,11 @@
   "zip": "unity-explore-design-system.zip",
   "issues": 0,
   "releases": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-15",
+      "path": "dist/v0.2.0/"
+    },
     {
       "version": "0.1.8",
       "date": "2026-12-14",
