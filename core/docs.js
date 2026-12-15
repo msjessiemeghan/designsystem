@@ -9,8 +9,10 @@
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   function j(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
 
-  Promise.all([j("org.json"), j("dist/tokens.json"), j("dist/audit.json"), j("dist/manifest.json")])
-    .then(function (d) { render(d[0], d[1], d[2], d[3]); })
+  j("org.json").then(function (org) {
+    return Promise.all([org, j("dist/tokens.json"), j("dist/audit.json"), j("dist/manifest.json"), org.buildChecklist ? j("dist/build-checklist.json").catch(function () { return null; }) : null]);
+  })
+    .then(function (d) { render(d[0], d[1], d[2], d[3], d[4]); })
     .catch(function (e) { app.innerHTML = '<p style="padding:24px">Could not load this design system: ' + esc(e.message) + "</p>"; });
 
   function code(src, lang) {
@@ -21,7 +23,7 @@
     clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("on"); }, 1400);
   }
 
-  function render(org, T, audit, man) {
+  function render(org, T, audit, man, CL) {
     var R = window.DS_REGISTRY;
     var orgText = function (html) { return html.replace(/\{ORG\}/g, esc(org.wordmark || org.name.toUpperCase())).replace(/\{ORG_NAME\}/g, esc(org.name)); };
     var withOrg = function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.html = orgText(c.html); return o; };
@@ -52,7 +54,7 @@
 
     // ---------- shell ----------
     var nav = [
-      ["Start", [["overview", "Overview"]].concat(hasScreens ? [["screens", "Screens"]] : []).concat([["start", "Getting started"], ["downloads", "Downloads and versions"]])],
+      ["Start", [["overview", "Overview"]].concat(hasScreens ? [["screens", "Screens"]] : []).concat(CL ? [["checklist", "Build checklist"]] : []).concat([["start", "Getting started"], ["downloads", "Downloads and versions"]])],
       ["Foundations", (org.logos && org.logos.length ? [["brand", "Logos"]] : []).concat([["color", "Color"], ["palette", "Palette"], ["type", "Typography"]]).concat(org.iconSet && org.iconSet.length ? [["icons", "Icons"]] : []).concat([ ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]])],
       ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
       ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
@@ -98,6 +100,24 @@
     var linkTo = function (base) { return '<link rel="stylesheet" href="' + org.fonts.googleFontsHref + '">\n<link rel="stylesheet" href="' + base + 'tokens.css">\n<link rel="stylesheet" href="' + (base.indexOf("/dist/v") > 0 ? base : BASE + "core/") + 'components.css">'; };
     var link = pinned ? linkTo(orgUrl + "dist/v" + pinned + "/") : linkTo(orgUrl + "dist/");
     var latestLink = linkTo(orgUrl + "dist/");
+    // ---------- build checklist ----------
+    if (CL) {
+      var pct = CL.total ? Math.round(CL.done / CL.total * 100) : 0;
+      h.push('<section class="s-sec" id="checklist"><h2>' + esc(CL.title) + '</h2><p class="s-lede">What the current portal has that the design doesn\'t cover yet, from ' + esc(CL.source) + '. Items tick themselves when a screen or component that covers them is added to this design system, and show where. Checked with each release; last checked ' + esc(CL.checked) + '.</p>' +
+        '<div class="s-cl-sum"><b>' + CL.done + ' of ' + CL.total + ' done</b><div class="bar-track progress-thick" role="progressbar" aria-label="Build checklist" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+        '<span class="s-cl-key"><span class="s-tag">Design</span> needs a screen <span class="s-tag s-cl-decide">Decide</span> needs a decision first</span></div>' +
+        '<div class="s-filter s-cl-filter" role="group" aria-label="Show">' + [["all", "All"], ["todo", "To do"], ["done", "Done"]].map(function (f, i) { return '<button type="button" class="s-cl-f" data-clf="' + f[0] + '" aria-pressed="' + (i ? "false" : "true") + '">' + f[1] + "</button>"; }).join("") + "</div>" +
+        CL.groups.map(function (g) {
+          var gd = g.items.filter(function (i) { return i.done; }).length;
+          return '<div class="s-cl-group"><h3>' + esc(g.title) + ' <span class="s-cl-n">' + gd + " of " + g.items.length + "</span></h3>" + (g.note ? '<p class="s-cl-note">' + esc(g.note) + "</p>" : "") + '<ul class="s-cl">' +
+            g.items.map(function (i) {
+              return '<li class="' + (i.done ? "done" : "todo") + '"><span class="s-cl-box" role="img" aria-label="' + (i.done ? "Done" : "To do") + '">' + (i.done ? "&#10003;" : "") + '</span><div><b>' + esc(i.title) + "</b>" + (i.type === "decide" ? ' <span class="s-tag s-cl-decide">Decide</span>' : ' <span class="s-tag">Design</span>') +
+                (i.detail ? "<p>" + esc(i.detail) + "</p>" : "") +
+                '<p class="s-cl-meta"><span>Portal today: ' + esc(i.prod) + "</span>" + (i.done && i.evidence.length ? "<span>Covered in " + esc(i.evidence.join("; ")) + "</span>" : "") + "</p></div></li>";
+            }).join("") + "</ul></div>";
+        }).join("") + "</section>");
+    }
+
     h.push('<section class="s-sec" id="start"><h2>Getting started</h2><p class="s-lede">Copy code from this page or download the files. This page always shows the latest version (v' + esc(org.version) + '); the Changelog says what changed in each one.</p>' +
       "<h3>For developers</h3><ol class=\"s-steps\">" +
       "<li><div><b>Add the fonts, tokens and components</b>" + code(link) + (pinned
@@ -294,6 +314,14 @@
       root.setAttribute("data-audience", audSel.value);
       audSel.onchange = function () { root.setAttribute("data-audience", audSel.value); store.set("ds-aud", audSel.value); };
     }
+    document.querySelectorAll(".s-cl-f").forEach(function (b) {
+      b.onclick = function () {
+        var f = b.getAttribute("data-clf");
+        document.querySelectorAll(".s-cl-f").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        document.querySelectorAll(".s-cl li").forEach(function (li) { li.hidden = f !== "all" && !li.classList.contains(f); });
+        document.querySelectorAll(".s-cl-group").forEach(function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
+      };
+    });
     // A link to an older version opens the Older versions accordion first.
     function openVer(hash) { var row = /^#ver-/.test(hash || "") && document.getElementById(hash.slice(1)); var d = row && row.closest("details"); if (d) d.open = true; }
     window.addEventListener("hashchange", function () { openVer(location.hash); });

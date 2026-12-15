@@ -3,7 +3,7 @@
   "fullName": "Unity Environmental University",
   "slug": "unity-cv5qg6",
   "prefix": "unity",
-  "version": "0.14.1",
+  "version": "0.15.0",
   "updated": "2026-12-15",
   "summary": "Design tokens and HTML/CSS components for Unity's applicant, prospect and student portals.",
   "fonts": {
@@ -59,7 +59,15 @@
       "summary": "Home (with a refund tracker and Commencement), Degree Progress (choosing courses, stop-outs and leaving a term, academic standing, registration holds, pace, and a what-if for changing major), Transfer Evaluation (with a check of the courses Una read), Student Support (ADA, withdrawing, and the Official Grievance Form) and Bachelor's to graduate flows, plus the developer build map."
     }
   ],
+  "buildChecklist": "build-checklist.json",
   "changelog": [
+    {
+      "version": "0.15.0",
+      "date": "2026-12-15",
+      "notes": [
+        "New Build Checklist page, under Start. It lists what the December audit of the current DE Student Portal found the design doesn't cover yet: prod pages, forms and flows with no designed screen, decisions still open (Una, the footer, hub pages), and screen pieces still to document as components. Items tick themselves when a screen or component that covers them is added, and the page shows the evidence. Today 14 of 56 are done, mostly Student Support's sections, the notification popover, settings and withdrawal. Use the All, To do and Done buttons to filter."
+      ]
+    },
     {
       "version": "0.14.1",
       "date": "2026-12-15",

@@ -1,0 +1,596 @@
+{
+  "title": "Build checklist",
+  "source": "the 9 December audit of the DE Student Portal against v0.8.4 of this design system",
+  "groups": [
+    {
+      "title": "Page frame and menu",
+      "items": [
+        {
+          "id": "una",
+          "title": "Una: a place for the chat assistant",
+          "detail": "The design has no chat launcher. Decide where Una lives, then draw it.",
+          "prod": "Una launcher, chat window and pre-chat form on every page",
+          "type": "decide",
+          "check": {
+            "marker": "una"
+          }
+        },
+        {
+          "id": "footer",
+          "title": "Full footer",
+          "detail": "The design's footer is simpler. Decide what of prod's footer stays.",
+          "prod": "The theme's full footer on every page",
+          "type": "decide",
+          "check": {
+            "marker": "footer"
+          }
+        },
+        {
+          "id": "one-menu",
+          "title": "One menu across the screen sets",
+          "detail": "The enrolled home in the applicant set uses the Student Portal header and menu.",
+          "prod": "The applicant and student portals use different menus",
+          "type": "design",
+          "check": {
+            "text": "\"portal\":\\s*\\[[^\\]]*\"D5\"",
+            "in": "Applicant to Student Portal",
+            "at": "D5, D7, E5"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Home",
+      "items": [
+        {
+          "id": "update-contact",
+          "title": "Update contact information",
+          "detail": "Drawn as the Profile screen.",
+          "prod": "A pop-up flow on Home",
+          "type": "design",
+          "check": {
+            "screen": "Student Portal:PR1"
+          }
+        },
+        {
+          "id": "hub-pages",
+          "title": "Hub pages: banners and tiles",
+          "detail": "The design replaces hubs with menu sections. Decide whether any hub page survives.",
+          "prod": "Four hub pages with banners and tile navigation",
+          "type": "decide",
+          "check": {
+            "marker": "hub-pages"
+          }
+        },
+        {
+          "id": "success-team",
+          "title": "Success Team",
+          "prod": "/success-team page",
+          "type": "decide",
+          "check": {
+            "marker": "success-team"
+          }
+        },
+        {
+          "id": "messages",
+          "title": "Messages inbox",
+          "prod": "/messages page",
+          "type": "decide",
+          "check": {
+            "marker": "messages-inbox"
+          }
+        },
+        {
+          "id": "open-cases",
+          "title": "My Open Cases",
+          "prod": "A list of the student's cases",
+          "type": "design",
+          "check": {
+            "text": "My open cases",
+            "in": "Student Portal",
+            "at": "SS1"
+          }
+        },
+        {
+          "id": "notifications",
+          "title": "Notification popover from the bell",
+          "prod": "None",
+          "type": "design",
+          "check": {
+            "text": "function bellPanel",
+            "in": "Student Portal",
+            "at": "header bell"
+          }
+        },
+        {
+          "id": "settings",
+          "title": "Settings: profile details and notification toggles",
+          "prod": "The standard Salesforce settings page",
+          "type": "design",
+          "check": {
+            "screen": "Student Portal:PR4"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Student Support",
+      "items": [
+        {
+          "id": "ss-care",
+          "title": "Care Plans",
+          "detail": "Was marked Not Wireframed Yet.",
+          "prod": "FlexCard on /student-success",
+          "type": "design",
+          "check": {
+            "text": "function ssCare",
+            "in": "Student Portal",
+            "at": "SS1"
+          }
+        },
+        {
+          "id": "ss-goals",
+          "title": "My Goals",
+          "detail": "Was marked Not Wireframed Yet.",
+          "prod": "Goal status flow on /student-success",
+          "type": "design",
+          "check": {
+            "text": "function ssGoals",
+            "in": "Student Portal",
+            "at": "SS1"
+          }
+        },
+        {
+          "id": "ss-assess",
+          "title": "Assessments",
+          "detail": "Was marked Not Wireframed Yet.",
+          "prod": "FlexCard on /student-success",
+          "type": "design",
+          "check": {
+            "text": "function ssAssess",
+            "in": "Student Portal",
+            "at": "SS1"
+          }
+        },
+        {
+          "id": "ss-mind",
+          "title": "Mental Health and Crisis Support",
+          "detail": "Was marked Not Wireframed Yet. Crisis lines stay visible on the page.",
+          "prod": "Wellness and UWill links in Support's link directory",
+          "type": "design",
+          "check": {
+            "text": "function ssMind",
+            "in": "Student Portal",
+            "at": "SS1"
+          }
+        },
+        {
+          "id": "ss-alerts",
+          "title": "Alerts",
+          "prod": "Alerts flow on /student-success",
+          "type": "design",
+          "check": {
+            "text": "function ssAlerts",
+            "in": "Student Portal",
+            "at": "SS1"
+          }
+        },
+        {
+          "id": "resource-links",
+          "title": "Support resource links and social links",
+          "detail": "Some have a partial home (Home's My Documents, the ADA card, the advisor card).",
+          "prod": "HTML link directory (wellness, tech, career, academic, forms, applications) and social links",
+          "type": "decide",
+          "check": {
+            "marker": "resource-links"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Financial Aid and Billing",
+      "items": [
+        {
+          "id": "refunds-1098t",
+          "title": "Direct deposit and 1098-T",
+          "prod": "Direct deposit enrollment on Payments & Financials",
+          "type": "design",
+          "check": {
+            "all": [
+              {
+                "text": "Refunds go to",
+                "in": "Financial Aid",
+                "at": "P5"
+              },
+              {
+                "text": "1098-T for",
+                "in": "Financial Aid",
+                "at": "P5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cfp",
+          "title": "College Financing Plan",
+          "prod": "A list of each year's plan to acknowledge",
+          "type": "design",
+          "check": {
+            "text": "College Financing Plan",
+            "in": "Financial Aid",
+            "at": "B1, B2"
+          }
+        },
+        {
+          "id": "campus-ivy",
+          "title": "Financial Aid Hub link (Campus Ivy)",
+          "detail": "Decide whether the design links out or brings these into the portal (A5, F1).",
+          "prod": "A link out to Campus Ivy for FAFSA status and document requests",
+          "type": "decide",
+          "check": {
+            "marker": "campus-ivy-link"
+          }
+        },
+        {
+          "id": "loan-deferment",
+          "title": "Loan deferment request",
+          "prod": "Form 365, linked from Payments & Financials",
+          "type": "design",
+          "check": {
+            "marker": "loan-deferment"
+          }
+        },
+        {
+          "id": "fa-f3",
+          "title": "F3 If You Didn't Earn Credit Somewhere",
+          "detail": "Drawn as a sketch only.",
+          "prod": "None",
+          "type": "design",
+          "check": {
+            "marker": "fa-f3"
+          }
+        },
+        {
+          "id": "sap-appeal",
+          "title": "SAP appeal",
+          "prod": "Form 367, on two pages, not linked",
+          "type": "design",
+          "check": {
+            "marker": "sap-appeal"
+          }
+        },
+        {
+          "id": "scholarship",
+          "title": "Scholarship application",
+          "prod": "Form 492, not linked",
+          "type": "design",
+          "check": {
+            "marker": "scholarship-application"
+          }
+        },
+        {
+          "id": "holt-report",
+          "title": "Holt report expenditure",
+          "prod": "Form 369, not linked; purpose unclear",
+          "type": "decide",
+          "check": {
+            "marker": "holt-report"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Academic requests",
+      "items": [
+        {
+          "id": "course-eval",
+          "title": "Course evaluation",
+          "prod": "Form 348, linked from My Education",
+          "type": "design",
+          "check": {
+            "marker": "course-evaluation"
+          }
+        },
+        {
+          "id": "enroll-verify",
+          "title": "Enrollment verification letter",
+          "prod": "Form 353, linked from Academic Records and Support",
+          "type": "design",
+          "check": {
+            "marker": "enrollment-verification"
+          }
+        },
+        {
+          "id": "transcript-request",
+          "title": "Transcript request",
+          "detail": "Home's My Documents holds files, not requests.",
+          "prod": "Form 375, linked from Academic Records and Support",
+          "type": "design",
+          "check": {
+            "marker": "transcript-request"
+          }
+        },
+        {
+          "id": "course-sub",
+          "title": "Course substitution",
+          "prod": "Form 349, not linked",
+          "type": "design",
+          "check": {
+            "marker": "course-substitution"
+          }
+        },
+        {
+          "id": "course-withdraw",
+          "title": "Withdraw from a course",
+          "prod": "Form 350, not linked",
+          "type": "design",
+          "check": {
+            "text": "function wdLanding",
+            "in": "Student Portal",
+            "at": "SS1"
+          }
+        },
+        {
+          "id": "withdraw-unity",
+          "title": "Withdraw from Unity",
+          "prod": "Form 377, not linked",
+          "type": "design",
+          "check": {
+            "text": "Withdrawing From a Course or From Unity",
+            "in": "Student Portal",
+            "at": "SS1"
+          }
+        },
+        {
+          "id": "grade-appeal",
+          "title": "Grade appeal",
+          "prod": "Form 361, not linked",
+          "type": "design",
+          "check": {
+            "marker": "grade-appeal"
+          }
+        },
+        {
+          "id": "incomplete",
+          "title": "Incomplete course request",
+          "prod": "Form 364, not linked",
+          "type": "design",
+          "check": {
+            "marker": "incomplete-request"
+          }
+        },
+        {
+          "id": "degree-declaration",
+          "title": "Degree declaration agreement",
+          "prod": "Form 352, not linked",
+          "type": "design",
+          "check": {
+            "marker": "degree-declaration"
+          }
+        },
+        {
+          "id": "fast-track",
+          "title": "Fast track",
+          "prod": "Form 356, not linked; purpose unclear",
+          "type": "decide",
+          "check": {
+            "marker": "fast-track"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Applicants",
+      "items": [
+        {
+          "id": "new-application",
+          "title": "New application forms (DE bachelor's, DE graduate, IE)",
+          "detail": "The design draws only the web application's last screen (A1).",
+          "prod": "Forms 322, 323 and 324 from the New Application page",
+          "type": "decide",
+          "check": {
+            "marker": "new-application"
+          }
+        },
+        {
+          "id": "felony-doc",
+          "title": "Felony conviction documentation",
+          "prod": "Upload a document and reflection statement, in the Application to-do",
+          "type": "design",
+          "check": {
+            "marker": "felony-documentation"
+          }
+        },
+        {
+          "id": "hs-proof",
+          "title": "High school completion proof",
+          "prod": "Upload proof, in the Application to-do",
+          "type": "design",
+          "check": {
+            "marker": "high-school-proof"
+          }
+        },
+        {
+          "id": "grad-gpa",
+          "title": "Self-reported college GPA (graduate)",
+          "detail": "A1 says \"report your GPA\" but draws no screen.",
+          "prod": "School lookup, GPA and transcript, in the Application to-do",
+          "type": "design",
+          "check": {
+            "marker": "self-reported-gpa"
+          }
+        },
+        {
+          "id": "calculators",
+          "title": "Estimated cost and net price calculators",
+          "detail": "A6 shows the estimate a calculator would give.",
+          "prod": "Screens with a button out, in the Financials to-do",
+          "type": "design",
+          "check": {
+            "marker": "cost-calculators"
+          }
+        },
+        {
+          "id": "risk-waiver",
+          "title": "Release and assumption of risk waiver",
+          "prod": "Waiver text and an acknowledgement",
+          "type": "design",
+          "check": {
+            "marker": "risk-waiver"
+          }
+        },
+        {
+          "id": "field-travel",
+          "title": "Field and travel participation (emergency contact)",
+          "prod": "Emergency contact and an acknowledgement",
+          "type": "design",
+          "check": {
+            "marker": "field-travel"
+          }
+        },
+        {
+          "id": "reg-gate",
+          "title": "First-term registration gate",
+          "detail": "The stage bar implies the order but draws no gate.",
+          "prod": "\"Cannot start\" until identity, Prepare to Start, admission and tuition plan are done; a Meet With Unity path",
+          "type": "design",
+          "check": {
+            "marker": "registration-gate"
+          }
+        },
+        {
+          "id": "applicant-home-extras",
+          "title": "Applicant home: announcements, holds and welcome",
+          "prod": "Announcements, holds and a welcome banner on Application Home",
+          "type": "decide",
+          "check": {
+            "marker": "applicant-home-extras"
+          }
+        },
+        {
+          "id": "applicant-advisor",
+          "title": "Applicant advisor and navigator card",
+          "prod": "New student navigator info in the sidebar",
+          "type": "design",
+          "check": {
+            "marker": "applicant-advisor"
+          }
+        },
+        {
+          "id": "applicant-dates",
+          "title": "Applicant important dates",
+          "prod": "Important dates flow in the sidebar",
+          "type": "design",
+          "check": {
+            "marker": "applicant-dates"
+          }
+        },
+        {
+          "id": "start-new-app",
+          "title": "Start a new application",
+          "prod": "A button in the Application Home sidebar",
+          "type": "decide",
+          "check": {
+            "marker": "start-new-application"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Screen pieces to document as components",
+      "note": "Drawn in the screens but not yet in Components.",
+      "items": [
+        {
+          "id": "c-grad-nudge",
+          "title": "Graduate program nudge",
+          "prod": "None",
+          "type": "design",
+          "check": {
+            "component": "grad-nudge"
+          }
+        },
+        {
+          "id": "c-survey",
+          "title": "Survey strip and feedback tab",
+          "prod": "None",
+          "type": "design",
+          "check": {
+            "component": "survey-strip"
+          }
+        },
+        {
+          "id": "c-calendar",
+          "title": "Academic calendar",
+          "prod": "Important dates table",
+          "type": "design",
+          "check": {
+            "component": "academic-calendar"
+          }
+        },
+        {
+          "id": "c-my-docs",
+          "title": "My Documents",
+          "prod": "None",
+          "type": "design",
+          "check": {
+            "component": "my-documents"
+          }
+        },
+        {
+          "id": "c-timeline",
+          "title": "Degree timeline and term cards",
+          "prod": "Separate tables for schedule, grades and audit",
+          "type": "design",
+          "check": {
+            "component": "term-timeline"
+          }
+        },
+        {
+          "id": "c-req-groups",
+          "title": "Requirement groups with progress",
+          "prod": "Degree audit table",
+          "type": "design",
+          "check": {
+            "component": "requirement-group"
+          }
+        },
+        {
+          "id": "c-pace",
+          "title": "Pace bar",
+          "prod": "None",
+          "type": "design",
+          "check": {
+            "component": "pace-bar"
+          }
+        },
+        {
+          "id": "c-trailer",
+          "title": "Course trailer video",
+          "prod": "None",
+          "type": "design",
+          "check": {
+            "component": "course-trailer"
+          }
+        },
+        {
+          "id": "c-eval-cards",
+          "title": "Transfer evaluation cards",
+          "prod": "None",
+          "type": "design",
+          "check": {
+            "component": "evaluation-card"
+          }
+        },
+        {
+          "id": "c-school-picker",
+          "title": "School picker",
+          "prod": "School lookup in the transcript flows",
+          "type": "design",
+          "check": {
+            "component": "school-picker"
+          }
+        }
+      ]
+    }
+  ]
+}

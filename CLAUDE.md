@@ -177,6 +177,25 @@ When starting a new wireframe in Claude, use this prompt so it converts cleanly:
 6. Screenshot a few screens in light and dark; if something looks off, fix it in
    `components.css` (helps every org) rather than inside the generated file.
 
+## Build checklist
+
+`buildChecklist` in `org.json` (Unity) names a JSON file of to-do items, started from the December
+audit of the current DE Student Portal. Each build checks every item against the org's wireframes
+and `core/registry.js`, writes `dist/build-checklist.json`, prints "build checklist: N of M done",
+and the org page shows the result under Start, Build checklist. Checks:
+
+- `{ "screen": "Student Portal:PR1" }`: that screen ID exists in the set (titles as in `screens`).
+- `{ "text": "regex", "in": "Set title" | "any", "at": "SS1" }`: the wireframe source matches;
+  `at` names the screens for the page's "Covered in" line.
+- `{ "component": "id" }`: a component or pattern with that id is in the registry.
+- `{ "marker": "id" }`: `data-build="id"` appears in any wireframe. Most open items use this: when
+  a new screen or section covers one, put `data-build="<item's marker>"` on its root element.
+- `{ "all": [...] }` and `{ "any": [...] }` combine checks.
+
+Items have `type` "design" or "decide" (a decision is needed before drawing). Add items as new gaps
+turn up; never untick one by editing its check to be harder. An unknown set title or check fails
+the build.
+
 ## Usability research
 
 Designed screens load `core/research/config.js` and `track.js` (added by `apply-design.mjs`), which

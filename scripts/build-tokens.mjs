@@ -388,14 +388,57 @@ tokens/ holds the source token files (W3C design-token JSON); logos/ the logo fi
     .sort((a, b) => { const [x, y] = [semver(a), semver(b)]; return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; })
     .map((v) => ({ version: v, date: (org.changelog || []).find((c) => c.version === v)?.date || "", path: `dist/v${v}/` }));
 
+  const checklistNote = org.buildChecklist ? buildChecklist(dir, org, out) : "";
+
   const counts = { primitives: prim.length, theme: theme.light.length, audience: Object.values(aud)[0]?.length || 0, components: comp.light.length };
   fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify({ built: new Date().toISOString().slice(0, 10), counts, zip: zipName, issues: finalIssues.length, releases }, null, 2));
 
   console.log(`${slugDir}: ${JSON.stringify(counts)}`);
   console.log(failing.length ? `  contrast: ${failing.length} failing\n${failing.map((i) => "    - " + i.title).join("\n")}` : `  contrast: all ${contrastRows.filter((r) => r.need).length} checks pass in ${modes.map(tLabel).join(", ")}`);
   console.log(releaseNote);
+  if (checklistNote) console.log(checklistNote);
   for (const i of finalIssues.filter((i) => i.area !== "Contrast" && i.severity !== "info")) console.log(`  ${i.severity}: ${i.title}`);
   return failing.length + conflict;
+}
+
+// ---------- build checklist ----------
+// org.buildChecklist names a JSON file of items, each with a check that is evaluated against the
+// org's wireframes and core/registry.js on every build. dist/build-checklist.json gets the result.
+// Checks: { screen: "Set title:ID" }, { text: "regex", in: "Set title" | "any", at: "screen IDs for the evidence" },
+// { component: "id" } (a component or pattern in the registry), { marker: "id" } (data-build="id"
+// anywhere in a wireframe), { all: [...] }, { any: [...] }.
+function buildChecklist(dir, org, out) {
+  const spec = JSON.parse(fs.readFileSync(path.join(dir, org.buildChecklist), "utf8"));
+  const sets = (org.screens || []).map((s) => {
+    const src = fs.readFileSync(path.join(dir, s.wireframe), "utf8");
+    const ids = new Set([...src.matchAll(/<section data-screen="([A-Z0-9]+)"/g), ...src.matchAll(/\["([A-Z]{1,2}[0-9]{1,2})","[A-Z]{1,2}","/g), ...src.matchAll(/"([A-Z]{1,2}[0-9]{1,2})": "/g)].map((m) => m[1]));
+    return { title: s.title, src, ids };
+  });
+  const registry = fs.readFileSync(path.join(ROOT, "core", "registry.js"), "utf8");
+  const regIds = new Set([...registry.matchAll(/\bid: ?"([a-z0-9-]+)"/g)].map((m) => m[1]));
+  const setOf = (t) => { const s = sets.find((x) => x.title === t); if (!s) throw new Error(`build checklist: no screen set titled "${t}"`); return s; };
+  const pick = (t) => (!t || t === "any" ? sets : [setOf(t)]);
+  const ev = (c) => {
+    if (c.all) { const r = c.all.map(ev); return { done: r.every((x) => x.done), evidence: r.flatMap((x) => x.evidence) }; }
+    if (c.any) { const r = c.any.map(ev); return { done: r.some((x) => x.done), evidence: r.filter((x) => x.done).flatMap((x) => x.evidence) }; }
+    if (c.screen) { const [t, id] = c.screen.split(":"); const ok = setOf(t).ids.has(id); return { done: ok, evidence: ok ? [`${t} ${id}`] : [] }; }
+    if (c.text) { const re = new RegExp(c.text); const hit = pick(c.in).filter((s) => re.test(s.src)); return { done: hit.length > 0, evidence: hit.map((s) => s.title + (c.at ? " " + c.at : "")) }; }
+    if (c.component) { const ok = regIds.has(c.component); return { done: ok, evidence: ok ? ["Components"] : [] }; }
+    if (c.marker) {
+      const re = new RegExp(String.raw`data-build=\\?["']${c.marker.replace(/[-]/g, "\\-")}\\?["']`);
+      const hit = sets.filter((s) => re.test(s.src));
+      return { done: hit.length > 0, evidence: hit.map((s) => s.title) };
+    }
+    throw new Error(`build checklist: unknown check ${JSON.stringify(c)}`);
+  };
+  let done = 0, total = 0;
+  const groups = spec.groups.map((g) => ({ ...g, items: g.items.map((i) => {
+    const r = ev(i.check); total++; if (r.done) done++;
+    const { check, ...rest } = i;
+    return { ...rest, done: r.done, evidence: [...new Set(r.evidence)] };
+  }) }));
+  fs.writeFileSync(path.join(out, "build-checklist.json"), JSON.stringify({ title: spec.title, source: spec.source, checked: new Date().toISOString().slice(0, 10), done, total, groups }, null, 2));
+  return `  build checklist: ${done} of ${total} done`;
 }
 
 const orgs = fs.readdirSync(path.join(ROOT, "orgs")).filter((d) => fs.existsSync(path.join(ROOT, "orgs", d, "org.json")));

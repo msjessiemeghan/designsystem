@@ -183,3 +183,29 @@ a.s-card:hover { border-color: var(--ds-border-focus); }
 .s-ico-g .icon { width: 26px; height: 26px; }
 .s-ico b { color: var(--ds-text-default); font-size: 13.5px; }
 .s-ico code { font-size: 11.5px; color: var(--ds-text-subtle); }
+
+/* Build checklist */
+.s-cl-sum { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 16px; max-width: 640px; margin-bottom: 8px; }
+.s-cl-sum .bar-track { min-width: 160px; }
+.s-cl-key { grid-column: 1 / -1; font-size: 13px; color: var(--ds-text-subtle); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.s-cl-key .s-tag + .s-tag, .s-cl-key .s-cl-decide { margin-left: 10px; }
+.s-cl-filter { gap: 6px; }
+.s-cl-f { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--ds-border-strong); background: var(--ds-surface-raised); color: var(--ds-text-default); cursor: pointer; }
+.s-cl-f[aria-pressed="true"] { background: var(--ds-action-primary, var(--ds-surface-chrome)); border-color: var(--ds-action-primary, var(--ds-surface-chrome)); color: var(--ds-action-on-primary, var(--ds-text-on-chrome)); font-weight: 600; }
+.s-cl li[hidden], .s-cl-group[hidden] { display: none; }
+.s-cl-f:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 2px; }
+.s-cl-group { margin-bottom: 28px; }
+.s-cl-group h3 { display: flex; align-items: baseline; gap: 10px; }
+.s-cl-n { font-size: 13px; font-weight: 500; color: var(--ds-text-subtle); }
+.s-cl-note { margin: -4px 0 10px; font-size: 14px; color: var(--ds-text-subtle); }
+.s-cl { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ds-border-default); border-radius: 12px; background: var(--ds-surface-raised); }
+.s-cl li { display: flex; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--ds-border-divider); }
+.s-cl li:first-child { border-top: 0; }
+.s-cl li b { font-size: 15px; color: var(--ds-text-default); }
+.s-cl li p { margin: 4px 0 0; font-size: 14px; color: var(--ds-text-body); }
+.s-cl li .s-cl-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ds-text-subtle); }
+.s-cl li.done .s-cl-meta span + span { color: var(--ds-status-success-text, var(--ds-text-link)); font-weight: 500; }
+.s-cl-box { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 5px; border: 2px solid var(--ds-border-strong); display: grid; place-items: center; font-size: 13px; font-weight: 700; line-height: 1; }
+.s-cl li.done .s-cl-box { background: var(--ds-action-primary, var(--ds-progress-brand-fill)); border-color: transparent; color: var(--ds-action-on-primary); }
+.s-cl li.done b { color: var(--ds-text-subtle); }
+.s-cl-decide { background: var(--ds-status-warning-surface, var(--ds-surface-muted)); color: var(--ds-status-warning-text, var(--ds-text-subtle)); }
