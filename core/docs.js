@@ -29,6 +29,7 @@
     var withOrg = function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.html = orgText(c.html); return o; };
     var comps = R.components.map(withOrg), pats = R.patterns.map(withOrg);
     var hasScreens = (org.screens || []).length > 0;
+    var hasProjects = (org.projects || []).length > 0;
     var audiences = Object.keys(T.audiences || {});
     var themeKeys = Object.keys(T.themes || { light: 0, dark: 0 });
     var themeLabel = function (m) { return (T.themes && T.themes[m] && T.themes[m].label) || m[0].toUpperCase() + m.slice(1); };
@@ -54,7 +55,7 @@
 
     // ---------- shell ----------
     var nav = [
-      ["Start", [["overview", "Overview"]].concat(hasScreens ? [["screens", "Screens"]] : []).concat(CL ? [["checklist", "Build checklist"]] : []).concat([["start", "Getting started"], ["downloads", "Downloads and versions"]])],
+      ["Start", [["overview", "Overview"]].concat(hasScreens ? [["screens", "Screens"]] : []).concat(hasProjects ? [["projects", "Projects"]] : []).concat(CL ? [["checklist", "Build checklist"]] : []).concat([["start", "Getting started"], ["downloads", "Downloads and versions"]])],
       ["Foundations", (org.logos && org.logos.length ? [["brand", "Logos"]] : []).concat([["color", "Color"], ["palette", "Palette"], ["type", "Typography"]]).concat(org.iconSet && org.iconSet.length ? [["icons", "Icons"]] : []).concat([ ["space", "Spacing and radius"], ["motion", "Motion and breakpoints"]])],
       ["Components", cats.map(function (c) { return ["cat-" + c.toLowerCase().replace(/\s+/g, "-"), c]; })],
       ["Patterns", pats.map(function (p) { return [p.id, p.name]; })],
@@ -90,6 +91,14 @@
         return '<div class="s-card"><b>' + esc(s.title) + '</b><span>' + s.count + " screens &middot; " + (s.audience ? esc(audLabel(s.audience)) + " &middot; " : "") + "updated " + esc(s.updated) + '</span><span>' + esc(s.summary) + '</span><span class="row" style="margin-top:8px;gap:12px;flex-wrap:wrap">' +
           newTab(s.file, "Open designed", "btn btn--pri btn--sm") + newTab(s.wireframe, "Original wireframe", "btn btn--sm") +
           (researcher ? newTab(BASE + "research/?set=" + encodeURIComponent(org.slug + "/" + s.file.split("/").pop().replace(/\.html$/, "")), "Usability research", "btn btn--sm") : "") + "</span></div>";
+      }).join("") + "</div></section>");
+
+    // ---------- projects: live pages hosted outside this org's folder (org.projects) ----------
+    if (hasProjects) h.push('<section class="s-sec" id="projects"><h2>Projects</h2><p class="s-lede">Live pages made outside this design system.</p><div class="s-cards">' +
+      org.projects.map(function (p) {
+        return '<div class="s-card"><b>' + esc(p.title) + '</b><span>updated ' + esc(p.updated) + '</span><span>' + esc(p.summary) + '</span><span class="row" style="margin-top:8px;gap:12px;flex-wrap:wrap">' +
+          newTab(p.url, "Open " + p.title, "btn btn--pri btn--sm") +
+          (researcher && p.research ? newTab(BASE + "research/?set=" + encodeURIComponent(p.research), "Usability research", "btn btn--sm") : "") + "</span></div>";
       }).join("") + "</div></section>");
 
     h.push(quick);

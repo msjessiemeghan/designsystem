@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-15",
+  "built": "2026-12-17",
   "counts": {
     "primitives": 88,
     "theme": 72,
@@ -9,6 +9,11 @@
   "zip": "jl-design-system.zip",
   "issues": 0,
   "releases": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-17",
+      "path": "dist/v0.6.0/"
+    },
     {
       "version": "0.5.1",
       "date": "2026-12-15",

@@ -2,22 +2,26 @@
    Records which screens people visit and for how long, clicks (with position, for heatmaps),
    prototype controls and cross-links used, feedback, and task results in test mode.
    Never records anything typed. Off when the address has ?notrack (dashboards use that).
-   Links: ?p=<code> names the person or group (remembered on this device); ?test=1 shows tasks. */
+   Links: ?p=<code> names the person or group (remembered on this device); ?test=1 shows tasks.
+   data-public on the script tag is for pages open to anyone: codes and test mode come only from the
+   address (never remembered, never picked up from another set), and the Feedback button shows only
+   to people on a ?p= link. */
 (function () {
   "use strict";
   var CFG = window.DS_RESEARCH, me = document.currentScript;
   if (!CFG || !me) return;
   var q = new URLSearchParams(location.search);
   if (q.has("notrack")) return;
-  var SET = me.getAttribute("data-set");
+  var SET = me.getAttribute("data-set"), PUBLIC = me.hasAttribute("data-public");
   var store = {
     get: function (s, k) { try { return s.getItem(k); } catch (e) { return null; } },
     set: function (s, k, v) { try { s.setItem(k, v); } catch (e) {} }
   };
   var P = (q.get("p") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 48);
-  if (P) store.set(localStorage, "dsr-p", P); else P = store.get(localStorage, "dsr-p") || null;
-  var TEST = q.get("test") === "1" || store.get(sessionStorage, "dsr-test") === "1";
-  if (q.get("test") === "1") store.set(sessionStorage, "dsr-test", "1");
+  if (PUBLIC) P = P || null;
+  else if (P) store.set(localStorage, "dsr-p", P); else P = store.get(localStorage, "dsr-p") || null;
+  var TEST = q.get("test") === "1" || (!PUBLIC && store.get(sessionStorage, "dsr-test") === "1");
+  if (q.get("test") === "1" && !PUBLIC) store.set(sessionStorage, "dsr-test", "1");
   var SID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
     : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function (c) { return (c ^ Math.random() * 16 >> c / 4).toString(16); });
 
@@ -261,7 +265,7 @@
   };
 
   function start() {
-    document.body.appendChild(fab);
+    if (!PUBLIC || P) document.body.appendChild(fab);
     onScreen();
     var s = document.getElementById("sid");
     if (s) new MutationObserver(onScreen).observe(s, { childList: true, characterData: true, subtree: true });

@@ -219,6 +219,13 @@ and only accounts whose email is in `ux_admins` read. Never record typed text, a
   presses "I found it" (for sets that only move between screens through the screen list). The
   screen list and Back/Next are hidden while a task runs. Draft new tasks with `active = false`
   and let the owner switch them on from the dashboard.
+- Private sets: `ux_sets.private_to` (lowercase emails) limits a set and its data to those accounts;
+  null means every dashboard admin. Keep it set on personal projects, because several people and
+  the shared password can open the dashboard.
+- Live pages outside this repo go in `projects` in `org.json` (title, url, research, updated, summary)
+  and show under Projects on the org page. The People's Ledger (`msjessiemeghan/taxtherich`) is one:
+  its page loads `track.js` with `data-public`, for pages open to anyone, and its set id has no org
+  slug so the org link stays private. Its `ux_sets.url` is `../taxtherich/`.
 - Research changes aren't part of an org's release, so they need no version bump or changelog.
 
 ## New org

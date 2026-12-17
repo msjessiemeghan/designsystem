@@ -4,8 +4,8 @@
   "wordmark": "JL",
   "slug": "jessie-lacey-qotfoi",
   "prefix": "jl",
-  "version": "0.5.1",
-  "updated": "2026-12-15",
+  "version": "0.6.0",
+  "updated": "2026-12-17",
   "summary": "The design system behind Jessie Lacey's portfolio: ultraviolet on violet-white, Alfa Slab One headings whose tracking shifts with the theme, and type set for legibility.",
   "fonts": {
     "googleFontsHref": "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap",
@@ -38,7 +38,23 @@
     "components": "components.tokens.json"
   },
   "screens": [],
+  "projects": [
+    {
+      "title": "The People's Ledger",
+      "url": "https://msjessiemeghan.github.io/taxtherich/",
+      "research": "taxtherich",
+      "updated": "2026-12-17",
+      "summary": "An interactive budget tool: set taxes on corporations and the wealthiest households, and see which programs the money could pay for. It has its own ledger look (Lora and Roboto, green and gold) and doesn't use these tokens."
+    }
+  ],
   "changelog": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-17",
+      "notes": [
+        "New: a Projects section that links to live work, starting with The People's Ledger. Tokens and components are the same, so there's nothing to update."
+      ]
+    },
     {
       "version": "0.5.1",
       "date": "2026-12-15",
